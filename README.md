@@ -1,8 +1,13 @@
 # AI-research
 
+> **All rights reserved. No human, AI or LLM use without prior written permission.**
+> This public repository is not open source. Do not reuse, scrape, mine, train on or supply its contents to AI systems. See [LICENSE](LICENSE) for scope and exceptions, including rights under law and GitHub's terms. The [crawler declaration](robots.txt) does not control access on GitHub.
+
 One decision per request. Focus on theoretical machine learning, optimization and statistical learning theory. Seek a useful theorem, separation, impossibility result or counterexample with a checkable proof. No training infrastructure required. Start with the [claim map](research/README.md), [next question](research/next.md) and [ICML gates](research/publication.md).
 
-Run `make prompt` here and paste its output into the agent. `make cycle` inspects state only; it does not launch an agent. The agent has standing authority to run and recover the private research workflow, including verified commits and pushes. No renewal is needed after an interruption. Read the [operating procedure](research/agent-lab.md) before first use.
+## Owner's workflow
+
+Run `make prompt` here and paste its output into the agent. `make cycle` inspects state only; it does not launch an agent. The owner's agent has standing authority to run and recover the research workflow, including verified commits and pushes. No renewal is needed after an interruption. Read the [operating procedure](research/agent-lab.md) before first use.
 
 For the [literature workflow](research/literature.md), run `python3 -m research.tools.literature build` once on each machine, then `python3 -m research.tools.literature search 'stability AND generalization'`. The local index is not a novelty check. Use the [proof record](research/examples/trial.md) to distinguish a conjecture from a result.
 

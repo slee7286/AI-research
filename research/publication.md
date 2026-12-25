@@ -1,6 +1,6 @@
 # ICML 2027 decision calendar
 
-See [primary sources and venue rules](author-practices.md). These are internal targets, not a scheduled runner. Every cycle updates the Venue row with the nearest unmet milestone and verified status. Pending author actions do not block private research. The clock in `make cycle` is a reminder, not proof of submission.
+See [primary sources and venue rules](author-practices.md). These are internal targets, not a scheduled runner. Every cycle updates the Venue row with the nearest unmet milestone and verified status. Pending author actions do not block research. The clock in `make cycle` is a reminder, not proof of submission.
 
 |By (AoE)|Evidence required to advance|If missing|
 |---|---|---|

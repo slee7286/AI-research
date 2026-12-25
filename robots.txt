@@ -1,0 +1,8 @@
+# AI-research: all rights reserved. See LICENSE for scope and exceptions.
+# No human, AI, LLM or agent use without prior written permission.
+# No crawling, scraping, indexing, text or data mining, dataset collection,
+# model training, fine-tuning, evaluation, embedding or retrieval.
+# Repository declaration only; this is not github.com's site policy.
+
+User-agent: *
+Disallow: /

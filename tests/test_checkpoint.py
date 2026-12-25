@@ -48,15 +48,16 @@ class Checkpoint(unittest.TestCase):
     def publish(self, *paths):
         return checkpoint.publish(self.root, "Measure the frozen input", list(paths) or [self.name])
 
-    def test_remote_check_rejects_public_or_wrong_destination(self):
+    def test_remote_check_requires_public_lab_origin(self):
         url = 'https://github.com/slee7286/AI-research.git'
         with patch.object(checkpoint.subprocess, 'check_output', return_value='PUBLIC\n') as gh:
-            with self.assertRaisesRegex(ValueError, 'private'):
-                checkpoint.require_private(url)
-            gh.return_value = 'PRIVATE\n'
-            checkpoint.require_private(url)
+            checkpoint.require_public_origin(url)
             with self.assertRaisesRegex(ValueError, 'origin'):
-                checkpoint.require_private('https://github.com/slee7286/unrelated.git')
+                checkpoint.require_public_origin('https://github.com/slee7286/unrelated.git')
+            for visibility in ('PRIVATE', 'INTERNAL', ''):
+                gh.return_value = visibility + '\n'
+                with self.subTest(visibility=visibility), self.assertRaisesRegex(ValueError, 'public'):
+                    checkpoint.require_public_origin(url)
 
     def test_only_reviewed_files_reach_origin_and_repeating_is_a_noop(self):
         (self.root / "notes").write_text("user index\n")

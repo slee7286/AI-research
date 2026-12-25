@@ -1,6 +1,6 @@
 # Literature access for proof-first research
 
-Decision, 25 December 2026: **index a small set of proceedings locally, look for new or adjacent work online and cache just the full texts we actually use**. Do not mirror a general-purpose corpus or send every proof question to a search engine. Local search keeps the conjecture private. External queries should describe published concepts, not quote an unpublished theorem.
+Decision, 25 December 2026: **index a small set of proceedings locally, look for new or adjacent work online and cache just the full texts we actually use**. Do not mirror a general-purpose corpus or send every proof question to a search engine. Local searches stay on the machine, but queries in pushed receipts are public. External queries should describe published concepts, not quote an unpublished theorem.
 
 ## What is available here
 

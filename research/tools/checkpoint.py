@@ -59,7 +59,7 @@ def remote_tip(root):
     return row.split("\t")[0]
 
 
-def require_private(url):
+def require_public_origin(url):
     # Offline rehearsals use only an absolute local bare repository.
     if os.environ.get("GIT_ALLOW_PROTOCOL") == "file" and Path(url).is_absolute():
         return
@@ -70,7 +70,7 @@ def require_private(url):
         ["gh", "repo", "view", f"github.com/{repo}", "--json", "visibility", "--jq", ".visibility"],
         text=True, timeout=25,
     )
-    need(visibility.strip() == "PRIVATE", "research origin must be private")
+    need(visibility.strip() == "PUBLIC", "research origin must be public")
 
 
 def push(root, pending):
@@ -80,7 +80,7 @@ def push(root, pending):
         remote = remote_tip(root)
         if remote != tip:
             need(remote == git(root, "rev-parse", "HEAD^"), "origin/main moved; reconcile manually")
-            require_private(git(root, "remote", "get-url", "--push", "--all", "origin"))
+            require_public_origin(git(root, "remote", "get-url", "--push", "--all", "origin"))
             git(root, "push", "--no-follow-tags", "--recurse-submodules=no", "origin", f"{tip}:{MAIN}")
             need(remote_tip(root) == tip, "origin/main did not confirm this checkpoint")
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
