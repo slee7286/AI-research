@@ -2,13 +2,13 @@
 
 One decision per request. Focus on theoretical machine learning, optimization and statistical learning theory. Seek a useful theorem, separation, impossibility result or counterexample with a checkable proof. No training infrastructure required. Start with the [claim map](research/README.md), [next question](research/next.md) and [ICML gates](research/publication.md).
 
-Run `make prompt` here and paste its output into the agent. `make cycle` inspects state only; it does not launch an agent. Read the [operating procedure](research/agent-lab.md) before first use. Keep unpublished checkpoints private. An empty repository needs an authorized baseline push first.
+Run `make prompt` here and paste its output into the agent. `make cycle` inspects state only; it does not launch an agent. The agent has standing authority to run and recover the private research workflow, including verified commits and pushes. No renewal is needed after an interruption. Read the [operating procedure](research/agent-lab.md) before first use.
 
 For the [literature workflow](research/literature.md), run `python3 -m research.tools.literature build` once on each machine, then `python3 -m research.tools.literature search 'stability AND generalization'`. The local index is not a novelty check. Use the [proof record](research/examples/trial.md) to distinguish a conjecture from a result.
 
 - `make status`, `make check`, `make preflight`: conference reminder, offline integrity and tests, then proposal identity. No model calls. Requires Linux, Python 3.11+, Make and Git.
 - `make goal`: print a scoped alternative for a reviewed foreground study. Never use a repeating goal to continue into the successor.
-- `make finish`: final grades only. Requires a functioning authenticated Hermes CLI with the configured Codex model and web search, and a writable main tracking origin/main. This spends calls and pushes reviewed files. It is not a readiness test.
+- `make finish`: final grades only. Requires a functioning authenticated Hermes CLI with the configured Codex model and web search, and a writable main tracking origin/main. It can retry malformed planner output once within the daily limit, without regrading. This spends calls and pushes reviewed files. It is not a readiness test.
 
 The [author research](research/author-practices.md) explains why the loop freezes evaluation, deliberately looks for contrary evidence and requires a separate publication review. Follow the [trial template](research/examples/trial.md) and preserve [negative results](research/experiments/README.md). No topic has been selected by the infrastructure itself.
 

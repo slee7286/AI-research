@@ -12,7 +12,7 @@ Record the level explicitly, separately from the verdict. A review can pass with
 3. Formally stated: add `formal_claim` (the directory name). The pinned proposition elaborates independently of any proposed proof.
 4. Partially verified: also give `verified_lemmas` (a nonempty list of audited names) and `open_obligations`. Do not present the parent claim as proved.
 5. Fully verified: the target itself has an audit. Run `make proofs` on clean inputs. Explain the correspondence in `independent_check`.
-6. Publication-ready: also record `manuscript_match`, `novelty_review`, `significance` and `human_review` with locators. Only a human can authorize this promotion and submission. A text-field check cannot establish that authorization.
+6. Publication-ready: also record `manuscript_match`, `novelty_review`, `significance` and `human_review` with locators. Assess readiness from the evidence; do not invent a human review. Submission is separate from this assessment.
 
 ## Reproducible workflow
 

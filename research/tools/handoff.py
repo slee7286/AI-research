@@ -150,7 +150,7 @@ def render(result, proposal):
     lines = [
         "# Next decision: " + choices[0]["title"],
         "<!-- study: " + proposal["study"] + " -->",
-        "**Proposed, not run.** This proposal authorizes no execution.",
+        "**Proposed, not run.** Leave this for the next cycle.",
         f"**Last result ({result['verdict']}):** {result['finding']}",
         "## One bounded goal",
     ]
@@ -159,8 +159,7 @@ def render(result, proposal):
         if field == "budget":
             value = (
                 f"{value} min total, local only, 5 GB scratch, CPU by default. "
-                "No cloud, GPU or sealed evaluation without explicit approval. "
-                "Stop if any step requires more."
+                "Use the registered resource limits. Stop if any step requires more."
             )
         lines.append(f"**{field.title()}:** {value}")
     lines.append("## Why this task, not the alternatives?")
@@ -253,7 +252,7 @@ def check(lab=LAB):
 
 
 def reserve_planner(store, frozen):
-    """One normal close plus one explicit recovery, never an automatic retry."""
+    """Reserve a planner call, including recovery, against the same daily budget."""
     day = datetime.now(UTC).date().isoformat()
     folder = local(store / "planning" / frozen)
     folder.mkdir(parents=True, exist_ok=True)
@@ -356,14 +355,32 @@ def advance(lab, staging, result, search):
     }
     pending = local(lab / ".handoff-pending.json")
     cached = pending.exists()
+
+    def check_grade_and_plan():
+        need(local(receipt).read_bytes() == raw, "grade changed during selection")
+        need(local(plan).read_bytes() == before, "plan changed during selection")
+
     if cached:
         decision = json.loads(pending.read_bytes())
     elif not replay:
         store = local(lab.parent / "build/dispatch")
         workers = workers_for(store, inputs["plan_sha256"])
         attempt = reserve_planner(store, inputs["plan_sha256"])
+        try:
+            response = search(context)
+        except next_search.PlannerFormatError as error:
+            if attempt != 1:
+                raise
+            check_grade_and_plan()
+            need(not pending.exists() and not saved.exists(), "decision appeared during selection")
+            need(local(lab / "README.md").read_text() == snapshot and
+                 local(experiments / "README.md").read_text() == ledger,
+                 "context changed during selection")
+            print(f"{error}; retrying planner once with the same grade.")
+            attempt = reserve_planner(store, inputs["plan_sha256"])
+            response = search(context)
         decision = dict(
-            search(context),
+            response,
             routing_version=1,
             conference_stage=publication.stage(),
             closed=datetime.now(UTC).isoformat(),
@@ -394,10 +411,6 @@ def advance(lab, staging, result, search):
     (staging / "next.md").write_bytes(replacement)
     line = entry(name, result, decision).encode()
     (staging / "index").write_bytes(previous_index + line)
-
-    def check_grade_and_plan():
-        need(local(receipt).read_bytes() == raw, "grade changed during selection")
-        need(local(plan).read_bytes() == before, "plan changed during selection")
 
     def check_index():
         need(

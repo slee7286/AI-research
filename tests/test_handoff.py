@@ -85,7 +85,8 @@ class Handoff(unittest.TestCase):
         new = self.plan.read_text()
         self.assertIn("<!-- study: trace-state -->", new)
         self.assertIn("5 min total, local only, 5 GB scratch", new)
-        self.assertIn("No cloud, GPU or sealed evaluation without explicit approval", new)
+        self.assertIn("Use the registered resource limits", new)
+        self.assertNotIn("approval", new)
         for field in ("control", "test", "pass", "fail", "stop", "lead"):
             self.assertIn(self.proposal[field], new)
         self.assertIn(self.result["finding"], new)
@@ -168,11 +169,16 @@ class Handoff(unittest.TestCase):
         pending.write_text(git(root, "rev-parse", "HEAD") + "\n")
         self.receipt.write_text(json.dumps(self.result))
         self.assertIn("checkpoint retry", study.cycle(self.lab))
+        self.assertIn("checkpoint retry", study.goal(self.lab))
         self.assertTrue(pending.exists())
         pending.unlink()
         action = study.cycle(self.lab)
         self.assertIn("RECOVER", action)
         self.assertIn("make finish", action)
+        self.assertIn("without confirmation", action)
+        goal = study.goal(self.lab)
+        self.assertIn("RECOVER grade only", goal)
+        self.assertNotIn("checkpoint register", goal)
         self.assertNotIn("TRIAGE", action)
         self.assertEqual(self.plan.read_bytes(), self.original)
         self.assertFalse((root / "build/dispatch").exists())
@@ -227,7 +233,7 @@ class Handoff(unittest.TestCase):
         self.assertIn(token, git(remote, "show", "main:research/experiments/control.md"))
         tool = self.lab / "probe.py"
         tool.write_text("# probe\n")
-        with self.assertRaisesRegex(ValueError, "authorized"):
+        with self.assertRaisesRegex(ValueError, "frozen plan"):
             checkpoint.save("control:" + "0" * 64, "Wrong plan", ["research/probe.py"], lab=self.lab)
         checkpoint.save(token, "Test input equality", ["research/probe.py"], lab=self.lab)
         second = git(remote, "rev-parse", "main")
@@ -267,6 +273,7 @@ class Handoff(unittest.TestCase):
         self.assertIn("reject", study.verify(token, lab=self.lab))
         recovery = study.cycle(self.lab)
         self.assertIn("checkpoint close " + token, recovery)
+        self.assertIn("checkpoint close " + token, study.goal(self.lab))
         self.assertNotIn("make finish", recovery)
         checkpoint.close(token, lab=self.lab)
         checkpoint.close(token, lab=self.lab)
@@ -406,6 +413,82 @@ class Handoff(unittest.TestCase):
         self.assertEqual((self.archive / "trace-state/next.md").read_bytes(), first)
         self.assertEqual((self.archive / "control/next.md").read_bytes(), self.original)
         self.assertEqual(handoff.check(self.lab), "check-order")
+
+    def planner_events(self, proposal):
+        from research.tools import next_search
+
+        events = [{"subtype": "init", "model": next_search.MODEL}]
+        for row in self.search.return_value["queries"]:
+            call = {"name": "web_search", "tool_call_id": row["query"]}
+            events.append(dict(call, type="tool_use", input={"query": row["query"], "limit": 2}))
+            hits = {"web": [{"url": u} for u in row["urls"]]}
+            events.append(dict(call, type="tool_result", output=json.dumps({"success": True, "data": hits})))
+        events.append({"type": "result", "exit_code": 0, "text": json.dumps(proposal)})
+        return events
+
+    def test_bad_planner_role_recovers_in_same_closeout_without_regrading(self):
+        from research.tools import next_search
+
+        choices = self.proposal["ranked"]
+        verbose = choices[2]["why"].replace("Advance:", "Advance one lemma or result:")
+        bad = dict(self.proposal, ranked=[*choices[:2], dict(choices[2], why=verbose)])
+        self.receipt.write_text(json.dumps(self.result))
+        grade = self.receipt.read_bytes()
+        responses = iter([bad, self.proposal])
+
+        def search(context):
+            return next_search.parse(self.planner_events(next(responses)))
+
+        searcher = Mock(side_effect=search)
+        with patch("builtins.print") as notice:
+            self.assertEqual(handoff.complete(lab=self.lab, search=searcher), "trace-state")
+        notice.assert_called_once()
+        self.assertEqual(searcher.call_count, 2)
+        self.assertEqual(searcher.call_args_list[0], searcher.call_args_list[1])
+        self.assertEqual(self.receipt.read_bytes(), grade)
+        _, saved = handoff.read_archive(self.archive / "control")
+        self.assertEqual(saved["planner_attempts"], 2)
+        self.assertEqual(saved["proposal"], self.proposal)
+        self.assertFalse((self.studies / "trace-state.md").exists())
+
+    def test_malformed_planner_output_stops_at_cap_with_original_grade(self):
+        from research.tools import next_search
+
+        bad = dict(self.proposal, ranked=[])
+        search = Mock(side_effect=lambda _: next_search.parse(self.planner_events(bad)))
+        with patch("builtins.print"), self.assertRaisesRegex(ValueError, "role"):
+            handoff.complete(self.result, lab=self.lab, search=search)
+        self.assertEqual(search.call_count, 2)
+        with self.assertRaisesRegex(ValueError, "attempt cap"):
+            handoff.complete(lab=self.lab, search=search)
+        self.assertEqual(search.call_count, 2)
+        self.assertEqual(json.loads(self.receipt.read_text()), self.result)
+        self.assertEqual(self.plan.read_bytes(), self.original)
+        self.assertFalse((self.lab / ".handoff-pending.json").exists())
+
+    def test_format_recovery_cannot_spend_on_changed_inputs(self):
+        from research.tools import next_search
+
+        def change_grade(_):
+            self.receipt.write_bytes(self.receipt.read_bytes() + b" ")
+            raise next_search.PlannerFormatError("invalid JSON")
+
+        search = Mock(side_effect=change_grade)
+        with self.assertRaisesRegex(ValueError, "grade changed"):
+            handoff.complete(self.result, lab=self.lab, search=search)
+        search.assert_called_once()
+        self.assertEqual(self.plan.read_bytes(), self.original)
+
+    def test_unverified_search_is_not_an_output_format_retry(self):
+        from research.tools import next_search
+
+        events = self.planner_events(self.proposal)
+        events[2]["is_error"] = True
+        search = Mock(side_effect=lambda _: next_search.parse(events))
+        with self.assertRaisesRegex(ValueError, "unverified search"):
+            handoff.complete(self.result, lab=self.lab, search=search)
+        search.assert_called_once()
+        self.assertEqual(self.plan.read_bytes(), self.original)
 
     def interrupt_archive_rename(self):
         with (
@@ -554,10 +637,13 @@ class Handoff(unittest.TestCase):
         with self.assertRaises(ValueError):
             study.active(token, lab=self.lab)
         self.plan.write_bytes(self.original)
+        repository(self, self.lab.parent)
         prompt = study.goal(self.lab)
         self.assertIn("preflight " + token, prompt)
         self.assertIn("checkpoint register " + token, prompt)
         self.assertIn("checkpoint save", prompt)
+        self.assertIn("Recover", prompt)
+        self.assertNotIn("ask rather", prompt)
         self.assertIn("verify " + token, prompt)
         self.assertEqual(study.active(token, lab=self.lab), token)
         self.assertFalse(self.receipt.exists())

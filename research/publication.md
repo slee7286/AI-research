@@ -1,6 +1,6 @@
 # ICML 2027 decision calendar
 
-See [primary sources and venue rules](author-practices.md). These are internal targets, not a scheduled runner. Every cycle updates the Venue row with the nearest unmet gate and human-confirmed status. The clock in `make cycle` is a reminder, not proof of submission.
+See [primary sources and venue rules](author-practices.md). These are internal targets, not a scheduled runner. Every cycle updates the Venue row with the nearest unmet milestone and verified status. Pending author actions do not block private research. The clock in `make cycle` is a reminder, not proof of submission.
 
 |By (AoE)|Evidence required to advance|If missing|
 |---|---|---|
@@ -8,7 +8,7 @@ See [primary sources and venue rules](author-practices.md). These are internal t
 |Dec 31|Human confirms author profiles, contributions and reviewer eligibility. Reconstruct the closest proof and isolate the missing step.|Resolve assumptions before claiming an improvement|
 |Jan 5|Prove the key lemma or construct a rigorous counterexample. Identify the regime in which it matters.|Separate failure of this proof strategy from a negative result|
 |Jan 10|Write the main theorem, complete dependency chain, limitations and draft abstract. Seek a competing derivation.|No invented future results; move to a later venue if core claim is not defensible|
-|Jan 12|Human go/no-go, complete title, named authors with consent and substantive abstract|Do not file a placeholder. Jan 14 23:59 is the official abstract cutoff|
+|Jan 12|Assess readiness: complete title, named authors with consent and substantive abstract|Do not file a placeholder. Jan 14 23:59 is the official abstract cutoff|
 |Jan 17|Independent line-by-line audit, dependency check and boundary cases against the frozen abstract. Re-run any supporting checks.|Narrow unsupported scope or escalate; never silently pivot|
 |Jan 20|Anonymous manuscript and supplement rebuilt from pinned inputs; independent critical read, ethics, disclosures and format checks|Reserve time for fixes. Human handles submission before Jan 22 23:59|
 

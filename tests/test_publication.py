@@ -29,11 +29,20 @@ class Publication(unittest.TestCase):
                      'counterexample', 'quantifiers'):
             self.assertIn(term, next_search.PROMPT.lower())
 
+    def test_planner_examples_use_the_exact_role_labels(self):
+        import json
+
+        prompt = next_search.PROMPT
+        example, _ = json.JSONDecoder().raw_decode(prompt[prompt.index('{"study"'):])
+        labels = [item['why'].partition(':')[0].lower() for item in example['ranked']]
+        self.assertCountEqual(labels, next_search.ROLES)
+
     def test_aoe_boundaries(self):
         for instant, stage in [('2027-01-15T11:59:00+00:00', 'ABSTRACT'),
                                ('2027-01-15T12:00:00+00:00', 'PAPER'),
                                ('2027-01-23T12:00:00+00:00', 'RETARGET')]:
             self.assertTrue(pub.stage(datetime.fromisoformat(instant)).startswith(stage))
+        self.assertIn('receipt', pub.stage(datetime.fromisoformat('2027-01-16T12:00:00+00:00')))
 
     def test_grade_requires_audit_trail(self):
         grade = dict(evidence='table 2', limitation='one population', reversal='new split',

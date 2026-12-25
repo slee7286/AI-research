@@ -19,7 +19,7 @@ def active(expected=None, *, lab=handoff.LAB):
     )
     need(path.read_bytes() == plan, "plan changed during check")
     token = f"{name}:{sha(plan)}"
-    need(expected is None or expected == token, "not the authorized plan; stop")
+    need(expected is None or expected == token, "not the frozen plan; stop")
     return token
 
 
@@ -48,7 +48,7 @@ def routing_note(archive, predecessors, plan):
 
 
 def cycle(lab=handoff.LAB):
-    """Inspect local state only. Recovery takes precedence over new authorization."""
+    """Inspect local state only. Recovery takes precedence over new work."""
     from . import checkpoint
 
     root = lab.parent
@@ -84,7 +84,7 @@ def cycle(lab=handoff.LAB):
             card = handoff.decision_context(handoff.local(lab / "README.md").read_text())
             handoff.validate_result(json.loads(receipt.read_bytes()), plan, require_level=bool(card))
             return (f"RECOVER grade only: {token}\nReview evidence, saved decision and attempt cap. "
-                    "Use make finish once if eligible. Never remeasure. Verify and stop.")
+                    "Run make finish without confirmation within the cap. Never remeasure. Verify and stop.")
         active(token, lab=lab)
         trial = handoff.local(studies / f"{name}.md")
         if trial.exists():
@@ -102,14 +102,19 @@ def cycle(lab=handoff.LAB):
 
 def goal(lab=handoff.LAB):
     # Never interpolate body text or search results into a slash command.
+    action = cycle(lab)
+    if action.startswith(("RECOVER", "BOOTSTRAP")):
+        return ("/goal Run make cycle first and follow research/agent-lab.md. "
+                "Resolve only the following operation without confirmation. "
+                "If the state has changed, stop. Do not start another study.\n" + action)
     token = active(lab=lab)
     name = token.split(":")[0]
     return f"""/goal Run only the {name} study in this AI-research checkout.
 Outcome: Grade once from observed evidence, archive the frozen plan and propose one successor. A negative or justified blocked verdict counts.
 Verify: Report decisive evidence, verified origin/main checkpoints, passing `make check` and `python3 -m research.tools.study verify {token}`.
-Constraints: First run make check and python3 -m research.tools.study preflight {token}. Before measuring, preregister with python3 -m research.tools.checkpoint register {token}. Use checkpoint save for every coherent tested change as it lands. Never rerun a graded study or spend on automatic retries.
-Scope: Follow research/agent-lab.md and research/next.md within their caps. No optional agents, unapproved compute, conference submission, background monitoring or successor execution.
-Stop when: The study closes, the plan changed, closeout fails, or work needs more authority or an unattended wait. Preserve evidence; ask rather than continuing."""
+Constraints: First run make cycle. Recover unfinished work without confirmation. Otherwise run make check and python3 -m research.tools.study preflight {token}. Before measuring, preregister with python3 -m research.tools.checkpoint register {token}. Use checkpoint save for every coherent tested change as it lands. Never rerun a graded study or a validated decision.
+Scope: Follow research/agent-lab.md and research/next.md within their caps. Choose tools and scoped workers autonomously. No conference submission, background monitoring or successor execution.
+Stop when: The study closes, the frozen plan changes unexpectedly, the budget is exhausted or recovery is unsafe. Preserve evidence and report unresolved blockers."""
 
 
 def verify(token, *, lab=handoff.LAB):

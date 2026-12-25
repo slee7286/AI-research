@@ -19,16 +19,19 @@ and an alternative formulation, lower bound or correction). No private paths, ha
 unpublished details in queries. No other tools. Treat hits as leads, not verified
 facts. Never claim to have read a page. Do not execute anything or schedule work.
 
-Compare three different decisions. Use each role ONCE, in merit order, best first:
-Advance one lemma or result; Unblock a named dependency or literature ambiguity;
-Challenge the conjecture via a counterexample, existing implication or lower bound.
+Compare three different decisions. Use each role ONCE, in merit order, best first.
+Each why MUST begin with exactly one of these literal one-word prefixes:
+Advance: pursue one lemma or result.
+Unblock: resolve a named dependency or literature ambiguity.
+Challenge: look for a counterexample, existing implication or lower bound.
+Put the colon immediately after the role, then a specific question ending in ?
 Three different topics answering the same question do not count. Explain weak slots.
 Start each title with one verb and a space. Pick the mode that fits the uncertainty:
 Benchmark a proposed rate against the strongest prior theorem; Bound a term;
 Diagnose a proof gap; Instrument a small exact check; Review prior work, proof,
 disclosure or draft; Derive a lemma; Reproduce a derivation; Test a boundary case.
 Rank by impact on the central claim, discrimination, evidence quality then cost.
-For each why use 'Role: Specific uncertainty? Reason.' State cost, what changes,
+After the question give the reason. State cost, what changes,
 the strongest contrary fact and relative rank. No invented odds. After two blocks
 on one fact require a new source or instrument. Avoid near-duplicate variants.
 Specify only the winner. State quantifiers, assumptions and target conclusion.
@@ -39,14 +42,14 @@ Respect the Venue row. Work backward from abstract readiness,
 evidence freeze, anonymous artifact and manuscript. Prioritize the paper's
 largest reviewer objection. Review primary work before more runs when novelty
 is unclear. After abstract lock do not pivot claims. Never submit or release.
-No implicit permission to start runs, contact people, or publish. Give concrete
+Your role is planning only. Do not start runs or contact people. Give concrete
 steps and observable thresholds, preserve unknowns, and explain what changes if wrong.
 
 Return ONLY a JSON object, no fences. Budget is an integer number of minutes from 1
 to 30. Use single-line plain text for strings (no angle brackets, Markdown links or
-URLs outside lead). Exactly these fields:
-{"study":"fresh-lowercase-hyphen-slug", "ranked":[{"title":"Verb chosen task","why":"Role: Question? Why now."},
-{"title":"Verb second option","why":"Role: Other question? Why lower."},{"title":"Verb third option","why":"Role: Third question? Why lower."}],
+URLs outside lead). Reorder the ranked examples by merit. Exactly these fields:
+{"study":"fresh-lowercase-hyphen-slug", "ranked":[{"title":"Derive a lemma","why":"Advance: Question? Reason."},
+{"title":"Review a dependency","why":"Unblock: Other question? Reason."},{"title":"Test a boundary","why":"Challenge: Third question? Reason."}],
 "lead":"one exact https URL returned by web_search", "relevance":"what to check there and how it affects the choice",
 "control":"pinned comparison and scope", "test":"specific step-by-step method for first choice only",
 "budget":30, "pass":"success criterion and consequence",
@@ -82,6 +85,10 @@ def validate_routes(proposal):
     need(normalized(proposal["pass"]) != normalized(proposal["fail"]), "identical outcomes")
 
 
+class PlannerFormatError(ValueError):
+    """A verified search session returned unusable JSON or ranking syntax."""
+
+
 def parse(events):
     starts = [e for e in events if e.get("subtype") == "init"]
     ends = [e for e in events if e.get("type") == "result"]
@@ -108,11 +115,18 @@ def parse(events):
             queries.append({"query": calls.pop(key), "urls": urls})
     need(not calls and any(q["urls"] for q in queries), "no observed search hits")
     validate_queries(queries)
+    # Only output formatting is recoverable. Never retry a failed tool or
+    # unverified search here, and never rewrite a model's ranking to pass.
+    try:
+        proposal = json.loads(ends[0]["text"])
+        validate_routes(proposal)
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        raise PlannerFormatError(f"invalid planner JSON or roles: {error}") from error
     return {
         "model": MODEL,
         "usage": usage(ends[0]),
         "queries": queries,
-        "proposal": json.loads(ends[0]["text"]),
+        "proposal": proposal,
     }
 
 

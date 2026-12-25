@@ -4,7 +4,7 @@ Original key: paste literal slug:digest
 
 ## Before looking at outcomes
 
-- Authorization, deadline gate, paper sentence at stake, scope, prior negatives:
+- Decision, deadline gate, paper sentence at stake, scope, prior negatives:
 - Advance / Unblock / Challenge: distinct questions, costs, yes/no consequences, ranking. Why now?
 - Exact conjecture: for whom, for all or there exists, in what order, over which randomness? Include parameter ranges, constants, asymptotics and conclusion.
 - Assumptions: loss, distribution, information available to the learner, oracle, independence, norm, regularity and edge cases. Name any newly required assumption.

@@ -13,7 +13,7 @@ def stage(now=None):
     if today <= '2027-01-14':
         return 'ABSTRACT: ICML 2027 complete abstract and authors Jan 14 23:59 AoE. Check profiles and reviewer eligibility now.'
     if today <= '2027-01-22':
-        return 'PAPER: require human confirmation of a timely abstract or retarget. Paper and supplement Jan 22 23:59 AoE.'
+        return 'PAPER: verify a timely abstract receipt or retarget. Paper and supplement Jan 22 23:59 AoE.'
     return 'RETARGET: ICML 2027 closed. Check the next official call before setting milestones.'
 
 

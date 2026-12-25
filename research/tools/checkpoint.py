@@ -178,7 +178,7 @@ def save(token, subject, paths, *, lab=LAB):
 
     study.active(token, lab=lab)
     need(head_matches(lab.parent, PLAN, (lab / "next.md").read_bytes()),
-         "commit the authorized plan baseline before checkpointing")
+         "commit the frozen plan baseline before checkpointing")
     need(all(p != PLAN and not p.startswith("research/experiments/archive/") for p in paths),
          "only closeout may publish the plan or archive")
     return publish(lab.parent, subject, paths)
