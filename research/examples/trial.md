@@ -1,0 +1,24 @@
+# Decision: replace with a question
+
+Original key: paste literal slug:digest
+
+## Before looking at outcomes
+
+- Authorization, deadline gate, paper sentence at stake, scope, prior negatives:
+- Advance / Unblock / Challenge: distinct questions, costs, yes/no consequences, ranking. Why now?
+- Exact conjecture: for whom, for all or there exists, in what order, over which randomness? Include parameter ranges, constants, asymptotics and conclusion.
+- Assumptions: loss, distribution, information available to the learner, oracle, independence, norm, regularity and edge cases. Name any newly required assumption.
+- Closest prior theorem, version, page, dependencies and translation into our notation. Does either result imply the other? What changes in a nonempty regime?
+- One proof obligation, planned argument, strongest obstruction and a candidate counterexample. Name which step would be invalidated and how to verify a witness meets every hypothesis.
+- Independent check: separate derivation, direct calculation or proof audit. Name the exact pass, refutation and unresolved outcomes. No simulated proof.
+- Literature review: freeze queries, citation hops, inclusions, deduplication, source and time caps. For supporting computation also record reproducible commands, environment, inputs and rights.
+- Time, allowed calls, prior attempts, remaining budget and hard stop:
+
+## After evidence
+
+- Dated attempt ledger: revision, exact command or query, exit, observed results, failures, exclusions, receipt links, resource use. Never erase a failed arm.
+- Argument or witness with numbered steps and precise citations. List dependencies and label each proved here, imported with hypotheses checked, or open. Record the first unsupported line; do not conceal it by restating it as an assumption.
+- Independent check and boundary cases. Distinguish a failed argument, a refuted conjecture and a conditional result. Record limitations and the exact narrower statement supported.
+- Claim map change, paper section or sentence affected, strongest reviewer objection, decision and blocker/reopening condition:
+- AI contributions: tool/model/version, purpose, output used, validation, corrections, human checks pending. Record parent, planner and auxiliary usage separately; cache reads, price source and billed cost if known. Unknown is not zero.
+- Minutes spent, decision resolved, new test enabled, repeated blocker, override or verification failure. No unrun alternative is a loss.

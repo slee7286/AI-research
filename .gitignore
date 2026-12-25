@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+/build/
+/data/
+/runs/
+/private/
+/research/.handoff-pending.json
+*.pt
+*.safetensors
+*.ckpt
+*.npy
+*.npz
+*.parquet
+*.log
+wandb/
