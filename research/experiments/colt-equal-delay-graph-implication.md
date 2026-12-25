@@ -15,3 +15,24 @@ Routing pilot 4, **Review**, `colt` alone. First COLT comparison; no prior grade
 **Decision rule.** Pass only on a verified prior implication for this or another aligned equal-budget pair, with two checks (including a separate missing-pairs count). Fail only on a verified uniform matching theorem excluding divergence. Neither two upper bounds nor a mismatch decides the claim. Stop inconclusive at an inaccessible primary or decisive model gap. Record imported dependencies, exact unsupported step if any and a separate novelty decision. No simulation, formalization, implementation or new research arm; record a written specialization separately from any open question.
 
 **Bounds.** From registration, at most 30 min local CPU, 5 GB additional scratch, no external contact or submission. Allocate up to 9/5/8/5/3 minutes to sources, schedules, specialization, independent checks and record, stopping early when decided. Two local PMLR queries (`"temporal feedback"`, `"delayed feedback" AND regret`, limit 10 each), then two public queries (`Adversarial Online Learning with Temporal Feedback Graphs 2407.00571 versions proceedings`, `full information delayed feedback experts regret fixed delay sequence lower bounds 2026`, limit 6 each). One primary control and at most two aligned sources for clarification or stronger results, at most one citation hop; deduplicate versions and proceedings. Verify decisive passages twice; log dates, locators and exclusions. No new worker unless three stagnant turns leave an in-scope mathematical obstacle and enough time to verify one blind review. No reroll; stop at practical deadlock or by six. No repeated block without new evidence. Grading and the single planner handoff are separate; do not start the successor.
+
+## Primary-source check · 25 December 2026
+
+[Queries, editions, PDF digests, pages and exclusions](colt-equal-delay-graph-implication-sources.json). Started from the verified registration on main. Both `python3 -m research.tools.literature search QUERY --limit 10` calls and both web searches succeeded. Retrieved the original PDFs via `curl -fsSL`, checked `pdfinfo` and `sha256sum`, read `pdftotext -layout` and repeated the decisive checks against `-raw` or the other edition. Inspected v1 pp. 6, 13 and 15 with `pdftoppm` to resolve symbols. No citation hops or code from a source.
+
+Gatmiry and Schneider use an a priori graph, simplex actions, fixed-vector sequences, linear loss and a single hindsight comparator (v1 pp. 1, 4; proceedings pp. 1, 4–5).[1][2]
+Their Corollary 1 (p. 8; proceedings Corollary 8, p. 10) is an existence upper bound; Theorem 7 (pp. 12–13; proceedings Theorem 15, pp. 17–18) lower-bounds every learner on each transitive graph, with a two-action loss construction.[1][2]
+Check the rate in Lemma 1 rather than copying Algorithm 1 line 2, and verify the conditional bias estimate directly. Theorem 8's example concerns two programs on **one** graph, not regret on two schedules.[1]
+
+The strongest apparent contrary lead was Table 2 of Ryabchenko, Attias and Roy (PDF p. 5). Its full-information lower row cites Theorem 3 (p. 9); §D.1 and Theorem 28 (p. 32) use a common lag on every round. Figure 1 (p. 3) also has a tracking constraint and at most current-round advance notice of the delay.[22]
+That argument does not assert the same lower rate on every prescribed vector of delays.
+
+The COLT call and important dates list Jan 29 AoE and no separate abstract gate; submission instructions are still pending. Recheck the portal before any claim lock. Substantial human guidance, redaction and disclosure remain required.[3][23]
+
+## Sources
+
+[1] https://arxiv.org/pdf/2407.00571v1
+[2] https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf
+[3] https://learningtheory.org/colt2027/cfp.html
+[22] https://raw.githubusercontent.com/mlresearch/v291/main/assets/ryabchenko25a/ryabchenko25a.pdf
+[23] https://learningtheory.org/colt2027/index.html

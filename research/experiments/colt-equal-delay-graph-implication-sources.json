@@ -1,0 +1,133 @@
+{
+  "date_utc": "2026-12-25",
+  "paper": "colt",
+  "scope": "Two studies, three PDFs. No citation hops. PMLR index then public search. Titles/snippets for discovery only. Planner queries separate.",
+  "local_pmlr_limit_10": [
+    {
+      "query": "\"temporal feedback\"",
+      "results": [
+        "COLT 2024 | Adversarial Online Learning with Temporal Feedback Graphs | https://proceedings.mlr.press/v247/gatmiry24b.html"
+      ]
+    },
+    {
+      "query": "\"delayed feedback\" AND regret",
+      "results": [
+        "ICML 2026 | Parameter-free Dynamic Regret: Time-varying Movement Costs, Delayed Feedback, and Memory | https://proceedings.mlr.press/v306/qiu26k.html",
+        "COLT 2025 | Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs | https://proceedings.mlr.press/v291/ryabchenko25a.html",
+        "ALT 2025 | Generalization bounds for mixing processes via delayed {online-to-PAC} conversions | https://proceedings.mlr.press/v272/abeles25a.html",
+        "COLT 2026 | Near-Optimal Regret for Distributed Adversarial Bandits: A Black-Box Approach | https://proceedings.mlr.press/v336/qiu26a.html",
+        "ICML 2026 | Robust Linear Dueling Bandits with Post-serving Context under Unknown Delays and Adversarial Corruptions | https://proceedings.mlr.press/v306/oh26a.html"
+      ]
+    }
+  ],
+  "web_limit_6": [
+    {
+      "query": "Adversarial Online Learning with Temporal Feedback Graphs 2407.00571 versions proceedings",
+      "hits": [
+        {
+          "title": "[2407.00571] Adversarial Online Learning with Temporal Feedback Graphs",
+          "url": "https://arxiv.org/abs/2407.00571"
+        },
+        {
+          "title": "arXiv:2407.00571v1 [cs.LG] 30 Jun 2024",
+          "url": "https://arxiv.org/pdf/2407.00571"
+        },
+        {
+          "title": "Adversarial Online Learning with Temporal Feedback Graphs",
+          "url": "https://arxiv.org/html/2407.00571"
+        },
+        {
+          "title": "[2407.00571] Adversarial Online Learning with Temporal Feedback Graphs",
+          "url": "https://ar5iv.labs.arxiv.org/html/2407.00571"
+        },
+        {
+          "title": "Adversarial Online Learning with Temporal Feedback Graphs — Graph Learning",
+          "url": "https://awesomepapers.io/graph-learning/papers/2407.00571"
+        },
+        {
+          "title": "Adversarial Online Learning with Temporal Feedback Graphs — Generative Models",
+          "url": "https://awesomepapers.io/generative-models/papers/2407.00571"
+        }
+      ]
+    },
+    {
+      "query": "full information delayed feedback experts regret fixed delay sequence lower bounds 2026",
+      "hits": [
+        {
+          "title": "arXiv:2503.19856v2 [cs.LG] 26 Jun 2025",
+          "url": "https://arxiv.org/pdf/2503.19856"
+        },
+        {
+          "title": "Bandit and Delayed Feedback in Online Structured Prediction",
+          "url": "https://arxiv.org/pdf/2502.18709"
+        },
+        {
+          "title": "[2503.19856] Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs",
+          "url": "https://arxiv.org/abs/2503.19856"
+        },
+        {
+          "title": "Capacity-Constrained Online Learning with Delays:Scheduling Frameworks and Regret Trade-offs",
+          "url": "https://arxiv.org/html/2503.19856"
+        },
+        {
+          "title": "Learning Adversarial Markov Decision Processes with Delayed Feedback",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/download/20690/20449"
+        },
+        {
+          "title": "Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs",
+          "url": "https://proceedings.mlr.press/v291/ryabchenko25a.html"
+        }
+      ]
+    }
+  ],
+  "disposition": [
+    "Exact local and first web query: Gatmiry and Schneider. PMLR and arXiv are the same work; no secondary mirrors relied on.",
+    "Second local and web queries: check Ryabchenko, Attias and Roy for a possible budget lower bound. Same work across formats. Exclude dynamic regret, mixing and online-to-PAC, distributed and dueling bandits, structured prediction and MDPs at screening: not the target static two-expert game. No claim to exhaustive coverage."
+  ],
+  "works": [
+    {
+      "title": "Adversarial Online Learning with Temporal Feedback Graphs",
+      "authors": "Khashayar Gatmiry and Jon Schneider",
+      "copies": [
+        {
+          "url": "https://arxiv.org/pdf/2407.00571v1",
+          "record": "https://arxiv.org/abs/2407.00571",
+          "version": "arXiv:2407.00571v1, 30 June 2024, only version listed at check",
+          "sha256": "e3088b20277f07585aadc8b105f588c108119b33f7e6164fea0507389d52b965",
+          "pdf_pages": "1–2 and 4 (protocol, (1), Lemma 1); 5–8 ((3), Algorithm 1, Thms 1–2, (7), Cor. 1); 12–13 (Thm 7 and proof); 15 (Thm 8 proof, batch dual witness only); 16 (Lemma 9); 17 (Appendix C.1)."
+        },
+        {
+          "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+          "record": "https://proceedings.mlr.press/v247/gatmiry24b.html",
+          "version": "COLT 2024, PMLR 247:4548–4572",
+          "sha256": "6f71b09648b26db31f06c7781661eadba7ba40e7add64ebbe3a38ea39978f232",
+          "pdf_pages": "1, 4–5 (model); 6–8 and 10 (orders, (3), Algorithm 1, Thms 3–4, (7), Cor. 8); 17–18 (Thm 15); 19 (Thm 17 proof); 20 (Lemma 19)."
+        }
+      ]
+    },
+    {
+      "title": "Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs",
+      "authors": "Alexander Ryabchenko, Idan Attias and Daniel M. Roy",
+      "copies": [
+        {
+          "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/ryabchenko25a/ryabchenko25a.pdf",
+          "record": "https://proceedings.mlr.press/v291/ryabchenko25a.html",
+          "version": "COLT 2025, PMLR 291:4973–5014",
+          "sha256": "01e174ed7eec8a19cc2c9c16ea4a0e4588075101a469d7735e1980439436a311",
+          "pdf_pages": "3–5 (Fig. 1, Tables 1–2), 9 (Thm 3), 32 (D.1, Thm 28 and full-information reduction). Constant lag in that lower bound is not arbitrary fixed schedule."
+        }
+      ]
+    }
+  ],
+  "checks": "Read Poppler layout extraction, cross-check theorem numbering and proofs in both editions, recheck v1 raw and rendered pp. 6, 13, 15. Check capacity paper in layout and raw. No copies redistributed.",
+  "calendar": {
+    "call": "https://learningtheory.org/colt2027/cfp.html",
+    "important_dates": "https://learningtheory.org/colt2027/index.html",
+    "observed": "Jan 29, 2027 AoE submission; no separate abstract deadline listed. Submission instructions pending at check."
+  },
+  "price_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing/",
+    "date_utc": "2026-12-25",
+    "standard_usd_per_million": "gpt-6.3-astra short/long: input 8/16, output 40/60, cached input 0.40/0.80. Not actual billing."
+  }
+}
