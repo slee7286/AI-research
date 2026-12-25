@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "ed262e7a082e3188bd1668b6f0f5f9af925db311b2ca1cd1ed96c3c9b955ea00",
+  "verdict": "pass",
+  "evidence_level": "comparative",
+  "maturity": 2,
+  "stalled_turns": {
+    "colt": 0
+  },
+  "next_papers": {
+    "colt": "Do existing results give a single learner knowing only T and past labeled full-vector arrivals, with expected regret at most a universal constant times the known-graph UB(S) for every deterministic delay schedule, two experts and oblivious losses?"
+  },
+  "finding": "COLT: Gatmiry and Schneider’s fixed-graph results already imply different minimax regret at equal total delay for two experts. With T=m² and the schedule known, delaying a short prefix costs order m, while batches cost order m√m. Independent bounds confirm both directions. A common-lag lower bound does not cover every schedule. Keep the example as related work only. Check adaptation without advance notice next; no claim that this is open.",
+  "statement": "For every even m ≥ 2, T=m², delay just the first m/2 vectors by m(m−1) rounds on A and reveal each successive block of m together at its end on B. All arrive by T. Both totals are m²(m−1)/2 and the peaks are m/2 and m−1. The ratio of B to A minimax expected regret grows as Θ(T^(1/4)).",
+  "assumptions": "Separately for each schedule, take the infimum over randomized learners told that schedule and supremum over oblivious sequences in [0,1]². Best single expert in hindsight. Predict before all labeled full-vector arrivals at round end, no earlier loss signal.",
+  "prior_result": "Gatmiry and Schneider, COLT 2024, Cor. 8 and Thm 15 (PDF pp. 10, 17–18; arXiv:2407.00571v1 Cor. 1 and Thm 7). Both visibility graphs are transitive. Their Thm 17 proof supplies the batch dual witness, not the regret comparison. Ryabchenko, Attias and Roy, COLT 2025 §D.1 uses common lag.",
+  "argument": "research/proofs/equal-delay.md §§1–4. A suffix order and singleton prefix orders give program value at most 3m/2 on A; uniform dual weights give at least m. On B each order meets each block at most once, so the uniform dual and position chains agree at m√m. The known-graph upper and lower bounds therefore suffice with two experts.",
+  "independent_check": "§§4–5 of the derivation: rederived inverse Hedge scaling rather than using literal pseudocode, checked the conditional Gaussian test, counted missing pairs by prediction, and separately used projection after dropping the prefix and fair hidden block signs with a fourth moment bound. No extra learning theorem needed.",
+  "evidence": "research/experiments/colt-equal-delay-graph-implication.md and its -sources.json; research/proofs/equal-delay.md §§1–5. Both editions of the primary work and the contrary lead checked at proof level.",
+  "limitation": "No equal-histogram claim or causal attribution to peak overlap, no guarantee for one learner not told the schedule, no exhaustive priority search. Written application, not Lean or independent human verification.",
+  "reversal": "Reopen the attribution on a concrete information, quantifier or inequality mismatch. A citation problem alone would not overturn the independent rate checks.",
+  "paper_delta": "Move the separation to research/paper/colt/equal-delay.md as attributed related work. No standalone contribution yet. Prioritize checking the changed information model before Dec 31.",
+  "ai_use": "gpt-6.3-astra integrator reviewed the specified primary proofs, derived the comparison and alternate bounds, checked algebra with SymPy 1.14.0 and drafted the notes. No worker or three-turn stall. Human guidance, disclosure and review outstanding.",
+  "cost": "Registration to pre-grade sample 19:02:22–19:12:50 UTC: 628 s wall, 2530001 net additional bytes in study scratch. Local CPU, no GPU or worker runs, two local searches, two public searches, three research PDFs covering two works. Session deltas: 34 API calls; 130598 input, 22795 output, 5558127 cache read, 0 cache write, 5712 reasoning tokens (not added again). At published Standard short/long rates, USD 4.18/7.90 illustrative API equivalents only. CPU seconds, actual subscription and search costs unknown. Excludes entry, grading and closeout; planning usage separate."
+}

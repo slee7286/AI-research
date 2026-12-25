@@ -7,7 +7,7 @@ Produce **exactly four distinct, submission-ready manuscripts** for 2027, one pe
 |Paper ID and claim map|Status and venue|Last progress|Next internal milestone (AoE) or reopening trigger|
 |---|---|---|---|
 |[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Both cases written](paper/last-iterate-sgd/lower-bound.md); [prior proof compared](proofs/ProjectedShock/README.md#2-comparison-with-the-primary-proof)|Dec 31: confirm human profiles, contributions and reviewer eligibility. Check for an existing implication of the combined result before claiming novelty; independent full-proof audit still due.|
-|[colt](#colt)|Scoping · COLT 2027|No result yet|Dec 31: check whether the timing of delayed feedback changes the minimax regret of prediction with expert advice.|
+|[colt](#colt)|Scoping · COLT 2027, no separate abstract date listed|[Equal-delay comparison](proofs/equal-delay.md) complete; no original result yet|Dec 31: check whether existing learners match the known-schedule bound without advance notice. Risk: the first candidate was already implied; proof or sharp negative due Jan 12.|
 |[icalp](#icalp)|Scoping · ICALP 2027 Track A|No result yet|Jan 6: compare memory bounds for sliding-window quantiles with bounded out-of-order arrivals.|
 |[uai](#uai)|Scoping · UAI 2027|No result yet|Jan 12: compare bounds on group calibration error with selective labels and a small random audit.|
 
@@ -15,12 +15,12 @@ Count a paper only after the [promotion checks](publication.md#promotion-criteri
 
 ## Decision context
 
-- Claim: COLT scoping only. For full-information prediction with a fixed pool of experts, does the timing of delayed feedback change minimax regret among schedules with equal total delay? No separation asserted.
-- Control: Find the closest schedule-dependent upper and lower bounds. Match horizon, expert count, loss range, adversary, delay convention, feedback order, knowledge of future delays and whether the comparator is the best fixed expert. Do not compare different information models.
-- Venue: COLT 2027. Closest theorem due Dec 31, proof or sharp negative Jan 12, draft Jan 19, audit Jan 24, anonymous handoff Jan 27, full paper Jan 29 AoE. No external submission. Keep ICML human checks Dec 31 and abstract gate Jan 14 visible.
-- Lead: [Working question](#colt). Compare total delay with the overlap of outstanding feedback. Identify an exact prior implication before deriving a new bound. Search only published concepts.
-- Blocker: No aligned primary theorem or independently checked schedule comparison yet. A valid comparison must distinguish a realized schedule from worst-case regret over all schedules with a given budget.
-- Counterevidence: Existing bounds for arbitrary feedback graphs or delays may already imply a separation. Distinct upper bounds alone cannot prove different minimax values. A direct prior result should narrow or remove this candidate, not be repackaged.
+- Claim: COLT scoping. Can one learner per horizon T, not told the delays, attain expected regret at most a universal constant times the known-graph bound UB(S) for every deterministic schedule? Not asserted open.
+- Control: Two experts, oblivious losses in [0,1]², best fixed expert. Predict before receiving all labeled full vectors due that round, no early scalar feedback or lag announcements. All arrive by T. Compare to Gatmiry and Schneider's fractional order program for each realized graph, not a supremum over schedules.
+- Venue: COLT 2027. Recheck closest theorem Dec 31, proof or sharp negative Jan 12, draft Jan 19, audit Jan 24, anonymous handoff Jan 27, paper Jan 29 AoE. Recheck portal for abstract gate. Protect ICML Dec 31 human checks and Jan 14 lock; ICALP scoping Jan 6 and UAI Jan 12.
+- Lead: [Known graph comparison](proofs/equal-delay.md). Check primary results for unknown delays and adaptive full-information experts before new derivations. Search only published concepts.
+- Blocker: A different algorithm for each graph does not provide a single learner using just arrivals. Check input requirements, quantifier order and whether any extra logarithmic or additive terms are uniformly absorbable.
+- Counterevidence: Existing delay-adaptive algorithms may already match the program. A loose bound on one schedule does not rule out a better analysis or another algorithm. The inherited equal-total example does not lower-bound the price of unknown delays.
 
 ## Paper map
 
@@ -38,7 +38,10 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 
 ### colt
 
-Working question, not a novelty claim. In full-information online prediction with a fixed expert pool, compare delay schedules with equal total delay but different overlap of outstanding feedback. First check the strongest delay-dependent regret bounds against both schedules and fix what the learner knows. Seek a separation with a matching algorithm, or a proof that the proposed distinction disappears. This concerns sequential regret, not the trajectory of an optimizer.
+|Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
+|---|---|---|---|---|
+|[Equal total delay](experiments/colt-equal-delay-graph-implication.md), two experts, known schedules, oblivious losses|[Gatmiry and Schneider](https://proceedings.mlr.press/v247/gatmiry24b.html), Cor. 8 and Thm 15 imply the separation.|[Written application](proofs/equal-delay.md), level 2. At T=m² the delayed prefix costs order m and the batches order m√m. Histograms differ.|The result follows from existing graph bounds, not a new theorem. A common lag is not an arbitrary schedule.|[Related work](paper/colt/equal-delay.md) only. Reopen attribution for a concrete model or proof mismatch.|
+|One learner without advance notice, all schedules|The [known-graph control](proofs/equal-delay.md#3-what-is-imported) permits separate learners.|Question only; no claim of novelty or attainability.|An existing delay-adaptive guarantee might suffice.|Check primary implications next; unstarted.|
 
 ### icalp
 
