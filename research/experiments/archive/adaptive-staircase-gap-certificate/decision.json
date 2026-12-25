@@ -1,0 +1,61 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 13188,
+    "output": 1677,
+    "total": 14865,
+    "cache_read": 8424,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Ou Paudice Wang 2611.24151 almost sure last iterate SGD lower bound",
+      "urls": [
+        "https://arxiv.org/abs/2611.24151v1",
+        "https://arxiv.org/abs/2611.24151"
+      ]
+    },
+    {
+      "query": "nonsmooth convex stochastic subgradient last iterate lower bounds heavy tailed noise bounded variance almost surely logarithmic factors",
+      "urls": [
+        "https://arxiv.org/html/2611.24151v1",
+        "https://arxiv.org/pdf/2611.24151v1"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "recurrent-projected-shock-certificate",
+    "ranked": [
+      {
+        "title": "Derive a recurrent projected-gap lemma",
+        "why": "Advance: Can one fixed nonsmooth objective and a step-visible two-point oracle force target-scale last-iterate gaps infinitely often whenever normalized step energy diverges? This closes the only remaining mathematical branch and would combine with the finite-energy certificate to establish the deterministic-schedule conjecture. Cost: 30 minutes including the prior-proof audit. The strongest contrary fact is that Appendix E may already supply the stochastic construction after recalibration. Rank 1 because a uniform conditional event bound would settle the central claim even if the construction itself is inherited."
+      },
+      {
+        "title": "Review the calibrated oracle dependency",
+        "why": "Unblock: Does the stochastic argument in Ou, Paudice and Wang already imply the divergent-energy branch with the proposed normalization and time index? Cost: 12 minutes. An exact implication would replace a new lemma with a cited adaptation and move the novelty burden to the combined endpoint theorem. The strongest contrary fact is that the reported energy weight differs and the search snippets establish only polynomial optimality up to logarithms. Rank 2 because this resolves attribution and proof scope but may leave the mathematical branch open; its essential audit belongs before the winning derivation."
+      },
+      {
+        "title": "Test the endpoint against an existing upper guarantee",
+        "why": "Challenge: Does an admissible deterministic horizon-free schedule already guarantee almost-sure last-iterate error little-o of the proposed scale on every aligned instance? Cost: 15 minutes. Such a theorem would refute the conjecture and halt the endpoint claim. The strongest contrary fact is that the reported achievable logarithmic powers exceed one half, whereas the proposed power is one quarter. Rank 3 because a genuine contradiction would be decisive but neither search surfaced a matching upper guarantee, and a failed search would establish nothing."
+      }
+    ],
+    "lead": "https://arxiv.org/pdf/2611.24151v1",
+    "relevance": "Check Theorems 4.1\u20134.2 and Appendix E, especially E.4\u2013E.11, for the precise conditional oracle law, energy weight, projection argument, recurrence theorem and last-iterate index. Determine whether replacing the shock scale gives the desired implication without a new argument. Check E.13 separately for the surviving finite-branch factor. Both searches led back to this work; the snippets do not verify these details or establish priority.",
+    "control": "Pin Ou, Paudice and Wang, arXiv:2611.24151v1, subject to primary-text verification. Compare projected nonsmooth convex SGD on a compact two-dimensional domain, Euclidean projection, globally 1-Lipschitz objective, conditional mean subgradient, conditional second moment at most 2, current-step visibility and almost-sure last-iterate objective error. Align their update clock and weighted sum explicitly with b_k=(log(e+k)/k)^(1/4). The packet reports exclusion of negative logarithmic powers and attainability above one half, not the proposed endpoint. Their predictable-policy scope is stronger; the proposed instance may depend on the entire deterministic schedule but must precede the trajectory. Retain the completed finite-energy staircase as a separate written certificate, not a novelty claim or a fully formalized SGD theorem.",
+    "test": "Planning only; local CPU, at most 5 GB scratch, no runs. Minutes 0\u20136: inspect the pinned primary proof before developing a new argument, record the exact substitutions needed in E.4\u2013E.11 and classify any direct implication as inherited. Minutes 6\u20139: state the target for every deterministic horizon-free sequence of finite nonnegative a_k, k starting at 1, with divergent sum of (a_k/b_k)^2. Seek one fixed instance for which x_{k+1}=P(x_k-a_k g_k) satisfies limsup of (f(x_n)-min f)/b_n at least 1 almost surely. Use domain [0,1]^2, initialization (1,0), and globally nonsmooth f(x)=abs(x_1), with mean subgradient (1,0) throughout the domain. Minutes 9\u201317: for positive steps set r=b_k/a_k and p=1/(1+(1+r)^2). Propose first-coordinate oracle values -r with probability p and (1+pr)/(1-p) otherwise, with zero second coordinate and fresh independent uniforms. For zero steps use the deterministic mean. Derive conditional mean and second moment explicitly, including the boundary subgradient and arbitrarily large finite steps. Minutes 17\u201323: prove that the negative outcome sends every feasible first coordinate to at least b_k after projection once b_k is at most 1. Establish p at least one fifth times min(1,(a_k/b_k)^2), prove divergence of the truncated sum, and apply independent Borel-Cantelli to the designated outcomes. Transfer the gap to index k+1 using the ratio of consecutive b values. Minutes 23\u201327: independently recover the probability constraint from the variance of a centered two-point law and check recurrence by bounding the probability of no designated outcome on each finite tail by the exponential of minus its probability sum. Audit zero steps, sparse spikes, saturation and fixed-instance quantifiers. Minutes 27\u201330: record the proof status and attribution in a prospective anonymous proof artifact and manuscript dependency table. For the Dec 31 checkpoint require the remaining proof comparison and human checks of profiles, contributions and reviewer eligibility. Freeze evidence and the exact supported claim before the Jan 14 23:59 AoE ICML 2027 abstract and author lock; preserve that claim through the Jan 22 AoE paper and supplement milestone. No submission, release or contact.",
+    "budget": 30,
+    "pass": "Require a written proof of the conditional mean, second moment at most 2, uniform projected gap on every designated outcome for all sufficiently large indices, divergent event probability sum, almost-sure recurrence and correct index transfer. Require the independent variance and tail-product checks to agree. Combine with the existing finite-energy certificate to obtain a positive normalized limsup for every deterministic schedule, with an instance fixed before iteration. If the stochastic branch is a direct prior implication, credit it accordingly. Abstract readiness additionally requires verification that the combined endpoint is not already implied by prior work and completion of the human venue checks.",
+    "fail": "An explicit admissible step or reachable state violating the proposed moment bound or projected-gap guarantee falsifies that construction; a divergent-energy schedule with summable designated probabilities falsifies its recurrence certificate. Withdraw the affected lemma, not the conjecture. Only a deterministic horizon-free schedule with a proof of almost-sure little-o error for every admissible fixed instance refutes the stated conjecture. An existing aligned theorem implying the full result defeats the proposed novelty claim even if the mathematics is correct.",
+    "stop": "Stop at 30 minutes or the resource cap. Mark any missing proof implication, unresolved primary-text comparison or unavailable human eligibility check as an explicit blocker to the corresponding claim or venue decision. After two blocks on the same fact require a new primary source or an independent symbolic proof instrument rather than another equivalent attempt. A failed derivation is inconclusive and simulation cannot establish recurrence. Do not reopen the completed movement lemma, infer predictable-policy coverage, pivot claims after abstract lock, submit or release."
+  },
+  "routing_version": 1,
+  "conference_stage": "ABSTRACT: ICML 2027 complete abstract and authors Jan 14 23:59 AoE. Check profiles and reviewer eligibility now.",
+  "closed": "2026-12-25T17:45:25.707562+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6365,
+  "result_sha256": "9efe98349286dbb49a42ccfcd6d1b0640b5f9d85baafe8d023f98769d57ee154",
+  "plan_sha256": "62645c1ce17bd83bbecec6f1aac659aabc45e19cb4551c80be6eecaab2bdf4af",
+  "context_sha256": "9c51f100fc21100705d42dc0a67eeb6ffef819edbf48675121a9c4d1d2154c33",
+  "sources_sha256": "cb22de854909b235a94d47af9e0583e8d40fcf62c674e44a971e7e8f64b4ea85"
+}
