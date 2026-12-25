@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [recurrent-projected-shock-certificate](recurrent-projected-shock-certificate.md) — registered: divergent normalized energy, projected last gap and attribution.
 - [adaptive-staircase-gap-certificate](adaptive-staircase-gap-certificate.md) — pass for finite normalized energy, level 2 overall, scalar certificate level 5. [Proof](../proofs/StaircaseBarrier/README.md) · [Sources](adaptive-staircase-gap-certificate-sources.json) · [Result](adaptive-staircase-gap-certificate-result.json).
 - [critical-log-movement-dichotomy](critical-log-movement-dichotomy.md) — pass for the deterministic lemma only, level 5. [Proof](../proofs/CriticalMovement/README.md) · [Sources](critical-log-movement-dichotomy-sources.json) · [Result](critical-log-movement-dichotomy-result.json).
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
