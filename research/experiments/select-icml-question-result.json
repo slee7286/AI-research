@@ -1,0 +1,13 @@
+{
+  "plan_sha256": "d037b757f6578f220e8bbc4e900d92124de28e755cc9c3f0d98d141f7aea3965",
+  "verdict": "pass",
+  "evidence_level": "comparative",
+  "maturity": 0,
+  "finding": "Topic selection only. Six primary works favor asking whether projected nonsmooth SGD must pay a growing logarithmic penalty in almost-sure last-iterate error. Ou et al. bracket but do not state that conclusion; guarantees for averages and strongly convex expectations do not transfer. A weaker-tail stability bound and a coverage correction have closer overlap. Isolate the deterministic movement question before attempting an oracle construction. No proof or priority claim.",
+  "evidence": "research/experiments/select-icml-question-review.md (sections A–C); research/experiments/select-icml-question-sources.json (eight queries and versioned PDF digests). Ou, Paudice and Wang v1, Thms 4.1–4.2 p. 10, Lemma B.11 p. 22, App. E pp. 35–38.",
+  "limitation": "Bounded review, not a proof audit. It is unknown whether the movement claim holds for arbitrary deterministic schedules or a single hard instance can realize the desired scale. The oracle can condition on the step.",
+  "reversal": "Drop the proposed contribution if an existing argument directly implies it or one allowed schedule achieves the faster little-o guarantee universally. A failure of only the auxiliary step changes the approach, not the main verdict.",
+  "ai_use": "One AI integrator screened local and public results, inspected theorem and proof passages, rechecked decisive pages with a separate layout extraction, proposed the conjecture and ranked alternatives. Citation matching checks provenance only. No human mathematical review or Lean verification of the conjecture.",
+  "paper_delta": "Retain one unproved optimization question for the introduction and related work. Do not claim a theorem, novelty or readiness for submission.",
+  "cost": "Local CPU review: 460 s wall from registration through pre-grade sample; 3107886 bytes in study scratch. Three FTS and five web searches, six PDFs including one cached, no GPU or optional workers. Sampled parent session deltas: 26 calls, 90507 input, 15184 output, 2557793 cache-read and 0 cache-write tokens. Excludes setup and final closeout; planner accounted separately. CPU seconds and billed cost unknown."
+}
