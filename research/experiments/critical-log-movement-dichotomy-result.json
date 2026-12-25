@@ -1,0 +1,19 @@
+{
+  "plan_sha256": "76317d6d48dbd03805cbb848b27e743a0896f6da8bac06f7028b4b22de04baca",
+  "verdict": "pass",
+  "evidence_level": "proof",
+  "maturity": 5,
+  "formal_claim": "CriticalMovement",
+  "finding": "The deterministic movement lemma passes: finite normalized squared step mass rules out any positive eventual floor for normalized cumulative movement, even with irregular steps. Two direct arguments agree with the Lean proof. A classical two-weight Hardy inequality already implies a stronger estimate, so use the lemma as support, not novelty. The SGD lower bound still needs a fixed instance and a valid shock argument.",
+  "statement": "For every sequence of finite real a_k ≥ 0 indexed by positive integers, let b_k=(log(e+k)/k)^(1/4) and S_n be the sum of a_k over positive k strictly before n. If the series of (a_k/b_k)^2 is finite, liminf of b_n S_n is zero.",
+  "assumptions": "Natural log, e=exp(1), nonnegative steps, strict prefix. No monotonicity, regularity, probabilistic hypothesis or prescribed subsequence.",
+  "prior_result": "Ou, Paudice and Wang v1, p. 37, (E.10) assumes the larger weight sqrt(k) and controls all large n at a different scale. Okpoti, Persson and Wedestig, pp. 237–238, (1.3), (1.5), (1.9) imply a stronger square-sum estimate via the p=q=2 discrete Hardy criterion.",
+  "argument": "research/proofs/CriticalMovement/README.md §§1–2,4–5. With w_n=1/(n log(e+n)), each finite cutoff coefficient is at most 4 sqrt(w_k). A positive floor would require growth proportional to the divergent sum of w, exceeding its square-root bound. The verified proof instead telescopes a potential via a fourth-power comparison and completion of a square.",
+  "independent_check": "Section 3: a separate dyadic convolution is square summable after dividing endpoint products by sqrt(log(e+2^m)). A positive eventual floor contradicts harmonic divergence. Independently printed the Lean term type: strict Ico prefix, shifted positive indices, real fourth root, arbitrarily late witnesses for all positive tolerances. This proves the base lower limit, not the dyadic strengthening. Fresh make proofs replay passed. No human review.",
+  "evidence": "research/proofs/CriticalMovement/Proof.lean:139 and audit.json; research/experiments/critical-log-movement-dichotomy.md and corresponding -sources.json.",
+  "limitation": "No guarantee at the sparse times required by a particular objective. No stochastic lower bound or standalone priority claim.",
+  "reversal": "Reopen on a statement mismatch, failed kernel replay or admissible countersequence. A failure of a fixed-instance reduction would not refute the lemma.",
+  "paper_delta": "Add an attributed supporting lemma in the proof appendix. Keep the main projected SGD lower bound conjectural and out of the abstract as an established result.",
+  "ai_use": "gpt-6.3-astra integrator checked sources, wrote the formal statement and proof, performed two written derivations and assessed Hardy overlap. Lean 4.37.1 with pinned Mathlib checked the frozen proposition and replayed with propext, Classical.choice and Quot.sound. No optional agents or human review.",
+  "cost": "528 s wall from registration to pre-grade snapshot, local CPU; 1179965820 additional bytes in scratch and Lean caches at snapshot. Two local, three public queries; two papers. Parent session deltas: 26 calls; 48568 uncached input, 17810 output, 4668978 cache-read, 0 cache-write tokens. Approx USD 2.97 API equivalent assuming Standard short context, rates 8/40/0.40 per million, Dec 25 pricing card in source log. Not a bill. Actual billing, search tariffs and CPU seconds unknown. Entry and finalization excluded; planner usage separate in decision.json."
+}

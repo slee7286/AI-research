@@ -1,0 +1,61 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 8309,
+    "output": 1830,
+    "total": 10139,
+    "cache_read": 3789,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Ou Paudice Wang almost sure last iterate SGD lower bounds nonsmooth convex arXiv 2611.24151",
+      "urls": [
+        "https://arxiv.org/abs/2611.24151",
+        "https://arxiv.org/abs/2611.24151v1"
+      ]
+    },
+    {
+      "query": "convex subgradient descent arbitrarily slow convergence fixed finite dimensional example last iterate lower bound convex function",
+      "urls": [
+        "https://arxiv.org/pdf/2607.15980",
+        "https://lacuna.tiptreesystems.com/work/tight-analyses-for-subgradient-descent-i-lower-bounds/wrk_01fd40118680c5064fe1e947e2ecb181"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "adaptive-staircase-gap-certificate",
+    "ranked": [
+      {
+        "title": "Derive a fixed-instance gap certificate",
+        "why": "Advance: Can a schedule-dependent convex staircase turn arbitrarily late movement minima into infinitely many last-iterate gaps at the target scale on one trajectory? This addresses the largest reviewer objection directly. Select the test times before defining the objective, rather than inheriting a sparse clock. Cost: 30 minutes. Success closes the finite-energy branch; failure isolates the missing geometric condition. The strongest contrary evidence is the shrinking factor reported in Appendix E and the absence of any prescribed-time guarantee. Rank 1 because the verified movement lemma permits a discriminating construction without another rate calculation."
+      },
+      {
+        "title": "Review the nearest lower-bound proof",
+        "why": "Unblock: Does the published formulation of the closest lower bound already permit adaptive selection of deterministic test times with a uniform normalized gap? Cost: 15 minutes. An existing implication removes the proposed geometric novelty and redirects attention to the remaining stochastic branch. The strongest contrary evidence is the packet's report that Appendix E uses fixed sparse times and loses a shrinking factor. Rank 2 because reviewing the primary proof is necessary for novelty but less likely to supply the missing certificate by itself; its essential comparison is included in the winner."
+      },
+      {
+        "title": "Test the divergent-energy boundary",
+        "why": "Challenge: Can an irregular schedule with divergent normalized energy defeat a proposed repeated-shock argument through projection or conditional cancellation? Cost: 20 minutes. A counterexample would rule out that oracle construction and change the required stochastic argument, not refute the conjecture. The strongest contrary consideration is that a step-aware oracle can randomize shock signs while preserving its conditional mean. Rank 3 because no specific shock proof has yet been certified and a negative result would leave the fixed-instance obstruction untouched."
+      }
+    ],
+    "lead": "https://arxiv.org/abs/2611.24151v1",
+    "relevance": "Use this version-specific search lead to locate Theorems 4.1\u20134.2 and Appendix E, especially (E.10)\u2013(E.13). Check the schedule quantifiers, objective construction, clock dependence and exact surviving gap factor before claiming a new implication. The search snippets do not verify those details. The alternative minimax search lead concerns horizon-dependent bounds and does not establish a single-instance almost-sure obstruction.",
+    "control": "Pin Ou, Paudice and Wang, arXiv:2611.24151v1, Theorems 4.1\u20134.2 and Appendix E, subject to primary-text verification. The packet reports exclusion of negative logarithmic powers for predictable policies and attainability above power 1/2. Compare only projected nonsmooth convex SGD, compact two-dimensional domain, 1-Lipschitz objective, conditional mean subgradient, conditional second moment at most 2, step-visible oracle and almost-sure last-iterate objective gap. Restrict the proposed lemma to deterministic horizon-free finite nonnegative scalar schedules with finite normalized energy. The classical Hardy implication is an input, not a novelty claim. Neither a horizon-indexed family nor an expected or averaged gap is an aligned control.",
+    "test": "Planning only; 30 minutes, local CPU only, at most 5 GB scratch, no runs. Minutes 0\u20135: audit the pinned primary proof for an existing implication and record the exact difference from its clock and gap factor. Minutes 5\u20138: state the target. For every deterministic horizon-free sequence of finite a_k \u2265 0, k \u2265 1, put b_k=(log(e+k)/k)^(1/4), S_n=sum of a_k for k strictly before n, and assume sum of (a_k/b_k)^2 is finite. Construct one schedule-dependent compact convex domain in R\u00b2, one fixed convex 1-Lipschitz objective, one initialization and one admissible oracle such that projected updates x_{k+1}=P(x_k-a_k g_k) satisfy limsup of (f(x_n)-min f)/b_n strictly positive almost surely. Seek a deterministic subgradient oracle, which suffices. Minutes 8\u201314: take domain [0,1]\u00b2, initial first coordinate 1 and objective depending only on that coordinate. Set r_j=4^(-j), j \u2265 1. Using the verified liminf and b_n tending to zero, select strictly increasing n_j with b_{n_j} S_{n_j} \u2264 r_j\u00b2/16 and slopes m_j=b_{n_j}/r_j decreasing toward zero. Since the energy assumption implies bounded steps, write M=max(1,sup_k a_k) and additionally require m_j \u2264 r_j/(8M) and m_{j+1} \u2264 m_j/2. Minutes 14\u201322: define the nondecreasing slope h(t)=m_j on (r_j/2,2r_j] and extend by m_1 above 2r_1, with h(0)=0. Integrate from zero to obtain the fixed objective and choose the left slope at breakpoints. The decisive step is a first-entry argument: establish a global bound a_k h(t) \u2264 t/4, so entry from above 2r_j cannot land below 3r_j/2. Once inside, cumulative further travel before n_j is at most m_j S_{n_j} \u2264 r_j/16. Deduce that the first coordinate at n_j is at least r_j and integrate over (r_j/2,r_j] to obtain a gap at least b_{n_j}/2. Minutes 22\u201326: independently check the barrier by backward contradiction from a hypothetical first crossing below r_j, splitting on the last predecessor above 2r_j; verify adjacent intervals tile without gaps, subgradient validity at every kink, projection, zero steps, bounded total movement and the conditional moment bound. Minutes 26\u201330: record the exact lemma, control comparison and remaining shock dependency for the Dec 31 closest-proof audit. Work backward from the packet's ICML 2027 Jan 22 AoE manuscript and anonymous supplement deadline: reserve the post-lock interval for writing and artifact checks, freeze claim-supporting evidence before the Jan 14 23:59 AoE complete abstract and author lock, and flag human profile, contribution and reviewer-eligibility checks as pending now. Do not pivot claims after lock, submit, release or contact anyone.",
+    "budget": 30,
+    "pass": "Require a complete symbolic proof for every schedule in the finite-energy class, including simultaneous subsequence selection, a single well-defined objective and oracle, a uniform crossing bound and the explicit gap ratio at least 1/2 at infinitely many indices. Require the independent barrier check to agree. If the closest proof already implies this result, record it as inherited rather than novel. Otherwise retain it as a candidate finite-energy lemma and prioritize the divergent-energy branch next. The full conjecture remains unproved and is not abstract-ready on this result alone.",
+    "fail": "An admissible schedule and a rigorously traced update violating the stated universal crossing bound falsify that barrier argument. A schedule for which the specified construction satisfies all selection conditions yet has normalized gap limsup zero falsifies the proposed construction. In either case discard the affected certificate and identify the failed inequality. Refuting the finite-energy existential claim itself would require one qualifying schedule defeating every admissible fixed instance and oracle, not merely this staircase.",
+    "stop": "Stop at 30 minutes or after two blocked attempts on the same fact; require a new primary source or an independent exact symbolic instrument before revisiting it. Mark unresolved selection, crossing, subgradient or gap arguments inconclusive, not false. If the primary text is unavailable, keep novelty and control alignment explicitly unverified. Do not use simulation as proof or promote an expectation, a terminal-time family or the movement lemma alone to the claimed result."
+  },
+  "routing_version": 1,
+  "conference_stage": "ABSTRACT: ICML 2027 complete abstract and authors Jan 14 23:59 AoE. Check profiles and reviewer eligibility now.",
+  "closed": "2026-12-25T17:09:41.042230+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 5165,
+  "result_sha256": "2fe0447ae95d8dda3e7c9d6ebc7992794fae582d7516ec2cc13423b8a1510865",
+  "plan_sha256": "76317d6d48dbd03805cbb848b27e743a0896f6da8bac06f7028b4b22de04baca",
+  "context_sha256": "85760c6b52fab646740e57d1192f3c8c035a02cc5e7e8ac044290f45fce118d4",
+  "sources_sha256": "d0b60106452627479fdbbdeb4f54666f3251928f0aed8f06ba6abe5f2fea0cc4"
+}
