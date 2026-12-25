@@ -9,7 +9,7 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
-from .common import ROOT, need, sha
+from .common import ROOT, need, sha, trial_matches
 
 MAIN = "refs/heads/main"
 LAB = ROOT / "research"
@@ -189,7 +189,7 @@ def register(token, *, lab=LAB):
 
     name = study.active(token, lab=lab).split(":")[0]
     trial = f"research/experiments/{name}.md"
-    need(token in (lab.parent / trial).read_text(), "record the frozen key in the trial")
+    need(trial_matches((lab.parent / trial).read_text(), token), "record the frozen key in the trial")
     need(f"]({name}.md)" in (lab.parent / LEDGER).read_text(), "link the trial in the ledger")
     need(not git(lab.parent, "status", "--porcelain", "--", "research/README.md", INDEX),
          "the handoff or archive already has edits; reconcile before registering")

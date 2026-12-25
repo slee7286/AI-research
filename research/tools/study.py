@@ -6,7 +6,7 @@ import re
 import subprocess
 
 from . import handoff
-from .common import need, sha
+from .common import need, sha, trial_matches
 
 PORTFOLIO = ("After 3 stagnant turns on a paper, use one fresh-context review if in scope and budget. "
              "Verify the lead; do not reset the count for advice. On deadlock or 6 stagnant turns, "
@@ -93,7 +93,7 @@ def cycle(lab=handoff.LAB):
         active(token, lab=lab)
         trial = handoff.local(studies / f"{name}.md")
         if trial.exists():
-            need(token in trial.read_text(), "existing trial has a different or missing key")
+            need(trial_matches(trial.read_text(), token), "existing trial has a different or missing key")
             action = "RESUME: inspect registration, receipts, job state and remaining budget. No restart or redesign."
         else:
             need(not checkpoint.git(root, "ls-files", "--", str(trial.relative_to(root))),

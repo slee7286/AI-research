@@ -97,6 +97,38 @@ class DispatchTests(unittest.TestCase):
             self.go(ticket)
         self.worker.assert_not_called()
 
+    def test_fresh_trial_requires_exact_key_in_worktree_and_head_before_spend(self):
+        root = self.store
+        self.store = root / "research"
+        self.store.mkdir()
+        self.plan = self.store / "next.md"
+        ticket = self.fresh_ticket()
+        key = ticket["key"]
+        trial = self.store / "experiments/trial.md"
+        valid = trial.read_text()
+        with (patch.object(d, "ROOT", root),
+              patch("research.tools.study.cycle", return_value="RESUME:"),
+              patch("research.tools.checkpoint.git") as git):
+            for bad in (f"another-{key}", f"{key}0", f"Original key: another-{key}",
+                        f"Original key: {key}0", f"Original key: other\nPlan {key}",
+                        f"Original key: {key}\nOriginal key: other"):
+                for source in ("worktree", "HEAD"):
+                    with self.subTest(source=source, bad=bad):
+                        trial.write_text(bad if source == "worktree" else valid)
+                        git.return_value = bad if source == "HEAD" else valid
+                        with self.assertRaisesRegex(ValueError, "matching trial" if source == "worktree" else "register"):
+                            self.go(ticket)
+                        self.worker.assert_not_called()
+                        self.assertFalse(list(self.store.glob("*.json")))
+
+    def test_fresh_trial_accepts_exact_plain_and_markdown_keys(self):
+        ticket = self.fresh_ticket()
+        key = ticket["key"]
+        for text in (key, f"Plan {key}", f"Freeze {key}", f"`{key}`", f"Original key: `{key}`"):
+            with self.subTest(text=text):
+                (self.store / "experiments/trial.md").write_text(text)
+                self.go(ticket)
+
     def test_cli_rejects_conflicting_turn_counts_before_dispatch(self):
         ticket = self.store / "request.json"
         ticket.write_text('{"kind":"fresh","stalled_turns":6,"stalled_turns":3}')

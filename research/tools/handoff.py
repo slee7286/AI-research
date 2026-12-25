@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from . import next_search, publication
-from .common import ROOT, need, sha
+from .common import ROOT, need, sha, trial_matches
 
 LAB = ROOT / "research"
 VERDICTS = ("keep", "pass", "reject", "fail", "park", "blocked")
@@ -371,8 +371,8 @@ def complete(result=None, *, lab=LAB, search=None):
             with checkpoint.locked(ROOT) as pending:
                 need(not pending.exists(), "recover the pending push first")
                 need(checkpoint.head_matches(ROOT, checkpoint.PLAN, before), "plan not committed")
-                need(token in checkpoint.git(ROOT, "show", f"HEAD:{trial}"), "register first")
-                need(token in local(ROOT / trial).read_text(), "trial key changed")
+                need(trial_matches(checkpoint.git(ROOT, "show", f"HEAD:{trial}"), token), "register first")
+                need(trial_matches(local(ROOT / trial).read_text(), token), "trial key changed")
                 need(f"]({name}.md)" in local(ROOT / checkpoint.LEDGER).read_text(), "missing ledger link")
                 need(checkpoint.remote_tip(ROOT) == checkpoint.git(ROOT, "rev-parse", "HEAD"), "remote moved")
             need(decision_context(local(lab / "README.md").read_text()), "missing decision context")

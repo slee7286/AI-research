@@ -136,18 +136,20 @@ def fresh_prompt(ticket, plan):
 
 def check_fresh_trial(ticket, plan, frozen):
     from . import checkpoint, handoff, study
+    from .common import trial_matches
 
     lab = plan.parent
     name, digest = ticket["key"].split(":")
     trial = handoff.local(lab / "experiments" / f"{name}.md")
-    if digest != frozen or not trial.is_file() or ticket["key"] not in trial.read_text():
+    if digest != frozen or not trial.is_file() or not trial_matches(trial.read_text(), ticket["key"]):
         raise ValueError("fresh review requires the matching trial and frozen plan")
     if trial.with_name(f"{name}-result.json").exists() or (lab / ".handoff-pending.json").exists():
         raise ValueError("recover the closeout instead of dispatching")
     if lab == ROOT / "research":
         if not study.cycle(lab).startswith("RESUME:"):
             raise ValueError("recover first; no active trial")
-        if ticket["key"] not in checkpoint.git(ROOT, "show", f"HEAD:research/experiments/{name}.md"):
+        registered = checkpoint.git(ROOT, "show", f"HEAD:research/experiments/{name}.md")
+        if not trial_matches(registered, ticket["key"]):
             raise ValueError("register before dispatching")
 
 
