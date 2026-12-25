@@ -18,6 +18,10 @@ def stage(now=None):
 
 
 def audit(grade):
+    if 'maturity' in grade:
+        from .formal import maturity
+
+        maturity(grade)
     fields = ['verdict', 'evidence_level', 'evidence', 'limitation', 'reversal',
               'ai_use', 'paper_delta', 'cost']
     if grade.get('evidence_level') == 'measured':

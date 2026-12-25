@@ -142,6 +142,10 @@ def publish(root, subject, paths):
             return base
         files = changed.splitlines()
         need(set(files) <= set(paths), "unreviewed files in checkpoint")
+        for path in files:
+            if re.fullmatch(r'research/proofs/[A-Z][A-Za-z0-9]*/(?:Statement\.lean|Proof\.lean|freeze\.json|audit\.json)', path):
+                need(not git(root, 'ls-tree', '--name-only', base, '--', path),
+                     'frozen formal record: create a new claim instead')
         # Frozen plans may have CRLF; unified diffs require blank context lines with a space.
         editable = [p for p in files if not p.endswith(".patch")
                     and not re.fullmatch(r"research/experiments/archive/[^/]+/next\.md", p)]

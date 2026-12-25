@@ -10,6 +10,7 @@ Original key: paste literal slug:digest
 - Assumptions: loss, distribution, information available to the learner, oracle, independence, norm, regularity and edge cases. Name any newly required assumption.
 - Closest prior theorem, version, page, dependencies and translation into our notation. Does either result imply the other? What changes in a nonempty regime?
 - One proof obligation, planned argument, strongest obstruction and a candidate counterexample. Name which step would be invalidated and how to verify a witness meets every hypothesis.
+- Claim maturity before / after (0–6), frozen Lean name, paper locator, checked lemmas, open steps, axiom audit and independent statement comparison where applicable:
 - Independent check: separate derivation, direct calculation or proof audit. Name the exact pass, refutation and unresolved outcomes. No simulated proof.
 - Literature review: freeze queries, citation hops, inclusions, deduplication, source and time caps. For supporting computation also record reproducible commands, environment, inputs and rights.
 - Time, allowed calls, prior attempts, remaining budget and hard stop:

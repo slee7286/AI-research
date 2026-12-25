@@ -12,6 +12,10 @@ For the [literature workflow](research/literature.md), run `python3 -m research.
 
 The [author research](research/author-practices.md) explains why the loop freezes evaluation, deliberately looks for contrary evidence and requires a separate publication review. Follow the [trial template](research/examples/trial.md) and preserve [negative results](research/experiments/README.md). No topic has been selected by the infrastructure itself.
 
+## Lean 4 and Mathlib
+
+See [formal verification](research/proofs/README.md) for the pinned setup and maturity ladder. `make check` validates receipts offline; `make proofs` actually compiles the statements and proofs in fresh directories and checks their axioms. An elaborated statement alone is not a proof. Run live replay before relying on any formal result.
+
 ## Provenance
 
 Adapted from the owner's hutter-prize lab: keyed study lifecycle, Git checkpointing, dispatch limits, search-event validation, compact handoff, recovery and isolated tests. Compression examples remain only as legacy test fixtures. No prize assets, experimental results, corpora, model weights, Git history or running jobs were imported. Conference dates are reminders, not submission automation. Scientific judgments, resource limits, release permissions and anonymous exports still require review.

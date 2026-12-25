@@ -15,3 +15,6 @@ __pycache__/
 *.parquet
 *.log
 wandb/
+/.lake/
+*.olean
+*.ilean
