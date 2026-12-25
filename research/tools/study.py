@@ -9,6 +9,7 @@ from . import handoff
 from .common import need, sha, trial_matches
 
 PORTFOLIO = ("After 3 stagnant turns on a paper, use one fresh-context review if in scope and budget. "
+             "Keep the plan's seeded assignment (neutral or one proof hint); no rerolls. "
              "Verify the lead; do not reset the count for advice. On deadlock or 6 stagnant turns, "
              "park it and switch topics at handoff. Choose parallel or sequential papers as warranted.")
 

@@ -79,6 +79,54 @@ class DispatchTests(unittest.TestCase):
         self.assertTrue(self.go(ticket)["reused"])
         self.worker.assert_called_once()
 
+    def test_frozen_plan_assigns_one_lens_without_ticket_rerolls(self):
+        ticket = self.fresh_ticket()
+        preview = self.go(ticket, live=False)
+        self.assertEqual(preview.get("lens"), "coupling")
+        self.assertEqual(preview["lens_seed"], 798606824)
+        for changes in ({"paper": "noise"}, {"stalled_turns": 5}, {"claim": "New wording?"}):
+            other = self.go(ticket | changes, live=False)
+            self.assertEqual((other["lens"], other["lens_seed"]), ("coupling", 798606824))
+        for field in ("seed", "lens", "lens_seed"):
+            with self.assertRaises(ValueError):
+                self.go(ticket | {field: "override"})
+        self.worker.assert_not_called()
+        issued = self.go(ticket)
+        prompt = self.worker.call_args.args[1]
+        self.assertIn("independent copy or a coupling", prompt)
+        self.assertNotIn(str(preview["lens_seed"]), prompt)
+        replay = self.go(dict(ticket, stalled_turns=4))
+        for field in ("key", "lens", "lens_seed"):
+            self.assertEqual(preview[field], issued[field])
+            self.assertEqual(preview[field], replay[field])
+        self.assertTrue(replay["reused"])
+        with self.assertRaisesRegex(ValueError, "cap|reserved"):
+            self.go(dict(ticket, paper="noise"))
+        self.worker.assert_called_once()
+
+    def test_completed_pre_pilot_review_is_reused_not_relabelled(self):
+        ticket = self.fresh_ticket()
+        with patch.object(d, "fresh_lens", return_value=(0, "neutral", "")):
+            old = self.go(ticket)
+        receipt = self.store / (old["key"] + ".json")
+        receipt.write_text(json.dumps({k: v for k, v in old.items() if k not in ("lens", "lens_seed")}))
+        original = receipt.read_bytes()
+        replay = self.go(ticket)
+        self.assertTrue(replay["reused"])
+        self.assertEqual(replay["key"], old["key"])
+        self.assertNotIn("lens", replay)
+        self.assertEqual(receipt.read_bytes(), original)
+        self.worker.assert_called_once()
+
+    def test_fresh_control_keeps_the_original_unhinted_prompt(self):
+        ticket = self.fresh_ticket()
+        self.plan.write_text(self.plan.read_text() + "Toy inequality\n")
+        ticket["key"] = "trial:" + d.plan_key(self.plan)
+        (self.store / "experiments/trial.md").write_text(ticket["key"])
+        self.assertEqual(self.go(ticket).get("lens"), "neutral")
+        problem = {k: ticket[k] for k in ("claim", "assumptions", "facts")}
+        self.assertEqual(self.worker.call_args.args[1], d.FRESH + json.dumps(problem, sort_keys=True))
+
     def test_fresh_pass_requires_a_current_trial_and_an_open_window(self):
         ticket = self.fresh_ticket()
         for changes in ({"stalled_turns": 2}, {"stalled_turns": 6}, {"stalled_turns": 3.0},

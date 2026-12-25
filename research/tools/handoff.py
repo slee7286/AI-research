@@ -12,6 +12,7 @@ from pathlib import Path
 
 from . import next_search, publication
 from .common import ROOT, need, sha, trial_matches
+from .dispatch import LENSES
 
 LAB = ROOT / "research"
 VERDICTS = ("keep", "pass", "reject", "fail", "park", "blocked")
@@ -353,6 +354,8 @@ def workers_for(store, frozen):
             summary = {key: row.get(key) for key in fields}
             if row.get("purpose") == "fresh":
                 summary["purpose"] = "fresh"
+                if row.get("lens") in ("neutral", *LENSES):
+                    summary["lens"] = row["lens"]
             workers.append(summary)
     return workers
 

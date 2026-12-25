@@ -949,16 +949,29 @@ class Handoff(unittest.TestCase):
                 dispatch.dispatch(ticket, True, store, worker, plan=self.plan)
             worker.assert_not_called()
             pending.unlink()
-            dispatch.dispatch(ticket, True, store, worker, plan=self.plan)
+            issued = dispatch.dispatch(ticket, True, store, worker, plan=self.plan)
         worker.assert_called_once()
         grade = dict(self.result, stalled_turns={"rates": 3}, next_papers={"rates": "Try a new bound?"})
         handoff.complete(grade, lab=self.lab, search=self.search)
         raw = (self.archive / "control/decision.json").read_text()
         self.assertNotIn("Private suggestion", raw)
         self.assertNotIn("Neutral problem", raw)
-        self.assertEqual(json.loads(raw)["workers"][0]["purpose"], "fresh")
+        summary = json.loads(raw)["workers"][0]
+        self.assertEqual(summary["purpose"], "fresh")
+        self.assertEqual(summary.get("lens"), issued["lens"])
+        self.assertNotIn("lens_seed", summary)
         self.assertIn("fresh-context", study.cycle(self.lab))
         self.assertIn("fresh-context", study.goal(self.lab))
+        self.assertIn("seeded", study.cycle(self.lab))
+
+    def test_worker_summary_does_not_publish_arbitrary_or_missing_lenses(self):
+        store = self.lab.parent / "build/dispatch"
+        store.mkdir(parents=True, exist_ok=True)
+        row = dict(plan_sha256="frozen", purpose="fresh")
+        for extra in ({}, {"lens": "Private notes"}, {"lens": ["symmetry"]}):
+            with self.subTest(extra=extra):
+                (store / "worker.json").write_text(json.dumps(row | extra))
+                self.assertNotIn("lens", handoff.workers_for(store, "frozen")[0])
 
     def test_decision_records_only_new_workers_for_the_active_plan(self):
         from research.tools import dispatch

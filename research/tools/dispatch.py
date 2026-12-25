@@ -32,6 +32,13 @@ FRESH = (
     "If neither works, state the precise obstruction, not a verdict of impossibility. "
     "At most 250 words.\n"
 )
+# Order and wording belong to the v1 assignment. Keep a neutral control.
+LENSES = {
+    "coupling": "an independent copy or a coupling; look for a pairwise identity",
+    "extremal": "an extremal case; look for a tight boundary or minimal witness",
+    "duality": "a variational or dual formulation; look for a certificate",
+    "symmetry": "a symmetry or change of coordinates; look for an invariant",
+}
 
 
 def usage(event):
@@ -103,6 +110,16 @@ def worker(model, prompt):
 
 def plan_key(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def fresh_lens(key):
+    """Assign the shared slot from the frozen plan, never from editable ticket text."""
+    seed = int.from_bytes(hashlib.sha256(f"fresh-lens-v1:{key}".encode()).digest()[:4], "big")
+    slot = seed % (2 * len(LENSES))
+    if slot >= len(LENSES):
+        return seed, "neutral", ""
+    label = tuple(LENSES)[slot]
+    return seed, label, f"First try {LENSES[label]}. If it does not fit, set it aside. "
 
 
 def fresh_prompt(ticket, plan):
@@ -195,9 +212,13 @@ def dispatch(
     if not model:
         return request
     scope = "hermes-one-turn-v1"
+    hint = ""
     if fresh:
-        request["purpose"] = "fresh"
+        seed, lens, hint = fresh_lens(ticket["key"])
+        request.update(purpose="fresh", lens=lens, lens_seed=seed)
         scope = f"fresh-v1:{ticket['key']}:{ticket['paper']}"
+    # Cache the original problem, not its derived hint. A pre-pilot review
+    # still owns this slot and must replay without being relabelled.
     key = hashlib.sha256(
         (scope + "\n" + model + "\n" + prompt).encode()
     ).hexdigest()
@@ -245,7 +266,7 @@ def dispatch(
         )
         save(row)
         try:
-            result = run(model, prompt)
+            result = run(model, hint + prompt)
         except Exception as err:
             save(dict(row, state="failed", error=type(err).__name__))
             raise
