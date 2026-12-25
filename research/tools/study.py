@@ -43,9 +43,7 @@ def routing_note(archive, predecessors, plan):
         result, decision = handoff.read_archive(archive / name)
         if decision.get("routing_version") == 1:
             number += 1
-        turns.update(result.get("stalled_turns", {}))
-        for paper in result.get("reopened", {}):
-            turns.pop(paper, None)  # New evidence breaks the stagnant streak.
+        handoff.update_turns(turns, result)
     need(plan == handoff.render(result, decision["proposal"]), "not the exact successor; stop")
     carried = [f"{p}: {turns[p]}" for p in handoff.paper_ids(plan) if turns.get(p)]
     note = "\nCarried stagnant turns: " + ", ".join(carried) if carried else ""
@@ -88,12 +86,7 @@ def cycle(lab=handoff.LAB):
         note = routing_note(archive, predecessors, plan)
         receipt = handoff.local(studies / f"{name}-result.json")
         if receipt.exists():
-            _, parked = handoff.history(lab, name, resuming=True)
-            card = handoff.decision_context(handoff.local(lab / "README.md").read_text())
-            grade = json.loads(receipt.read_bytes())
-            handoff.validate_result(grade, plan, require_level=bool(card),
-                                    require_portfolio=lab == handoff.ROOT / "research")
-            handoff.check_reopening(parked, grade)
+            handoff.review_grade(lab, plan, receipt.read_bytes(), handoff.closeout_state(lab))
             return (f"RECOVER grade only: {token}\nReview evidence, saved decision and attempt cap. "
                     "Run make finish without confirmation within the cap. Never remeasure. Verify and stop.")
         active(token, lab=lab)

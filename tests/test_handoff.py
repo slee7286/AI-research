@@ -116,6 +116,9 @@ class Handoff(unittest.TestCase):
         grade = dict(self.result, plan_sha256=handoff.sha(self.plan.read_bytes()),
                      stalled_turns={"noise": 1}, next_papers={"rates": "Does a different bound help?"})
         handoff.complete(grade, lab=self.lab, search=self.search)
+        self.assertIn("rates: 4", self.search.call_args.args[0])
+        _, _, prior = handoff.history(self.lab, "trace-state", resuming=True)
+        self.assertEqual(prior, {"rates": 4})  # Replay must not see its own noise grade.
         status = study.cycle(self.lab)
         self.assertIn("rates: 4", status)
         self.assertNotIn("noise: 1", status)
@@ -139,6 +142,7 @@ class Handoff(unittest.TestCase):
         retry["reopened"] = {"rates": "Independent proof, Lemma 1 in the trial."}
         handoff.complete(retry, lab=self.lab, search=self.search)
         self.assertIn("Independent proof", self.search.call_args.args[0])
+        self.assertNotIn("rates: 1", self.search.call_args.args[0])
         self.assertEqual(handoff.check(self.lab), "return-to-rates")
 
     def test_grade_searches_and_publishes_one_successor(self):
@@ -211,6 +215,73 @@ class Handoff(unittest.TestCase):
     def git_lab(self):
         self.enterContext(patch.object(handoff, "LAB", self.lab))
         return repository(self, self.lab.parent)
+
+    def legacy_lab(self):
+        (self.lab / "README.md").write_text(self.decision_context())
+        (self.studies / "control.md").write_text(f"control:{self.result['plan_sha256']}")
+        (self.studies / "README.md").write_text("[Control](control.md)\n")
+        self.result.update(evidence_level="comparative", evidence="Trace", limitation="One input",
+                           reversal="Matching states", ai_use="Review", paper_delta="None", cost="1 min")
+        self.git_lab()
+
+    def test_production_requires_portfolio_without_a_matching_legacy_decision(self):
+        from research.tools import study
+
+        self.legacy_lab()
+        with patch.object(handoff, "ROOT", self.lab.parent):
+            with self.assertRaisesRegex(ValueError, "stalled_turns"):
+                handoff.complete(self.result, lab=self.lab, search=self.search)
+            self.assertFalse(self.receipt.exists())
+            self.receipt.write_bytes(handoff.encode(self.result))
+            with self.assertRaisesRegex(ValueError, "stalled_turns"):
+                study.cycle(self.lab)
+            with self.assertRaisesRegex(ValueError, "stalled_turns"):
+                handoff.complete(lab=self.lab, search=self.search)
+            self.search.assert_not_called()
+        self.interrupt_archive_rename()
+        (self.studies / "README.md").write_text("[Control](control.md) changed\n")
+        with patch.object(handoff, "ROOT", self.lab.parent):
+            with self.assertRaisesRegex(ValueError, "decision inputs changed"):
+                study.cycle(self.lab)
+            with self.assertRaisesRegex(ValueError, "decision inputs changed"):
+                handoff.complete(lab=self.lab, search=self.search)
+            self.receipt.unlink()
+            with self.assertRaisesRegex(ValueError, "stalled_turns"):
+                handoff.complete(self.result, lab=self.lab, search=self.search)
+            self.assertFalse(self.receipt.exists())
+        self.search.assert_called_once()
+
+    def test_duplicate_grade_keys_block_cycle_and_closeout_before_search(self):
+        from research.tools import study
+
+        self.legacy_lab()
+        grade = dict(self.result, stalled_turns={"rates": 0}, next_papers={"rates": "Try again?"})
+        raw = json.dumps(grade).replace('"rates": 0', '"rates": 6, "rates": 0')
+        self.receipt.write_text(raw)
+        with patch.object(handoff, "ROOT", self.lab.parent):
+            with self.subTest("cycle"), self.assertRaisesRegex(ValueError, "duplicate"):
+                study.cycle(self.lab)
+            with self.subTest("complete"), self.assertRaisesRegex(ValueError, "duplicate"):
+                handoff.complete(lab=self.lab, search=self.search)
+        with self.subTest("advance"), self.assertRaisesRegex(ValueError, "duplicate"):
+            handoff.complete(grade, lab=self.lab, search=self.search)
+        self.search.assert_not_called()
+        self.assertFalse((self.lab.parent / "build/dispatch").exists())
+        self.assertEqual(self.receipt.read_text(), raw)
+        self.assertEqual(self.plan.read_bytes(), self.original)
+
+    def test_duplicate_keys_rejected_in_history_and_hash_matching_archive(self):
+        raw = json.dumps(self.result).replace('"verdict":', '"verdict": "pass", "verdict":')
+        self.receipt.write_text(raw)
+        with self.subTest("history"), self.assertRaisesRegex(ValueError, "duplicate"):
+            handoff.history(self.lab, "another")
+        folder = self.archive / "control"
+        folder.mkdir()
+        (folder / "next.md").write_bytes(self.original)
+        decision = dict(self.search.return_value, result_sha256=handoff.sha(raw.encode()))
+        (folder / "decision.json").write_bytes(handoff.encode(decision))
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            handoff.read_archive(folder)
 
     def test_repeatable_cycle_is_offline_and_never_embeds_proposal_instructions(self):
         from research.tools import checkpoint, study
@@ -574,11 +645,24 @@ class Handoff(unittest.TestCase):
         self.assertFalse((self.archive / "control").exists())
         self.assertEqual(self.plan.read_bytes(), self.original)
 
+    def recover_legacy(self, decision):
+        from research.tools import study
+
+        grade, saved = self.receipt.read_bytes(), decision.read_bytes()
+        with patch.object(handoff, "ROOT", self.lab.parent):
+            self.assertIn("RECOVER grade only", study.cycle(self.lab))
+            self.assertEqual(handoff.complete(lab=self.lab, search=self.search), "trace-state")
+        self.assertEqual(self.receipt.read_bytes(), grade)
+        self.assertEqual((self.archive / "control/decision.json").read_bytes(), saved)
+        self.search.assert_called_once()
+
     def test_archive_rename_retry_reuses_search_and_cleans_up(self):
+        self.legacy_lab()
         initial = set(self.lab.iterdir())
         self.interrupt_archive_rename()
-        handoff.complete(lab=self.lab, search=self.search)
-        self.search.assert_called_once()
+        pending = self.lab / ".handoff-pending.json"
+        pending.write_text(json.dumps(json.loads(pending.read_bytes()), indent=4) + "\n")
+        self.recover_legacy(pending)
         self.assertEqual(set(self.lab.iterdir()), initial)
         self.assertEqual(handoff.check(self.lab), "trace-state")
 
@@ -594,6 +678,7 @@ class Handoff(unittest.TestCase):
         self.assertFalse((self.archive / "control").exists())
 
     def test_partial_publish_resumes_once_without_another_search(self):
+        self.legacy_lab()
         replace = Path.replace
 
         def interrupted(path, target):
@@ -604,8 +689,7 @@ class Handoff(unittest.TestCase):
         with patch.object(Path, "replace", interrupted), self.assertRaises(OSError):
             handoff.complete(self.result, lab=self.lab, search=self.search)
         self.assertEqual(self.plan.read_bytes(), self.original)
-        handoff.complete(lab=self.lab, search=self.search)
-        self.search.assert_called_once()
+        self.recover_legacy(self.archive / "control/decision.json")
         index = (self.archive / "README.md").read_text()
         self.assertEqual(index.count("(control/next.md)"), 1)
         self.assertEqual(handoff.check(self.lab), "trace-state")

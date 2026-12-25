@@ -73,6 +73,12 @@ def check_reopening(parked, result):
     need(returning == set(result.get("reopened", {})), "record new evidence for each returning deadlock")
 
 
+def update_turns(turns, result):
+    turns.update(result.get("stalled_turns", {}))
+    for paper in result.get("reopened", {}):
+        turns.pop(paper, None)  # New evidence breaks the stagnant streak.
+
+
 def validate_result(result, before, *, require_level=False, require_portfolio=False):
     need(isinstance(result, dict) and result.get("verdict") in VERDICTS, "not final")
     need(result.get("plan_sha256") == sha(before), "result for a different plan")
@@ -115,7 +121,7 @@ def grade_label(result):
     return label
 
 
-def packet(snapshot, ledger, before, prior, result):
+def packet(snapshot, ledger, before, prior, result, prior_turns=None):
     """Limit recurring context, not the on-disk record or latest finding."""
 
     def excerpt(note, size):
@@ -146,8 +152,13 @@ def packet(snapshot, ledger, before, prior, result):
         ):
             grade += f"\nREPEAT BLOCK: {fact}. Require a new source or instrument; otherwise park."
     if "next_papers" in result:
+        carried = dict(prior_turns or {})
+        update_turns(carried, result)
         for paper, turns in result["stalled_turns"].items():
             grade += f"\nStagnant turns: {paper}: {turns}"
+        for paper in result["next_papers"]:
+            if paper in carried and paper not in result["stalled_turns"]:
+                grade += f"\nCarried stagnant turns: {paper}: {carried[paper]}"
         for paper, trigger in result.get("deadlocks", {}).items():
             grade += f"\nDEADLOCK: {paper}. Reopen only on: {trigger}"
         for paper, evidence in result.get("reopened", {}).items():
@@ -193,6 +204,15 @@ def validate_decision(decision):
 
 def encode(row):
     return (json.dumps(row, indent=2, allow_nan=False) + "\n").encode()
+
+
+def read_grade(raw):
+    def unique(pairs):
+        obj = dict(pairs)
+        need(len(obj) == len(pairs), "duplicate grade key")
+        return obj
+
+    return json.loads(raw, object_pairs_hook=unique)
 
 
 def render(result, proposal):
@@ -250,7 +270,7 @@ def read_archive(folder):
     validate_decision(decision)
     raw = local(folder.parent.parent / f"{name}-result.json").read_bytes()
     need(sha(raw) == decision["result_sha256"], "changed graded result")
-    result = json.loads(raw)
+    result = read_grade(raw)
     validate_result(result, original)
     if folder.parent.parent.parent == ROOT / "research":
         publication.audit(result)
@@ -263,7 +283,7 @@ def indexed_names(index):
 
 
 def history(lab, current, *, resuming=False):
-    """Return prior grades and still-deadlocked IDs, excluding any replayed grade."""
+    """Return grades, deadlocks and stalled counts, excluding any replayed grade."""
     archive = local(lab / "experiments/archive")
     index = local(archive / "README.md").read_text()
     names = indexed_names(index)
@@ -274,12 +294,12 @@ def history(lab, current, *, resuming=False):
     for path in archive.parent.glob("*-result.json"):
         if path.name.removesuffix("-result.json") in folders | {current}:
             continue
-        record = json.loads(local(path).read_bytes())
+        record = read_grade(local(path).read_bytes())
         need(
             not isinstance(record, dict) or "plan_sha256" not in record,
             f"unarchived grade: {path.name}",
         )
-    grades, parked = [], set()
+    grades, parked, turns = [], set(), {}
     expected = None
     for name in names:
         need(expected in (None, name), "broken plan sequence")
@@ -291,10 +311,11 @@ def history(lab, current, *, resuming=False):
         check_reopening(parked, result)
         parked.difference_update(result.get("reopened", {}))
         parked.update(result.get("deadlocks", {}))
+        update_turns(turns, result)
         grades.append(f"{name}: {grade_label(result)} — {result['finding']}")
     if not (resuming and names and names[-1] == current):
         need(expected in (None, current) and current not in folders, "detached plan")
-    return grades, parked
+    return grades, parked, turns
 
 
 def check(lab=LAB):
@@ -352,7 +373,7 @@ def complete(result=None, *, lab=LAB, search=None):
                 need(f"]({name}.md)" in local(ROOT / checkpoint.LEDGER).read_text(), "missing ledger link")
                 need(checkpoint.remote_tip(ROOT) == checkpoint.git(ROOT, "rev-parse", "HEAD"), "remote moved")
             need(decision_context(local(lab / "README.md").read_text()), "missing decision context")
-            grade = result if result is not None else json.loads(
+            grade = result if result is not None else read_grade(
                 local(lab / "experiments" / f"{name}-result.json").read_bytes())
             publication.audit(grade)
         with tempfile.TemporaryDirectory(dir=lab) as temporary:
@@ -373,6 +394,57 @@ def complete(result=None, *, lab=LAB, search=None):
         os.close(directory)
 
 
+def closeout_state(lab):
+    pending = local(lab / ".handoff-pending.json")
+    return (local(lab / "README.md").read_text(), local(lab / "experiments/README.md").read_text(),
+            pending.read_bytes() if pending.exists() else None)
+
+
+def review_grade(lab, before, raw, state, *, submitted=None):
+    """Check a proposed or saved grade and any interrupted decision without writing."""
+    name = study(before)
+    prior, parked, turns = history(lab, name, resuming=True)
+    snapshot, ledger, cached = state
+    require_level = bool(decision_context(snapshot))
+    saved = local(lab / "experiments/archive" / name)
+    decision = None
+    if saved.exists():
+        _, decision = read_archive(saved)
+        need((saved / "next.md").read_bytes() == before, "archive collision")
+    if cached is not None:
+        pending = json.loads(cached)
+        need(isinstance(pending, dict), "invalid pending decision")
+        need(decision is None or decision == pending, "archive collision")
+        decision = pending
+
+    # Only a saved grade bound to a validated decision can predate the portfolio.
+    # Even on recovery, frozen paper IDs or partial maps still force validation.
+    required = lab == ROOT / "research" and (raw is None or decision is None)
+
+    def check_result(grade):
+        validate_result(grade, before, require_level=require_level, require_portfolio=required)
+        check_reopening(parked, grade)
+
+    if submitted is not None:
+        check_result(submitted)
+        if raw is None:
+            raw = encode(submitted)
+    result = read_grade(raw)
+    need(submitted is None or submitted == result, "different result already saved")
+    check_result(result)
+    context = packet(snapshot, ledger, before, prior, result, turns)
+    inputs = {
+        "result_sha256": sha(raw),
+        "plan_sha256": sha(before),
+        "context_sha256": sha(context.encode()),
+        "sources_sha256": sha(encode([snapshot, ledger, prior])),
+    }
+    if decision is not None:
+        need(all(decision.get(k) == v for k, v in inputs.items()), "decision inputs changed")
+        validate_decision(decision)
+    return raw, result, context, inputs, decision
+
+
 def advance(lab, staging, result, search):
     plan = local(lab / "next.md")
     before = plan.read_bytes()
@@ -381,50 +453,26 @@ def advance(lab, staging, result, search):
     archive = experiments / "archive"
     saved = local(archive / name)
     receipt = local(experiments / f"{name}-result.json")
-    prior, parked = history(lab, name, resuming=True)
-    index = archive / "README.md"
+    index = local(archive / "README.md")
     previous_index = index.read_bytes()
-    snapshot = local(lab / "README.md").read_text()
-    require_level = bool(decision_context(snapshot))
-    replay = saved.exists()
-    if replay:
-        _, decision = read_archive(saved)
-        need((saved / "next.md").read_bytes() == before, "archive collision")
-
-    def check_result(grade):
-        validate_result(grade, before, require_level=require_level, require_portfolio=lab == ROOT / "research")
-        check_reopening(parked, grade)
-
-    if result is not None:
-        check_result(result)
-        if not receipt.exists():
-            candidate = staging / "result.json"
-            candidate.write_bytes(encode(result))
-            os.link(candidate, receipt)
-    need(receipt.is_file(), f"no graded result: {receipt}")
-    raw = receipt.read_bytes()
-    recorded = json.loads(raw)
-    need(result is None or result == recorded, "different result already saved")
-    result = recorded
-    check_result(result)
-    ledger = local(experiments / "README.md").read_text()
-    context = packet(snapshot, ledger, before, prior, result)
-    inputs = {
-        "result_sha256": sha(raw),
-        "plan_sha256": sha(before),
-        "context_sha256": sha(context.encode()),
-        "sources_sha256": sha(encode([snapshot, ledger, prior])),
-    }
     pending = local(lab / ".handoff-pending.json")
-    cached = pending.exists()
+    state = closeout_state(lab)
+    _, _, cached = state
+    fresh = not receipt.exists()
+    need(not fresh or result is not None, f"no graded result: {receipt}")
+    raw, result, context, inputs, decision = review_grade(
+        lab, before, None if fresh else receipt.read_bytes(), state, submitted=result)
+    if fresh:
+        candidate = staging / "result.json"
+        candidate.write_bytes(raw)
+        os.link(candidate, receipt)
 
     def check_grade_and_plan():
         need(local(receipt).read_bytes() == raw, "grade changed during selection")
         need(local(plan).read_bytes() == before, "plan changed during selection")
 
-    if cached:
-        decision = json.loads(pending.read_bytes())
-    elif not replay:
+    selecting = decision is None
+    if selecting:
         store = local(lab.parent / "build/dispatch")
         workers = workers_for(store, inputs["plan_sha256"])
         attempt = reserve_planner(store, inputs["plan_sha256"])
@@ -435,9 +483,7 @@ def advance(lab, staging, result, search):
                 raise
             check_grade_and_plan()
             need(not pending.exists() and not saved.exists(), "decision appeared during selection")
-            need(local(lab / "README.md").read_text() == snapshot and
-                 local(experiments / "README.md").read_text() == ledger,
-                 "context changed during selection")
+            need(closeout_state(lab) == state, "context changed during selection")
             print(f"{error}; retrying planner once with the same grade.")
             attempt = reserve_planner(store, inputs["plan_sha256"])
             response = search(context)
@@ -451,11 +497,6 @@ def advance(lab, staging, result, search):
             evidence_bytes=len(context.encode()),
             **inputs,
         )
-    need(
-        isinstance(decision, dict)
-        and all(decision.get(k) == v for k, v in inputs.items()),
-        "decision inputs changed",
-    )
     successor = validate_decision(decision)
     need(successor != name and not (archive / successor).exists(), "reused study")
     need(
@@ -466,8 +507,8 @@ def advance(lab, staging, result, search):
     outgoing = staging / "archive"
     outgoing.mkdir()
     (outgoing / "next.md").write_bytes(before)
-    (outgoing / "decision.json").write_bytes(encode(decision))
-    if not replay and not cached:
+    (outgoing / "decision.json").write_bytes(cached if cached is not None else encode(decision))
+    if selecting:
         # Retain the validated search even if publishing the directory fails.
         os.link(outgoing / "decision.json", pending)
     (staging / "next.md").write_bytes(replacement)
@@ -486,7 +527,7 @@ def advance(lab, staging, result, search):
         outgoing.rename(saved)
     else:
         need(read_archive(saved) == (result, decision), "archive collision")
-    if cached or not replay:
+    if cached is not None or selecting:
         pending.unlink()
     if line.rstrip(b"\n") not in previous_index.splitlines():
         check_index()

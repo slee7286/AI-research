@@ -220,7 +220,7 @@ def close(token, *, lab=LAB):
         if not git(root, "ls-files", "--", trial):
             need(not git(root, "status", "--porcelain", "--", trial, LEDGER, "research/README.md"),
                  "unregistered study has additional edits; review them separately")
-        grades, _ = handoff.history(lab, decision["proposal"]["study"])
+        grades, _, _ = handoff.history(lab, decision["proposal"]["study"])
         sources = [(lab / "README.md").read_text(), (root / LEDGER).read_text(), grades[:-1]]
         need(sha(handoff.encode(sources)) == decision["sources_sha256"], "handoff changed after grading")
     else:
