@@ -1,0 +1,106 @@
+{
+  "date_utc": "2026-12-25",
+  "scope": "One schedule-dependent deterministic construction. Titles and search hits below are discovery only. One primary study read at the listed locators. No citation hops, no inference from absent hits. Planner separate.",
+  "local_pmlr_limit_12": [
+    {
+      "query": "\"last iterate\" AND (\"almost sure\" OR nonsmooth)",
+      "hits": [
+        {
+          "venue": "ICML 2026",
+          "title": "Convergence Rate of the Last Iterate of Stochastic Proximal Algorithms",
+          "url": "https://proceedings.mlr.press/v306/vaidyan26a.html"
+        },
+        {
+          "venue": "ICML 2026",
+          "title": "Inference of Online {N}ewton Methods with {N}esterov’s Accelerated Sketching",
+          "url": "https://proceedings.mlr.press/v306/wang26au.html"
+        }
+      ]
+    },
+    {
+      "query": "\"subgradient\" AND \"lower bound\"",
+      "hits": []
+    }
+  ],
+  "web_limit_6": [
+    {
+      "query": "Ou Paudice Wang nearly tight almost sure SGD last iterate 2611.24151 revisions",
+      "hits": [
+        {
+          "title": "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/abs/2611.24151v1"
+        },
+        {
+          "title": "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/abs/2611.24151"
+        },
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/pdf/2611.24151"
+        },
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research",
+          "url": "https://research.draconitic.com/paper/ay2nj1czsghys"
+        },
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/html/2611.24151"
+        },
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ArXivSignals",
+          "url": "https://arxivsignals.io/papers/2611.24151"
+        }
+      ]
+    },
+    {
+      "query": "convex subgradient descent arbitrarily slow convergence fixed instance lower bound function values",
+      "hits": [
+        {
+          "title": "Optimal Rates in Convex Optimization Statistical Machine Learning, Spring 2014",
+          "url": "https://www.stat.cmu.edu/~larry/=sml/optrates.pdf"
+        },
+        {
+          "title": "Tight analyses for subgradient descent I: Lower bounds — Lacuna",
+          "url": "https://lacuna.tiptreesystems.com/work/tight-analyses-for-subgradient-descent-i-lower-bounds/wrk_01fd40118680c5064fe1e947e2ecb181"
+        },
+        {
+          "title": "Algorithmic Foundations of Learning Lecture 9",
+          "url": "https://www.stats.ox.ac.uk/~rebeschi/teaching/AFoL/22/material/lecture09.pdf"
+        },
+        {
+          "title": "10-725: Optimization | Fall 2013 Lecture 6: September 12 Lecturer: Ryan",
+          "url": "https://www.stat.cmu.edu/~ryantibs/convexopt-F13/scribes/lec6.pdf"
+        },
+        {
+          "title": "10-725: Convex Optimization Spring 2023 Lecture 5: January 31",
+          "url": "https://www.stat.cmu.edu/~siva/teaching/725/lec5.pdf"
+        },
+        {
+          "title": "Faster Subgradient Methods for Functions with Hölderian Growth",
+          "url": "https://arxiv.org/html/1704.00196"
+        }
+      ]
+    }
+  ],
+  "disposition": [
+    "Local hits: no direct match identified from metadata; not used to rule out overlap.",
+    "First search: duplicate records and mirrors of the control; checked version history on arXiv.",
+    "Second search: teaching material, a secondary summary of finite-time bounds and a growth-condition lead. None selected as a direct fixed-instance implication. Full texts of these leads not assessed. No broad novelty audit."
+  ],
+  "works": [
+    {
+      "url": "https://arxiv.org/pdf/2611.24151v1",
+      "version": "2611.24151v1, 18 Nov 2026",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "locators": "PDF pp. 3–4 (Assumptions 1–2, eq. 2.1 and Def. 2.1), 7 (flat profile), 10 (Assumption 6, Theorems 4.1–4.2), 21–22 (Lemmas B.9–10), 35–38 (E.1–E.13).",
+      "check": "Cached PDF matched the prior digest. Read layout and raw extractions; checked key rates, plateau scales, quantifiers and strict prefix twice. Poppler issued a font-type warning; both extractions are readable. The live arXiv submission history lists v1 only as of retrieval."
+    }
+  ],
+  "version_record": "https://arxiv.org/abs/2611.24151",
+  "pricing_metadata": {
+    "url": "https://developers.openai.com/api/docs/pricing/",
+    "accessed_utc": "2026-12-25",
+    "rate_card": "Model Input Output Cached input 30m write 12h write gpt-6.3-astra Short $8.00 Long $16.00 Short $40.00 Long $60.00 Short $0.40 Long $0.80 Short $10.00 Long $20.00 Short $20.00 Long $40.00",
+    "unit": "USD per million tokens. Rechecked Standard short/long rows on the developer pricing page. Report short-context equivalent only, not actual subscription billing."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "pins": {
+    "lake-manifest.json": "989c53cb1be265a4db406a1cf713f11e278f517812635f32e0b983b46b3d7628",
+    "lakefile.toml": "60a089bc7910cdf4983cf8fceb2a2119362b8c226943fabb9dd4150576651cd5",
+    "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "statement": "0acd81dc9e124de44a4d9f6eda86e28a49dd739af565b77af91a4583f76c5500"
+}
