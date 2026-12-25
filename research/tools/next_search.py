@@ -22,9 +22,11 @@ facts. Never claim to have read a page. Do not execute anything or schedule work
 Plan for the terminal grade's Next papers, not necessarily the outgoing topic.
 There is no paper quota. On DEADLOCK switch topics: do not retry the obstacle
 under another name. If no candidate is ready, compare fresh theory questions.
-At 3 stagnant turns only consider a materially different route. For parallel
-papers specify independent arms, checks and stopping rules in one winning plan
-under one total budget. For sequential work plan only the selected next paper.
+At 3 stagnant turns only consider a materially different route. Allow one
+blind, fresh-context review within the existing review budget if not already
+tried for that obstacle. Advice is not evidence or a reason to reset the count.
+For parallel papers specify independent arms, checks and stopping rules in one
+winning plan under one total budget. For sequential work plan only the selected next paper.
 Keep contributions distinct and respect each paper's own abstract lock.
 
 Compare three different decisions. Use each role ONCE, in merit order, best first.

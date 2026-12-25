@@ -933,6 +933,33 @@ class Handoff(unittest.TestCase):
             self.assertEqual(run.call_count, 2)
             self.assertEqual(self.plan.read_bytes(), self.original)
 
+    def test_fresh_review_is_scoped_to_registration_and_only_metadata_is_archived(self):
+        from research.tools import dispatch, study
+
+        self.legacy_lab()
+        token = study.active(lab=self.lab)
+        ticket = dict(kind="fresh", key=token, paper="rates", stalled_turns=3,
+                      claim="Neutral problem", assumptions="A condition", facts="A verified lemma")
+        store = self.lab.parent / "build/dispatch"
+        worker = Mock(return_value={"answer": "Private suggestion", "usage": {"input": 9}})
+        with patch.object(dispatch, "ROOT", self.lab.parent):
+            pending = self.lab.parent / ".git/research-push.pending"
+            pending.write_text(git(self.lab.parent, "rev-parse", "HEAD") + "\n")
+            with self.assertRaisesRegex(ValueError, "recover first"):
+                dispatch.dispatch(ticket, True, store, worker, plan=self.plan)
+            worker.assert_not_called()
+            pending.unlink()
+            dispatch.dispatch(ticket, True, store, worker, plan=self.plan)
+        worker.assert_called_once()
+        grade = dict(self.result, stalled_turns={"rates": 3}, next_papers={"rates": "Try a new bound?"})
+        handoff.complete(grade, lab=self.lab, search=self.search)
+        raw = (self.archive / "control/decision.json").read_text()
+        self.assertNotIn("Private suggestion", raw)
+        self.assertNotIn("Neutral problem", raw)
+        self.assertEqual(json.loads(raw)["workers"][0]["purpose"], "fresh")
+        self.assertIn("fresh-context", study.cycle(self.lab))
+        self.assertIn("fresh-context", study.goal(self.lab))
+
     def test_decision_records_only_new_workers_for_the_active_plan(self):
         from research.tools import dispatch
 

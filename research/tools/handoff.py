@@ -350,7 +350,10 @@ def workers_for(store, frozen):
     for path in sorted(store.glob("*.json")):
         row = json.loads(local(path).read_bytes())
         if row.get("plan_sha256") == frozen:
-            workers.append({key: row.get(key) for key in fields})
+            summary = {key: row.get(key) for key in fields}
+            if row.get("purpose") == "fresh":
+                summary["purpose"] = "fresh"
+            workers.append(summary)
     return workers
 
 

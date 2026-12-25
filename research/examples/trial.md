@@ -14,11 +14,12 @@ Original key: paste literal slug:digest
 - Claim maturity before / after (0–6), frozen Lean name, paper locator, checked lemmas, open steps, axiom audit and independent statement comparison where applicable:
 - Independent check: separate derivation, direct calculation or proof audit. Name the exact pass, refutation and unresolved outcomes. No simulated proof.
 - Literature review: freeze queries, citation hops, inclusions, deduplication, source and time caps. For supporting computation also record reproducible commands, environment, inputs and rights.
-- Time, allowed calls, prior attempts, remaining budget and hard stop:
+- Time, allowed calls, prior attempts, remaining budget and hard stop. Reserve the review slot for a blind pass at 3 stagnant turns or specify why not:
 
 ## After evidence
 
 - By paper: last checkable change, consecutive stagnant turns, obstacle and alternative at 3, stop on deadlock or by 6. Record unrun vs attempted, reopening trigger or new evidence, and why the next papers should run together or in sequence.
+- Fresh-context review if triggered: paper, obstacle, count, used or skipped and why, new vs repeated lead, independent check, cost and decision impact. Do not publish the raw prompt or answer.
 - Dated attempt ledger: revision, exact command or query, exit, observed results, failures, exclusions, receipt links, resource use. Never erase a failed arm.
 - Argument or witness with numbered steps and precise citations. List dependencies and label each proved here, imported with hypotheses checked, or open. Record the first unsupported line; do not conceal it by restating it as an assumption.
 - Independent check and boundary cases. Distinguish a failed argument, a refuted conjecture and a conditional result. Record limitations and the exact narrower statement supported.

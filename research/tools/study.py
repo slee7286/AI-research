@@ -8,7 +8,8 @@ import subprocess
 from . import handoff
 from .common import need, sha
 
-PORTFOLIO = ("Review each paper after 3 stagnant turns. On deadlock or 6 stagnant turns, "
+PORTFOLIO = ("After 3 stagnant turns on a paper, use one fresh-context review if in scope and budget. "
+             "Verify the lead; do not reset the count for advice. On deadlock or 6 stagnant turns, "
              "park it and switch topics at handoff. Choose parallel or sequential papers as warranted.")
 
 

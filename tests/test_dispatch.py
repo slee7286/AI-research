@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -50,6 +51,84 @@ class DispatchTests(unittest.TestCase):
         )
         self.go(live=False)
         self.worker.assert_not_called()
+
+    def fresh_ticket(self):
+        self.plan.write_text("<!-- study: trial -->\n**Papers:** rates, noise\nParent's preferred proof\n")
+        key = "trial:" + d.plan_key(self.plan)
+        trial = self.store / "experiments/trial.md"
+        trial.parent.mkdir()
+        trial.write_text(f"Original key: {key}\nFailed attempts and prior verdicts")
+        return dict(kind="fresh", key=key, paper="rates", stalled_turns=3,
+                    claim="Does the sum converge?", assumptions="The terms are nonnegative.",
+                    facts="The partial sums are bounded.")
+
+    def test_fresh_worker_sees_only_the_mathematical_problem(self):
+        ticket = self.fresh_ticket()
+        preview = self.go(ticket, live=False)
+        self.worker.assert_not_called()
+        issued = self.go(ticket)
+        self.assertEqual(issued["key"], preview["key"])
+        self.assertEqual(issued["purpose"], "fresh")
+        _, prompt = self.worker.call_args.args
+        self.assertIn("counterexample", prompt)
+        self.assertIn("independent check", prompt)
+        self.assertEqual(json.loads(prompt.split("\n", 1)[1]),
+                         {k: ticket[k] for k in ("claim", "assumptions", "facts")})
+        for hidden in (ticket["key"], "rates", "preferred proof", "prior verdicts", "stalled_turns"):
+            self.assertNotIn(hidden, prompt)
+        self.assertTrue(self.go(ticket)["reused"])
+        self.worker.assert_called_once()
+
+    def test_fresh_pass_requires_a_current_trial_and_an_open_window(self):
+        ticket = self.fresh_ticket()
+        for changes in ({"stalled_turns": 2}, {"stalled_turns": 6}, {"stalled_turns": 3.0},
+                        {"paper": "unrelated"}, {"key": "other"}, {"claim": " "},
+                        {"assumptions": "é" * 801}, {"excerpt": "Here is my preferred route"}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.go(ticket | changes)
+        trial = self.store / "experiments/trial.md"
+        for path in (self.store / ".handoff-pending.json", trial.with_name("trial-result.json")):
+            path.write_text("{}")
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.go(ticket)
+            path.unlink()
+        trial.write_text("A different study")
+        with self.assertRaises(ValueError):
+            self.go(ticket)
+        self.worker.assert_not_called()
+
+    def test_cli_rejects_conflicting_turn_counts_before_dispatch(self):
+        ticket = self.store / "request.json"
+        ticket.write_text('{"kind":"fresh","stalled_turns":6,"stalled_turns":3}')
+        with (patch("sys.argv", ["dispatch", str(ticket), "--run"]),
+              patch.object(d, "dispatch", return_value={}) as send):
+            with patch("sys.stderr"), self.assertRaises(SystemExit):
+                d.main()
+            send.assert_not_called()
+
+    def test_fresh_pass_shares_the_challenge_budget_even_on_failure(self):
+        ticket = self.fresh_ticket()
+        self.worker.side_effect = TimeoutError
+        with self.assertRaises(TimeoutError):
+            self.go(ticket)
+        with self.assertRaisesRegex(ValueError, "prior failed"):
+            self.go(ticket)
+        with self.assertRaisesRegex(ValueError, "cap"):
+            self.go(dict(self.t, kind="challenge", stakes="Test an implication"))
+        self.worker.assert_called_once()
+
+    def test_worker_rejects_tool_events_even_on_success(self):
+        model = d.ROUTES["challenge"][1]
+        events = [{"type": "system", "subtype": "init", "model": model},
+                  {"type": "tool_use", "name": "todo"},
+                  {"type": "result", "exit_code": 0, "text": "Untrusted reply"}]
+        result = d.subprocess.CompletedProcess([], 0, stdout="\n".join(map(json.dumps, events)))
+        with patch.object(d.subprocess, "run", return_value=result) as run, self.assertRaises(ValueError):
+            d.worker(model, "claim")
+        argv = run.call_args.args[0]
+        self.assertIn("--oneshot", argv)
+        self.assertIn("--safe-mode", argv)
+        self.assertNotIn("--resume", argv)
 
     def test_one_turn_worker_uses_gateway_compatible_timeout(self):
         with (
