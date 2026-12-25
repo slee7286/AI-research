@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [critical-log-movement-dichotomy](critical-log-movement-dichotomy.md) — registered: finite weighted step energy versus an eventual movement floor.
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence

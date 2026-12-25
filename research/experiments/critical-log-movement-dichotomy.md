@@ -1,0 +1,20 @@
+# Derive a critical weighted movement lemma
+
+Original key: critical-log-movement-dichotomy:76317d6d48dbd03805cbb848b27e743a0896f6da8bac06f7028b4b22de04baca
+
+## Before looking at outcomes · 25 December 2026
+
+This is the first routed decision after [topic selection](select-icml-question.md). The prior review flagged Ou, Paudice and Wang v1, Appendix E, but did not derive this implication. The Jan 14 ICML abstract needs a supportable result. The sentence at stake is about a deterministic subsequence, not a last-iterate lower bound.
+
+1. Advance (selected, Derive, up to 30 min): is a positive eventual movement floor incompatible with finite normalized energy? A proof clears one deterministic dependency; a countersequence rules out this reduction. Exact certificates can decide it without stochastic experiments.
+2. Unblock (20 min alone): does Appendix E already imply this? Read the pinned proof first as a control. This changes attribution but, absent a direct implication, would leave the main dependency open.
+3. Challenge (25 min): can a fixed hard instance exploit the movement conclusion? Premature until that conclusion is checked. A failure of one instance would not falsify the parent claim. No oracle work this cycle.
+
+For all sequences of finite real numbers a_k ≥ 0 (k = 1, 2, ...), let L_k = log(e+k), b_k = (L_k/k)^(1/4) and S_n = sum of a_k over 1 ≤ k < n. Test whether sum of (a_k/b_k)² finite implies liminf b_n S_n = 0. Equivalently, for every positive tolerance and every cutoff there is a later positive index with nonnegative product below tolerance. No monotonicity, gap restrictions, horizon or randomness. Main obstruction: occasional very large blocks may defeat a pointwise Cauchy–Schwarz estimate.
+
+- Check the source theorem, hypotheses and Appendix E against the versioned PDF and read the movement argument separately. Start with two local queries (`"last iterate" AND ("almost sure" OR nonsmooth)`, `"Hardy inequality"`), then at most three public searches on the published SGD result and discrete weighted Hardy inequalities. Inspect at most three primary texts in total, no citation chain. Log hits, versions and omissions; make no priority claim from absence.
+- Freeze the precise sole target in Lean if the pinned modules fit. A checked statement is not a checked proof. Do not change the target to fit the library. Aim for a self-contained written proof and separate derivation. Maturity starts at 0. No new formal proof claim without a successful audit.
+- Primary route: interchange finite sums against 1/(n L_n), prove a cutoff-uniform coefficient bound and compare growth with the weighted sum required by a positive floor. Check each constant and strict endpoint. Independent route: group dyadically and control the convolution of block energies without the first estimate. Check zero sequences, initial terms and sparse spikes.
+- Pass only if both arguments certify the registered implication. Withdraw standalone novelty if already implied. Fail only on an explicit nonnegative infinite witness with certified finite energy and strictly positive liminf. Otherwise block on the first missing step or unresolved disagreement. A failure of one strategy never refutes the SGD conjecture.
+
+Clock from registration: 30 min total for the decision (source control 5, formulation 3, primary 12, independent 6, reconciliation 4; stop early once conclusive). Local CPU only; 5 GB additional scratch including incremental library cache. No training, simulations, workers or follow-on study. Planner closeout separate. Checkpoint the statement before proof work; retain the written argument under `research/proofs/` and log costs and limitations here or in the result.
