@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [colt-equal-delay-graph-implication](colt-equal-delay-graph-implication.md) — registered COLT comparison: fixed schedules, two experts and equal total delay.
 - [recurrent-projected-shock-certificate](recurrent-projected-shock-certificate.md) — pass: divergent case and [combined deterministic bound](../paper/last-iterate-sgd/lower-bound.md), level 2 overall, [scalar recurrence](../proofs/ProjectedShock/README.md) level 5. [Sources](recurrent-projected-shock-certificate-sources.json) · [Result](recurrent-projected-shock-certificate-result.json).
 - [adaptive-staircase-gap-certificate](adaptive-staircase-gap-certificate.md) — pass for finite normalized energy, level 2 overall, scalar certificate level 5. [Proof](../proofs/StaircaseBarrier/README.md) · [Sources](adaptive-staircase-gap-certificate-sources.json) · [Result](adaptive-staircase-gap-certificate-result.json).
 - [critical-log-movement-dichotomy](critical-log-movement-dichotomy.md) — pass for the deterministic lemma only, level 5. [Proof](../proofs/CriticalMovement/README.md) · [Sources](critical-log-movement-dichotomy-sources.json) · [Result](critical-log-movement-dichotomy-result.json).
