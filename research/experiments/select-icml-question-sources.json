@@ -1,0 +1,561 @@
+{
+  "date_utc": "2026-12-25",
+  "scope": "Search hits are metadata only; duplicates retained in retrieval order. Only the PDFs below count as reviewed. Page numbers are PDF pages, not exhaustive. No planner results included.",
+  "pdfs": [
+    {
+      "source": 1,
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/lei26a/lei26a.pdf",
+      "version": "ICML 2026 PMLR 306 lei26a",
+      "pages": "5–6, 21",
+      "sha256": "5cf48e49865b3462ff508c582ea11cce1119f64d7f7a4454bad3f56daab0badf"
+    },
+    {
+      "source": 2,
+      "url": "https://arxiv.org/pdf/2611.24151v1",
+      "version": "2611.24151v1 2026-11-18",
+      "pages": "3–4, 10–12, 22, 35–38",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104"
+    },
+    {
+      "source": 3,
+      "url": "https://arxiv.org/pdf/2612.41420",
+      "version": "2612.41420v1 2026-12-24",
+      "pages": "1–3, 6",
+      "sha256": "d854c1a8da6b5c9f396790712abc351f8bdcd52bb5c9e52a268151d421d7763a"
+    },
+    {
+      "source": 4,
+      "url": "https://arxiv.org/pdf/2507.02496v2",
+      "version": "2507.02496v2 2025-10-22",
+      "pages": "15, 24–26",
+      "sha256": "24b4cb25a048db4b419d6d4a2c4445777caf534ec662b59160d1b9bc66de0c2c"
+    },
+    {
+      "source": 5,
+      "url": "https://arxiv.org/pdf/2607.26577",
+      "version": "2607.26577v1 2026-07-29",
+      "pages": "6–7, 12–14, 32–34, 38–39",
+      "sha256": "e83461b19cbdd217dc60167f7b5423a77f066aab65f6981a84da205a083073ef"
+    },
+    {
+      "source": 6,
+      "url": "https://proceedings.mlr.press/v134/sebbouh21a/sebbouh21a.pdf",
+      "version": "COLT 2021 PMLR 134 sebbouh21a",
+      "pages": "6, 23–24, 33–34",
+      "sha256": "95259e684b855039726109627f5829dea0927bafd1856a3d2c34299dcf76e69f"
+    }
+  ],
+  "arxiv_version_screen": [
+    {
+      "record": "https://arxiv.org/abs/2611.24151",
+      "version_markers": [
+        "[v1]"
+      ],
+      "withdrawn_erratum_corrigendum_matches": []
+    },
+    {
+      "record": "https://arxiv.org/abs/2612.41420",
+      "version_markers": [
+        "[v1]"
+      ],
+      "withdrawn_erratum_corrigendum_matches": []
+    },
+    {
+      "record": "https://arxiv.org/abs/2507.02496",
+      "version_markers": [
+        "[v1]",
+        "[v2]"
+      ],
+      "withdrawn_erratum_corrigendum_matches": []
+    },
+    {
+      "record": "https://arxiv.org/abs/2607.26577",
+      "version_markers": [
+        "[v1]"
+      ],
+      "withdrawn_erratum_corrigendum_matches": []
+    }
+  ],
+  "queries": [
+    {
+      "engine": "PMLR local FTS",
+      "query": "\"last iterate\"",
+      "hits": [
+        [
+          "Last-Iterate Convergence of Regularized Gradient Methods for Stochastic Monotone Variational Inequalities",
+          "https://proceedings.mlr.press/v306/ito26a.html"
+        ],
+        [
+          "Last-Iterate Convergence of Randomized Kaczmarz and SGD with Greedy Step Size",
+          "https://proceedings.mlr.press/v336/derezinski26b.html"
+        ],
+        [
+          "Convergence Rate of the Last Iterate of Stochastic Proximal Algorithms",
+          "https://proceedings.mlr.press/v306/vaidyan26a.html"
+        ],
+        [
+          "Last-iterate Convergence of {ADMM} on Multi-affine Quadratic Equality Constrained Problem",
+          "https://proceedings.mlr.press/v306/chao26a.html"
+        ],
+        [
+          "Last-iterate Convergence for Symmetric, General-sum, $2 \\times 2$ Games Under The Exponential Weights Dynamic",
+          "https://proceedings.mlr.press/v313/wang26b.html"
+        ],
+        [
+          "Accelerated and Stable Convergence with Anchored Generalized Optimistic Method",
+          "https://proceedings.mlr.press/v306/sohrabi26a.html"
+        ],
+        [
+          "Asymmetric Perturbation in Solving Bilinear Saddle-Point Optimization",
+          "https://proceedings.mlr.press/v306/abe26a.html"
+        ],
+        [
+          "Offline Two-Player Zero-Sum {M}arkov Games with {KL} Regularization",
+          "https://proceedings.mlr.press/v306/chen26gk.html"
+        ],
+        [
+          "Towards Parameter-Free Temporal Difference Learning",
+          "https://proceedings.mlr.press/v306/li26fb.html"
+        ],
+        [
+          "Inference of Online {N}ewton Methods with {N}esterov’s Accelerated Sketching",
+          "https://proceedings.mlr.press/v306/wang26au.html"
+        ],
+        [
+          "Instance-Dependent Regret Bounds for Learning Two-Player Zero-Sum Games with Bandit Feedback",
+          "https://proceedings.mlr.press/v291/ito25a.html"
+        ],
+        [
+          "From Continual Learning to SGD and Back: Better Rates for Continual Linear Models",
+          "https://proceedings.mlr.press/v313/evron26a.html"
+        ],
+        [
+          "Optimal Learning Rate Schedules under Functional Scaling Laws: Power Decay and Warmup–Stable–Decay (Extended Abstract)",
+          "https://proceedings.mlr.press/v336/li26b.html"
+        ]
+      ]
+    },
+    {
+      "engine": "PMLR local FTS",
+      "query": "stability AND generalization",
+      "hits": [
+        [
+          "Stability beyond Bounded Differences: Sharp Generalization Bounds under Finite $L_p$ Moments",
+          "https://proceedings.mlr.press/v306/lei26a.html"
+        ],
+        [
+          "Stability and Generalization of Nonconvex Optimization with Heavy-Tailed Noise",
+          "https://proceedings.mlr.press/v306/chen26ev.html"
+        ],
+        [
+          "Towards Understanding Generalization of Federated Adversarial Learning: Perspective of Algorithmic Stability",
+          "https://proceedings.mlr.press/v306/yang26f.html"
+        ],
+        [
+          "Tight Stability Bounds for Robust Distributed Learning: {B}yzantine Failures Hurt Generalization More than Data Poisoning",
+          "https://proceedings.mlr.press/v306/boudou26a.html"
+        ],
+        [
+          "Conflicting Biases at the Edge of Stability: Norm versus Sharpness Regularization",
+          "https://proceedings.mlr.press/v306/matveev26a.html"
+        ],
+        [
+          "Sharper Generalization Guarantees for Asynchronous {SGD}: Beyond Lipschitzness, Smoothness and Data Homogeneity",
+          "https://proceedings.mlr.press/v306/yufeng26a.html"
+        ],
+        [
+          "Feature Bagging Provides Stability",
+          "https://proceedings.mlr.press/v306/ma26af.html"
+        ],
+        [
+          "Compositional Generalization Requires Linear, Orthogonal Representations in Vision Embedding Models",
+          "https://proceedings.mlr.press/v306/uselis26a.html"
+        ],
+        [
+          "Stability Analysis of Sharpness-Aware Minimization",
+          "https://proceedings.mlr.press/v306/kim26be.html"
+        ],
+        [
+          "Geometric Rate–Distortion Invariance for Domain Generalization",
+          "https://proceedings.mlr.press/v306/liu26cc.html"
+        ],
+        [
+          "Trust Functions: Near-Lossless Weak-to-Strong Generalization by Learning When to Trust the Weak Teacher",
+          "https://proceedings.mlr.press/v306/uzunoglu26a.html"
+        ],
+        [
+          "Flat Minima and Generalization: Insights from Stochastic Convex Optimization",
+          "https://proceedings.mlr.press/v306/schliserman26a.html"
+        ],
+        [
+          "Lookahead-{GCG}: Improving Universal Multi-Model Optimization-Based Jailbreaking Attacks via Stochastic {N}esterov Optimization",
+          "https://proceedings.mlr.press/v306/feng26y.html"
+        ],
+        [
+          "Q-{SAM}: Unlocking Sharpness-Aware Minimization for Generalization in Offline Reinforcement Learning",
+          "https://proceedings.mlr.press/v306/wang26fo.html"
+        ],
+        [
+          "{S}o{MA}: A Real-to-Sim Neural Simulator for Robotic Soft-Body Manipulation",
+          "https://proceedings.mlr.press/v306/huang26bh.html"
+        ],
+        [
+          "{POET}-X: Memory-efficient {LLM} Training by Scaling Orthogonal Transformation",
+          "https://proceedings.mlr.press/v306/qiu26o.html"
+        ],
+        [
+          "Beyond Accuracy and Complexity: The Effective Information Criterion for Structurally Stable Symbolic Regression",
+          "https://proceedings.mlr.press/v306/yu26az.html"
+        ],
+        [
+          "{FLIP}2: Expanding Protein Fitness Landscape Benchmarks for Real-World Machine Learning Applications",
+          "https://proceedings.mlr.press/v306/didi26a.html"
+        ],
+        [
+          "The Geometry of Narrow Fine-Tuning Degradation: Trajectory Lock-in and Spectral Bifurcation",
+          "https://proceedings.mlr.press/v306/liu26cs.html"
+        ],
+        [
+          "L-{SR}1: Learned Symmetric-Rank-One Preconditioning",
+          "https://proceedings.mlr.press/v306/lifshitz26a.html"
+        ],
+        [
+          "Adaptive Memory Retention in Dynamic Graphs",
+          "https://proceedings.mlr.press/v306/de-castelli26a.html"
+        ],
+        [
+          "Learning Molecular Semantic Invariant Representation with Prototype Constraint",
+          "https://proceedings.mlr.press/v306/li26ct.html"
+        ],
+        [
+          "Learning Human-Robot Collaboration via Heterogeneous-Agent {L}yapunov Policy Optimization",
+          "https://proceedings.mlr.press/v306/zhang26ep.html"
+        ],
+        [
+          "Behavior-Invariant Task Representation Learning with Transformer-based World Models for Offline Meta-Reinforcement Learning",
+          "https://proceedings.mlr.press/v306/qian26o.html"
+        ],
+        [
+          "Demystifying Action Space Design for Robotic Manipulation Policies",
+          "https://proceedings.mlr.press/v306/feng26ab.html"
+        ],
+        [
+          "Quantifying the Generalization Gap in Seizure Detection: A Large-Scale Empirical Benchmark via the {S}z{CORE} Challenge",
+          "https://proceedings.mlr.press/v306/dan26a.html"
+        ],
+        [
+          "Regularized Discriminative Alignment for Deep Representations under Label Shift",
+          "https://proceedings.mlr.press/v306/shi26f.html"
+        ],
+        [
+          "Vision Transformer Finetuning Benefits from Non-Smooth Components",
+          "https://proceedings.mlr.press/v306/odonnat26a.html"
+        ],
+        [
+          "{RAPN}et: Accelerating Algebraic Multigrid with Learned Sparse Corrections",
+          "https://proceedings.mlr.press/v306/fink26a.html"
+        ],
+        [
+          "On the Theory of Continual Learning with Gradient Descent for Neural Networks",
+          "https://proceedings.mlr.press/v306/taheri26a.html"
+        ],
+        [
+          "{CHESS}: {C}hebyshev Spectral Synthesis for Trajectory Condensation",
+          "https://proceedings.mlr.press/v306/wu26ca.html"
+        ],
+        [
+          "Intra-Modal Neighbors Never Lie: Rectifying Inter-Modal Noisy Correspondence via Graph-Based Intra-Modal Reasoning",
+          "https://proceedings.mlr.press/v306/liu26ah.html"
+        ],
+        [
+          "Time series saliency maps: Explaining models across multiple domains",
+          "https://proceedings.mlr.press/v306/kechris26a.html"
+        ],
+        [
+          "{S}pec{PL}: Disentangling Spectral Granularity for Prompt Learning",
+          "https://proceedings.mlr.press/v306/zhou26r.html"
+        ],
+        [
+          "{R}e{NF}: Rethinking the Design of Neural Long-Term Time Series Forecasters",
+          "https://proceedings.mlr.press/v306/lu26w.html"
+        ],
+        [
+          "Federated Bilevel Performative Prediction",
+          "https://proceedings.mlr.press/v306/qian26b.html"
+        ],
+        [
+          "{TPV}: Parameter Perturbations Through the Lens of Test Prediction Variance",
+          "https://proceedings.mlr.press/v306/arpit26a.html"
+        ],
+        [
+          "{HTAC}: Hierarchical Task-Aware Composition for Continual Offline Reinforcement Learning",
+          "https://proceedings.mlr.press/v306/zhou26an.html"
+        ],
+        [
+          "Agentic Confidence Calibration",
+          "https://proceedings.mlr.press/v306/zhang26gy.html"
+        ],
+        [
+          "{VBA}: Vector Bundle Attention for Intrinsically Geometric Representation Learning",
+          "https://proceedings.mlr.press/v306/fang26q.html"
+        ],
+        [
+          "{CORE}: Conflict-Oriented Reasoning for General Multimodal Manipulation Detection",
+          "https://proceedings.mlr.press/v306/shen26r.html"
+        ],
+        [
+          "Flatland: The Adventures of Gradient Descent with Large Step Sizes",
+          "https://proceedings.mlr.press/v306/galli26a.html"
+        ],
+        [
+          "{PESD}-{TSF}: A Period-Aware and Explicit Structured Decomposition Framework for Long-Term Time Series Forecasting",
+          "https://proceedings.mlr.press/v306/wang26cs.html"
+        ],
+        [
+          "One-Shot Weighted Ensemble Estimation for Federated Quantile Regression: Optimal Statistical Guarantees under Heterogeneous Structured Data",
+          "https://proceedings.mlr.press/v306/yang26bf.html"
+        ],
+        [
+          "Optimal Robust Estimation under Local and Global Corruptions: Stronger Adversary and Smaller Error",
+          "https://proceedings.mlr.press/v291/pittas25a.html"
+        ],
+        [
+          "Little By Little: Continual Learning via Incremental Mixture of Rank-1 Associative Memory Experts",
+          "https://proceedings.mlr.press/v306/lu26au.html"
+        ],
+        [
+          "Rethinking the Flow-based Gradual Domain Adaptation: A Semi-Dual Optimal Transport Perspective",
+          "https://proceedings.mlr.press/v306/chen26hd.html"
+        ],
+        [
+          "{DLLMQ}uant: A Post-Training Quantization Framework Tailored for Diffusion-Based Large Language Models",
+          "https://proceedings.mlr.press/v306/xu26h.html"
+        ]
+      ]
+    },
+    {
+      "engine": "PMLR local FTS",
+      "query": "online AND conformal",
+      "hits": [
+        [
+          "Online Conformal Prediction via Universal Portfolio Algorithms",
+          "https://proceedings.mlr.press/v306/liu26y.html"
+        ],
+        [
+          "Beyond Reactivity: Proactive Adaptive Conformal Inference for Online {LLM} Factuality",
+          "https://proceedings.mlr.press/v306/liu26eu.html"
+        ],
+        [
+          "Adversarially Robust Control of Conditional Value-at-Risk via Rockafellar-Uryasev Conformal Inference",
+          "https://proceedings.mlr.press/v306/chen26ds.html"
+        ],
+        [
+          "{D}ist{M}atch: Adaptive Binning via Distribution Matching for Robust Sequential Conformal Prediction",
+          "https://proceedings.mlr.press/v306/menadjiev26a.html"
+        ],
+        [
+          "Provably Label-Efficient Conformal Prediction",
+          "https://proceedings.mlr.press/v306/ilyas26a.html"
+        ],
+        [
+          "Blackwell Approachability and Gradient Equilibrium are Equivalent",
+          "https://proceedings.mlr.press/v336/lee26c.html"
+        ],
+        [
+          "Calibrating Conservatism for Scalable Oversight",
+          "https://proceedings.mlr.press/v306/overman26a.html"
+        ]
+      ]
+    },
+    {
+      "engine": "web",
+      "query": "last iterate stochastic convex optimization nonsmooth anytime horizon free SGD lower bound 2026 last iterate averaging",
+      "hits": [
+        [
+          "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "https://arxiv.org/html/2611.24151v1"
+        ],
+        [
+          "Optimal Last-Iterate Rates forStrongly Convex Stochastic Gradient Descent",
+          "https://arxiv.org/html/2612.41420"
+        ],
+        [
+          "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
+          "https://arxiv.org/pdf/2612.41420"
+        ],
+        [
+          "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "https://arxiv.org/pdf/2611.24151v1"
+        ],
+        [
+          "Revisiting the Last-Iterate Convergence of Stochastic Gradient Methods",
+          "https://arxiv.org/pdf/2312.08531"
+        ],
+        [
+          "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ScholarBro",
+          "https://scholarbro.com/p/553303-nearly-tight-almost-sure-convergence-rates-for-the-last-iterate-of-sgd"
+        ],
+        [
+          "Anytime Last-Iterate Guarantee",
+          "https://www.emergentmind.com/topics/anytime-last-iterate-guarantee"
+        ],
+        [
+          "Beyond Optimal Rates in Stochastic Optimization:",
+          "https://arxiv.org/pdf/2608.25551"
+        ]
+      ]
+    },
+    {
+      "engine": "web",
+      "query": "high probability generalization bounds stability heavy tails finite moments unbounded loss Lp stability lower bounds 2026",
+      "hits": [
+        [
+          "Stability beyond Bounded Differences: Sharp Generalization Bounds under Finite 𝐿_𝑝 Moments",
+          "https://arxiv.org/html/2606.06855v1"
+        ],
+        [
+          "Stability beyond Bounded Differences: Sharp Generalization Bounds under",
+          "https://arxiv.org/pdf/2606.06855"
+        ],
+        [
+          "[2606.06855] Stability beyond Bounded Differences: Sharp Generalization Bounds under Finite $L_p$ Moments",
+          "https://arxiv.org/abs/2606.06855"
+        ],
+        [
+          "Stability beyond Bounded Differences: Sharp Generalization Bounds under Finite Lp Moments — Lacuna",
+          "https://lacuna.tiptreesystems.com/work/stability-beyond-bounded-differences-sharp-generalization-bounds-under-finite-l/wrk_c58ac90ab461ba5745409e2ca69a5c61"
+        ],
+        [
+          "Stability beyond Bounded Differences: Sharp Generalization Bounds under Finite L_p Moments · Pith",
+          "https://pith.science/paper/2606.06855"
+        ],
+        [
+          "Stability beyond Bounded Differences: Sharp Generalization Bounds under Finite L_p Moments (arXiv:2606.06855) | Papers with Code",
+          "https://paperswithcode.co/paper/2606.06855"
+        ],
+        [
+          "Stability beyond Bounded Differences: Sharp Generalization Bounds under Finite L_p Moments — Machine Learning",
+          "https://awesomepapers.io/machine-learning/papers/2606.06855"
+        ],
+        [
+          "Stability beyond Bounded Differences: Sharp Generalization Bounds under Finite $L_p$ Moments",
+          "https://readsearch.ai/paper/openalex/W7163914347"
+        ]
+      ]
+    },
+    {
+      "engine": "web",
+      "query": "online conformal prediction arbitrary sequences interval coverage regret lower bound adaptive impossibility 2026",
+      "hits": [
+        [
+          "Online Conformal Prediction with Efficiency Guarantees",
+          "https://arxiv.org/html/2507.02496v2"
+        ],
+        [
+          "Online Conformal Prediction with Efficiency Guarantees",
+          "https://arxiv.org/html/2507.02496"
+        ],
+        [
+          "Online Conformal Prediction with Efficiency Guarantees Vaidehi Srinivas∗",
+          "https://arxiv.org/pdf/2507.02496"
+        ],
+        [
+          "Optimal training-conditional regret for online conformal prediction",
+          "https://arxiv.org/html/2602.16537v1"
+        ],
+        [
+          "Simultaneous Coverage and Efficiency Guarantee in Online Conformal Prediction",
+          "https://arxiv.org/pdf/2607.26577"
+        ],
+        [
+          "Online Conformal Prediction via Universal Portfolio Algorithms",
+          "https://arxiv.org/html/2602.03168"
+        ],
+        [
+          "Online Conformal Prediction via Universal Portfolio Algorithms",
+          "https://arxiv.org/pdf/2602.03168"
+        ],
+        [
+          "[2507.02496] Online Conformal Prediction with Efficiency Guarantees",
+          "https://arxiv.org/abs/2507.02496"
+        ]
+      ]
+    },
+    {
+      "engine": "web",
+      "query": "\"almost sure\" \"last iterate\" SGD nonsmooth \"logarithmic\" lower bound Ou Paudice Wang correction improvement 2026",
+      "hits": [
+        [
+          "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "https://arxiv.org/html/2611.24151v1"
+        ],
+        [
+          "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "https://arxiv.org/pdf/2611.24151v1"
+        ],
+        [
+          "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "https://arxiv.org/abs/2611.24151"
+        ],
+        [
+          "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "https://arxiv.org/abs/2611.24151v1"
+        ],
+        [
+          "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ScholarBro",
+          "https://mail.scholarbro.com/p/553303-nearly-tight-almost-sure-convergence-rates-for-the-last-iterate-of-sgd"
+        ],
+        [
+          "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research",
+          "https://research.draconitic.com/paper/ay2nj1czsghys"
+        ],
+        [
+          "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ArXivSignals",
+          "https://arxivsignals.io/papers/2611.24151"
+        ],
+        [
+          "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD - AIPapers.ai",
+          "https://aipapers.ai/paper/27124138"
+        ]
+      ]
+    },
+    {
+      "engine": "web",
+      "query": "averaged iterates stochastic subgradient almost sure rates convex bounded second moment averaging martingale noise last iterate log factor",
+      "hits": [
+        [
+          "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "https://arxiv.org/html/2611.24151v1"
+        ],
+        [
+          "Optimal Last-Iterate Learning Rates for Stochastic Subgradient and Proximal Point Methods with Constant Stepsizes",
+          "https://arxiv.org/html/2612.11644"
+        ],
+        [
+          "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "https://arxiv.org/pdf/2611.24151v1"
+        ],
+        [
+          "Optimal Last-Iterate Learning Rates for Stochastic Subgradient and Proximal Point Methods with Constant Stepsizes",
+          "https://arxiv.org/pdf/2612.11644"
+        ],
+        [
+          "Journal of Machine Learning Research 15 (2014) 595-627 | Submitted 10/13;",
+          "https://jmlr.org/papers/volume15/bach14a/bach14a.pdf"
+        ],
+        [
+          "New Bounds for the Last Iterate of the Stochastic subGradient Method",
+          "https://arxiv.org/pdf/2606.24879v1"
+        ],
+        [
+          "Revisiting AdaGrad in Stochastic Convex Optimization: Last Iterates, High Probability, and Lower Bounds",
+          "https://arxiv.org/pdf/2609.32729"
+        ],
+        [
+          "Proceedings of Machine Learning Research vol 134:1–37, 2021 | 34th Annual",
+          "https://proceedings.mlr.press/v134/sebbouh21a/sebbouh21a.pdf"
+        ]
+      ]
+    }
+  ]
+}
