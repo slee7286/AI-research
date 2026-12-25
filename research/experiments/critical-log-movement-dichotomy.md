@@ -18,3 +18,9 @@ For all sequences of finite real numbers a_k ≥ 0 (k = 1, 2, ...), let L_k = lo
 - Pass only if both arguments certify the registered implication. Withdraw standalone novelty if already implied. Fail only on an explicit nonnegative infinite witness with certified finite energy and strictly positive liminf. Otherwise block on the first missing step or unresolved disagreement. A failure of one strategy never refutes the SGD conjecture.
 
 Clock from registration: 30 min total for the decision (source control 5, formulation 3, primary 12, independent 6, reconciliation 4; stop early once conclusive). Local CPU only; 5 GB additional scratch including incremental library cache. No training, simulations, workers or follow-on study. Planner closeout separate. Checkpoint the statement before proof work; retain the written argument under `research/proofs/` and log costs and limitations here or in the result.
+
+## Control and statement checkpoint
+
+Ou, Paudice and Wang v1 p. 37, (E.10) assumes the weight √k on the squared steps, not √(k/L_k), and controls every large index. Its subsequent use at prescribed times (p. 38) cannot simply be replaced with an unspecified subsequence. The discrete Hardy criterion reported by Okpoti, Persson and Wedestig, p. 237, (1.3) and (1.5), is a serious overlap to check before any novelty claim.
+
+The [frozen Lean statement](../proofs/CriticalMovement/Statement.lean) uses natural indices with zero deliberately unused, `i + 1` for the series, `Ico 1 n` for the strict prefix and a witness past every cutoff for every positive tolerance. Positivity makes this the lower-limit assertion, not convergence. `lake exe cache get Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Topology.Algebra.InfiniteSum.Real` and `lake env python3 -m research.tools.formal freeze CriticalMovement` succeeded. This is a formulation check only.
