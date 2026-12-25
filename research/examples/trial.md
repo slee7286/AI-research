@@ -4,7 +4,7 @@ Original key: paste literal slug:digest
 
 ## Before looking at outcomes
 
-- Paper IDs, last checkable progress and carried stagnant turns per paper. Why continue, switch or work in parallel? For independent arms repeat the scope, controls, paths and stops below; share one budget.
+- Paper IDs from `last-iterate-sgd`, `colt`, `icalp`, `uai` only. Check all four next milestones, work left and deadline risk; explain any deferral. Which manuscript and claim does each supporting topic advance? Record last checkable progress and carried stagnant turns per selected paper. For independent arms repeat the scope, controls, paths and stops below; share one budget.
 - Decision, deadline gate, paper sentence at stake, scope, prior negatives:
 - Advance / Unblock / Challenge: distinct questions, costs, yes/no consequences, ranking. Why now?
 - Exact conjecture: for whom, for all or there exists, in what order, over which randomness? Include parameter ranges, constants, asymptotics and conclusion.

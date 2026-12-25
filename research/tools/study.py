@@ -5,13 +5,14 @@ import json
 import re
 import subprocess
 
-from . import handoff
+from . import handoff, publication
 from .common import need, sha, trial_matches
 
-PORTFOLIO = ("After 3 stagnant turns on a paper, use one fresh-context review if in scope and budget. "
+PORTFOLIO = (publication.GOAL + " Check all four milestones in research/publication.md; prioritize the least slack. "
+             "After 3 stagnant turns on a paper, use one fresh-context review if in scope and budget. "
              "Keep the plan's seeded assignment (neutral or one proof hint); no rerolls. "
              "Verify the lead; do not reset the count for advice. On deadlock or 6 stagnant turns, "
-             "park it and switch topics at handoff. Choose parallel or sequential papers as warranted.")
+             "park it and switch within the four at handoff. Interleave or parallelize as warranted.")
 
 
 def active(expected=None, *, lab=handoff.LAB):
@@ -101,7 +102,7 @@ def cycle(lab=handoff.LAB):
                  "tracked trial missing; reconcile first")
             action = ("TRIAGE: compare Advance, Unblock and Challenge. Use the most decisive feasible mode. "
                       "Honor this plan or document why to park it unrun; never substitute a different trial.")
-        papers = ", ".join(handoff.paper_ids(plan)) or "see research/README.md"
+        papers = ", ".join(handoff.active_papers(lab, plan)) or "see research/README.md"
         return (f"{action}{note}\nPapers: {papers}. {PORTFOLIO}\nKEY: {token}\n"
                 "Follow research/agent-lab.md. Verify live origin/main, "
                 "run keyed preflight, register before measuring and checkpoint each milestone. "

@@ -35,24 +35,45 @@ def text(value):
     return value
 
 
-def paper_ids(plan):
+def paper_ids(plan, *, fixed=False):
     rows = re.findall(r"^\*\*Papers:\*\* (.+)$", plan.decode(), re.MULTILINE)
     if not rows:
-        return []  # Older plans must remain byte-for-byte reproducible.
+        # The existing ICML plan predates labels. Never rewrite its frozen bytes.
+        return [publication.ICML_ID] if fixed else []
     ids = rows[0].strip().split(", ")
     need(len(rows) == 1 and all(re.fullmatch(SLUG, p) for p in ids)
          and len(ids) == len(set(ids)), "invalid frozen paper IDs")
+    if fixed:
+        need(set(ids) <= publication.TRACKS.keys(), "unknown paper track in frozen plan")
     return ids
 
 
+def active_papers(lab, plan):
+    return paper_ids(plan, fixed=lab == ROOT / "research")
+
+
+def check_manuscripts(lab):
+    if lab != ROOT / "research":
+        return
+    folder = local(lab / "paper")
+    if folder.exists():
+        for path in folder.iterdir():
+            if path.name == "README.md" and local(path).is_file():
+                continue
+            need(path.name in publication.TRACKS and local(path).is_dir(),
+                 "put manuscript material under one of the four paper tracks")
+
+
 def validate_portfolio(result, before, *, required=False):
-    frozen = paper_ids(before)
+    frozen = paper_ids(before, fixed=required)
     fields = ("stalled_turns", "next_papers", "deadlocks", "reopened")
     if not required and not frozen and not any(k in result for k in fields):
         return
     for field in fields:
         entries = result.get(field, {})
         need(isinstance(entries, dict), f"expected a paper map: {field}")
+        if required:
+            need(entries.keys() <= publication.TRACKS.keys(), f"unknown paper track in {field}")
         for paper, value in entries.items():
             need(re.fullmatch(SLUG, text(paper)), "invalid paper ID")
             if field == "stalled_turns":
@@ -272,8 +293,10 @@ def read_archive(folder):
     raw = local(folder.parent.parent / f"{name}-result.json").read_bytes()
     need(sha(raw) == decision["result_sha256"], "changed graded result")
     result = read_grade(raw)
-    validate_result(result, original)
-    if folder.parent.parent.parent == ROOT / "research":
+    production = folder.parent.parent.parent == ROOT / "research"
+    tracked = production and isinstance(result, dict) and "next_papers" in result
+    validate_result(result, original, require_portfolio=tracked)
+    if production:
         publication.audit(result)
         need(decision["plan_sha256"] == sha(original), "changed archived plan")
     return result, decision
@@ -320,10 +343,13 @@ def history(lab, current, *, resuming=False):
 
 
 def check(lab=LAB):
+    check_manuscripts(lab)
     card = decision_context(local(lab / "README.md").read_text())
     if lab == ROOT / "research":
         need(card, "missing decision context")
-    name = study(local(lab / "next.md").read_bytes())
+    plan = local(lab / "next.md").read_bytes()
+    name = study(plan)
+    active_papers(lab, plan)
     result = local(lab / "experiments" / f"{name}-result.json")
     need(not result.exists(), f"{name}: unclosed result; run make finish")
     history(lab, name)
@@ -408,6 +434,7 @@ def closeout_state(lab):
 
 def review_grade(lab, before, raw, state, *, submitted=None):
     """Check a proposed or saved grade and any interrupted decision without writing."""
+    check_manuscripts(lab)
     name = study(before)
     prior, parked, turns = history(lab, name, resuming=True)
     snapshot, ledger, cached = state
@@ -425,9 +452,9 @@ def review_grade(lab, before, raw, state, *, submitted=None):
 
     # Only a saved grade bound to a validated decision can predate the portfolio.
     # Even on recovery, frozen paper IDs or partial maps still force validation.
-    required = lab == ROOT / "research" and (raw is None or decision is None)
-
     def check_result(grade):
+        legacy = raw is not None and decision is not None and isinstance(grade, dict) and "next_papers" not in grade
+        required = lab == ROOT / "research" and not legacy
         validate_result(grade, before, require_level=require_level, require_portfolio=required)
         check_reopening(parked, grade)
 

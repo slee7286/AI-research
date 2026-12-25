@@ -6,15 +6,43 @@ from .common import need
 
 AOE = timezone(timedelta(hours=-12))
 THEORY = ('proof', 'counterexample')
+ICML_ID = 'last-iterate-sgd'
+ICML_ABSTRACT = '2027-01-14'
+# Stable manuscript IDs, not study slugs. See research/publication.md for the calls.
+TRACKS = {
+    ICML_ID: ('ICML', '2027-01-22'),
+    'colt': ('COLT', '2027-01-29'),
+    'icalp': ('ICALP Track A', '2027-02-10'),
+    'uai': ('UAI', '2027-02-26'),
+}
+GOAL = (
+    'Across cycles, produce exactly four distinct submission-ready manuscripts, one per track. Paper deadlines (AoE): '
+    + '; '.join(f'{venue} ({paper}) {due}' for paper, (venue, due) in TRACKS.items())
+    + f'. ICML abstract and authors: {ICML_ABSTRACT} AoE. '
+    'Extra topics must support one of these papers; never start a fifth.'
+)
 
 
 def stage(now=None):
     today = (now or datetime.now(AOE)).astimezone(AOE).date().isoformat()
-    if today <= '2027-01-14':
-        return 'ABSTRACT: ICML 2027 complete abstract and authors Jan 14 23:59 AoE. Check profiles and reviewer eligibility now.'
-    if today <= '2027-01-22':
-        return 'PAPER: verify a timely abstract receipt or retarget. Paper and supplement Jan 22 23:59 AoE.'
-    return 'RETARGET: ICML 2027 closed. Check the next official call before setting milestones.'
+    reminders, closed = [], []
+    if today <= ICML_ABSTRACT:
+        reminders.append(f'ABSTRACT: ICML title, abstract and authors {ICML_ABSTRACT} 23:59 AoE. Check profiles and reviewers.')
+    for paper, (venue, due) in TRACKS.items():
+        if today > due:
+            closed.append(venue)
+            continue
+        note = f'PAPER: {venue} {due} AoE.'
+        if paper == ICML_ID and today > ICML_ABSTRACT:
+            note += ' Verify a timely abstract receipt; otherwise flag the missed gate.'
+        if paper == 'uai' and today <= '2027-01-25':
+            note += ' OpenReview account suggested by Jan 25.'
+        reminders.append(note)
+    if closed:
+        reminders.append('CLOSED: ' + ', '.join(closed) + ' paper deadlines passed. Check receipts, not assumptions.')
+    if TRACKS[ICML_ID][1] < today <= '2027-01-28':
+        reminders.append('If submitted, human to verify ICML fee or waiver by Jan 28 AoE.')
+    return '\n'.join(reminders)
 
 
 def audit(grade):

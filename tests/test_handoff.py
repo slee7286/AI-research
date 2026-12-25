@@ -224,6 +224,73 @@ class Handoff(unittest.TestCase):
                            reversal="Matching states", ai_use="Review", paper_delta="None", cost="1 min")
         self.git_lab()
 
+    def test_production_routes_the_unlabelled_icml_plan_to_only_the_four_tracks(self):
+        from research.tools import dispatch, study
+
+        self.legacy_lab()
+        with patch.object(handoff, "ROOT", self.lab.parent):
+            token = study.active(lab=self.lab)
+            self.assertIn("Papers: last-iterate-sgd.", study.cycle(self.lab))
+            self.assertIn("ICALP Track A", study.goal(self.lab))
+            ticket = dict(kind="fresh", key=token, paper="colt", stalled_turns=3,
+                          claim="Question?", assumptions="Fixed inputs", facts="None")
+            with self.assertRaisesRegex(ValueError, "out-of-scope"):
+                dispatch.dispatch(ticket, plan=self.plan)
+            dispatch.dispatch(ticket | {"paper": "last-iterate-sgd"}, plan=self.plan)
+            focus = {p: "What is the closest theorem?" for p in ("last-iterate-sgd", "colt", "icalp", "uai")}
+            grade = dict(self.result, stalled_turns={"last-iterate-sgd": 0}, next_papers=focus)
+            handoff.complete(grade, lab=self.lab, search=self.search)
+            self.assertEqual(handoff.paper_ids(self.plan.read_bytes()), list(focus))
+            self.assertIn("trace-state", study.verify(token, lab=self.lab))
+            self.search.assert_called_once()
+
+    def test_extra_paper_fails_before_grade_worker_or_planner_spend(self):
+        from research.tools import study
+
+        self.legacy_lab()
+        grade = dict(self.result, stalled_turns={"last-iterate-sgd": 0}, next_papers={"fifth": "What next?"})
+        with patch.object(handoff, "ROOT", self.lab.parent):
+            with self.assertRaisesRegex(ValueError, "track"):
+                handoff.complete(grade, lab=self.lab, search=self.search)
+            self.search.assert_not_called()
+            self.assertFalse(self.receipt.exists())
+            self.assertFalse((self.lab.parent / "build/dispatch").exists())
+            self.receipt.write_bytes(handoff.encode(grade))
+            with self.assertRaisesRegex(ValueError, "track"):
+                study.cycle(self.lab)
+            self.receipt.unlink()
+            self.plan.write_bytes(self.original + b"**Papers:** fifth\n")
+            with self.assertRaisesRegex(ValueError, "track"):
+                study.preflight(lab=self.lab)
+
+    def test_manuscript_folders_are_scoped_but_supporting_topics_are_allowed(self):
+        self.legacy_lab()
+        papers = self.lab / "paper"
+        (papers / "colt" / "extra-topic").mkdir(parents=True)
+        with patch.object(handoff, "ROOT", self.lab.parent):
+            self.assertEqual(handoff.check(self.lab), "control")
+            (papers / "fifth").mkdir()
+            with self.assertRaisesRegex(ValueError, "track"):
+                handoff.check(self.lab)
+            grade = dict(self.result, stalled_turns={"last-iterate-sgd": 0}, next_papers={"colt": "Next?"})
+            with self.assertRaisesRegex(ValueError, "track"):
+                handoff.complete(grade, lab=self.lab, search=self.search)
+            self.search.assert_not_called()
+            self.assertFalse(self.receipt.exists())
+
+    def test_production_rejects_renaming_even_a_single_track_in_any_map(self):
+        plan = self.original + b"**Papers:** colt, uai\n"
+        grade = dict(self.result, plan_sha256=handoff.sha(plan), stalled_turns={"colt": 0, "uai": 1},
+                     next_papers={"icalp": "Does the bound hold?"})
+        handoff.validate_result(grade, plan, require_portfolio=True)
+        for field in ("next_papers", "stalled_turns", "deadlocks", "reopened"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "track"):
+                bad = {"spinoff": 0 if field == "stalled_turns" else "A new paper?"}
+                handoff.validate_result(grade | {field: bad}, plan, require_portfolio=True)
+        with self.assertRaisesRegex(ValueError, "frozen paper"):
+            handoff.validate_result(dict(self.result, stalled_turns={"uai": 0}, next_papers=grade["next_papers"]),
+                                    self.original, require_portfolio=True)
+
     def test_production_requires_portfolio_without_a_matching_legacy_decision(self):
         from research.tools import study
 

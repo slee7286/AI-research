@@ -1,16 +1,40 @@
-# ICML 2027 decision calendar
+# Four manuscripts for 2027
 
-See [primary sources and venue rules](author-practices.md). These are internal targets, not a scheduled runner. Every cycle updates the Venue row with the nearest unmet milestone and verified status. Pending author actions do not block research. The clock in `make cycle` is a reminder, not proof of submission.
+One original paper per [track](README.md#paper-portfolio), including the current ICML work. All dates use Anywhere on Earth (AoE, UTC−12). Calls checked 25 December 2026. These are reminders, not scheduled jobs or evidence of submission. Confirm the live call and portal before any human handoff.
+
+## Official deadlines and author actions
+
+|Track|Submission gate|Other items to verify with the authors|
+|---|---|---|
+|ICML · `last-iterate-sgd`|Jan 14, 23:59: complete title, abstract and authors. Jan 22, 23:59: paper and supplementary material.[1]|OpenReview account suggested by Dec 31, 2026. Check reciprocal reviewer eligibility; fee or granted waiver by Jan 28 if submitted. Eight main pages and AI Disclosure Statement.[1]|
+|COLT · `colt`|Jan 29: full manuscript.[2]|Anonymous single PDF, 12 PMLR main pages. Preserve proof details and substantial human guidance. Document model, prompting and contributions in an AI usage section.[2]|
+|ICALP Track A · `icalp`|Feb 10: submission to Algorithms, Complexity, and Games.[3]|Anonymous HotCRP submission. Put contributions and core ideas in the first ten pages after the title page, include proofs and an AI methodology section. Check reviewer obligations and consent to AI-assisted review.[3]|
+|UAI · `uai`|Feb 26, 23:59: paper including supplementary material.[4][5]|Jan 25 is the opening and suggested OpenReview account date, not an abstract deadline.[4] Check reviewer nomination or exemption, final author order, eight main pages and mandatory AI statement before references.[6]|
+
+For ICML also see the [author instructions summary](author-practices.md#icml-2027-fixed-constraints). Do not transfer the ICML abstract requirement to the other venues. Account, consent, reviewer, payment and submission actions are human responsibilities. Flag them early; pending human actions need not stop mathematical work.
+
+## Internal milestones, not venue deadlines
+
+|Track|Question and closest theorem|Proof or sharp negative result|Full draft|Independent audit|Anonymous handoff|
+|---|---|---|---|---|---|
+|ICML|Dec 28|Jan 5|Jan 12|Jan 17|Jan 20|
+|COLT|Dec 31|Jan 12|Jan 19|Jan 24|Jan 27|
+|ICALP A|Jan 6|Jan 21|Feb 1|Feb 5|Feb 8|
+|UAI|Jan 12|Feb 4|Feb 15|Feb 20|Feb 24|
+
+At each handoff check all four rows, not just the outgoing venue. Record the next unmet milestone and its evidence or blocker per paper in the portfolio. Select by least remaining slack (time to milestone less work still needed), breaking ties by earlier hard gate and then scientific value. Protect writing and review time. Scope COLT while ICML is still in proof development; do not wait for submissions to start later tracks. If a milestone slips, narrow to a defensible result and record the risk; a failed attempt is not a publishable negative result.
+
+## ICML intermediate checks
 
 |By (AoE)|Evidence required to advance|If missing|
 |---|---|---|
 |Dec 28|One consequential conjecture compared with the nearest theorems, including lower bounds|Narrow or change the question if subsumed|
 |Dec 31|Human confirms author profiles, contributions and reviewer eligibility. Reconstruct the closest proof and isolate the missing step.|Resolve assumptions before claiming an improvement|
 |Jan 5|Prove the key lemma or construct a rigorous counterexample. Identify the regime in which it matters.|Separate failure of this proof strategy from a negative result|
-|Jan 10|Write the main theorem, complete dependency chain, limitations and draft abstract. Seek a competing derivation.|No invented future results; move to a later venue if core claim is not defensible|
-|Jan 12|Assess readiness: complete title, named authors with consent and substantive abstract|Do not file a placeholder. Jan 14 23:59 is the official abstract cutoff|
+|Jan 10|Write the main theorem, complete dependency chain, limitations and draft abstract. Seek a competing derivation.|Flag risk if the core claim is not defensible|
+|Jan 12|Assess full draft readiness: complete title, authors with consent and substantive abstract|Do not file a placeholder or promise future results|
 |Jan 17|Independent line-by-line audit, dependency check and boundary cases against the frozen abstract. Re-run any supporting checks.|Narrow unsupported scope or escalate; never silently pivot|
-|Jan 20|Anonymous manuscript and supplement rebuilt from pinned inputs; independent critical read, ethics, disclosures and format checks|Reserve time for fixes. Human handles submission before Jan 22 23:59|
+|Jan 20|Anonymous manuscript and supplement rebuilt from pinned inputs; independent critical read, ethics, disclosures and format checks|Reserve time for fixes and human submission|
 
 ## Promotion criteria
 
@@ -22,4 +46,13 @@ Apply these gates separately to each paper, whether developed in parallel or seq
 - Paper: link each claim in the [map](README.md) to a primary source or versioned evidence, exact regeneration command and scope. Maintain a working abstract, introduction, related work, method, results, limitations, impact, disclosures and reproducibility appendix under `research/paper/<paper-id>/` as warranted. Store sensitive drafts in ignored `private/`. New evidence must change a sentence, figure, decision or explicit open question. Red-team the strongest claim: write the rejection argument first, then answer it with evidence or narrow it.
 - Human release gate: verify author accountability, conflicts, dataset licenses and consent, ethics review where needed, AI disclosure, originality, concurrent-submission rules, template, links, PDF metadata, Git history and archive anonymity. Use a clean export without this repo's history, paths, account identifiers or tracking URLs. Never upload, pay, sign, accept reviewing duties or contact organizers as part of a cycle.
 
-If the abstract is missed or the paper is weak, retain the evidence and choose among NeurIPS, ICLR, ICML, AAAI and IJCAI by fit. Retrieve the new official call, update this calendar, the Venue row, `research/tools/publication.py` and boundary tests together. Do not carry over ICML rules or infer a deadline.
+Mark a manuscript ready only after a complete build, claim-by-claim evidence audit, comparison with the other three papers, independent critical read, venue checks and dated handoff. Record the artifact and remaining human actions separately. A submitted or accepted status requires a real receipt. If a gate is missed or evidence is insufficient, flag that track as at risk or missed, retain its work and prioritize the other viable tracks. Do not move it into a sibling slot, silently change venues, open a fifth paper or manufacture a result. Update changed official dates here, in `research/tools/publication.py` and in the boundary tests together.
+
+## Sources
+
+[1] https://icml.cc/Conferences/2027/CallForPapers
+[2] https://learningtheory.org/colt2027/cfp.html
+[3] https://2027.icalp.org/track-a
+[4] https://www.auai.org/uai2027/call_for_papers
+[5] https://www.auai.org/uai2027/important_dates
+[6] https://www.auai.org/uai2027/submission_instructions

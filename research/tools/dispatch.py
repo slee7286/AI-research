@@ -139,7 +139,7 @@ def fresh_prompt(ticket, plan):
     if ticket["key"] != f"{name}:{handoff.sha(before)}":
         raise ValueError("not the frozen plan")
     paper = ticket["paper"]
-    papers = handoff.paper_ids(before)
+    papers = handoff.active_papers(plan.parent, before)
     if not isinstance(paper, str) or not re.fullmatch(handoff.SLUG, paper) or (papers and paper not in papers):
         raise ValueError("invalid or out-of-scope paper")
     problem = {}

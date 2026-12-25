@@ -37,12 +37,41 @@ class Publication(unittest.TestCase):
         labels = [item['why'].partition(':')[0].lower() for item in example['ranked']]
         self.assertCountEqual(labels, next_search.ROLES)
 
-    def test_aoe_boundaries(self):
-        for instant, stage in [('2027-01-15T11:59:00+00:00', 'ABSTRACT'),
-                               ('2027-01-15T12:00:00+00:00', 'PAPER'),
-                               ('2027-01-23T12:00:00+00:00', 'RETARGET')]:
-            self.assertTrue(pub.stage(datetime.fromisoformat(instant)).startswith(stage))
+    def test_aoe_boundaries_keep_later_papers_open(self):
+        for day, before, after in [('01-15', 'ABSTRACT: ICML', 'PAPER: ICML'),
+                                   ('01-23', 'PAPER: ICML', 'PAPER: COLT'),
+                                   ('01-30', 'PAPER: COLT', 'PAPER: ICALP Track A'),
+                                   ('02-11', 'PAPER: ICALP Track A', 'PAPER: UAI'),
+                                   ('02-27', 'PAPER: UAI', 'CLOSED:')]:
+            with self.subTest(day=day):
+                last = pub.stage(datetime.fromisoformat(f'2027-{day}T11:59:59+00:00'))
+                following = pub.stage(datetime.fromisoformat(f'2027-{day}T12:00:00+00:00'))
+                self.assertTrue(last.startswith(before), last)
+                self.assertTrue(following.startswith(after), following)
+                self.assertNotIn(before, following)
         self.assertIn('receipt', pub.stage(datetime.fromisoformat('2027-01-16T12:00:00+00:00')))
+        self.assertNotIn('PAPER:', following)
+
+    def test_four_tracks_reach_the_agent_planner_and_public_calendar(self):
+        import re
+        from research.tools import study
+
+        calendar = pub.stage(datetime.fromisoformat('2026-12-25T18:00:00+00:00'))
+        expected = {'last-iterate-sgd': ('ICML', '2027-01-22'), 'colt': ('COLT', '2027-01-29'),
+                    'icalp': ('ICALP Track A', '2027-02-10'), 'uai': ('UAI', '2027-02-26')}
+        for prompt in (study.PORTFOLIO, next_search.PROMPT, calendar):
+            for paper, (venue, due) in expected.items():
+                self.assertIn(venue, prompt)
+                self.assertIn(due, prompt)
+            self.assertIn('2027-01-14', prompt)
+        for prompt in (study.PORTFOLIO, next_search.PROMPT):
+            self.assertIn('exactly four', prompt)
+            self.assertNotIn('no paper quota', prompt)
+            for paper in expected:
+                self.assertIn(paper, prompt)
+        self.assertEqual(pub.TRACKS, expected)
+        overview = (handoff.LAB / 'README.md').read_text().split('## Decision context')[0]
+        self.assertCountEqual(re.findall(r'^\|\[([^]]+)\]', overview, re.M), expected)
 
     def test_grade_requires_audit_trail(self):
         grade = dict(evidence='table 2', limitation='one population', reversal='new split',

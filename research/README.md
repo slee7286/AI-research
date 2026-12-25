@@ -2,11 +2,16 @@
 
 ## Paper portfolio
 
-Keep one row per independent paper, including parked and completed work. The decision context below covers the next selected paper(s), not the whole backlog. See [when to switch topics](agent-lab.md#choose-papers-and-stop-dead-ends).
+Produce **exactly four distinct, submission-ready manuscripts** for 2027, one per row. The existing ICML paper counts. Keep these IDs even when a direction fails or a paper finishes; neither frees a fifth slot. Explore additional topics only as named contributions to one of these papers. The decision context covers the next selected paper(s), not the whole portfolio. See the [deadline calendar](publication.md) and [switching rules](agent-lab.md#choose-papers-and-stop-dead-ends).
 
-|Paper ID and claim map|Status and venue|Last progress|Next question or reopening trigger|
+|Paper ID and claim map|Status and venue|Last progress|Next internal milestone (AoE) or reopening trigger|
 |---|---|---|---|
-|[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Finite-energy case](proofs/StaircaseBarrier/README.md)|Can recurrent gaps survive projection in the divergent-energy case?|
+|[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Finite-energy case](proofs/StaircaseBarrier/README.md)|Dec 31: compare the nearest proof. Can recurrent gaps survive projection in the divergent-energy case?|
+|[colt](#colt)|Scoping · COLT 2027|No result yet|Dec 31: check whether the timing of delayed feedback changes the minimax regret of prediction with expert advice.|
+|[icalp](#icalp)|Scoping · ICALP 2027 Track A|No result yet|Jan 6: compare memory bounds for sliding-window quantiles with bounded out-of-order arrivals.|
+|[uai](#uai)|Scoping · UAI 2027|No result yet|Jan 12: compare bounds on group calibration error with selective labels and a small random audit.|
+
+Count a paper only after the [promotion checks](publication.md#promotion-criteria) and a complete, independently audited manuscript with a dated handoff. A scoped question, negative study, checked lemma, abstract or empty directory is not a paper. Never count the same central result twice.
 
 ## Decision context
 
@@ -29,4 +34,16 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 |[Critical movement](experiments/critical-log-movement-dichotomy.md), deterministic sequences|[Two-weight Hardy](proofs/CriticalMovement/README.md#5-attribution-and-limit-of-the-result) gives more; differs from Ou et al. (E.10)|[Lean proof](proofs/CriticalMovement/Proof.lean#L139), level 5, and independent dyadic argument|Small movement need not occur at the prescribed sparse times; no objective gap proved.|Proof appendix: retain as attributed support, not a novel theorem.|
 |[Last-iterate penalty](experiments/select-icml-question.md), deterministic schedules|[Ou et al.](https://arxiv.org/pdf/2611.24151v1), Thms 4.1–4.2: opposite log signs, broader lower-bound policies|[Six-paper comparison](experiments/select-icml-question-review.md), maturity 0; no proof|[Appendix E](https://arxiv.org/pdf/2611.24151v1#page=35) may already suffice. A universal faster schedule would defeat the conjecture.|Introduction / related work: retain a question, not a result.|
 
-See [publication gates](publication.md), [ledger](experiments/README.md) and [next decision](next.md).
+### colt
+
+Working question, not a novelty claim. In full-information online prediction with a fixed expert pool, compare delay schedules with equal total delay but different overlap of outstanding feedback. First check the strongest delay-dependent regret bounds against both schedules and fix what the learner knows. Seek a separation with a matching algorithm, or a proof that the proposed distinction disappears. This concerns sequential regret, not the trajectory of an optimizer.
+
+### icalp
+
+Working question, not a novelty claim. For a timestamped stream, quantify how bounded lateness changes the space needed to answer approximate rank queries over an event-time window. Specify when a query must be answered, which arrivals are observable and how ties count. Compare the best in-order sketch plus a reorder buffer against a direct sketch and an information lower bound. A mere buffering wrapper is not the intended contribution.
+
+### uai
+
+Working question, not a novelty claim. For a fixed risk score and prespecified groups, characterize which calibration errors are consistent with selectively observed outcomes. Separate population identification from finite-sample uncertainty when an independent audit reveals a subset of missing labels. First compare observationally indistinguishable label laws and audit assumptions against existing bounds. The target is inference about missing outcomes, not regret or streaming memory.
+
+Replace each working question with a claim table like the ICML map as evidence arrives. See the [ledger](experiments/README.md) and [next decision](next.md).
