@@ -29,6 +29,18 @@ That argument does not assert the same lower rate on every prescribed vector of 
 
 The COLT call and important dates list Jan 29 AoE and no separate abstract gate; submission instructions are still pending. Recheck the portal before any claim lock. Substantial human guidance, redaction and disclosure remain required.[3][23]
 
+## After evidence · 25 December 2026
+
+**Pass for prior implication; reject standalone novelty.** [Derivation and independent checks](../proofs/equal-delay.md) · [COLT related-work example](../paper/colt/equal-delay.md). For every even $m\ge2$, all reports arrive by $T=m^2$ and the two totals agree. On A use the immediate suffix and singleton prefix orders. On B an order sees at most one node per block, so uniform dual weight $1/\sqrt m$ works; taking chains by within-block position is tight. The upper bound on A and lower bound on B alone force a ratio at least $\sqrt m/(150\sqrt{\log 2})$. Matching directions give orders $m$ and $m^{3/2}$. These are applications of the same work, not two independent literature confirmations.[1][2]
+
+I checked the correspondence of mixed actions to sampling, rederived the weighted upper bound with the inverse learning-rate scaling required by the proof, and checked the conditional Gaussian test on B (§§1–4). This does not validate the literal Algorithm 1 line 2. As a separate check I counted invisible pairs by prediction, bounded A by ignoring the prefix and projecting on the suffix, and used a fair sign hidden throughout each block for B (§5). No extra learning theorem needed. At $m=2$ the peaks agree. The histogram and maximum lag differ in general: the comparison does not identify peak overlap as the cause. A common-lag lower bound is not uniform in the schedule.
+
+Reopen attribution only for a specific failure of the model translation or bound, not because the source omits the pair. A failure of that citation would not on its own disprove the independent argument. No inference here about a learner ignorant of the schedule. Maturity 2 for the written specialization only; no human review, Lean claim or novelty clearance.
+
+**Execution.** The AI integrator read and compared the primary proofs, derived the checks and drafted the text. `uv run --no-project --offline --with sympy python` (SymPy 1.14.0) checked algebra for the two delay sums and missing-pair counts, peak difference, smallest case, primal/dual scales, likelihood ratio, Gaussian bias constant, fourth moment and rate ratio. No empirical run. The local proof index rejected a Markdown-only module directory; moving the note to a flat `.md` restored `make check` without changing the gate. Usage in the [grade](colt-equal-delay-graph-implication-result.json) at close. Routing pilot 4 resolved, no repeated blocker. Last advance: the independent bounds verify the two directions. `colt`: 0 stagnant turns. Blind review skipped because no stall threshold was reached; no lens drawn, worker attempts or worker cost.
+
+**One next focus, not started.** Keep `colt` for a bounded prior-work check on a single learner that sees arrivals but not the future schedule. The initial comparison is complete but removed the entire candidate contribution. Establish whether a viable distinction remains by Dec 31 to protect Jan 12. This is a change of information model, not a deadlock or a claim that the question is open. ICML has a written core and nearest-proof comparison; protect its priority check before Jan 5, Dec 31 human checks and Jan 14 lock. Defer initial ICALP and UAI comparisons only to their Jan 6 and Jan 12 gates, respectively. No fifth paper or parallel arm.
+
 ## Sources
 
 [1] https://arxiv.org/pdf/2407.00571v1
