@@ -1,0 +1,93 @@
+{
+  "date_utc": "2026-12-25",
+  "scope": "ICML, divergent normalized energy. No citation hops. Results are discovery leads only; one deduplicated primary work examined. Closeout searches separate.",
+  "local_pmlr_limit_10": [
+    {
+      "query": "\"last iterate\" AND \"almost sure\"",
+      "output": "ICML 2026 | Inference of Online {N}ewton Methods with {N}esterov’s Accelerated Sketching | https://proceedings.mlr.press/v306/wang26au.html"
+    },
+    {
+      "query": "\"stochastic subgradient\" AND \"lower bounds\"",
+      "output": "No local matches; check live literature before inferring a gap."
+    }
+  ],
+  "web_limit_6": [
+    {
+      "query": "Ou Paudice Wang last iterate SGD almost sure 2611.24151 versions",
+      "hits": [
+        {
+          "title": "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/abs/2611.24151"
+        },
+        {
+          "title": "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/abs/2611.24151v1"
+        },
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/html/2611.24151v1"
+        },
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/pdf/2611.24151"
+        },
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research",
+          "url": "https://research.draconitic.com/paper/ay2nj1czsghys"
+        },
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ArXivSignals",
+          "url": "https://arxivsignals.io/papers/2611.24151"
+        }
+      ]
+    },
+    {
+      "query": "almost sure last iterate convergence lower bounds stochastic subgradient convex logarithmic rates",
+      "hits": [
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/pdf/2611.24151"
+        },
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/html/2611.24151"
+        },
+        {
+          "title": "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/abs/2611.24151v1"
+        },
+        {
+          "title": "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/abs/2611.24151"
+        },
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Machine Learning",
+          "url": "https://awesomepapers.io/machine-learning/papers/2611.24151"
+        },
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research",
+          "url": "https://research.draconitic.com/paper/ay2nj1czsghys"
+        }
+      ]
+    }
+  ],
+  "disposition": [
+    "Local record: inference for online Newton methods, not selected as an aligned lower bound. No inference from missing matches.",
+    "Both live queries returned the control, its alternate formats and mirrors. Only the primary version was used; no second study identified. This is not a novelty search across the entire literature."
+  ],
+  "works": [
+    {
+      "url": "https://arxiv.org/pdf/2611.24151v1",
+      "version_record": "https://arxiv.org/abs/2611.24151",
+      "version": "2611.24151v1, 18 Nov 2026; submission history checked 25 Dec 2026",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "locators": "PDF pp. 3–4 (Assumptions 1, 2, filtration, (2.1), Definitions 2.1–2.2), 10 (Assumption 6 and Theorems 4.1–4.2), 35–38 (E.1–E.13).",
+      "check": "Pinned copy matched the previous source receipt. Read layout output, checked the oracle, projected signs, weight and shifted index again in raw extraction. Rechecked the current version history on arXiv."
+    }
+  ],
+  "price_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing/",
+    "date_utc": "2026-12-25",
+    "description": "Standard, USD per million. gpt-6.3-astra short / long: input 8 / 16, output 40 / 60, cached input 0.40 / 0.80. No claim of actual billing."
+  }
+}
