@@ -66,6 +66,81 @@ class Handoff(unittest.TestCase):
         )
         self.receipt = self.studies / "control-result.json"
 
+    def test_deadlock_rotates_to_parallel_papers_and_preserves_one_key(self):
+        from research.tools import study
+
+        self.git_lab()
+        original = study.active(lab=self.lab)
+        grade = dict(self.result, verdict="park", stalled_turns={"rates": 6},
+                     deadlocks={"rates": "A uniform bound on the tail."},
+                     next_papers={"stability": "Is removal stable?", "noise": "Is variance necessary?"})
+        handoff.complete(grade, lab=self.lab, search=self.search)
+        packet = self.search.call_args.args[0]
+        for text in ("DEADLOCK: rates", "stability: Is removal stable?", "noise: Is variance necessary?"):
+            self.assertIn(text, packet)
+        self.assertIn("park", study.verify(original, lab=self.lab))
+        self.assertIn("**Papers:** stability, noise", self.plan.read_text())
+        status = study.cycle(self.lab)
+        self.assertIn("stability, noise", status)
+        self.assertIn("3 stagnant turns", status)
+        self.assertIn("6", status)
+        self.assertIn("deadlock", study.goal(self.lab))
+        self.assertFalse((self.studies / "trace-state.md").exists())
+        self.search.assert_called_once()
+
+    def test_stalled_or_malformed_routes_stop_before_receipt_or_search(self):
+        grade = dict(self.result, stalled_turns={"rates": 6}, deadlocks={"rates": "A sharper lemma."},
+                     next_papers={"noise": "Is variance necessary?"})
+        with self.assertRaisesRegex(ValueError, "stalled_turns"):
+            handoff.validate_result(self.result, self.original, require_portfolio=True)
+        for change in ({"deadlocks": {}}, {"deadlocks": {"rates": " "}},
+                       {"deadlocks": {"unknown": "New source."}}, {"stalled_turns": {"rates": True}},
+                       {"stalled_turns": {"rates": -1}}, {"stalled_turns": {}},
+                       {"next_papers": {}}, {"next_papers": {"bad\n/goal": "Question?"}},
+                       {"next_papers": {"noise": "é" * 161}},
+                       {"next_papers": {"rates": "Try again?", "noise": "Unrelated arm?"}},
+                       {"reopened": {"rates": "Another attempt."}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                handoff.complete(grade | change, lab=self.lab, search=self.search)
+        self.search.assert_not_called()
+        self.assertFalse(self.receipt.exists())
+
+    def test_cycle_carries_stagnation_across_interleaved_papers(self):
+        from research.tools import study
+
+        self.git_lab()
+        grade = dict(self.result, stalled_turns={"rates": 4}, next_papers={"noise": "Is noise bounded?"})
+        handoff.complete(grade, lab=self.lab, search=self.search)
+        self.assertNotIn("rates: 4", study.cycle(self.lab))
+        self.proposal["study"] = "new-route"
+        grade = dict(self.result, plan_sha256=handoff.sha(self.plan.read_bytes()),
+                     stalled_turns={"noise": 1}, next_papers={"rates": "Does a different bound help?"})
+        handoff.complete(grade, lab=self.lab, search=self.search)
+        status = study.cycle(self.lab)
+        self.assertIn("rates: 4", status)
+        self.assertNotIn("noise: 1", status)
+
+    def test_early_deadlock_keeps_good_arm_and_requires_evidence_to_return(self):
+        grade = dict(self.result, stalled_turns={"rates": 1, "noise": 0},
+                     deadlocks={"rates": "New proof of the missing lemma."},
+                     next_papers={"noise": "Is variance necessary?"})
+        handoff.complete(grade, lab=self.lab, search=self.search)
+        self.proposal["study"] = "return-to-rates"
+        retry = dict(self.result, plan_sha256=handoff.sha(self.plan.read_bytes()),
+                     stalled_turns={"noise": 0}, next_papers={"rates": "Does the lemma apply?"})
+        for change in ({}, {"reopened": {"rates": ""}},
+                       {"stalled_turns": {"other": 0}, "reopened": {"rates": "Lemma 1."}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                handoff.complete(retry | change, lab=self.lab, search=self.search)
+        with self.assertRaises(ValueError):
+            handoff.complete(dict(self.result, plan_sha256=retry["plan_sha256"]),
+                             lab=self.lab, search=self.search)
+        self.search.assert_called_once()
+        retry["reopened"] = {"rates": "Independent proof, Lemma 1 in the trial."}
+        handoff.complete(retry, lab=self.lab, search=self.search)
+        self.assertIn("Independent proof", self.search.call_args.args[0])
+        self.assertEqual(handoff.check(self.lab), "return-to-rates")
+
     def test_grade_searches_and_publishes_one_successor(self):
         handoff.complete(self.result, lab=self.lab, search=self.search)
         self.search.assert_called_once()

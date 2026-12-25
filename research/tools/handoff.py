@@ -34,9 +34,49 @@ def text(value):
     return value
 
 
-def validate_result(result, before, *, require_level=False):
+def paper_ids(plan):
+    rows = re.findall(r"^\*\*Papers:\*\* (.+)$", plan.decode(), re.MULTILINE)
+    if not rows:
+        return []  # Older plans must remain byte-for-byte reproducible.
+    ids = rows[0].strip().split(", ")
+    need(len(rows) == 1 and all(re.fullmatch(SLUG, p) for p in ids)
+         and len(ids) == len(set(ids)), "invalid frozen paper IDs")
+    return ids
+
+
+def validate_portfolio(result, before, *, required=False):
+    frozen = paper_ids(before)
+    fields = ("stalled_turns", "next_papers", "deadlocks", "reopened")
+    if not required and not frozen and not any(k in result for k in fields):
+        return
+    for field in fields:
+        entries = result.get(field, {})
+        need(isinstance(entries, dict), f"expected a paper map: {field}")
+        for paper, value in entries.items():
+            need(re.fullmatch(SLUG, text(paper)), "invalid paper ID")
+            if field == "stalled_turns":
+                need(type(value) is int and value >= 0, "expected a nonnegative stalled turn count")
+            else:
+                need(len(text(value).encode()) <= 320, f"shorten {field} entry to 320 bytes")
+    turns = result.get("stalled_turns", {})
+    focus = result.get("next_papers", {})
+    stopped = result.get("deadlocks", {})
+    need(turns and focus, "record stalled_turns and select next_papers")
+    need(not frozen or set(turns) == set(frozen), "report every frozen paper and no others")
+    need(stopped.keys() <= turns.keys(), "deadlock outside this study")
+    need(all(n < 6 or p in stopped for p, n in turns.items()), "declare deadlock at 6 stagnant turns")
+    need(not stopped.keys() & focus.keys(), "switch away from the deadlocked paper")
+
+
+def check_reopening(parked, result):
+    returning = parked.intersection(result.get("next_papers", {}))
+    need(returning == set(result.get("reopened", {})), "record new evidence for each returning deadlock")
+
+
+def validate_result(result, before, *, require_level=False, require_portfolio=False):
     need(isinstance(result, dict) and result.get("verdict") in VERDICTS, "not final")
     need(result.get("plan_sha256") == sha(before), "result for a different plan")
+    validate_portfolio(result, before, required=require_portfolio)
     finding = text(result.get("finding"))
     need(len(finding.encode()) <= 4000, "summarize the finding in 4000 UTF-8 bytes")
     if require_level or "evidence_level" in result:
@@ -105,6 +145,16 @@ def packet(snapshot, ledger, before, prior, result):
             g.partition(": ")[2].startswith(f"blocked [{fact}] ") for g in prior
         ):
             grade += f"\nREPEAT BLOCK: {fact}. Require a new source or instrument; otherwise park."
+    if "next_papers" in result:
+        for paper, turns in result["stalled_turns"].items():
+            grade += f"\nStagnant turns: {paper}: {turns}"
+        for paper, trigger in result.get("deadlocks", {}).items():
+            grade += f"\nDEADLOCK: {paper}. Reopen only on: {trigger}"
+        for paper, evidence in result.get("reopened", {}).items():
+            grade += f"\nReopened {paper}: {evidence}"
+        grade += "\nNext papers:"
+        for paper, question in result["next_papers"].items():
+            grade += f"\n{paper}: {question}"
     return "\n\n".join(
         [
             card or excerpt(snapshot, 1700),
@@ -152,8 +202,11 @@ def render(result, proposal):
         "<!-- study: " + proposal["study"] + " -->",
         "**Proposed, not run.** Leave this for the next cycle.",
         f"**Last result ({result['verdict']}):** {result['finding']}",
-        "## One bounded goal",
     ]
+    if "next_papers" in result:
+        lines.append("**Papers:** " + ", ".join(result["next_papers"]))
+        lines.extend(f"- {paper}: {question}" for paper, question in result["next_papers"].items())
+    lines.append("## One bounded goal")
     for field in FIELDS:
         value = proposal[field]
         if field == "budget":
@@ -210,6 +263,7 @@ def indexed_names(index):
 
 
 def history(lab, current, *, resuming=False):
+    """Return prior grades and still-deadlocked IDs, excluding any replayed grade."""
     archive = local(lab / "experiments/archive")
     index = local(archive / "README.md").read_text()
     names = indexed_names(index)
@@ -225,19 +279,22 @@ def history(lab, current, *, resuming=False):
             not isinstance(record, dict) or "plan_sha256" not in record,
             f"unarchived grade: {path.name}",
         )
-    grades = []
+    grades, parked = [], set()
     expected = None
     for name in names:
         need(expected in (None, name), "broken plan sequence")
         result, decision = read_archive(archive / name)
         need(entry(name, result, decision) in index, "inconsistent archive index")
         expected = decision["proposal"]["study"]
+        if resuming and name == current == names[-1]:
+            continue
+        check_reopening(parked, result)
+        parked.difference_update(result.get("reopened", {}))
+        parked.update(result.get("deadlocks", {}))
         grades.append(f"{name}: {grade_label(result)} — {result['finding']}")
-    if resuming and names and names[-1] == current:
-        grades.pop()  # The indexed grade was not part of its own search context.
-    else:
+    if not (resuming and names and names[-1] == current):
         need(expected in (None, current) and current not in folders, "detached plan")
-    return grades
+    return grades, parked
 
 
 def check(lab=LAB):
@@ -324,7 +381,7 @@ def advance(lab, staging, result, search):
     archive = experiments / "archive"
     saved = local(archive / name)
     receipt = local(experiments / f"{name}-result.json")
-    prior = history(lab, name, resuming=True)
+    prior, parked = history(lab, name, resuming=True)
     index = archive / "README.md"
     previous_index = index.read_bytes()
     snapshot = local(lab / "README.md").read_text()
@@ -333,8 +390,13 @@ def advance(lab, staging, result, search):
     if replay:
         _, decision = read_archive(saved)
         need((saved / "next.md").read_bytes() == before, "archive collision")
+
+    def check_result(grade):
+        validate_result(grade, before, require_level=require_level, require_portfolio=lab == ROOT / "research")
+        check_reopening(parked, grade)
+
     if result is not None:
-        validate_result(result, before, require_level=require_level)
+        check_result(result)
         if not receipt.exists():
             candidate = staging / "result.json"
             candidate.write_bytes(encode(result))
@@ -344,7 +406,7 @@ def advance(lab, staging, result, search):
     recorded = json.loads(raw)
     need(result is None or result == recorded, "different result already saved")
     result = recorded
-    validate_result(result, before, require_level=require_level)
+    check_result(result)
     ledger = local(experiments / "README.md").read_text()
     context = packet(snapshot, ledger, before, prior, result)
     inputs = {

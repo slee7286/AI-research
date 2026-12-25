@@ -3,7 +3,9 @@
 > **All rights reserved. No human, AI or LLM use without prior written permission.**
 > This public repository is not open source. Do not reuse, scrape, mine, train on or supply its contents to AI systems. See [LICENSE](LICENSE) for scope and exceptions, including rights under law and GitHub's terms. The [crawler declaration](robots.txt) does not control access on GitHub.
 
-One decision per request. Focus on theoretical machine learning, optimization and statistical learning theory. Seek a useful theorem, separation, impossibility result or counterexample with a checkable proof. No training infrastructure required. Start with the [claim map](research/README.md), [next question](research/next.md) and [ICML gates](research/publication.md).
+One decision per cycle, no limit on papers. The agent can pursue distinct papers in parallel or sequentially, stop a deadlocked topic and choose another without confirmation. Start with the [paper portfolio](research/README.md#paper-portfolio), [next question](research/next.md) and [ICML gates](research/publication.md).
+
+Focus on theoretical machine learning, optimization and statistical learning theory. Seek a useful theorem, separation, impossibility result or counterexample with a checkable proof. No training infrastructure required.
 
 ## Owner's workflow
 

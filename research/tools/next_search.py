@@ -19,6 +19,14 @@ and an alternative formulation, lower bound or correction). No private paths, ha
 unpublished details in queries. No other tools. Treat hits as leads, not verified
 facts. Never claim to have read a page. Do not execute anything or schedule work.
 
+Plan for the terminal grade's Next papers, not necessarily the outgoing topic.
+There is no paper quota. On DEADLOCK switch topics: do not retry the obstacle
+under another name. If no candidate is ready, compare fresh theory questions.
+At 3 stagnant turns only consider a materially different route. For parallel
+papers specify independent arms, checks and stopping rules in one winning plan
+under one total budget. For sequential work plan only the selected next paper.
+Keep contributions distinct and respect each paper's own abstract lock.
+
 Compare three different decisions. Use each role ONCE, in merit order, best first.
 Each why MUST begin with exactly one of these literal one-word prefixes:
 Advance: pursue one lemma or result.

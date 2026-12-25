@@ -8,6 +8,9 @@ import subprocess
 from . import handoff
 from .common import need, sha
 
+PORTFOLIO = ("Review each paper after 3 stagnant turns. On deadlock or 6 stagnant turns, "
+             "park it and switch topics at handoff. Choose parallel or sequential papers as warranted.")
+
 
 def active(expected=None, *, lab=handoff.LAB):
     path = handoff.local(lab / "next.md")
@@ -35,16 +38,21 @@ def routing_note(archive, predecessors, plan):
     """Bind the proposal to its issuing decision, not a mutable count of prompts."""
     if not predecessors:
         return ""
-    result, decision = handoff.read_archive(archive / predecessors[-1])
+    number, turns = 0, {}
+    for name in predecessors:
+        result, decision = handoff.read_archive(archive / name)
+        if decision.get("routing_version") == 1:
+            number += 1
+        turns.update(result.get("stalled_turns", {}))
+        for paper in result.get("reopened", {}):
+            turns.pop(paper, None)  # New evidence breaks the stagnant streak.
     need(plan == handoff.render(result, decision["proposal"]), "not the exact successor; stop")
-    if decision.get("routing_version") != 1:
-        return ""
-    number = 1 + sum(handoff.read_archive(archive / name)[1].get("routing_version") == 1
-                     for name in predecessors[:-1])
-    if number > 6:
-        return ""
+    carried = [f"{p}: {turns[p]}" for p in handoff.paper_ids(plan) if turns.get(p)]
+    note = "\nCarried stagnant turns: " + ", ".join(carried) if carried else ""
+    if decision.get("routing_version") != 1 or number > 6:
+        return note
     task = "compare decision yield across these six at close" if number == 6 else "record decision and cost"
-    return f"\nRouting pilot {number}/6: {task}."
+    return f"\nRouting pilot {number}/6: {task}.{note}"
 
 
 def cycle(lab=handoff.LAB):
@@ -80,9 +88,12 @@ def cycle(lab=handoff.LAB):
         note = routing_note(archive, predecessors, plan)
         receipt = handoff.local(studies / f"{name}-result.json")
         if receipt.exists():
-            handoff.history(lab, name, resuming=True)
+            _, parked = handoff.history(lab, name, resuming=True)
             card = handoff.decision_context(handoff.local(lab / "README.md").read_text())
-            handoff.validate_result(json.loads(receipt.read_bytes()), plan, require_level=bool(card))
+            grade = json.loads(receipt.read_bytes())
+            handoff.validate_result(grade, plan, require_level=bool(card),
+                                    require_portfolio=lab == handoff.ROOT / "research")
+            handoff.check_reopening(parked, grade)
             return (f"RECOVER grade only: {token}\nReview evidence, saved decision and attempt cap. "
                     "Run make finish without confirmation within the cap. Never remeasure. Verify and stop.")
         active(token, lab=lab)
@@ -95,7 +106,9 @@ def cycle(lab=handoff.LAB):
                  "tracked trial missing; reconcile first")
             action = ("TRIAGE: compare Advance, Unblock and Challenge. Use the most decisive feasible mode. "
                       "Honor this plan or document why to park it unrun; never substitute a different trial.")
-        return (f"{action}{note}\nKEY: {token}\nFollow research/agent-lab.md. Verify live origin/main, "
+        papers = ", ".join(handoff.paper_ids(plan)) or "see research/README.md"
+        return (f"{action}{note}\nPapers: {papers}. {PORTFOLIO}\nKEY: {token}\n"
+                "Follow research/agent-lab.md. Verify live origin/main, "
                 "run keyed preflight, register before measuring and checkpoint each milestone. "
                 "Close and verify only this key. Leave the successor unstarted.")
 
@@ -111,6 +124,7 @@ def goal(lab=handoff.LAB):
     name = token.split(":")[0]
     return f"""/goal Run only the {name} study in this AI-research checkout.
 Outcome: Grade once from observed evidence, archive the frozen plan and propose one successor. A negative or justified blocked verdict counts.
+Portfolio: {PORTFOLIO}
 Verify: Report decisive evidence, verified origin/main checkpoints, passing `make check` and `python3 -m research.tools.study verify {token}`.
 Constraints: First run make cycle. Recover unfinished work without confirmation. Otherwise run make check and python3 -m research.tools.study preflight {token}. Before measuring, preregister with python3 -m research.tools.checkpoint register {token}. Use checkpoint save for every coherent tested change as it lands. Never rerun a graded study or a validated decision.
 Scope: Follow research/agent-lab.md and research/next.md within their caps. Choose tools and scoped workers autonomously. No conference submission, background monitoring or successor execution.
@@ -151,7 +165,7 @@ if __name__ == "__main__":
         if args.action == "prompt":
             print(f"Run one autonomous research cycle in {handoff.LAB.parent}. "
                   "Start with make cycle and follow research/agent-lab.md. Recover unfinished work first; "
-                  "otherwise choose and complete the highest-value decision. Commit, push and verify. "
+                  f"otherwise choose and complete the highest-value decision. {PORTFOLIO} Commit, push and verify. "
                   "Leave the next proposal unstarted.")
         elif args.action == "cycle":
             print(cycle())

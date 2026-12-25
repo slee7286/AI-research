@@ -4,6 +4,7 @@ Original key: paste literal slug:digest
 
 ## Before looking at outcomes
 
+- Paper IDs, last checkable progress and carried stagnant turns per paper. Why continue, switch or work in parallel? For independent arms repeat the scope, controls, paths and stops below; share one budget.
 - Decision, deadline gate, paper sentence at stake, scope, prior negatives:
 - Advance / Unblock / Challenge: distinct questions, costs, yes/no consequences, ranking. Why now?
 - Exact conjecture: for whom, for all or there exists, in what order, over which randomness? Include parameter ranges, constants, asymptotics and conclusion.
@@ -17,6 +18,7 @@ Original key: paste literal slug:digest
 
 ## After evidence
 
+- By paper: last checkable change, consecutive stagnant turns, obstacle and alternative at 3, stop on deadlock or by 6. Record unrun vs attempted, reopening trigger or new evidence, and why the next papers should run together or in sequence.
 - Dated attempt ledger: revision, exact command or query, exit, observed results, failures, exclusions, receipt links, resource use. Never erase a failed arm.
 - Argument or witness with numbered steps and precise citations. List dependencies and label each proved here, imported with hypotheses checked, or open. Record the first unsupported line; do not conceal it by restating it as an assumption.
 - Independent check and boundary cases. Distinguish a failed argument, a refuted conjecture and a conditional result. Record limitations and the exact narrower statement supported.

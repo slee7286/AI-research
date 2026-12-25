@@ -1,4 +1,12 @@
-# Current paper
+# Research overview
+
+## Paper portfolio
+
+Keep one row per independent paper, including parked and completed work. The decision context below covers the next selected paper(s), not the whole backlog. See [when to switch topics](agent-lab.md#choose-papers-and-stop-dead-ends).
+
+|Paper ID and claim map|Status and venue|Last progress|Next question or reopening trigger|
+|---|---|---|---|
+|[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Finite-energy case](proofs/StaircaseBarrier/README.md)|Can recurrent gaps survive projection in the divergent-energy case?|
 
 ## Decision context
 
@@ -12,6 +20,8 @@
 ## Paper map
 
 Maintain one row per claim, including failures, with a link to its trial, evidence, contrary result and paper section. Never promote a pilot by editing its label.
+
+### last-iterate-sgd
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
