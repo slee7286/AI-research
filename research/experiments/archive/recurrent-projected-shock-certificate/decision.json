@@ -1,0 +1,61 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 9579,
+    "output": 1561,
+    "total": 11140,
+    "cache_read": 4424,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "delayed feedback experts schedule dependent minimax regret arbitrary delays full information outstanding feedback lower bounds",
+      "urls": [
+        "https://raw.githubusercontent.com/mlresearch/v291/main/assets/ryabchenko25a/ryabchenko25a.pdf",
+        "https://papers.neurips.cc/paper_files/paper/2022/file/4cd1d0d9892e4136fe86c97b89f77c6b-Paper-Conference.pdf"
+      ]
+    },
+    {
+      "query": "online learning temporal feedback graphs experts regret lower bound fractional clique cover transitive delays",
+      "urls": [
+        "https://arxiv.org/html/2407.00571",
+        "https://arxiv.org/pdf/2407.00571"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "colt-equal-delay-graph-implication",
+    "ranked": [
+      {
+        "title": "Review temporal graph regret theorems",
+        "why": "Unblock: Do existing temporal feedback graph theorems already imply unequal minimax regret for two fixed equal-delay schedules in the COLT model? Rank 1, 30 minutes. This resolves the largest novelty objection before investing in a proof. The search lead advertises upper and lower bounds, but their applicability to fixed schedules and two experts is unknown. A direct implication retires the proposed separation as a standalone contribution."
+      },
+      {
+        "title": "Test the equal-budget lower bound",
+        "why": "Challenge: Does a published lower bound depending only on total delay hold uniformly over every fixed schedule rather than for an adversarially selected schedule? Rank 2, 20 minutes. A uniform matching bound could rule out an asymptotic separation. The strongest contrary consideration is that concentrating delay on a few rounds permits ignoring those rounds cheaply. This is a weaker first decision because a budget-level impossibility result may concern a different minimax game."
+      },
+      {
+        "title": "Derive a fixed-schedule separation",
+        "why": "Advance: Can the COLT claim be established directly by combining an ignored-round upper bound with an independent-block lower bound? Rank 3, 25 minutes. A proof would establish mathematical feasibility, but the temporal graph literature may already supply both inequalities. This slot is weakest because a successful elementary derivation would not resolve novelty."
+      }
+    ],
+    "lead": "https://arxiv.org/pdf/2407.00571",
+    "relevance": "The search snippet identifies Adversarial Online Learning with Temporal Feedback Graphs as a candidate source for schedule-dependent upper and lower bounds. Check its primary theorem statements, graph orientation, information assumptions, expert-count restrictions, and whether its lower bound applies to each prescribed graph. A direct specialization would remove the elementary separation from consideration as a new COLT result. No theorem applicability is verified yet.",
+    "control": "COLT 2027, manuscript ID colt. Pin arXiv:2407.00571 by version, theorem number and page during review; compare its strongest applicable upper and lower bounds against the same fixed-schedule game. For every sufficiently large even integer m, take T=m\u00b2, K=2 fixed experts, loss vectors in [0,1]\u00b2 chosen obliviously, randomized learner, expected cumulative regret against the best fixed expert in hindsight, and the complete deterministic schedule known before round 1. Predict before receiving feedback at each round; vector s arrives at the end of round s+d_s, with simultaneous arrivals revealed together. Define D as the sum of d_s and outstanding feedback before prediction t as earlier vectors with s+d_s at least t. Minimize over learners and maximize over oblivious loss sequences separately for each schedule. Do not substitute an adversarial choice of schedule under budget D.",
+    "test": "Planning only, one sequential COLT decision, 30 minutes total, local CPU only, at most 5 GB scratch, no execution or external contact. Minutes 0\u20139: review the primary temporal graph paper before any new derivation. Record exact theorem locators, quantifier order, graph-to-feedback translation, comparator, learner knowledge, loss range, dimension dependence and any logarithmic factors. Minutes 9\u201314: define schedule A by delaying the first m/2 rounds by m(m\u22121) rounds each and all others by zero. Define schedule B by partitioning T rounds into m consecutive blocks of length m and revealing every vector at its block end. Verify both have D=m\u00b2(m\u22121)/2, all arrivals by T, and peak outstanding counts m/2 and m\u22121 respectively. Minutes 14\u201322: specialize only verified prior inequalities to the two visibility graphs. Target an upper bound U_A and a lower bound L_B with L_B/U_A diverging as m grows; the benchmark scales are O(m) and \u03a9(m^(3/2)). The decisive step is showing the published lower bound applies to B itself while the upper bound applies to A under the same learner information. Record whether any missing step requires a genuinely additional lemma. Minutes 22\u201327: independently audit the translation by counting missing earlier-to-later visibility pairs instead of summing delays, and check that ignoring the delayed prefix on A and repeating one hidden unbiased loss sign per block on B are consistent with the claimed inequality directions. These checks do not establish prior attribution. Minutes 27\u201330: write a theorem comparison and novelty disposition, separating direct implication, unresolved applicability and mathematical counterevidence. Work backward from COLT paper deadline 2027-01-29 AoE: anonymous manuscript and artifact handoff Jan 27, proof and disclosure audit Jan 24, complete draft Jan 19, evidence freeze and claim-ready abstract Jan 12, closest-theorem decision Dec 31. Confirm COLT's own abstract lock before changing claims; its date is unknown here. Preserve ICML human profile and reviewer checks Dec 31, title, abstract and authors lock Jan 14 at 23:59 AoE, and paper deadline Jan 22 AoE without reopening ICML research.",
+    "budget": 30,
+    "pass": "A primary-source comparison with exact locators and independently checked schedule translation establishes that existing results imply a diverging lower-to-upper ratio for these fixed equal-budget schedules under the aligned model. Mark the separation inherited, remove it as a standalone novelty claim, and retain only a precisely identified uncovered COLT question if one exists. A verified prior separation for another explicitly aligned equal-budget pair also passes the literature decision.",
+    "fail": "A verified theorem giving schedule-uniform matching minimax bounds at equal D that preclude the proposed diverging ratio falsifies the asymptotic target; an exact equality theorem would additionally falsify any separation in its scope. Retire the contradicted claim and document the quantifiers. An explicit violation of a required graph hypothesis invalidates that particular prior implication, not the underlying separation.",
+    "stop": "At 30 minutes, or earlier if primary text is unavailable or a model mismatch prevents both inequality directions from being certified, record the exact unresolved dependency and classify the decision as inconclusive. Neither different upper bounds nor an unsuccessful proof establishes separation or novelty. After two blocks on the same fact require a new primary source or independent verification instrument. At three stagnant turns consider only a materially different route, allowing one unused blind fresh-context review within the existing review budget; advice does not reset the count. On DEADLOCK switch within the four existing manuscripts according to the next terminal grade, without renaming the obstacle, opening a fifth paper, submitting or releasing anything."
+  },
+  "routing_version": 1,
+  "conference_stage": "ABSTRACT: ICML title, abstract and authors 2027-01-14 23:59 AoE. Check profiles and reviewers.\nPAPER: ICML 2027-01-22 AoE.\nPAPER: COLT 2027-01-29 AoE.\nPAPER: ICALP Track A 2027-02-10 AoE.\nPAPER: UAI 2027-02-26 AoE. OpenReview account suggested by Jan 25.",
+  "closed": "2026-12-25T18:58:27.250159+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6859,
+  "result_sha256": "1d7e3995d3706884419b54925b374e09a447d409e9d7473086beb7786022bd43",
+  "plan_sha256": "b08eab12199ffc990d16756bc244d448520aec0733df39da9fd3b2b10eea8982",
+  "context_sha256": "79b681c7014ddae0d35ee7237a90ca09c7cc8cd2c0f687fae1a3f5474ff36589",
+  "sources_sha256": "5d858d8e6b0a75287b86743dc0fd02e5e3201a5885f5c52abceb032a4944ac37"
+}
