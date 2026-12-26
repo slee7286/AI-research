@@ -15,6 +15,15 @@ The example distinguishes equal totals, not equal delay histograms. A worst case
 
 [Derivation, rate conventions and independent checks](../../proofs/equal-delay.md)
 
+## Even the delay histogram can lose information
+
+Consider two schedules with exactly the same delays in a different order. Let $m\ge2$ be an integer, $q=m^2$ and $T=(m+1)q$. Delay $q$ reports by $q$ rounds each and deliver the rest immediately.
+
+* Space the late reports at rounds $m,2m,\ldots,qm$. The immediate rounds form one chain. Split the late rounds cyclically among $m+1$ chains: consecutive reports in a chain are more than $q$ rounds apart. The fractional order bound of Gatmiry and Schneider [1][2] is at most $\sqrt{T-q}+\sqrt{(m+1)q}\le2\sqrt T$.
+* Put the late reports first. A single hidden fair bit can make one expert lose one on each of the first $q$ rounds and the other lose nothing, with zero losses thereafter. Before seeing any report the learner incurs mean regret $q/2$, even with advance notice of the schedule. One of the two fixed sequences is at least this hard in expectation.
+
+Any regret bound uniform over losses and based only on the delay histogram must therefore overestimate the graph benchmark on the spaced schedule by a factor growing at least as $T^{1/6}$. This is a limitation of that type of bound, **not** a lower bound on the cost of learning without advance notice. The learner observes the order of arrivals. See the [comparison with causal algorithms](../../proofs/arrival-only.md) for a separate test of an order-sensitive bound. Priority has not been established.
+
 ## Sources
 
 [1] https://arxiv.org/pdf/2407.00571v1

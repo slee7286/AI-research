@@ -1,0 +1,217 @@
+{
+  "accessed_utc": "2026-12-26",
+  "scope": "One hop; five lines counted by work, not edition. One-based PDF pages. Public search hits below are leads, not verified claims. Only listed primary files used for the comparison. No claim of completeness.",
+  "local_pmlr_limit": 10,
+  "local_pmlr": {
+    "\"temporal feedback\"": [
+      "COLT 2024 | Adversarial Online Learning with Temporal Feedback Graphs | https://proceedings.mlr.press/v247/gatmiry24b.html"
+    ],
+    "delays AND regret": [
+      "COLT 2025 | Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs | https://proceedings.mlr.press/v291/ryabchenko25a.html",
+      "ICML 2026 | Robust Linear Dueling Bandits with Post-serving Context under Unknown Delays and Adversarial Corruptions | https://proceedings.mlr.press/v306/oh26a.html"
+    ]
+  },
+  "public_search_limit": 8,
+  "public_search": {
+    "temporal feedback graphs unknown delays adaptive regret experts": [
+      {
+        "url": "https://arxiv.org/html/2407.00571",
+        "title": "Adversarial Online Learning with Temporal Feedback Graphs"
+      },
+      {
+        "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4679653",
+        "title": "Dynamic Regret with Unknown Delays by Ping Wu, Zhengyang Liu, Haolin Lu, Huang Heyan :: SSRN"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2407.00571",
+        "title": "arXiv:2407.00571v1 [cs.LG] 30 Jun 2024"
+      },
+      {
+        "url": "https://bytez.com/docs/arxiv/2612.33697/paper",
+        "title": "The Direction of Feedback Can Determine Online Learnability | Read Paper on Bytez"
+      },
+      {
+        "url": "https://arcxiv.org/abs/2612.33697",
+        "title": "The Direction of Feedback Can Determine Online Learnability | ArcXiv"
+      },
+      {
+        "url": "https://ar5iv.labs.arxiv.org/html/2407.00571",
+        "title": "[2407.00571] Adversarial Online Learning with Temporal Feedback Graphs"
+      },
+      {
+        "url": "https://lacuna.tiptreesystems.com/work/decentralized-online-convex-optimization-with-unknown-feedback-delays/wrk_03ff1f4d28cc5b71ad1ed12ee89ce9d0",
+        "title": "Decentralized Online Convex Optimization with Unknown Feedback Delays — Lacuna"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.33697",
+        "title": "The Direction of Feedback Can Determine Online Learnability"
+      }
+    ],
+    "delayed feedback full information experts arbitrary delays skipping adaptive regret 2026": [
+      {
+        "url": "https://arxiv.org/pdf/2503.19856",
+        "title": "arXiv:2503.19856v2 [cs.LG] 26 Jun 2025"
+      },
+      {
+        "url": "https://arxiv.org/html/2503.19856",
+        "title": "Capacity-Constrained Online Learning with Delays:Scheduling Frameworks and Regret Trade-offs"
+      },
+      {
+        "url": "https://lacuna.tiptreesystems.com/work/a-best-of-both-worlds-algorithm-for-bandits-wb6c",
+        "title": "A Best-of-both-worlds Algorithm for Bandits with Delayed Feedback with Robustness to Excessive Delays — Lacuna"
+      },
+      {
+        "url": "https://openreview.net/pdf?id=Dqcoao24G8s",
+        "title": "A Best-of-Both-Worlds Algorithm for Bandits with Delayed Feedback"
+      },
+      {
+        "url": "https://arxiv.org/html/2206.14906",
+        "title": "A Best-of-Both-Worlds Algorithm for Bandits with Delayed Feedback"
+      },
+      {
+        "url": "https://hypepaper.app/analyses/bc394b1c-6525-45d8-af39-9c3835271cd1",
+        "title": "Online Learning under Delayed Feedback — deep analysis — HypePaper"
+      },
+      {
+        "url": "https://pith.science/paper/2608.15036",
+        "title": "Lipschitz Bandits with Arbitrary Feedback Delays · Pith Review"
+      },
+      {
+        "url": "https://ojs.aaai.org/index.php/AAAI/article/download/20690/20449",
+        "title": "Learning Adversarial Markov Decision Processes with Delayed Feedback"
+      }
+    ],
+    "online learning delayed gradients data dependent delays adaptive regret": [
+      {
+        "url": "https://arxiv.org/html/2610.32740",
+        "title": "Strongly Adaptive Online Learning with Time-Varying Movement Costs"
+      },
+      {
+        "url": "http://jmlr.org/papers/volume23/20-1393/20-1393.pdf",
+        "title": "Journal of Machine Learning Research 23 (2022) 1-49 | Submitted 12/20; Revised"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2610.32740",
+        "title": "Strongly Adaptive Online Learning with Time-Varying Movement Costs"
+      },
+      {
+        "url": "https://www.kentquanrud.com/papers/delayed_learning.pdf",
+        "title": "Online Learning with Adversarial Delays Kent Quanrud∗and Daniel Khashabi†"
+      },
+      {
+        "url": "https://polaris.imag.fr/panayotis.mertikopoulos/files/OnlineDelayed.pdf",
+        "title": "Multi-Agent Online Optimization with Delays:"
+      },
+      {
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2014/file/0f41d814a243c98c672bdbfabaa40f5e-Paper.pdf",
+        "title": "Delay-Tolerant Algorithms for Asynchronous Distributed Online Learning"
+      },
+      {
+        "url": "https://bytez.com/docs/arxiv/2610.32740/paper",
+        "title": "Strongly Adaptive Online Learning with Time-Varying Movement Costs | Read Paper on Bytez"
+      },
+      {
+        "url": "https://lacuna.tiptreesystems.com/work/delay-tolerant-online-convex-optimization-unified-analysis-and-adaptive-gradient/wrk_faa5834d43f460ac90dabb6cfe6ff407",
+        "title": "Delay-Tolerant Online Convex Optimization: Unified Analysis and Adaptive-Gradient Algorithms. — Lacuna"
+      }
+    ],
+    "Delay-Tolerant Online Convex Optimization Unified Analysis and Adaptive-Gradient Algorithms": [
+      {
+        "url": "https://ojs.aaai.org/index.php/AAAI/article/view/10320",
+        "title": "Delay-Tolerant Online Convex Optimization: Unified Analysis and Adaptive-Gradient Algorithms | Proceedings of the AAAI Conference on Artificial Intelligence"
+      },
+      {
+        "url": "https://ojs.aaai.org/index.php/AAAI/article/download/10320/10179",
+        "title": "Delay-Tolerant Online Convex Optimization:"
+      },
+      {
+        "url": "https://www.szit.bme.hu/~gya/publications/JoGySz16.pdf",
+        "title": "Delay-Tolerant Online Convex Optimization: Uniﬁed Analysis and"
+      },
+      {
+        "url": "https://lacuna.tiptreesystems.com/work/delay-tolerant-online-convex-optimization-unified-analysis-and-adaptive-gradient/wrk_faa5834d43f460ac90dabb6cfe6ff407",
+        "title": "Delay-Tolerant Online Convex Optimization: Unified Analysis and Adaptive-Gradient Algorithms. — Lacuna"
+      },
+      {
+        "url": "https://aaai.org/papers/10320-delay-tolerant-online-convex-optimization-unified-analysis-and-adaptive-gradient-algorithms/",
+        "title": "Delay-Tolerant Online Convex Optimization: Unified Analysis and Adaptive-Gradient Algorithms - AAAI"
+      },
+      {
+        "url": "https://www.researchgate.net/publication/288490365_Delay-Tolerant_Online_Convex_Optimization_Unified_Analysis_and_Adaptive-Gradient_Algorithms",
+        "title": "Delay-Tolerant Online Convex Optimization: Unified Analysis and Adaptive-Gradient Algorithms | Request PDF"
+      },
+      {
+        "url": "http://pooriajoulani.github.io/",
+        "title": "Professional Background: | Pooria Joulani"
+      },
+      {
+        "url": "https://doi.org/10.3390/app16041739",
+        "title": "Adaptive Online Convex Optimization: A Survey of Algorithms, Theory, and Modern Applications"
+      }
+    ]
+  },
+  "screen": "Seeds: temporal graphs and capacity papers. From their references and hits, prefer the direct projected-gradient control and the adaptive result with explicit skipping and permutation analysis; check the recent graph hit for scope. Other leads, including dynamic regret, decentralized feedback, movement costs, specialized bandit settings and the Joulani et al. title query, were not adjudicated within the cap. Mirrors are not independent evidence.",
+  "primary": [
+    {
+      "citation": 1,
+      "source": "Gatmiry & Schneider, arXiv:2407.00571v1",
+      "url": "https://arxiv.org/pdf/2407.00571v1",
+      "sha256": "e3088b20277f07585aadc8b105f588c108119b33f7e6164fea0507389d52b965",
+      "locator": "pp. 1, 3–8, §§2.1–2.2, (1), (3)–(7), Algorithm 1, Theorems 1–2, Corollary 1: graph known."
+    },
+    {
+      "citation": 2,
+      "source": "Same study, COLT 2024",
+      "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "sha256": "6f71b09648b26db31f06c7781661eadba7ba40e7add64ebbe3a38ea39978f232",
+      "locator": "pp. 4–8, 10, Theorems 3–4 and Corollary 8; not a second result."
+    },
+    {
+      "citation": 39,
+      "source": "Ryabchenko, Attias & Roy, arXiv:2503.19856v2",
+      "url": "https://arxiv.org/pdf/2503.19856v2",
+      "sha256": "2d19ae2a7ef8a479ea26f6184580097b5ca3407c5f17c7115003c934bae86f07",
+      "locator": "pp. 3, 6, 8, 14, 17, 23–30, Theorem 2.1 and Algorithm 5: exogenous full vectors; do not import a scheduler."
+    },
+    {
+      "citation": 6,
+      "source": "Same study, COLT 2025",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/ryabchenko25a/ryabchenko25a.pdf",
+      "sha256": "01e174ed7eec8a19cc2c9c16ea4a0e4588075101a469d7735e1980439436a311",
+      "locator": "pp. 8, 13, 23–29, Theorem 1 and Algorithm 5; capacity variants separate."
+    },
+    {
+      "citation": 25,
+      "source": "Quanrud & Khashabi, 2015, author PDF",
+      "url": "https://www.kentquanrud.com/papers/delayed_learning.pdf",
+      "sha256": "9396d63873fa51e2b4bc3d209e1ff1400de46fb1c2bb62a42623a55f1f836630",
+      "locator": "pp. 2–5, Theorem 2.1 and (2): total delay, shift the clock by one."
+    },
+    {
+      "citation": 37,
+      "source": "Zimmert & Seldin, AISTATS 2020, via Ryabchenko et al.",
+      "url": "https://proceedings.mlr.press/v108/zimmert20a/zimmert20a.pdf",
+      "sha256": "de9aef55357262027c73f985c38dc62ac331c3e3eea3e6cf859bb25b5941bc17",
+      "locator": "pp. 3–8, Algorithms 1–2, Definitions 1–2, Theorems 1–3, Lemma 4: full vectors simulate bandit observations."
+    },
+    {
+      "citation": 38,
+      "source": "Same study, supplement",
+      "url": "https://proceedings.mlr.press/v108/zimmert20a/zimmert20a-supp.pdf",
+      "sha256": "b8cd7388529227149f108a9319dc036810e57cd1ffca0dae5cb8854bb669d24d",
+      "locator": "§7.1 pp. 10–11, Lemmas 6 and 4: reordered pending counts."
+    },
+    {
+      "citation": 40,
+      "source": "Li & Li, arXiv:2612.33697v1",
+      "url": "https://arxiv.org/pdf/2612.33697v1",
+      "sha256": "afcf9dbb6a34cdef2abf72d9d8a3045830c366ef6a9eb0b8f65086d8d23ee9b1",
+      "locator": "pp. 1, 4, scope screen only: graph reversal, not a transfer to unknown delays."
+    }
+  ],
+  "ancillary": {
+    "COLT call": "https://learningtheory.org/colt2027/cfp.html",
+    "COLT home": "https://learningtheory.org/colt2027/index.html",
+    "standard pricing, not billing": "https://developers.openai.com/api/docs/pricing"
+  }
+}
