@@ -1,0 +1,73 @@
+{
+  "study": "dyadic-noiseless-shadow-transfer",
+  "accessed_utc": "2026-12-26",
+  "paper": "last-iterate-sgd",
+  "scope": "D4 upper proof and prior implication. Two distinct works inspected within three-work cap; one reference hop from OPW p. 16. Other links are leads, not evidence.",
+  "primary": [
+    {
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "history": "https://arxiv.org/abs/2611.24151",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "version": "Preprint v1, 2026-11-18, only version listed, no withdrawal shown. Latest PDF and v1 identical.",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "locators": [
+        "Assumptions 1–2, (2.1), Definitions 2.1–2.2, pp. 3–4; Assumption 6 and Theorems 4.1–4.2, p. 10: last-iterate indexing, model, quantifiers and stated rates.",
+        "Proof of Theorem 4.2, pp. 11–12, (4.1)–(4.4); Lemma B.3, p. 18, (B.3); Lemmas B.4–B.7, pp. 19–20, (B.4)–(B.11); Lemma B.11, p. 22, (B.19)–(B.22). See dyadic-shadow.md §§2 and 6 for the global losses and a separate fixed-smoothing block deduction."
+      ]
+    },
+    {
+      "title": "Stochastic Gradient Descent for Non-smooth Optimization: Convergence Results and Optimal Averaging Schemes",
+      "authors": "Ohad Shamir, Tong Zhang",
+      "record": "https://proceedings.mlr.press/v28/shamir13.html",
+      "pdf": "https://proceedings.mlr.press/v28/shamir13.pdf",
+      "version": "ICML 2013, PMLR 28, pp. 71–79. Use the proceedings record for year, not the inconsistent PDF subject metadata.",
+      "sha256": "e01e1c4d391d91ff922ae4608b297f08934f0290a4c632a4a6bcd0f23f1f07d3",
+      "locators": [
+        "Theorem 2, (5)–(6), PDF pp. 4–5, proceedings pp. 74–75. Expected last gap for c/sqrt(t). First-point comparison and suffix telescope adapted with step weights on a noiseless path, not an almost-sure theorem imported from this work."
+      ]
+    }
+  ],
+  "local_search": {
+    "\"last iterate\" AND \"almost sure\"": "ICML 2026 | Inference of Online {N}ewton Methods with {N}esterov’s Accelerated Sketching | https://proceedings.mlr.press/v306/wang26au.html",
+    "\"last iterate\" AND subgradient": "No local matches; check live literature before inferring a gap."
+  },
+  "web_search": {
+    "\"almost sure\" \"last iterate\" SGD nonsmooth Ou Paudice Wang 2026 upper rate": [
+      "https://arxiv.org/abs/2611.24151v1",
+      "https://arxiv.org/html/2611.24151v1",
+      "https://mail.scholarbro.com/p/553303-nearly-tight-almost-sure-convergence-rates-for-the-last-iterate-of-sgd",
+      "https://arxiv.org/pdf/2611.24151v1",
+      "https://research.draconitic.com/paper/ay2nj1czsghys"
+    ],
+    "projected subgradient last iterate suffix averages convex last point deterministic convergence": [
+      "https://github.com/andotheror/anytime-last-iterates-fixed-dimension",
+      "https://arxiv.org/pdf/2607.15980",
+      "https://optimization-online.org/wp-content/uploads/2023/07/Paper-1.pdf",
+      "https://arxiv.org/html/2612.11644",
+      "https://bytez.com/docs/arxiv/2611.07334/paper"
+    ]
+  },
+  "disposition": "Local hit on online Newton inference not the target. First live query repeats OPW and mirrors. Second query: fixed-dimension repo, minimax, worst-case, constant-step and unbounded leads not relied on for the registered comparison. Screened from search metadata only, not excluded as prior art. Revisit aligned and forward-citing work before any originality claim.",
+  "checks": "Compared primary PDFs in layout and raw text; extraction font warning on OPW, no discrepancy identified in decisive formulas. Verified history against v1 and latest PDF hashes, and proceedings title and authors against the paper. The two derivations are by one integrator. No external referee or priority clearance.",
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "billing": "Illustrative equivalents, not charges.",
+    "sha256": "9f6398214ff4dca0ac1dcca49e75fd159952ade92e2e0ac3bbd6fffcaf3cc25a"
+  }
+}

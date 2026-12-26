@@ -1,6 +1,6 @@
 # A summability threshold for the movement argument
 
-No deterministic step schedule guarantees an almost-sure last-iterate gap of order $(\log n/n)^{1/4}$ on every instance in the conditional second-moment model below. Even allowing a finite random constant does not suffice. We prove this by forcing larger gaps infinitely often on **one** instance. A series test identifies exactly when the finite-energy branch of this argument has the low-movement times it needs.
+No deterministic step schedule guarantees an almost-sure last-iterate gap of order $(\log n/n)^{1/4}$ on every instance in the conditional second-moment model below. Even allowing a finite random constant does not suffice. We prove this by forcing larger gaps infinitely often on **one** instance per schedule. A series test identifies exactly when the finite-energy branch of this argument has the low-movement times it needs. The [companion upper bound](upper-bound.md#theorem) establishes attainability for every strictly larger logarithmic power.
 
 ## Theorem
 
@@ -50,7 +50,7 @@ B_n S_n\ge 2^{-1/4}\sum_{k=\lceil n/2\rceil}^{n-1}1/k
 \ge 2^{-1/4}\frac{\lfloor n/2\rfloor}{n-1}\ge 2^{-5/4}.
 $$
 
-This proves the equivalence without a decay assumption. It does not provide a convergence guarantee for the counter-schedule.
+This proves the movement equivalence without a decay assumption. The [upper bound by localization](upper-bound.md#sufficiency-by-localization) separately analyzes this same schedule when $L_n/n$ is eventually nonincreasing to zero.
 
 ### Finite energy: choose the times before the objective
 
@@ -109,7 +109,7 @@ The conclusion holds on the same probability-one event for all finite constants.
 
 The plateau construction and step-aware shock method build on Ou, Paudice and Wang, *Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD*, §3.1 and Appendix E.[1]
 Their Theorem 4.1 puts the instance before the predictable policy and excludes negative logarithmic powers at polynomial exponent $-1/4$; Theorem 4.2 gives an upper guarantee with logarithmic power $1/2+\eta$, $\eta>0$.[1]
-For deterministic schedules the iterated-log corollary rules out big-O at log power $1/4$. The general lower bound directly excludes only little-o at its own scale. For $L_n=(\log(e+n))^{4p}$ with $p\ge0$, the integral test gives divergent mass exactly when $p\le1/4$. Above that threshold the displayed counter-schedule defeats the movement argument. It does not settle which rates SGD can achieve.
+For deterministic schedules the iterated-log corollary rules out big-O at log power $1/4$. The general lower bound directly excludes only little-o at its own scale. For $L_n=(\log(e+n))^{4p}$ with $p\ge0$, the integral test gives divergent mass exactly when $p\le1/4$. Above that threshold the displayed counter-schedule defeats the movement argument and [achieves little-o](upper-bound.md#logarithmic-consequence). For general scales in the theorem the resulting equivalence concerns little-o, not big-O.
 
 The low-movement implication also follows from the classical discrete two-weight Hardy inequality with $p=q=2$, input weights $B_k^{-2}$ and output weights $w_n B_n^2$.[2] That operator bound holds even when the mass is finite; the test schedule supplies the converse for the liminf. Finite energy need not give small movement at the prescribed times in (E.1) of [1]. Instead choose the times first and set each plateau height to its target gap scale divided by its radius. See the [single-log reconstruction](../../proofs/fixed-instance-audit.md), [iterated-log audit](../../proofs/iterated-log-transfer.md) and [independent block checks](../../proofs/weighted-movement.md). We do not claim a new Hardy inequality or noise mechanism.
 
