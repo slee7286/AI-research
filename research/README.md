@@ -6,8 +6,8 @@ Produce **exactly four distinct, submission-ready manuscripts** for 2027, one pe
 
 |Paper ID and claim map|Status and venue|Last progress|Next internal milestone (AoE) or reopening trigger|
 |---|---|---|---|
-|[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Both cases written](paper/last-iterate-sgd/lower-bound.md); [prior proof compared](proofs/ProjectedShock/README.md#2-comparison-with-the-primary-proof)|Dec 31: confirm human profiles, contributions and reviewer eligibility. Check for an existing implication of the combined result before claiming novelty; independent full-proof audit still due.|
-|[colt](#colt)|Scoping · COLT 2027, no separate abstract date listed|[Equal-delay comparison](proofs/equal-delay.md) complete; no original result yet|Dec 31: check whether existing learners match the known-schedule bound without advance notice. Risk: the first candidate was already implied; proof or sharp negative due Jan 12.|
+|[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Both cases written](paper/last-iterate-sgd/lower-bound.md); [prior proof compared](proofs/ProjectedShock/README.md#2-comparison-with-the-primary-proof)|Dec 28: [D1 comparison](icml-backlog.md) of the combined result. Dec 31: closest proof, human profiles, contributions and reviewer eligibility. Independent proof and priority audit outstanding.|
+|[colt](#colt)|Scoping · COLT 2027, no separate abstract date listed|[Arrival-only comparison](proofs/arrival-only.md): the tested transfers fail; existence unresolved|Dec 31: recheck portal and closest work. A placement-sensitive bound or a lower bound for every learner is needed by Jan 12; neither is established.|
 |[icalp](#icalp)|Scoping · ICALP 2027 Track A|No result yet|Jan 6: compare memory bounds for sliding-window quantiles with bounded out-of-order arrivals.|
 |[uai](#uai)|Scoping · UAI 2027|No result yet|Jan 12: compare bounds on group calibration error with selective labels and a small random audit.|
 
@@ -15,12 +15,12 @@ Count a paper only after the [promotion checks](publication.md#promotion-criteri
 
 ## Decision context
 
-- Claim: COLT scoping. Can one learner per horizon T, not told the delays, attain expected regret at most a universal constant times the known-graph bound UB(S) for every deterministic schedule? Not asserted open.
-- Control: Two experts, oblivious losses in [0,1]², best fixed expert. Predict before receiving all labeled full vectors due that round, no early scalar feedback or lag announcements. All arrive by T. Compare to Gatmiry and Schneider's fractional order program for each realized graph, not a supremum over schedules.
-- Venue: COLT 2027. Recheck closest theorem Dec 31, proof or sharp negative Jan 12, draft Jan 19, audit Jan 24, anonymous handoff Jan 27, paper Jan 29 AoE. Recheck portal for abstract gate. Protect ICML Dec 31 human checks and Jan 14 lock; ICALP scoping Jan 6 and UAI Jan 12.
-- Lead: [Known graph comparison](proofs/equal-delay.md). Check primary results for unknown delays and adaptive full-information experts before new derivations. Search only published concepts.
-- Blocker: A different algorithm for each graph does not provide a single learner using just arrivals. Check input requirements, quantifier order and whether any extra logarithmic or additive terms are uniformly absorbable.
-- Counterevidence: Existing delay-adaptive algorithms may already match the program. A loose bound on one schedule does not rule out a better analysis or another algorithm. The inherited equal-total example does not lower-bound the price of unknown delays.
+- Claim: ICML D1. For every infinite deterministic sequence of finite nonnegative steps there exists one fixed instance with limsup last gap divided by (log(e+n)/n)^(1/4) at least 1/2 almost surely. Written, not independently cleared. No adaptive policies or universal instance.
+- Control: Euclidean projected SGD on [0,1]² from (1,0), globally convex 1-Lipschitz nonsmooth objective. Given pre-response history including step, mean response is a subgradient and conditional second moment at most 2. Fixed protocol need not be stationary.
+- Venue: ICML 2027. Compare Dec 28, reconstruct closest proof and check author eligibility Dec 31, proof or sharp negative Jan 5, draft Jan 12, abstract and authors lock Jan 14, audit Jan 17, anonymous copy Jan 20, paper Jan 22 AoE. COLT portal Dec 31, ICALP scope Jan 6, UAI Jan 12.
+- Lead: [D1](icml-backlog.md) vs Ou, Paudice and Wang arXiv:2611.24151 §3.1, Thms 4.1–4.2, App E and discrete two-weight Hardy. Check versions, exact equations and concurrent results. Use only public concepts in searches.
+- Blocker: Reconstruct before comparing. Try to break the finite-energy join first: do arbitrarily late small prefix movements suffice to preselect every time for one fixed staircase? Check branch selection and stochastic clock. Record precise surviving dependency.
+- Counterevidence: The movement bound and shock mechanism are inherited. Choosing times before the profile may be a routine consequence. A changed logarithm with weaker quantifiers proves neither novelty nor optimality.
 
 ## Paper map
 
@@ -41,7 +41,7 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
 |[Equal total delay](experiments/colt-equal-delay-graph-implication.md), two experts, known schedules, oblivious losses|[Gatmiry and Schneider](https://proceedings.mlr.press/v247/gatmiry24b.html), Cor. 8 and Thm 15 imply the separation.|[Written application](proofs/equal-delay.md), level 2. At T=m² the delayed prefix costs order m and the batches order m√m. Histograms differ.|The result follows from existing graph bounds, not a new theorem. A common lag is not an arbitrary schedule.|[Related work](paper/colt/equal-delay.md) only. Reopen attribution for a concrete model or proof mismatch.|
-|One learner without advance notice, all schedules|The [known-graph control](proofs/equal-delay.md#3-what-is-imported) permits separate learners.|Question only; no claim of novelty or attainability.|An existing delay-adaptive guarantee might suffice.|Check primary implications next; unstarted.|
+|[One learner without advance notice](experiments/colt-arrival-only-adaptation-audit.md), all schedules|Known graph Hedge needs incompatible predictions. The tested causal bounds, even Zimmert and Seldin Thm 3, can be too large.|[Written mismatch](proofs/arrival-only.md), level 2. Equal histograms force at least an order T^(1/6) gap for histogram-only certificates. Existence level 1.|Tighter analysis using placement may suffice. No lower bound on the adaptation cost or priority claim.|[Related work](paper/colt/equal-delay.md#even-the-delay-histogram-can-lose-information). Reject direct transfer only. Revisit on a placement-sensitive comparison or exact contrary theorem.|
 
 ### icalp
 

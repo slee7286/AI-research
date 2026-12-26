@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "949216e45cdd9f9b92eef1dcac2893937e5c2cdd6db32b56e907eafc89456692",
+  "verdict": "fail",
+  "evidence_level": "comparative",
+  "maturity": 2,
+  "stalled_turns": {
+    "colt": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does an independent reconstruction of the deterministic last-iterate lower bound survive falsification, and what step, if any, is not supplied by Ou, Paudice and Wang plus discrete Hardy inequalities?"
+  },
+  "finding": "COLT: reject the direct transfers only. The known-graph Hedge rule needs different predictions at identical histories. The tested adaptive bounds, including trimming and the capped permutation expression, can exceed the graph benchmark by an unbounded factor. Equal delay histograms can hide the difference. Another learner or an analysis using the order of arrivals may succeed. No impossibility or priority claim.",
+  "statement": "For each integer m ≥ 2 set q=m² and T=(m+1)q. Giving just rounds jm, 1 ≤ j ≤ q, delay q yields UB ≤ 2√T but the tested delay costs are Ω(q). Any loss-uniform histogram-only guarantee valid across schedules must give at least q/2 on this family. Separately, the optimal-order Hedge implementation is not arrival-only even for T=3.",
+  "assumptions": "Two experts, fixed oblivious vectors in [0,1]², a single fixed expert comparator. Every deterministic integer delay is between zero and T minus its round. Learner knows T, not the graph; predict before labeled end-of-round arrivals, no earlier loss signal or announcements. Expected regret over learner coins. The benchmark uses the realized graph, not a worst-case schedule.",
+  "prior_result": "Gatmiry and Schneider, COLT 2024 Thm 3, Cor. 8 allow a graph-specific algorithm. Quanrud and Khashabi Thm 2.1 and Ryabchenko et al., COLT 2025 Thm 1 charge total delays. Zimmert and Seldin, AISTATS 2020 Thms 1–3 include adaptive trimming and a permutation bound; full vectors can simulate their bandit feedback. Versions, proofs and hypotheses in research/proofs/arrival-only.md §§1–3.",
+  "argument": "§§2–4: the fork and full chain give different probabilities on the same first observation. Partition the sparse delayed reports into m+1 chains alongside one immediate chain. Trimming costs Ω(q) by endpoint concavity. Each reordered conflict count is at most 2q and their sum is q²; either the capped sum or the terminal inverse rate costs Ω(q). The ratio to UB is Ω(T^(1/6)).",
+  "independent_check": "Reconstructed each rule from delivered data, checked both graph-rate conventions and recounted conflicts by unordered pair. In §5, moving all q delays to the prefix hides one fair bit, forcing expected regret at least q/2 on some fixed sequence for each learner even given the graph. Immediate, all-terminal, delayed prefix and batch clocks checked.",
+  "evidence": "research/proofs/arrival-only.md §§1–5 and research/experiments/colt-arrival-only-adaptation-audit.md with its -sources.json record.",
+  "limitation": "Level 2 written comparison only. The universal arrival-only question remains at level 1. Not a lower bound on the price of adaptation, independent human or Lean verification, or exhaustive novelty review.",
+  "reversal": "Revisit on a specific witness error, a causal uniform placement-sensitive guarantee or a matching impossibility theorem over every arrival-only learner.",
+  "paper_delta": "Added the equal-histogram limitation to research/paper/colt/equal-delay.md as context only. Preserve the Jan 12 COLT proof gate. Next is ICML D1 for the Dec 28 comparison; no ICML study under this key.",
+  "ai_use": "gpt-6.3-astra integrator read and checked primary sources, derived comparisons, used SymPy 1.14.0 for algebra and drafted the text. No research worker or stall. Workflow code review is separate. Human guidance, review and disclosure outstanding.",
+  "cost": "02:15:07–02:24:22 UTC, 555 s wall through pre-grade sample; local CPU, 5972553 net additional scratch bytes, no GPU. Two local and four web searches; five works screened. Parent session deltas: 24 calls, 116461 input, 20946 output, 3583967 cache read, zero cache write, 6604 reasoning (not added again). Standard short/long equivalents USD 3.20/5.99, not billed costs. CPU seconds, subscription, auxiliary review and search costs unknown. Excludes grading and closeout; planner usage separate."
+}

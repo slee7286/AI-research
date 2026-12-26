@@ -149,3 +149,5 @@ Check finite cutoffs first, strict lower index, coefficient powers and constants
 Append one dated row per new graded study using the [closeout format](agent-lab.md#icml-backlog-at-closeout). Preserve failures and evidence links. On other tracks record deferral, not progress. The row and the affected direction together are the record; retain older results in the trials and grades.
 
 Baseline · 2026-12-25: [combined proof](experiments/recurrent-projected-shock-certificate.md) written; previous [COLT decision](experiments/colt-equal-delay-graph-implication.md) did not change it. Agenda setup only. No new trial, grade or independent audit.
+
+- [colt-arrival-only-adaptation-audit](experiments/colt-arrival-only-adaptation-audit.md) — deferred: 2026-12-26 · Frozen COLT-only comparison ruled out direct transfers of the tested bounds, not the existence of an arrival-only learner. ICML evidence unchanged: combined deterministic proof at level 2, originality unresolved. D1 next for Dec 28: does the fixed staircase follow from prior work plus discrete Hardy? Reconstruct before comparing; Dec 31 closest-proof and human checks remain due.

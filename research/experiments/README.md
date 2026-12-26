@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [colt-arrival-only-adaptation-audit](colt-arrival-only-adaptation-audit.md) — registered: do prior guarantees match the graph benchmark without advance notice?
+- [colt-arrival-only-adaptation-audit](colt-arrival-only-adaptation-audit.md) — fail for the direct implications only: [arrival-only comparison](../proofs/arrival-only.md), level 2 for the mismatches. Existence unresolved. [Manuscript](../paper/colt/equal-delay.md#even-the-delay-histogram-can-lose-information) · [Sources](colt-arrival-only-adaptation-audit-sources.json) · [Result](colt-arrival-only-adaptation-audit-result.json).
 - [colt-equal-delay-graph-implication](colt-equal-delay-graph-implication.md) — pass for prior implication: [known schedules with equal total delay](../proofs/equal-delay.md), level 2. [Related work only](../paper/colt/equal-delay.md) · [Sources](colt-equal-delay-graph-implication-sources.json) · [Result](colt-equal-delay-graph-implication-result.json).
 - [recurrent-projected-shock-certificate](recurrent-projected-shock-certificate.md) — pass: divergent case and [combined deterministic bound](../paper/last-iterate-sgd/lower-bound.md), level 2 overall, [scalar recurrence](../proofs/ProjectedShock/README.md) level 5. [Sources](recurrent-projected-shock-certificate-sources.json) · [Result](recurrent-projected-shock-certificate-result.json).
 - [adaptive-staircase-gap-certificate](adaptive-staircase-gap-certificate.md) — pass for finite normalized energy, level 2 overall, scalar certificate level 5. [Proof](../proofs/StaircaseBarrier/README.md) · [Sources](adaptive-staircase-gap-certificate-sources.json) · [Result](adaptive-staircase-gap-certificate-result.json).
@@ -11,6 +11,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- COLT: a loss-uniform bound using only the delay histogram cannot certify the per-schedule target. Even optimizing the permutation and scalar rates in the tested capped bound fails. Do not infer an impossibility for learners from these bounds or from a single graph-dependent algorithm. Look for a different analysis using arrival placement.
 - COLT: the delayed-prefix versus batch separation follows from the known-graph bounds. Do not claim it as new, attribute the difference to peak overlap alone, or transfer a common-lag lower bound to every schedule. A learner chosen separately for each schedule does not establish adaptation.
 - ICML: both energy cases now have a written proof for deterministic schedules only. The stochastic case adapts Appendix E of Ou et al.; do not claim the shock mechanism as new. Compare the combined result to prior work before promoting it. No adaptive extension by choosing a staircase after seeing a random trajectory.
 - Do not reprove the critical movement lemma or sell it as novel. The discrete Hardy criterion gives a stronger bound. A vanishing lower limit does not establish small movement at the sparse times in Ou et al. (E.13), let alone a fixed-instance objective gap.
