@@ -1,0 +1,300 @@
+{
+  "study": "finite-mass-upper-attribution",
+  "accessed_utc": "2026-12-26",
+  "paper": "last-iterate-sgd",
+  "scope": "D1 upper implication only. Four works: three primary PDFs and one proceedings abstract. Three local queries, five live queries with at most eight results each, one citation hop. Merge versions and mirrors. Not a priority clearance.",
+  "primary": [
+    {
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "history": "https://arxiv.org/abs/2611.24151",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "version": "Preprint v1, 2026-11-18, only version listed, no withdrawal shown. Latest PDF and v1 identical.",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "locators": [
+        "Assumptions 1–2, (2.1), Definitions 2.1–2.2, pp. 3–4; Assumption 6 and Theorems 4.1–4.2, p. 10: last-iterate indexing, model, quantifiers and stated rates.",
+        "Theorem 4.2 proof, pp. 11–12 (4.1)–(4.4); Lemma B.3 (B.3) p. 18 and (B.2); (B.4)–(B.9) p. 19. Key: unnumbered display at the top of p. 20 in the proof of (B.9), before replacing v by s; (B.10) and final proof step to (B.11) on p. 20. Lemma B.11 (B.19)–(B.22) p. 22. See upper-attribution.md §§1–5."
+      ]
+    },
+    {
+      "authors": "Laurent Condat, Peter Richtárik",
+      "title": "Exact Last-Iterate Bounds and Optimal Stepsizes for Proximal Stochastic Gradient Descent",
+      "history": "https://arxiv.org/abs/2611.32428",
+      "pdf": "https://arxiv.org/pdf/2611.32428v1",
+      "version": "Preprint v1, 2026-11-24, only version listed at access.",
+      "sha256": "a571c9aa2a3344cfa848dcddd79b68281efc7e080f9ca141debe2c199d399ae8",
+      "locators": [
+        "Assumption 1.1 p. 2; (1)–(2) p. 3; Theorem 1.2(i) (9) p. 5; Lemma 3.5 (32)–(33) p. 13. Related decreasing envelope; smooth forward term and prox regularizer, expected fixed-horizon gap."
+      ]
+    },
+    {
+      "authors": "Marcel Hudiani",
+      "title": "Convergence Rate for the Last Iterate of Stochastic Gradient Descent Schemes",
+      "history": "https://arxiv.org/abs/2507.07281",
+      "pdf": "https://arxiv.org/pdf/2507.07281v4",
+      "version": "Preprint v4, 2026-03-09; latest at access, follow older title hit to current revision.",
+      "sha256": "77968968c1a63bce0ad583870aa1d74e6f1731ec99a33aef1ad36d3e0d112537",
+      "locators": [
+        "(1.1)–(1.2) p. 1; Assumption 2.1 pp. 3–4; Remark 2.6 and Theorem 2.7(2)(b) p. 6. IID differentiable sample losses, unprojected and stopped at first optimality."
+      ]
+    },
+    {
+      "authors": "Kevin Kurian Thomas Vaidyan, Michael Friedlander, Ahmet Alacaoglu",
+      "title": "Convergence Rate of the Last Iterate of Stochastic Proximal Algorithms",
+      "url": "https://proceedings.mlr.press/v306/vaidyan26a.html",
+      "version": "ICML 2026, PMLR 306:123254–123278",
+      "locators": [
+        "Official abstract and publication metadata only. Smooth component plus proximal regularizer. Lead, not an exclusion."
+      ]
+    }
+  ],
+  "local_search": {
+    "\"almost sure\" AND (subgradient OR \"stochastic optimization\")": "ICML 2026 | {R}iemannian stochastic optimization for sufficient dimension reduction | https://proceedings.mlr.press/v306/pautrel26a.html\nICML 2026 | Heavy-tailed Physics-Informed Neural Networks | https://proceedings.mlr.press/v306/abijuru26b.html",
+    "\"last iterate\" AND (convex OR nonsmooth)": "ICML 2026 | Convergence Rate of the Last Iterate of Stochastic Proximal Algorithms | https://proceedings.mlr.press/v306/vaidyan26a.html\nICML 2026 | Last-iterate Convergence of {ADMM} on Multi-affine Quadratic Equality Constrained Problem | https://proceedings.mlr.press/v306/chao26a.html\nICML 2026 | Last-Iterate Convergence of Regularized Gradient Methods for Stochastic Monotone Variational Inequalities | https://proceedings.mlr.press/v306/ito26a.html",
+    "\"Moreau envelope\" AND (stochastic OR convergence)": "ALT 2026 | Quantitative Convergence Analysis of Projected Stochastic Gradient Descent for Non-Convex Losses via the Goldstein Subdifferential | https://proceedings.mlr.press/v313/zheng26a.html\nICML 2026 | Towards Understanding Generalization of Federated Adversarial Learning: Perspective of Algorithmic Stability | https://proceedings.mlr.press/v306/yang26f.html\nICML 2026 | {M}o{SSP}: A Momentum-Based Single-Loop Stochastic Penalty Method for Nonconvex Constrained {DC}-regularized Optimization | https://proceedings.mlr.press/v306/li26ab.html"
+  },
+  "web_search": {
+    "\"Nearly Tight Almost Sure Convergence Rates\" SGD Ou Paudice Wang \"2611.24151\" -site:arxiv.org": [
+      {
+        "url": "https://research.draconitic.com/paper/ay2nj1czsghys",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research"
+      },
+      {
+        "url": "https://arxivsignals.io/papers/2611.24151",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ArXivSignals"
+      },
+      {
+        "url": "https://pulseaugur.com/cluster/366265-sgd-convergence-rates-optimized-for-convex-objectives",
+        "title": "SGD Convergence Rates Optimized for Convex Objectives · PulseAugur"
+      },
+      {
+        "url": "https://arxivsignals.io/papers/2609.08537",
+        "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives · ArXivSignals"
+      },
+      {
+        "url": "https://arxivsignals.io/papers/2611.24562",
+        "title": "Taming the Tails of Stochastic Gradient Descent in the Interpolation Regime · ArXivSignals"
+      },
+      {
+        "url": "https://arxivsignals.io/papers/2606.24879",
+        "title": "New Bounds for the Last Iterate of the Stochastic subGradient Method · ArXivSignals"
+      },
+      {
+        "url": "https://arxivsignals.io/papers/2604.13870",
+        "title": "Gradient Descent's Last Iterate is Often (slightly) Suboptimal · ArXivSignals"
+      },
+      {
+        "url": "https://arxivsignals.io/papers/2611.14811",
+        "title": "Improved last-iterate bounds for SGD with and without replacement · ArXivSignals"
+      }
+    ],
+    "\"almost sure\" \"last iterate\" nonsmooth stochastic subgradient optimization convergence rates after:2026-11-18": [
+      {
+        "url": "https://arxiv.org/abs/2611.24151v1",
+        "title": "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.24151",
+        "title": "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://research.draconitic.com/paper/ay2nj1czsghys",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.24151v1",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2611.24151v1",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://mail.scholarbro.com/p/553303-nearly-tight-almost-sure-convergence-rates-for-the-last-iterate-of-sgd",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ScholarBro"
+      },
+      {
+        "url": "https://readsearch.ai/paper/arxiv/2611.24151v1",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://arxivsignals.io/papers/2611.24151",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ArXivSignals"
+      }
+    ],
+    "\"almost sure\" last iterate SGD convex rates objective value maximal inequality Moreau envelope stochastic approximation": [
+      {
+        "url": "https://arxiv.org/html/2611.24151",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2611.32428",
+        "title": "Exact Last-Iterate Bounds and Optimal Stepsizes for Proximal Stochastic Gradient Descent"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.32428",
+        "title": "Exact Last-Iterate Bounds and Optimal Stepsizesfor Proximal Stochastic Gradient Descent"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2611.24151v1",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://hal.science/hal-04789071/document",
+        "title": "An SDE Perspective on Stochastic Convex Optimization"
+      },
+      {
+        "url": "http://jmlr.org/papers/volume25/23-1436/23-1436.pdf",
+        "title": "Journal of Machine Learning Research 25 (2024) 1-40 | Submitted 11/23; Revised"
+      },
+      {
+        "url": "https://arxiv.org/html/2507.07281v1",
+        "title": "Almost Sure Convergence for the Last Iterate of Stochastic Gradient Descent Schemes"
+      },
+      {
+        "url": "https://www.researchgate.net/publication/393586740_Almost_Sure_Convergence_for_the_Last_Iterate_of_Stochastic_Gradient_Descent_Schemes",
+        "title": "(PDF) Almost Sure Convergence for the Last Iterate of Stochastic Gradient Descent Schemes"
+      }
+    ],
+    "\"almost surely\" final iterate nonsmooth convex SGD stochastic subgradient step sizes function values rate -Paudice": [
+      {
+        "url": "https://bytez.com/docs/arxiv/2612.41420/paper",
+        "title": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent | Read Paper on Bytez"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2006.07867",
+        "title": "Almost sure convergence rates for Stochastic Gradient Descent and Stochastic"
+      },
+      {
+        "url": "https://arxiv.org/html/1904.12443",
+        "title": "Making the Last Iterate of SGD Information Theoretically Optimal"
+      },
+      {
+        "url": "https://arxiv.org/html/2006.07867v2",
+        "title": "Almost sure convergence rates for Stochastic Gradient Descent and Stochastic Heavy Ball"
+      },
+      {
+        "url": "http://jmlr.org/papers/volume25/23-1436/23-1436.pdf",
+        "title": "Journal of Machine Learning Research 25 (2024) 1-40 | Submitted 11/23; Revised"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2006.07867v2",
+        "title": "Almost sure convergence rates for Stochastic Gradient Descent"
+      },
+      {
+        "url": "https://arxiv.org/pdf/1904.12443",
+        "title": "arXiv:1904.12443v2 [math.OC] 29 May 2019 MAKING THE LAST ITERATE OF SGD"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2106.14588",
+        "title": "The Convergence Rate of SGD’s Final Iterate: Analysis on Dimension Dependence"
+      }
+    ],
+    "\"2611.24151\" \"SGD\" citations -\"Nearly Tight Almost Sure Convergence Rates for the last iterate of SGD\"": [
+      {
+        "url": "https://arxiv.org/abs/2611.24151v1",
+        "title": "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.24151",
+        "title": "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://research.draconitic.com/paper/ay2nj1czsghys",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2611.24151",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.24151",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://arxivsignals.io/papers/2611.24151",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ArXivSignals"
+      },
+      {
+        "url": "https://pulseaugur.com/cluster/366265-sgd-convergence-rates-optimized-for-convex-objectives",
+        "title": "SGD Convergence Rates Optimized for Convex Objectives · PulseAugur"
+      },
+      {
+        "url": "https://arxivsignals.io/papers/2604.13870",
+        "title": "Gradient Descent's Last Iterate is Often (slightly) Suboptimal · ArXivSignals"
+      }
+    ]
+  },
+  "access": [
+    {
+      "url": "https://arxiv.org/pdf/2611.24151v1",
+      "http_and_bytes": "200 425955"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.24151",
+      "http_and_bytes": "200 38936"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.24151",
+      "http_and_bytes": "200 425955"
+    },
+    {
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2611.24151",
+      "http_and_bytes": "200 16053"
+    },
+    {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2611.24151/citations?fields=title%2Cyear%2CexternalIds&limit=8",
+      "http_and_bytes": "429 174"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v306/vaidyan26a.html",
+      "http_and_bytes": "200 15383"
+    },
+    {
+      "url": "https://api.openalex.org/works?filter=cites%3AW7236809731&per_page=8&select=id%2Ctitle%2Cdoi",
+      "http_and_bytes": "200 967"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.32428",
+      "http_and_bytes": "200 41860"
+    },
+    {
+      "url": "https://arxiv.org/abs/2507.07281",
+      "http_and_bytes": "200 40385"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.32428v1",
+      "http_and_bytes": "200 646456"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2507.07281v4",
+      "http_and_bytes": "200 590169"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.24151v1",
+      "http_and_bytes": "200 963884"
+    }
+  ],
+  "disposition": "OpenAlex W7236809731 cited-by query returned count 0. Semantic Scholar citations HTTP 429. Neither implies absence. Other web and local hits are discovery only: metadata or duplicates, apparently different settings including SDE, smooth, strongly convex, high probability or fixed-horizon results, or not resolved within the four-work budget. No theorem-level exclusion from titles. Check additional antecedents of OPW pp. 19–20 and new revisions before priority language.",
+  "checks": "PDF text in layout and raw modes; font warnings on OPW and Condat–Richtárik, decisive comparisons agreed. OPW unversioned PDF hash matched v1. The proof audit includes a second derivation by the same integrator, not an external review.",
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "billing": "Illustrative equivalents, not charges.",
+    "sha256": "9f6398214ff4dca0ac1dcca49e75fd159952ade92e2e0ac3bbd6fffcaf3cc25a"
+  }
+}

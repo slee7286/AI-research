@@ -18,9 +18,9 @@ Let $L_n$ be positive, finite and nondecreasing, with $L_n/n$ eventually nonincr
 
 The schedule can depend on the target, not on the instance. Probability one is per instance. In the convergent case take $a_k=1/(kB_k)$. In the divergent case the [lower bound](lower-bound.md#theorem) gives, for each schedule, a fixed instance with $\Delta(x_n)\ge B_n/2$ infinitely often almost surely. This proves necessity. It does not in general exclude an eventual finite multiple of $B_n$.
 
-## Sufficiency by localization
+## Sufficiency by retaining descent
 
-We use the projected distance and fixed-smoothing estimates underlying Ou, Paudice and Wang, (4.2)–(4.3), pp. 11–12, and (B.8), (B.10), pp. 19–20.[1] The choice of smoothing is local to the proof. We never change the update or restart the stochastic path.
+We combine the projected distance estimate and two intermediate envelope estimates of Ou, Paudice and Wang, (4.2)–(4.3), pp. 11–12, the proof of (B.9) and (B.10), p. 20.[1] Smoothing is used only in the proof. We never change the update or restart the stochastic path.
 
 Fix a minimizer $z_*$. Nonexpansiveness and the conditional subgradient inequality give
 
@@ -28,7 +28,26 @@ $$
  2a_k\Delta(x_k)\le \|x_k-z_*\|^2-\mathbb E_k\|x_{k+1}-z_*\|^2+2a_k^2.
 $$
 
-Since $a_k^2\le k^{-3/2}/\sqrt{L_1}$, summing expectations yields $\sum_k a_k\mathbb E\Delta(x_k)<\infty$. We will spend each part of this finite sum only once to enter a block at low expected cost.
+Since $a_k^2\le k^{-3/2}/\sqrt{L_1}$, summing expectations yields $\sum_k a_k\mathbb E\Delta(x_k)<\infty$.
+
+For $\mu>0$ write $Y_\mu(x)=\min_{z\in D}\{\Delta(z)+\|x-z\|^2/(2\mu)\}$, with minimizer $z_\mu(x)$ and $v_\mu(x)=(x-z_\mu(x))/\mu$. The minimizer is unique and continuous. For feasible $x$, $0\le Y_\mu(x)\le\Delta(x)\le Y_\mu(x)+\mu/2$ by Lipschitzness. For $\lambda\ge\mu$, write $v=v_\mu(x_k)$. Before bounding its norm by a subgradient norm, the proof of (B.9) gives the first inequality below; (B.10) gives the second.[1]
+
+$$
+ Y_\mu(x_k)-Y_\lambda(x_k)\le\tfrac12(\lambda-\mu)\|v\|^2,\qquad
+ \mathbb E_k Y_\mu(x_{k+1})-Y_\mu(x_k)\le -a_k\|v\|^2+a_k^2/\mu.
+$$
+
+Fix $d>0$, set $\lambda_k=dB_k$ and $Y_k=Y_{\lambda_k}(x_k)$. Use $\lambda=\lambda_k$ and $\mu=\lambda_{k+1}$ on the nonincreasing tail. The two squared norms are identical. Since $B_{k+1}/B_k\ge(1+1/k)^{-1/4}\ge1-1/(4k)$,
+
+$$
+ 0\le (\lambda_k-\lambda_{k+1})/(2a_k)\le d B_k^2/8\to0.
+$$
+
+Thus descent absorbs the variation eventually. Set $r_k=1/B_k$. The remaining conditional increase is at most $c_k=a_k^2/(dB_{k+1})$, with $r_{k+1}c_k\le\sqrt2/(dkL_k)$. Also $0\le r_{k+1}-r_k\le r_k/(4k)=a_k/4$ eventually, $\sum a_k\mathbb E Y_k<\infty$ and $\sum a_k/r_k=\infty$. Lemma B.3, (B.3), p. 18, applied to the nonnegative bounded adapted $Y_k$ with zero multiplicative error and weight $a_k$, gives $r_kY_k\to0$ almost surely.[1] The normalized bias is at most $d/2$, not necessarily vanishing for fixed $d$. Intersect over $d=1/q$ for positive integers $q$ on the same trajectory to conclude $r_k\Delta(x_k)\to0$ almost surely.
+
+## Sufficiency by localization
+
+Alternatively, freeze smoothing on overlapping blocks and use the finite weighted sum to enter each block at low expected cost. This argument works even if we discard the descent term in (B.10).[1]
 
 Take dyadic $m$ beyond the onset of monotonicity of $B$. For $m\le i\le4m$ we have $B_m/\sqrt2\le B_i\le B_m$, by $L_i\ge L_m$ and monotonicity of $B$. Let $j$ minimize $\mathbb E\Delta(x_i)$ among $m\le i<2m$. This index is deterministic for the fixed instance, used only in the analysis. As $a_i\ge a_m/2$ there,
 
@@ -74,9 +93,9 @@ At $p=1/4$ the [iterated-log corollary](lower-bound.md#passing-to-the-endpoint) 
 
 ## Relation to prior methods
 
-Theorem 4.2 of Ou, Paudice and Wang gives almost-sure little-o at log powers above $1/2$ in a more general setting. Their time-varying smoothing incurs two normalized costs in (4.4) and (B.19)–(B.22), pp. 12 and 22.[1] Here no variation cost is paid between blocks. The normalized stochastic cost is instead controlled by $\sum (a_i/B_i)^2$. The question for attribution is whether this localization or an equivalent rate already appears elsewhere.
+Theorem 4.2 of Ou, Paudice and Wang gives almost-sure little-o at log powers above $1/2$ in a more general setting. Their proof drops descent before (B.11), leaving two normalized costs in (4.4) and (B.19)–(B.22), pp. 12, 20 and 22.[1] For our exact steps and normalization, their deterministic summability test with bounded normalized smoothing is feasible exactly when $\sum 1/(k\sqrt{L_k})<\infty$; see the [implication audit](../../proofs/upper-attribution.md). This restriction belongs to the test, not to SGD. The first proof above is a short consequence of their intermediate estimates: retaining descent reduces the required sum to $\sum (a_k/B_k)^2$. The block proof avoids charging variation altogether. We do not assert priority for either argument.
 
-A [second proof](../../proofs/dyadic-shadow.md#3-restart-a-comparison-not-the-algorithm) controls the distance to a noiseless projected path on each block and uses a step-weighted version of the suffix argument of Shamir and Zhang, Theorem 2, (5)–(6).[14] Its harmonic term is of smaller order than $B_m$. Both proofs concern the actual last iterate, not the averaged point. See the [proof audit](../../proofs/dyadic-shadow.md) for the constants, independent checks and limits of the comparison.
+A [separate proof](../../proofs/dyadic-shadow.md#3-restart-a-comparison-not-the-algorithm) controls the distance to a noiseless projected path on each block and uses a step-weighted version of the suffix argument of Shamir and Zhang, Theorem 2, (5)–(6).[14] Its harmonic term is of smaller order than $B_m$. All three proofs concern the actual last iterate, not the averaged point. See the [proof audit](../../proofs/dyadic-shadow.md) for the constants, independent checks and limits of the comparison.
 
 ## Sources
 
