@@ -1,16 +1,19 @@
-# A pathwise obstruction for deterministic step sizes
+# A summability threshold for the movement argument
 
-No deterministic step schedule guarantees an almost-sure last-iterate gap of order $(\log n/n)^{1/4}$ on every instance in the conditional second-moment model below. Even allowing a finite random constant does not suffice. The key is to force gaps at a larger scale infinitely often on **one** instance, rather than to choose a new instance each time the constant increases.
+No deterministic step schedule guarantees an almost-sure last-iterate gap of order $(\log n/n)^{1/4}$ on every instance in the conditional second-moment model below. Even allowing a finite random constant does not suffice. We prove this by forcing larger gaps infinitely often on **one** instance. A series test identifies exactly when the finite-energy branch of this argument has the low-movement times it needs.
 
 ## Theorem
 
-Let $D=[0,1]^2$, $x_1=(1,0)$. For $k\ge1$ put
+Let $(L_n)_{n\ge1}$ be any positive finite nondecreasing sequence. For an infinite deterministic sequence of finite steps $a_k\ge0$ put
 
 $$
-\ell_k=\log(e+k),\qquad q_k=\log(e+\ell_k),\qquad L_k=\ell_k q_k,\qquad B_k=(L_k/k)^{1/4}.
+B_n=(L_n/n)^{1/4},\qquad w_n=\frac1{nL_n},\qquad
+S_n=\sum_{1\le k<n}a_k,\qquad E=\sum_{k\ge1}(a_k/B_k)^2.
 $$
 
-Fix any infinite deterministic sequence of finite real steps $a_k\ge0$. There is one convex, nonsmooth, globally 1-Lipschitz $f:\mathbb R^2\to\mathbb R$ and one oracle protocol for which
+**Movement.** The series $\sum_n w_n$ diverges if and only if every such sequence with $E<\infty$ satisfies $\liminf_n B_nS_n=0$.
+
+**Last-iterate lower bound.** Suppose $\sum_n w_n=\infty$ and $L_n/n$ is eventually nonincreasing to zero. Let $D=[0,1]^2$, $x_1=(1,0)$. For every such step sequence, with no restriction on $E$, there is one convex, nonsmooth, globally 1-Lipschitz $f:\mathbb R^2\to\mathbb R$ and one oracle protocol for which
 
 $$
 x_{k+1}=\Pi_D(x_k-a_k g_k),\qquad
@@ -21,26 +24,16 @@ $$
 and, writing $\Delta_n=f(x_n)-\min_D f$,
 
 $$
-\mathbb P\left(\Delta_n\ge B_n/2\ \text{infinitely often}\right)=1,
-\qquad
-\mathbb P\left(\limsup_{n\to\infty}\frac{\Delta_n}{(\log n/n)^{1/4}}=+\infty\right)=1.
+\mathbb P\left(\Delta_n\ge B_n/2\ \text{infinitely often}\right)=1.
 $$
 
 Projection is Euclidean. The oracle can see the current step; $\mathcal F_k$ contains the history before its response. The instance may depend on the entire deterministic schedule but not on a stopping horizon or on the realized trajectory. In particular, this is not one instance against every adaptive policy. We do not require identically distributed sample losses or almost-sure boundedness of the oracle.
 
 ## Proof
 
-Set $E=\sum_{k\ge1}(a_k/B_k)^2$. This deterministic quantity selects the instance before the first draw. Extending the scales to real $t\ge1$, we have $L(t)\sim\log t\log\log t=o(t)$ and
+### The movement criterion
 
-$$
-\frac{tL'(t)}{L(t)}=\frac{t}{e+t}\left(\frac{1}{\ell(t)}+\frac{1}{(e+\ell(t))q(t)}\right)<\frac{2}{\ell(t)}.
-$$
-
-Thus $B_k\to0$ and $B_{k+1}\le B_k$ eventually.
-
-### Finite energy: choose the times before the objective
-
-Suppose $E<\infty$. We need times when the total step length $S_n=\sum_{1\le k<n}a_k$ is small compared to $1/B_n$. Let $w_n=1/(nL_n)$ and $W_N=\sum_{n=1}^N w_n$. The decreasing function $w(t)$ dominates $(\log q(t))'=1/((e+t)(e+\ell(t))q(t))$. Hence $W_N\ge\log q(N+1)-\log q(1)\to\infty$. Interchanging finite sums gives
+Suppose $E<\infty$ and $W_N=\sum_{n=1}^N w_n\to\infty$. Interchanging finite sums gives
 
 $$
 \sum_{n=1}^N w_nB_nS_n
@@ -49,6 +42,19 @@ $$
 $$
 
 Indeed $L_n$ increases, so the coefficient in parentheses is at most $B_k L_k^{-3/4}\int_k^\infty t^{-5/4}dt=4\sqrt{w_k}$ for every $k$; apply Cauchy–Schwarz. Dividing by $W_N$ rules out any eventual positive lower bound on $B_n S_n$.
+
+Conversely, if $\sum_n w_n<\infty$, take $a_k=1/(k B_k)$. Then $(a_k/B_k)^2=w_k$, so $E<\infty$. For $n\ge2$ and $\lceil n/2\rceil\le k<n$, the ratio $B_n/B_k=(kL_n/(nL_k))^{1/4}$ is at least $2^{-1/4}$. Therefore
+
+$$
+B_n S_n\ge 2^{-1/4}\sum_{k=\lceil n/2\rceil}^{n-1}1/k
+\ge 2^{-1/4}\frac{\lfloor n/2\rfloor}{n-1}\ge 2^{-5/4}.
+$$
+
+This proves the equivalence without a decay assumption. It does not provide a convergence guarantee for the counter-schedule.
+
+### Finite energy: choose the times before the objective
+
+For the SGD assertion assume divergent mass, $B_n\to0$ and $B_{k+1}\le B_k$ eventually. The energy at **this** scale selects the instance before the first draw. Suppose first that $E<\infty$.
 
 Let $M=\max(1,\sup_k a_k)<\infty$, since $a_k\le\sqrt E B_k$. For $r_j=4^{-j}$, $j\ge1$, choose strictly increasing $n_j$ so that $m_j=B_{n_j}/r_j$ satisfies
 
@@ -91,21 +97,21 @@ since the denominator is at most $5\max\{a_k^2,B_k^2\}$. If infinitely many term
 
 ### Passing to the endpoint
 
-In either case the chosen instance yields $\Delta_n\ge B_n/2$ at arbitrarily late indices almost surely. At those indices
+This proves the lower bound. For the single-log corollary take $\ell(t)=\log(e+t)$, $q(t)=\log(e+\ell(t))$ and $L(t)=\ell(t)q(t)$. Then $L$ increases, $L(t)=o(t)$ and $tL'(t)/L(t)<2/\ell(t)$, so $L(t)/t$ eventually decreases. The decreasing function $1/(tL(t))$ dominates $(\log q(t))'=1/((e+t)(e+\ell(t))q(t))$. Hence $W_N\ge\log q(N+1)-\log q(1)\to\infty$. On the arbitrarily late indices supplied by the theorem, writing $\ell_n=\ell(n)$ and $q_n=q(n)$,
 
 $$
 \frac{\Delta_n}{(\log n/n)^{1/4}}\ge\frac12\left(\frac{\ell_n}{\log n}q_n\right)^{1/4}\longrightarrow+\infty.
 $$
 
-The conclusion holds on the same event for all finite constants. This completes the proof.
+The conclusion holds on the same probability-one event for all finite constants.
 
 ## Scope and credit
 
 The plateau construction and step-aware shock method build on Ou, Paudice and Wang, *Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD*, §3.1 and Appendix E.[1]
 Their Theorem 4.1 puts the instance before the predictable policy and excludes negative logarithmic powers at polynomial exponent $-1/4$; Theorem 4.2 gives an upper guarantee with logarithmic power $1/2+\eta$, $\eta>0$.[1]
-For deterministic schedules the additional iterated logarithm rules out big-O at positive log power $1/4$. At the larger scale $B_n$ we exclude only little-o. We do not settle any fixed power above $1/4$ or claim optimality.
+For deterministic schedules the iterated-log corollary rules out big-O at log power $1/4$. The general lower bound directly excludes only little-o at its own scale. For $L_n=(\log(e+n))^{4p}$ with $p\ge0$, the integral test gives divergent mass exactly when $p\le1/4$. Above that threshold the displayed counter-schedule defeats the movement argument. It does not settle which rates SGD can achieve.
 
-The low-movement implication also follows from the classical discrete two-weight Hardy inequality with $p=q=2$, input weights $B_k^{-2}$ and output weights $w_n B_n^2$.[2] The schedule matters at the next step. Finite energy need not give small movement at the prescribed times in (E.1) of [1]. Instead, choose the times first and set each plateau height to its target gap scale divided by its radius. The [single-log reconstruction](../../proofs/fixed-instance-audit.md) isolates this order of choices. The [iterated-log audit](../../proofs/iterated-log-transfer.md) checks the new weights, the changed energy split and both branches. We do not claim a new Hardy inequality or noise mechanism.
+The low-movement implication also follows from the classical discrete two-weight Hardy inequality with $p=q=2$, input weights $B_k^{-2}$ and output weights $w_n B_n^2$.[2] That operator bound holds even when the mass is finite; the test schedule supplies the converse for the liminf. Finite energy need not give small movement at the prescribed times in (E.1) of [1]. Instead choose the times first and set each plateau height to its target gap scale divided by its radius. See the [single-log reconstruction](../../proofs/fixed-instance-audit.md), [iterated-log audit](../../proofs/iterated-log-transfer.md) and [independent block checks](../../proofs/weighted-movement.md). We do not claim a new Hardy inequality or noise mechanism.
 
 ## Sources
 [1] https://arxiv.org/pdf/2611.24151v1
