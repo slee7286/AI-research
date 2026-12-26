@@ -73,6 +73,15 @@ class Publication(unittest.TestCase):
         overview = (handoff.LAB / 'README.md').read_text().split('## Decision context')[0]
         self.assertCountEqual(re.findall(r'^\|\[([^]]+)\]', overview, re.M), expected)
 
+    def test_icml_agenda_is_discoverable_without_issuing_a_new_plan(self):
+        from research.tools import study
+
+        notes = (handoff.LAB / handoff.BACKLOG).read_text()
+        handoff.backlog_question(notes)
+        for text in (study.PORTFOLIO, (handoff.LAB / 'agent-lab.md').read_text()):
+            self.assertIn(handoff.BACKLOG, text)
+        self.assertIn('backlog', next_search.PROMPT)
+
     def test_grade_requires_audit_trail(self):
         grade = dict(evidence='table 2', limitation='one population', reversal='new split',
                      ai_use='code, checked manually', paper_delta='narrow claim',

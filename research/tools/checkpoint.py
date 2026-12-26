@@ -208,6 +208,10 @@ def close(token, *, lab=LAB):
     result, decision = handoff.read_archive(root / folder)
     files = [PLAN, INDEX, f"{folder}/next.md", f"{folder}/decision.json",
              f"research/experiments/{name}-result.json", LEDGER, "research/README.md"]
+    if "backlog_sha256" in decision:
+        backlog = handoff.local(lab / handoff.BACKLOG)
+        need(sha(backlog.read_bytes()) == decision["backlog_sha256"], "backlog changed after grading")
+        files.append(str(backlog.relative_to(root)))
     if (root / trial).exists():
         files.append(trial)
     if not head_matches(root, PLAN, (root / PLAN).read_bytes()):

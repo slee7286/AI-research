@@ -4,6 +4,7 @@ Original key: paste literal slug:digest
 
 ## Before looking at outcomes
 
+- [ICML backlog](../icml-backlog.md): frozen direction and first unchecked dependency, or reason ICML is out of scope. Check the last failure and reopening condition before proposing a retry.
 - Paper IDs from `last-iterate-sgd`, `colt`, `icalp`, `uai` only. Check all four next milestones, work left and deadline risk; explain any deferral. Which manuscript and claim does each supporting topic advance? Record last checkable progress and carried stagnant turns per selected paper. For independent arms repeat the scope, controls, paths and stops below; share one budget.
 - Decision, deadline gate, paper sentence at stake, scope, prior negatives:
 - Advance / Unblock / Challenge: distinct questions, costs, yes/no consequences, ranking. Why now?
@@ -18,6 +19,7 @@ Original key: paste literal slug:digest
 
 ## After evidence
 
+- [Backlog closeout](../agent-lab.md#icml-backlog-at-closeout): update the affected direction and append the keyed outcome or deferral before grading. If selecting ICML next, copy the exact Next ICML value into its paper question.
 - By paper: last checkable change, consecutive stagnant turns, obstacle and alternative at 3, stop on deadlock or by 6. Record unrun vs attempted, reopening trigger or new evidence, and why the next papers should run together or in sequence.
 - Fresh-context review if triggered: paper, obstacle, count, used or skipped and why, assigned lens (neutral or named hint), new vs repeated lead, independent check, tokens, cost and decision impact. Do not publish the raw prompt or answer.
 - Dated attempt ledger: revision, exact command or query, exit, observed results, failures, exclusions, receipt links, resource use. Never erase a failed arm.

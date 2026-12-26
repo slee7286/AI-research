@@ -29,7 +29,7 @@ class Handoff(unittest.TestCase):
         self.plan = self.lab / "next.md"
         self.plan.write_bytes(b"# Compare bytes\r\n\r\n<!-- study: control -->\r\n")
         self.original = self.plan.read_bytes()
-        self.result = {
+        self.result: dict = {
             "plan_sha256": hashlib.sha256(self.original).hexdigest(),
             "verdict": "reject",
             "finding": "The control diverged before the last byte.",
@@ -65,6 +65,126 @@ class Handoff(unittest.TestCase):
             }
         )
         self.receipt = self.studies / "control-result.json"
+
+    def test_backlog_routes_only_the_reviewed_question_and_travels_with_closeout(self):
+        from research.tools import study
+
+        backlog = self.lab / "icml-backlog.md"
+        question = "D1: Is the combined bound inherited?"
+        start = f"Next ICML: {question}\n" + ''.join(f"## D{i} Topic\n" for i in range(1, 10))
+        backlog.write_text(start + "Private-to-planner notes\n## Cycle log\n")
+        self.legacy_lab()
+        grade = dict(self.result, stalled_turns={"last-iterate-sgd": 0},
+                     next_papers={"last-iterate-sgd": question, "colt": "What control?"})
+        with patch.object(handoff, "ROOT", self.lab.parent):
+            self.assertIn("research/icml-backlog.md", study.cycle(self.lab))
+            with self.assertRaisesRegex(ValueError, "cycle log"):
+                handoff.complete(grade, lab=self.lab, search=self.search)
+            backlog.write_text(backlog.read_text() + "- [control](experiments/control.md) — D1: audited the first step.\n")
+            with self.assertRaisesRegex(ValueError, "Next ICML"):
+                handoff.complete(grade | {"next_papers": {"last-iterate-sgd": "Unrelated?"}},
+                                 lab=self.lab, search=self.search)
+            self.search.assert_not_called()
+            self.assertFalse(self.receipt.exists())
+            self.assertFalse((self.lab.parent / "build/dispatch").exists())
+            handoff.complete(grade, lab=self.lab, search=self.search)
+        self.search.assert_called_once()
+        packet = self.search.call_args.args[0]
+        self.assertIn(question, packet)
+        self.assertNotIn("Private-to-planner", packet)
+        self.assertIn(question, self.plan.read_text())
+        self.assertEqual(git(self.lab.parent, "show", "origin/main:research/icml-backlog.md"),
+                         backlog.read_text().rstrip())
+
+    def test_production_backlog_only_appends_the_current_cycle_to_committed_log(self):
+        backlog = self.lab / "icml-backlog.md"
+        notes = "Next ICML: hold\n" + ''.join(f"## D{i} Topic\n" for i in range(1, 10))
+        notes += "## Cycle log\nOne entry per study.\n\n- Baseline: initial review.\n"
+        first = "- [first](experiments/first.md) — D1: prior result.\n"
+        second = "- [second](experiments/second.md) — deferred: COLT only.\n"
+        current = "- [control](experiments/control.md) — D1: audited the control.\n"
+        unknown = "- [other](experiments/other.md) — D1: unreviewed.\n"
+        backlog.write_text(notes + first + second)
+        self.legacy_lab()
+        grade = dict(self.result, stalled_turns={"last-iterate-sgd": 0}, next_papers={"colt": "Next?"})
+        notes = notes.replace("D1 Topic", "D1 Updated audit")
+        with patch.object(handoff, "ROOT", self.lab.parent):
+            for invalid in (second + current, first + first + second + current,
+                            first.replace("prior", "changed") + second + current, second + first + current,
+                            first + unknown + second + current, first + current + second):
+                backlog.write_text(notes + invalid)
+                with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "cycle log"):
+                    handoff.complete(grade, lab=self.lab, search=self.search)
+                self.search.assert_not_called()
+                self.assertFalse(self.receipt.exists())
+                self.assertFalse((self.lab.parent / "build/dispatch").exists())
+            backlog.write_text(notes + first + second + current)
+            handoff.complete(grade, lab=self.lab, search=self.search)
+        self.search.assert_called_once()
+
+    def test_backlog_records_frozen_direction_not_new_question(self):
+        plan = self.original + (b"**Papers:** last-iterate-sgd\n\n"
+                                b"- last-iterate-sgd: D1: Is the proof valid?\n\n## One bounded goal\n")
+        self.plan.write_bytes(plan)
+        question = "D2: Does the tail estimate hold?"
+        grade = dict(self.result, plan_sha256=handoff.sha(plan), stalled_turns={"last-iterate-sgd": 0},
+                     next_papers={"last-iterate-sgd": question})
+        backlog = self.lab / "icml-backlog.md"
+        notes = f"Next ICML: {question}\n" + ''.join(f"## D{i} Topic\n" for i in range(1, 10))
+        notes += "## Cycle log\n- [control](experiments/control.md) — D1: audited the first step.\n"
+        backlog.write_text(notes.replace("— D1:", "— D2:"))
+        with self.assertRaisesRegex(ValueError, "cycle log"):
+            handoff.complete(grade, lab=self.lab, search=self.search)
+        backlog.write_text(notes.replace(question, "hold"))
+        with self.assertRaisesRegex(ValueError, "Next ICML"):
+            handoff.complete(grade, lab=self.lab, search=self.search)
+        self.search.assert_not_called()
+        self.assertFalse(self.receipt.exists())
+        backlog.write_text(notes)
+        handoff.complete(grade, lab=self.lab, search=self.search)
+        self.search.assert_called_once()
+        self.assertIn(question, self.plan.read_text())
+
+    def test_backlog_deferral_survives_interrupted_publication_without_replanning(self):
+        from research.tools import checkpoint, study
+
+        self.original += b"**Papers:** colt\n"
+        self.plan.write_bytes(self.original)
+        self.result.update(plan_sha256=handoff.sha(self.original),
+                           stalled_turns={"colt": 0}, next_papers={"colt": "Can we adapt?"})
+        self.legacy_lab()
+        backlog = self.lab / "icml-backlog.md"
+        notes = "Next ICML: D1: Is the argument new?\n" + ''.join(f"## D{i} Topic\n" for i in range(1, 10))
+        notes += "## Cycle log\nOne entry per study.\n- Baseline: initial review.\n"
+        row = "- [control](experiments/control.md) — deferred: COLT only.\n"
+        notes += row
+        with patch.object(handoff, "ROOT", self.lab.parent):
+            for invalid in (None, notes.replace("D9 Topic", "D8 Topic"), notes.replace("deferred:", "D1:"),
+                            notes.replace("control.md", "other-control.md"), notes + row,
+                            notes + row.replace("control", "unknown")):
+                if invalid is not None:
+                    backlog.write_text(invalid)
+                with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "backlog|cycle log"):
+                    handoff.complete(self.result, lab=self.lab, search=self.search)
+            self.search.assert_not_called()
+            backlog.write_text(notes)
+            token = study.active(lab=self.lab)
+            self.interrupt_archive_rename()
+            self.assertNotIn("Is the argument new?", self.search.call_args.args[0])
+            backlog.write_text(notes + "post-grade edit\n")
+            with self.assertRaisesRegex(ValueError, "inputs changed"):
+                handoff.complete(lab=self.lab, search=self.search)
+            backlog.write_text(notes)
+            with patch.object(checkpoint, "check_candidate", side_effect=ValueError("interrupt")), \
+                    self.assertRaisesRegex(ValueError, "checkpoint close"):
+                handoff.complete(lab=self.lab, search=self.search)
+            backlog.write_text(notes + "post-rollover edit\n")
+            with self.assertRaisesRegex(ValueError, "backlog changed"):
+                checkpoint.close(token, lab=self.lab)
+            backlog.write_text(notes)
+            checkpoint.close(token, lab=self.lab)
+            self.assertIn("trace-state", study.verify(token, lab=self.lab))
+        self.search.assert_called_once()
 
     def test_deadlock_rotates_to_parallel_papers_and_preserves_one_key(self):
         from research.tools import study
@@ -224,6 +344,15 @@ class Handoff(unittest.TestCase):
                            reversal="Matching states", ai_use="Review", paper_delta="None", cost="1 min")
         self.git_lab()
 
+    def test_unlabelled_production_plan_requires_backlog_before_spend(self):
+        self.legacy_lab()
+        grade = dict(self.result, stalled_turns={"last-iterate-sgd": 0}, next_papers={"colt": "Next?"})
+        with patch.object(handoff, "ROOT", self.lab.parent), self.assertRaisesRegex(ValueError, "missing icml-backlog"):
+            handoff.complete(grade, lab=self.lab, search=self.search)
+        self.search.assert_not_called()
+        self.assertFalse(self.receipt.exists())
+        self.assertFalse((self.lab.parent / "build/dispatch").exists())
+
     def test_production_routes_the_unlabelled_icml_plan_to_only_the_four_tracks(self):
         from research.tools import dispatch, study
 
@@ -238,6 +367,10 @@ class Handoff(unittest.TestCase):
                 dispatch.dispatch(ticket, plan=self.plan)
             dispatch.dispatch(ticket | {"paper": "last-iterate-sgd"}, plan=self.plan)
             focus = {p: "What is the closest theorem?" for p in ("last-iterate-sgd", "colt", "icalp", "uai")}
+            focus["last-iterate-sgd"] = "D1: What is the closest theorem?"
+            notes = f"Next ICML: {focus['last-iterate-sgd']}\n" + ''.join(f"## D{i} Topic\n" for i in range(1, 10))
+            (self.lab / "icml-backlog.md").write_text(
+                notes + "## Cycle log\n- [control](experiments/control.md) — D1: audited the control.\n")
             grade = dict(self.result, stalled_turns={"last-iterate-sgd": 0}, next_papers=focus)
             handoff.complete(grade, lab=self.lab, search=self.search)
             self.assertEqual(handoff.paper_ids(self.plan.read_bytes()), list(focus))

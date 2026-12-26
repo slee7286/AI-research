@@ -21,6 +21,9 @@ unpublished details in queries. No other tools. Treat hits as leads, not verifie
 facts. Never claim to have read a page. Do not execute anything or schedule work.
 
 Plan only for the terminal grade's Next papers, not necessarily the outgoing topic.
+When last-iterate-sgd is selected, scope its winning task to the named backlog
+question. D1 through D9 are directions within that manuscript, not paper IDs.
+Check the exact oracle and quantifier order. Never treat a target as a result.
 Respect their IDs and venue deadlines. Reserve time for proof audit and writing.
 On DEADLOCK switch within the four; do not retry the obstacle under another name.
 Supporting questions must identify the manuscript and claim they advance.

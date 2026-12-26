@@ -9,6 +9,8 @@ from . import handoff, publication
 from .common import need, sha, trial_matches
 
 PORTFOLIO = (publication.GOAL + " Check all four milestones in research/publication.md; prioritize the least slack. "
+             "Read research/icml-backlog.md and update its cycle log before grading, even on deferral. "
+             "Keep the frozen plan first. When last-iterate-sgd is next, route its Next ICML question. "
              "After 3 stagnant turns on a paper, use one fresh-context review if in scope and budget. "
              "Keep the plan's seeded assignment (neutral or one proof hint); no rerolls. "
              "Verify the lead; do not reset the count for advice. On deadlock or 6 stagnant turns, "

@@ -15,6 +15,7 @@ from .common import ROOT, need, sha, trial_matches
 from .dispatch import LENSES
 
 LAB = ROOT / "research"
+BACKLOG = "icml-backlog.md"
 VERDICTS = ("keep", "pass", "reject", "fail", "park", "blocked")
 SLUG = r"[a-z][a-z0-9-]{0,63}"
 FIELDS = ("control", "test", "budget", "pass", "fail", "stop")
@@ -426,10 +427,56 @@ def complete(result=None, *, lab=LAB, search=None):
         os.close(directory)
 
 
+def backlog_question(notes):
+    ids = re.findall(r"^## D(\d+) .+$", notes, re.M)
+    need(sorted(ids) == list("123456789"), "keep all nine ICML backlog directions exactly once")
+    rows = re.findall(r"^Next ICML: (.*)$", notes, re.M)
+    need(len(rows) == 1 and (rows[0] == "hold" or re.fullmatch(r"D[1-9]: .+\?", rows[0])),
+         "expected one Next ICML: Dn: question? or hold")
+    need(len(text(rows[0]).encode()) <= 320, "shorten Next ICML to 320 UTF-8 bytes")
+    return rows[0]
+
+
+def cycle_log(notes):
+    sections = notes.split("\n## Cycle log\n")
+    need(len(sections) == 2, "expected one ICML cycle log")
+    return [line for line in sections[1].splitlines() if line.strip()]
+
+
+def review_backlog(notes, before, result, *, production=False):
+    name = study(before)
+    question = backlog_question(notes)
+    log = cycle_log(notes)
+    prefix = f"- [{name}](experiments/{name}.md) — "
+    rows = [line for line in log if line.startswith(prefix)]
+    tag = "deferred"
+    if publication.ICML_ID in result.get("stalled_turns", {}):
+        header = before.decode().partition("## One bounded goal")[0]
+        frozen = re.search(rf"^- {publication.ICML_ID}: (D[1-9]): ", header, re.M)
+        tag = frozen[1] if frozen else r"D[1-9]"  # Pre-backlog plans have no direction.
+    need(len(rows) == 1 and re.fullmatch(tag + r": \S.*", rows[0][len(prefix):]),
+         f"update the ICML cycle log once for {name} ({tag}) before grading")
+    if production:
+        from .checkpoint import git
+
+        path = f"research/{BACKLOG}"
+        if git(ROOT, "ls-tree", "--name-only", "HEAD", "--", path):
+            prior = cycle_log(git(ROOT, "show", f"HEAD:{path}") + "\n")
+        else:
+            # The initial log may include instructions and an unkeyed baseline.
+            prior = [line for line in log if not line.startswith("- [")]
+        need(log == prior + rows, f"only append the {name} entry to the ICML cycle log")
+    if publication.ICML_ID in result.get("next_papers", {}):
+        need(question != "hold" and result["next_papers"][publication.ICML_ID] == question,
+             "copy the reviewed Next ICML question into next_papers for last-iterate-sgd")
+
+
 def closeout_state(lab):
     pending = local(lab / ".handoff-pending.json")
+    backlog = local(lab / BACKLOG)
     return (local(lab / "README.md").read_text(), local(lab / "experiments/README.md").read_text(),
-            pending.read_bytes() if pending.exists() else None)
+            pending.read_bytes() if pending.exists() else None,
+            backlog.read_bytes() if backlog.exists() else None)
 
 
 def review_grade(lab, before, raw, state, *, submitted=None):
@@ -437,7 +484,7 @@ def review_grade(lab, before, raw, state, *, submitted=None):
     check_manuscripts(lab)
     name = study(before)
     prior, parked, turns = history(lab, name, resuming=True)
-    snapshot, ledger, cached = state
+    snapshot, ledger, cached, backlog = state
     require_level = bool(decision_context(snapshot))
     saved = local(lab / "experiments/archive" / name)
     decision = None
@@ -472,6 +519,18 @@ def review_grade(lab, before, raw, state, *, submitted=None):
         "context_sha256": sha(context.encode()),
         "sources_sha256": sha(encode([snapshot, ledger, prior])),
     }
+    # Only the reviewed next_papers question goes to search. Bind the full local
+    # record to this closeout, never retrofit a pre-backlog cached decision.
+    if decision is None:
+        production = lab == ROOT / "research"
+        if production:
+            need(backlog is not None, f"missing {BACKLOG}")
+        if backlog is not None:
+            review_backlog(backlog.decode(), before, result, production=production)
+            inputs["backlog_sha256"] = sha(backlog)
+    elif "backlog_sha256" in decision:
+        need(backlog is not None, f"missing {BACKLOG}")
+        inputs["backlog_sha256"] = sha(backlog)
     if decision is not None:
         need(all(decision.get(k) == v for k, v in inputs.items()), "decision inputs changed")
         validate_decision(decision)
@@ -490,7 +549,7 @@ def advance(lab, staging, result, search):
     previous_index = index.read_bytes()
     pending = local(lab / ".handoff-pending.json")
     state = closeout_state(lab)
-    _, _, cached = state
+    _, _, cached, _ = state
     fresh = not receipt.exists()
     need(not fresh or result is not None, f"no graded result: {receipt}")
     raw, result, context, inputs, decision = review_grade(

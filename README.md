@@ -7,6 +7,8 @@ The 2027 goal is exactly four submission-ready papers: the current ICML paper an
 
 Focus on theoretical machine learning, optimization and statistical learning theory. Seek a useful theorem, separation, impossibility result or counterexample with a checkable proof. No training infrastructure required.
 
+The [ICML research backlog](research/icml-backlog.md) tracks nine directions for the same last-iterate SGD manuscript. It supplies the next eligible ICML question, not a replacement for the frozen decision. Review it every cycle and [record progress or deferral before grading](research/agent-lab.md#icml-backlog-at-closeout).
+
 ## Owner's workflow
 
 Run `make prompt` here and paste its output into the agent. `make cycle` inspects state only; it does not launch an agent. The owner's agent has standing authority to run and recover the research workflow, including verified commits and pushes. No renewal is needed after an interruption. Read the [operating procedure](research/agent-lab.md) before first use.
