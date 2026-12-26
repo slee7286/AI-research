@@ -2,19 +2,19 @@
 
 **One manuscript:** `last-iterate-sgd`. D1–D9 are questions for this manuscript, not papers, trials or authorization to replace the [frozen decision](next.md). This record survives the submission. The goal is a sharp boundary between possible and impossible rates, not a longer list of lemmas.
 
-Next ICML: D3: For positive nondecreasing L with L(n)/n eventually nonincreasing to zero and B_n=(L(n)/n)^(1/4), is divergence of sum 1/(n L(n)) equivalent to liminf B_n S_n = 0 for every nonnegative schedule of finite B-energy? What SGD lower bound follows?
+Next ICML: D4: When sum 1/(n L(n)) converges under the D3 scale assumptions, can a deterministic horizon-free schedule guarantee an almost-sure last gap O(B_n) on every admissible instance for B_n=(L(n)/n)^(1/4), in particular at log power 1/4 plus any positive epsilon?
 
 ## What to work on
 
 1. **D1 and D2 first.** The D1 reconstruction and D2 transfer have written proofs; neither has priority clearance. If a fatal gap appears, isolate it before relying on the affected proof. One bounded decision per key; split large tasks across cycles.
-2. **D3 next.** Extract the weakest reusable hypotheses and test the converse. Separate the scope of a proof method from the scope of the algorithmic problem.
+2. **D3 gives a boundary for movement. D4 next.** Test whether convergent mass permits an upper guarantee. This could settle the logarithmic infimum in the original model; D5 would need a different obstruction and D6–D8 change the quantifiers or oracle.
 3. **Then rank unresolved questions** by mathematical significance, tractability, evidence for originality and chance of a definitive theorem in the time left. Compare the upper and lower routes directly; prefer a result that rules out one side. Record the strongest alternative, expected manuscript change and cost. A consequential formal gap can be a prerequisite, not a reason to delay testing a conjecture. Record skips and return conditions. Keep deferred questions even if they miss this submission.
 
 The [calendar](publication.md) and [lab rules](agent-lab.md) take precedence. Protect the Dec 28 comparison, Dec 31 closest-proof and human checks, Jan 5 proof or sharp negative, Jan 10 dependency chain and Jan 12 draft. ICML title, abstract and authors lock **Jan 14, 23:59 AoE**; audit Jan 17, anonymous handoff Jan 20, full paper Jan 22, 23:59 AoE. Do not pivot a locked claim. Defer incompatible work explicitly, never move it to a fifth paper. Compare all four tracks at every handoff. Deferral is not stagnation; a manuscript deadlock cannot be reset by changing D numbers.
 
 ## Baseline and evidence boundary
 
-The [single-log reconstruction](proofs/fixed-instance-audit.md) and [combined grade](experiments/recurrent-projected-shock-certificate-result.json) are the baseline below. The [current theorem](paper/last-iterate-sgd/lower-bound.md) uses D2's larger scale. Put $\ell_n=\log(e+n)$, $b_n=(\ell_n/n)^{1/4}$, $S_n=\sum_{1\le k<n}a_k$ and $E(B)=\sum_{k\ge1}(a_k/B_k)^2$. All indices are positive. The [ledger](experiments/README.md) records earlier decisions; later work supersedes historical open-step labels, never historical receipts.
+The [single-log reconstruction](proofs/fixed-instance-audit.md) and [combined grade](experiments/recurrent-projected-shock-certificate-result.json) are the baseline below. The [current theorem](paper/last-iterate-sgd/lower-bound.md) uses D3's summability test, with D2 as a corollary. Put $\ell_n=\log(e+n)$, $b_n=(\ell_n/n)^{1/4}$, $S_n=\sum_{1\le k<n}a_k$ and $E(B)=\sum_{k\ge1}(a_k/B_k)^2$. All indices are positive. The [ledger](experiments/README.md) records earlier decisions; later work supersedes historical open-step labels, never historical receipts.
 
 - **Order of choices:** for every infinite deterministic schedule of finite $a_k\ge0$, there exists one fixed objective and one fixed oracle protocol, selected before iteration, such that $\Pr(\limsup_n\Delta_n/b_n\ge 1/2)=1$. No dependence on a stopping horizon or realized noise. Here $\Delta_n=f(x_n)-\min_D f$ is the actual last-iterate gap. A positive limsup excludes little-o, not big-O at that same scale.
 - **Model:** Euclidean projection $x_{k+1}=\Pi_D(x_k-a_k g_k)$, $D=[0,1]^2$, $x_1=(1,0)$. Globally convex, nonsmooth, 1-Lipschitz objective. The pre-response history $\mathcal F_k$ includes the step; $\mathbb E[g_k\mid\mathcal F_k]\in\partial f(x_k)$ and $\mathbb E[\|g_k\|^2\mid\mathcal F_k]\le2$. A fixed protocol need not be stationary. Do not silently strengthen this oracle, randomize the schedule, interchange quantifiers, average iterates or substitute expectation, finite-horizon or high-probability statements.
@@ -46,29 +46,29 @@ Finite $E(B)$ gives $\sum_{n\le N}w_nB_n S_n\le4\sqrt{E(B)\sum_{n\le N}w_n}$. Jo
 
 **Failures / obstacle.** Dyadic spikes can have infinite old energy but finite new energy (§1). The prescribed-time shortcut still fails (§3); one must select times before setting heights. Unregularized logs are unsuitable at the origin. The base movement certificate cannot be renamed. The [joint selection](proofs/StaircaseBarrier/Statement.lean) and [shock clock](proofs/ProjectedShock/Statement.lean) are parametric controls, not a complete formal verification. The scale change may be routine given D1. No standalone originality established.
 
-**Next test.** D3: can a summability criterion distinguish the exact reach of the movement argument from a fundamental limit of SGD?
+**Next test.** D3 makes the movement threshold exact. Can D4 attain rates just above this excluded single-log endpoint?
 
 **Reopen.** Revisit on a failed coefficient, clock, oracle or selection step, an admissible contrary upper bound or a closer prior implication. Record any exact violating sequence. A failed estimate blocks that proof, not the target.
 
 ## D3 General summability characterization
 
-**Status / significance.** Third priority, conjecture (0). Seek a theorem for a class of scales rather than a separate paper per logarithm.
+**Status / significance.** [2026-12-26 trial](experiments/weighted-movement-threshold.md) passed in writing (2). For finite positive nondecreasing $L_n$, put $B_n=(L_n/n)^{1/4}$. Divergence of $\sum_n 1/(nL_n)$ is equivalent to $\liminf_n B_n S_n=0$ for **every** deterministic nonnegative schedule of finite $E(B)$. No slow variation or decay of $B$ is needed for this equivalence. It replaces separate movement proofs for individual logarithms.
 
-**Evidence.** [Base movement](proofs/CriticalMovement/README.md), [D2 special case](proofs/iterated-log-transfer.md), [scale-parametric barrier](proofs/StaircaseBarrier/Statement.lean), [shock assumptions](proofs/ProjectedShock/Statement.lean). No necessity theorem recorded.
+**Evidence.** [Proof §§2–6](proofs/weighted-movement.md) and [primary comparisons](experiments/weighted-movement-threshold-sources.json). The strict tail estimate with constant 4, a dyadic proof and a classical inclusive Hardy test give the forward direction. If $B_n$ also eventually decreases weakly to zero, divergence gives one fixed instance per deterministic schedule **of either energy** with $\Delta_n\ge B_n/2$ infinitely often almost surely. The staircase needs decay; the shock uses eventual monotonicity at the post-update index. This rules out little-o there; the [D2 scale ratio](proofs/weighted-movement.md#7-consequences-and-limits) rules out big-O at the smaller single-log scale. Priority unresolved.
 
-**Failures / obstacle.** No general attempt recorded. Failure of the divergent-test argument when the weights have finite sum is not an SGD upper bound. Irregular scales may break tail comparisons or the shift from $k$ to $k+1$.
+**Failures / obstacle.** For convergent mass, $a_k=1/(kB_k)$ gives energy equal to that mass yet $B_n S_n\ge2^{-5/4}$ for every $n\ge2$. Joint smallness fails, and these designated shocks have summable probabilities. This defeats those proof steps, not all hard instances. The Hardy operator bound holds on both sides and cannot decide attainability.
 
-**Next test.** For positive $L$ and $B_n=(L(n)/n)^{1/4}$, is divergence of $\sum_n 1/(nL(n))$ sufficient for the deterministic-schedule lower bound? List what requires decay, monotonicity, local comparability or slow variation. Test finite iterated-log products, borderline powers and oscillatory, spiky or sparse sequences. Separately ask whether divergence is necessary (i) for the movement lemma, (ii) for the two constructions, (iii) for the actual lower bound. For convergent sums seek a separating schedule or an all-instance upper guarantee; specify which conclusion it negates. Keep positive limsup, infinite limsup, little-o and big-O in separate columns.
+**Next test.** D4: can convergent mass yield an all-instance guarantee? A big-O bound alone need not contradict a positive limsup. Necessity for the SGD obstruction itself remains open. Defer oscillatory, spiky or sparse scales outside the hypotheses; test the strict tail comparison and shifted clock separately if weakening them. Check additional finite iterated-log products against the same mass test, not as independent discoveries.
 
 **Reopen.** A violating scale, weaker sufficient hypothesis, sharp weighted inequality or aligned upper/lower theorem changes the boundary. Restrict the class explicitly rather than discarding irregular counterexamples.
 
 ## D4 Matching upper bound
 
-**Status / significance.** Queued, conjecture (0). Decide whether the infimum logarithmic exponent is $1/4$, whether it is attained, and which iterated factors are needed at the endpoint.
+**Status / significance.** Next, unstarted conjecture (0). A matching guarantee could settle whether the infimum logarithmic exponent is $1/4$ and clarify which iterated factors are needed at the endpoint.
 
 **Evidence.** [Closest upper comparison](experiments/select-icml-question-review.md#a-what-the-closest-results-do-and-do-not-imply); recheck Ou et al. Theorem 4.2 and its full proof, including its shifted index and the $1/2+\eta$ control. No improved upper bound recorded.
 
-**Failures / obstacle.** No matching attempt recorded. D2 now excludes the exponent $1/4$ itself in the stated deterministic model; whether this is the infimum remains open. A schedule tuned to the final horizon, a bound on an average, or a fixed-time tail probability is insufficient.
+**Failures / obstacle.** No matching attempt recorded. D2 excludes the exponent $1/4$ itself in the stated deterministic model; whether this is the infimum remains open. The [D3 counter-schedule](proofs/weighted-movement.md#4-convergence-gives-a-counter-schedule) is a candidate, not an upper bound. A schedule tuned to the final horizon, a bound on an average, or a fixed-time tail probability is insufficient.
 
 **Next test.** For every $\epsilon>0$, does there exist a deterministic horizon-free schedule (possibly depending on $\epsilon$) valid for every admissible instance with $\Delta_n=O(n^{-1/4}(\log n)^{1/4+\epsilon})$ almost surely? Specify permitted parameters, any random constant and burn-in. Trace each logarithm to its proof line. Compare alternative step schedules, martingale maximal inequalities, localization and blocking, with explicit summable exceptional events and control between block endpoints. Test the endpoint separately against D2 and the lower side of D3/D5.
 
@@ -76,13 +76,13 @@ Finite $E(B)$ gives $\sum_{n\le N}w_nB_n S_n\le4\sqrt{E(B)\sum_{n\le N}w_n}$. Jo
 
 ## D5 Stronger logarithmic lower bounds toward 1/2
 
-**Status / significance.** Queued, conjecture (0). A sharp limit of the current strategy would distinguish a technical barrier from an algorithmic one.
+**Status / significance.** The movement barrier follows from [D3 §§4, 7](proofs/weighted-movement.md), written (2), not a separate trial. A stronger algorithmic lower bound remains conjectural (0).
 
 **Evidence.** [Energy split](paper/last-iterate-sgd/lower-bound.md#proof), [weight comparison](proofs/CriticalMovement/README.md#5-attribution-and-limit-of-the-result) and [variance inversion](proofs/ProjectedShock/README.md#1-independent-checks) describe this strategy only.
 
-**Failures / obstacle.** No such lower theorem recorded. Convergence of the proposed test sum or failure of one shock law cannot exclude every hard instance.
+**Failures / obstacle.** For $B_n=n^{-1/4}\ell_n^p$, $1/4<p\le1/2$, the mass converges. The D3 steps above defeat universal low movement on **all** large indices and the specified shocks do not recur. Repeating that construction alone cannot establish the stronger theorem; alternative hard instances are not excluded.
 
-**Next test.** For $B_n=n^{-1/4}\ell_n^p$, $1/4<p\le1/2$, seek a deterministic schedule with finite $E(B)$ but $B_nS_n$ eventually bounded away from zero. Check series and prefix on all large indices; specify exactly which implication breaks. If this route has a ceiling, try a different objective, multiscale geometry, correlated disturbances or another recurrence mechanism, verifying conditional means, moments and nonanticipation. Compare the quantifiers and exponent against D4 before promoting either claim.
+**Next test.** Can a different objective, multiscale geometry, correlated disturbances or another recurrence mechanism handle even the separating schedule? Verify conditional means, moments and nonanticipation. Compare the quantifiers and exponent against D4 before promoting either claim.
 
 **Reopen.** New geometry, an admissible dependence argument, or a schedule defeating a proposed obstruction. A method-specific counterexample retires only that method.
 
@@ -134,7 +134,7 @@ Finite $E(B)$ gives $\sum_{n\le N}w_nB_n S_n\le4\sqrt{E(B)\sum_{n\le N}w_n}$. Jo
 |[StaircaseBarrier](proofs/StaircaseBarrier/Statement.lean) · [audit](proofs/StaircaseBarrier/audit.json)|Bounded steps, positive scale and joint late smallness. Translate scalar supports, kink, minimum and clipping into a convex Lipschitz Euclidean instance, admissible oracle and last gap.|
 |[ProjectedShock](proofs/ProjectedShock/Statement.lean) · [audit](proofs/ProjectedShock/audit.json)|Event measurability, masses, independence, empty zero-step events and late scale conditions. Construct uniforms and the pre-response filtration, adapted iterates, conditional moments, subgradients and projection. Match event index $i$ to step $i+1$ and post-event time $i+2$.|
 
-**Failures / obstacle.** Separate replays do not compose the implications. [D2 §6](proofs/iterated-log-transfer.md#6-conclusion-and-audit-boundary) records the changed movement scale and remaining interfaces. No frozen end-to-end type yet. The installation control is not scientific evidence. Do not change a frozen proposition to get a pass.
+**Failures / obstacle.** Separate replays do not compose the implications. [D2 §6](proofs/iterated-log-transfer.md#6-conclusion-and-audit-boundary) and [D3 §7](proofs/weighted-movement.md#7-consequences-and-limits) record the changed movement scale and remaining interfaces. The general equivalence and conditional oracle are not formally established. No frozen end-to-end type yet. The installation control is not scientific evidence. Do not change a frozen proposition to get a pass.
 
 **Next test.** Audit every input and output against the written quantifiers. Start with the finite movement-to-barrier interface or the first higher-risk gap exposed by D1. Then formalize the stochastic realization and combine the mutually exclusive energy cases into a single fixed-instance, almost-sure limsup statement. Follow the [freeze and replay rules](proofs/README.md); record exact imported types, open dependencies, axioms and manuscript correspondence. Do not report full verification until the composed implication replays and its meaning has been checked.
 
@@ -149,3 +149,4 @@ Baseline · 2026-12-25: [combined proof](experiments/recurrent-projected-shock-c
 - [colt-arrival-only-adaptation-audit](experiments/colt-arrival-only-adaptation-audit.md) — deferred: 2026-12-26 · Frozen COLT-only comparison ruled out direct transfers of the tested bounds, not the existence of an arrival-only learner. ICML evidence unchanged: combined deterministic proof at level 2, originality unresolved. D1 next for Dec 28: does the fixed staircase follow from prior work plus discrete Hardy? Reconstruct before comparing; Dec 31 closest-proof and human checks remain due.
 - [deterministic-staircase-implication-audit](experiments/deterministic-staircase-implication-audit.md) — D1: 2026-12-26 · [Second proof](proofs/fixed-instance-audit.md), level 2: one fixed instance per deterministic schedule, limsup of last gap / b_n at least 1/2 almost surely. Prescribed times can fail; elementary height selection lets Hardy and prior methods suffice. Priority unresolved; retain as baseline. Can D2 rule out big-O on one instance?
 - [iterated-log-staircase-transfer](experiments/iterated-log-staircase-transfer.md) — D2: 2026-12-26 · [Written proof](proofs/iterated-log-transfer.md), level 2: constant 4 in the tail test, gap at least B_n/2 infinitely often almost surely on one instance per deterministic schedule. Infinite single-log limsup excludes endpoint big-O. Priority and larger powers unresolved. D3: is the divergent mass criterion exact for the movement step?
+- [weighted-movement-threshold](experiments/weighted-movement-threshold.md) — D3: 2026-12-26 · [Written proof](proofs/weighted-movement.md), level 2: for positive nondecreasing L, divergent mass iff every finite-energy schedule has zero movement liminf. With eventual weak decrease of B to zero, divergence gives gap at least B_n/2 infinitely often almost surely on one instance per deterministic schedule. Convergence defeats the movement step, not all SGD lower bounds. D4: is a matching upper guarantee attainable?

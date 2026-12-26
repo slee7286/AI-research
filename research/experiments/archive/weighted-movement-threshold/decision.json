@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 10314,
+    "output": 1601,
+    "total": 11915,
+    "cache_read": 4803,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Ou Paudice Wang 2611.24151 almost sure last iterate SGD Theorem 4.2",
+      "urls": [
+        "https://arxiv.org/html/2611.24151",
+        "https://arxiv.org/pdf/2611.24151"
+      ]
+    },
+    {
+      "query": "nonsmooth convex SGD last iterate almost sure convergence rates bounded second moment suffix averaging lower bounds",
+      "urls": [
+        "https://arxiv.org/html/2611.24151v1",
+        "https://arxiv.org/pdf/2611.24151"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "dyadic-noiseless-shadow-transfer",
+    "ranked": [
+      {
+        "title": "Derive a blockwise shadow bound",
+        "why": "Advance: Can a noiseless projected subgradient path restarted at each dyadic boundary transfer a deterministic last-gap bound to every late stochastic iterate? Rank 1 because one stopped squared-distance estimate could settle D4 without a logarithmic maximal loss. Cost 30 minutes including comparison and audit. The strongest contrary evidence is the reported extra logarithm in the closest upper bound; D3 controls movement, not tracking. Success changes the manuscript from a lower-bound paper to a candidate attainability result."
+      },
+      {
+        "title": "Review the upper-bound dependency",
+        "why": "Unblock: Does the proof of Theorem 4.2 already imply D4 after retaining its unsimplified error terms? Rank 2 because an existing implication would change the novelty claim even if the new proof works. Cost 15 minutes. The reported theorem has a weaker logarithmic exponent, and predictable steps need not furnish one deterministic schedule per L. A standalone review is weaker than pairing the essential comparison with a new proof."
+      },
+      {
+        "title": "Test a boundary obstruction",
+        "why": "Challenge: Can an admissible history-dependent oracle force unbounded normalized last gaps for the D3 candidate by accumulating many moderate shocks? Rank 3 because a counterexample would retire that candidate but not disprove existence of another schedule. Cost 20 minutes. The strongest contrary fact is that the candidate has summable normalized squared steps, which already rules out recurrent single shocks of fixed normalized size. Without a mechanism overcoming convex monotonicity this is the weakest slot."
+      }
+    ],
+    "lead": "https://arxiv.org/html/2611.24151v1",
+    "relevance": "Unverified primary lead. Check Theorem 4.2, its proof and referenced lemmas for the exact oracle, whether the schedule is deterministic and instance-independent, the output index, and each logarithm introduced by maximal control or conversion to a last iterate. If the unsimplified proof gives D4, record an existing implication rather than claim a new upper rate.",
+    "control": "ICML last-iterate-sgd, D4 only. Compare Ou, Paudice and Wang 2611.24151v1 Theorem 4.2, reportedly log power 1/2 plus eta, only after aligning assumptions and quantifiers. Internally D3 gives infinitely many gaps at least B_n/2 for divergent mass, not failure of big-O; D2 excludes big-O at log power 1/4. For each positive finite nondecreasing L with L(n)/n eventually nonincreasing to zero and sum 1/(n L(n)) finite, set B_n=(L(n)/n)^(1/4). Target one deterministic horizon-free schedule a_k=1/(k B_k) fixed before every instance. Project x_k minus a_k G_k onto the unit square to obtain x_{k+1}, starting at x_1=(1,0). For every globally convex 1-Lipschitz possibly nonsmooth objective and every fixed protocol, conditional on the pre-response history including a_k, the mean of G_k must be a subgradient at x_k and its raw second norm moment at most 2. Time and step dependence are allowed. Target probability one separately per instance of finite random C and N with gap at x_n at most C B_n for every n at least N. Include L(n)=log(e+n)^(1+4 epsilon) for every positive epsilon.",
+    "test": "One sequential 30-minute paper proof audit, local CPU only, at most 5 GB scratch, no simulations. Minutes 0\u20135: check the primary proof against the control before claiming novelty; record every logarithmic loss and the x_n versus x_{n+1} convention. Minutes 5\u201313: for dyadic m restart y_m=x_m and run projected noiseless steps with the same a_k and a measurable subgradient at y_k through 4m. Prove by nonexpansiveness and subgradient monotonicity that conditional expected next squared separation is at most current squared separation plus 6 a_k^2. Stop at first separation at least B_m; derive crossing probability at most 6 times the sum of a_k^2 from m through 4m\u22121 divided by B_m^2. Sum over dyadic m using eventual decrease of B, bounded overlap and (a_k/B_k)^2=1/(k L(k)). Minutes 13\u201323: independently derive the noiseless last-gap inequality uniformly for 2m through 4m\u22121. For each endpoint n use suffix averages weighted by a_k through n, telescope successive suffix averages, and bound each difference by projected regret against its first point y_j, retaining the zero initial distance. Check the singleton endpoint separately. Target a bound by a universal constant times 1/(m a_m)+a_m log(2m); prove comparability of steps and B throughout each block and absorption into B_n. Minutes 23\u201327: transfer via Lipschitz continuity and Borel\u2013Cantelli, specifying burn-in after the last exceptional block and eventual monotonicity onset. Minutes 27\u201330: independently expand the stopped recursion with the indicator of no previous crossing and verify the suffix identity at lengths two and three, then check dyadic seams and the epsilon specialization. ICML workback, AoE: preserve Jan 22 paper deadline, Jan 20 anonymous manuscript and proof artifact, Jan 17 proof audit, Jan 14 23:59 title, abstract and authors lock with no later claim pivot, Jan 12 draft, Jan 10 dependency closure, Jan 5 evidence freeze, Dec 31 primary comparison and author eligibility, profile and reviewer checks. No submission or release.",
+    "budget": 30,
+    "pass": "Require a written summable crossing bound, a pathwise noiseless last-gap bound with constants uniform over all block starts and endpoints, and a checked transfer covering every sufficiently late x_n on one probability-one event per instance. Record a deterministic eventual multiplier if proved and a finite random burn-in. Promote D4 to a candidate theorem for audit only; distinguish proof success from priority clearance.",
+    "fail": "An admissible fixed L and instance with positive probability of infinite limsup of gap divided by B_n falsifies this schedule guarantee; retain D3 and leave other schedules open. A concrete violation of a proposed intermediate inequality rejects only that proof step. An aligned prior implication removes the new-rate claim, not mathematical validity.",
+    "stop": "At 30 minutes block as inconclusive if the stopped bound, suffix conversion, or all-iterate quantifiers remain unproved. Mark priority separately unresolved if primary evidence is unavailable. After two blocks on the same fact require a new source or instrument; at three stagnant turns consider only a materially different route, allowing one unused blind fresh-context review within the existing budget. Advice does not reset the count. On DEADLOCK switch within the four manuscripts, not to a renamed D4 obstacle."
+  },
+  "routing_version": 1,
+  "conference_stage": "ABSTRACT: ICML title, abstract and authors 2027-01-14 23:59 AoE. Check profiles and reviewers.\nPAPER: ICML 2027-01-22 AoE.\nPAPER: COLT 2027-01-29 AoE.\nPAPER: ICALP Track A 2027-02-10 AoE.\nPAPER: UAI 2027-02-26 AoE. OpenReview account suggested by Jan 25.",
+  "closed": "2026-12-26T05:10:41.167686+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 7292,
+  "result_sha256": "a0485f3d1970a64645010bfc147e28f8d697d0dd189a9b355ecd9f51078f1560",
+  "plan_sha256": "520717fb944a4a6fd9d056865f29f5ee2ca6600b1df260cecb04d00231fac3c7",
+  "context_sha256": "b5d95bcfe629874abe68b0017ce2e835e400814f06124c9fdca416d7a5c8bb84",
+  "sources_sha256": "97d9c70d30877a7aeaf392d3a0fe2c6d4466d35786343007758cbdd69816b0a2",
+  "backlog_sha256": "301c347c9e49a6b652e3636376eb68795b3a2c2b03d160ab658c6bef26c79115"
+}
