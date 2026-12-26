@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [colt-arrival-only-adaptation-audit](colt-arrival-only-adaptation-audit.md) — registered: do prior guarantees match the graph benchmark without advance notice?
 - [colt-equal-delay-graph-implication](colt-equal-delay-graph-implication.md) — pass for prior implication: [known schedules with equal total delay](../proofs/equal-delay.md), level 2. [Related work only](../paper/colt/equal-delay.md) · [Sources](colt-equal-delay-graph-implication-sources.json) · [Result](colt-equal-delay-graph-implication-result.json).
 - [recurrent-projected-shock-certificate](recurrent-projected-shock-certificate.md) — pass: divergent case and [combined deterministic bound](../paper/last-iterate-sgd/lower-bound.md), level 2 overall, [scalar recurrence](../proofs/ProjectedShock/README.md) level 5. [Sources](recurrent-projected-shock-certificate-sources.json) · [Result](recurrent-projected-shock-certificate-result.json).
 - [adaptive-staircase-gap-certificate](adaptive-staircase-gap-certificate.md) — pass for finite normalized energy, level 2 overall, scalar certificate level 5. [Proof](../proofs/StaircaseBarrier/README.md) · [Sources](adaptive-staircase-gap-certificate-sources.json) · [Result](adaptive-staircase-gap-certificate-result.json).
