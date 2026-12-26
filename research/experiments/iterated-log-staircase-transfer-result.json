@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "25cfbda5e9c7290ac6010fad775670370afa6780b18e2682795c552890bd5dee",
+  "verdict": "pass",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "finding": "ICML D2 passes in writing. For each deterministic schedule, one fixed instance gives an infinite almost-sure limsup of the actual last gap divided by (log(n)/n)^(1/4), ruling out even big-O. The strict-tail constant 4 and divergent mass give low movement at schedule-selected times in the finite-energy case. Recurrent projected shocks cover the other case. The partition must be recomputed: dyadic spikes can change branches. This is a scale extension of inherited techniques, not evidence of priority or optimality.",
+  "statement": "For every infinite deterministic sequence of finite nonnegative steps, there is one objective and oracle protocol fixed after seeing the schedule but before randomness. For B_n=(log(e+n) log(e+log(e+n))/n)^(1/4), actual projected SGD last gaps are at least B_n/2 infinitely often almost surely. On the same instance the limsup relative to (log(n)/n)^(1/4) is almost surely infinite.",
+  "assumptions": "Euclidean projection onto the unit square from (1,0), globally convex nonsmooth 1-Lipschitz objective. Given pre-response history including the step, the conditional mean is a subgradient at the current iterate and the conditional second moment of the response norm is at most 2. Time and step dependence allowed.",
+  "prior_result": "Ou, Paudice and Wang 2611.24151v1 pp. 3–4 (2.1), Defs 2.1–2.2; §3.1 p. 7; Assumption 6 and Thms 4.1–4.2 p. 10; App E (E.1)–(E.13) pp. 35–38. Their instance precedes predictable policies but their lower scale has a negative log power. D1 gives a positive limsup, compatible with endpoint big-O. Okpoti, Persson and Wedestig pp. 237–241 (1.3),(1.5),(1.9), Thm 1(i), Remark 1(i)* supply the inclusive Hardy test, not the SGD conclusion.",
+  "argument": "research/proofs/iterated-log-transfer.md §§1–6. With L_n=n B_n^4 and w_n=1/(n L_n), the weights have divergent mass. B_k times the strict tail of w_n B_n is at most 4 sqrt(w_k). Repartition by the sum of (a_k/B_k)^2. When finite, Cauchy–Schwarz gives late joint witnesses for one staircase. Otherwise a fixed two-point oracle gives nonsummable designated shock probabilities and post-update gaps at least B_{k+1} infinitely often. The scale ratio diverges on every unbounded subsequence.",
+  "independent_check": "Dyadic shells recover the tail scaling. The inclusive Hardy bound gives a weighted square sum at most 24 times the energy. Checked the first-entry inequality, conditional moments, conditional miss product, shifted clock via discrete increments and the final event. SymPy verified algebra and supporting Lean statements replayed, not the entire proof.",
+  "evidence": "research/proofs/iterated-log-transfer.md §§1–6; research/experiments/iterated-log-staircase-transfer-sources.json; research/paper/last-iterate-sgd/lower-bound.md, Theorem.",
+  "limitation": "No exclusion at B_n or higher logarithmic powers. No adaptive, universal-instance or IID claim. Bounded literature screen, no priority clearance, human audit or full Lean verification.",
+  "reversal": "Reopen on a violated weight, selection, crossing, moment or timing condition, a contrary upper theorem in this model or a closer prior implication.",
+  "ai_use": "gpt-6.3-astra integrator compared primary sources, derived and checked both branches, ran SymPy and Lean checks, and revised the manuscript. No study worker. Human proof and attribution reviews pending.",
+  "paper_delta": "Replace the single-log positive-limsup baseline with a written big-O exclusion and credit the inherited mechanisms. The extent of the movement method remains open.",
+  "cost": "388.49 s registration to evidence snapshot, local CPU, 470146 net study scratch bytes. Two local queries, second also with abstracts, and two public searches. Parent sample 18 calls, 45997 input, 14604 output, 3373108 cached read, zero cache write; 1107 reasoning included. Standard short/long API equivalents USD 2.30/4.31, not billed cost. Total CPU seconds, billing and search charges unknown. Setup, grade and closeout excluded; planner usage separate.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D3: For positive nondecreasing L with L(n)/n eventually nonincreasing to zero and B_n=(L(n)/n)^(1/4), is divergence of sum 1/(n L(n)) equivalent to liminf B_n S_n = 0 for every nonnegative schedule of finite B-energy? What SGD lower bound follows?"
+  }
+}
