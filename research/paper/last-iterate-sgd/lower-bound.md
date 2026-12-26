@@ -77,7 +77,10 @@ since the denominator is at most $5\max\{a_k^2,b_k^2\}$. If infinitely many term
 
 The plateau construction and step-aware shock method build on Ou, Paudice and Wang, *Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD*, §3.1 and Appendix E.[1]
 Their Theorem 4.1 puts the instance before the predictable policy and excludes negative logarithmic powers at polynomial exponent $-1/4$; Theorem 4.2 gives an upper guarantee with logarithmic power $1/2+\eta$, $\eta>0$.[1]
-The present lower bound at positive power $1/4$ concerns only deterministic schedules. It leaves a logarithmic gap and does not establish optimality. The stochastic branch can also be obtained by rescaling the cited construction. The substantive question for comparison is the schedule-dependent finite-energy branch in combination with that rescaling.
+The present lower bound at positive power $1/4$ concerns only deterministic schedules. It leaves a logarithmic gap and does not establish optimality. In particular, a positive limsup rules out little-o, not big-O at this scale.
+
+The movement estimate follows from the classical discrete two-weight Hardy inequality with $p=q=2$, input weights $b_k^{-2}$ and output weights $w_n b_n^2$.[2] The schedule matters at the next step. Finite energy need not give small movement at the prescribed times in (E.1) of [1]. Instead, choose the times first and set each plateau height to its target gap scale divided by its radius. With this change, even the continuous interpolation of §3.1 and the clock bound (B.13) of [1] suffice. Rescaling their symmetric shocks around a kink at the center of the box also gives the divergent case. The [alternative proof and fixed-time counterexample](../../proofs/fixed-instance-audit.md) isolate this dependence on the order of choices. We do not claim a new Hardy inequality or noise mechanism.
 
 ## Sources
 [1] https://arxiv.org/pdf/2611.24151v1
+[2] https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf (Okpoti, Persson and Wedestig, pp. 237–238, (1.3), (1.5), (1.9); Theorem 1(i) and Remark 1, pp. 240–241.)

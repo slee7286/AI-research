@@ -1,0 +1,184 @@
+{
+  "study": "deterministic-staircase-implication-audit",
+  "accessed_utc": "2026-12-26",
+  "paper": "last-iterate-sgd",
+  "scope": "D1 comparison; two full works. One-hop checks only; merge aliases; searches, metadata and abstracts for screening only. No priority inference.",
+  "primary": [
+    {
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "history": "https://arxiv.org/abs/2611.24151",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "version": "Preprint v1, 2026-11-18, only version listed, no withdrawal shown. Latest PDF and v1 identical.",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "locators": [
+        "pp. 3–4 Assumptions 1–2, (2.1), Definitions 2.1–2.2 and stronger proof conclusion; p. 10 Assumption 6 and Theorems 4.1–4.2",
+        "§3.1 p. 7 profile; Lemmas B.9–B.10 pp. 21–22 (B.13)–(B.18)",
+        "Appendix E pp. 35–38 (E.1)–(E.13): geometry, timing, moment, projection, recurrence, prescribed tests. See proof §§1–5 for substitutions and scope."
+      ]
+    },
+    {
+      "title": "Scales of Weight Characterizations for Discrete Hardy and Carleman Type Inequalities",
+      "authors": "Christopher A. Okpoti, Lars-Erik Persson, Anna Wedestig",
+      "pdf": "https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+      "sha256": "080c9c9e68fffc0a83ca6de97c8359bf7763c5d9107dab526cbd4eedfb1c0946",
+      "version": "DiVA diva2:1004536 FULLTEXT01, printed pages 236–258",
+      "locators": [
+        "pp. 237–238 (1.3),(1.5),(1.9) inclusive prefixes, p=q=2; pp. 239–241 (2.1), Theorem 1(i), Remark 1(i)*, s=p endpoint.",
+        "p. 257 references 1–2 credit G. Bennett; originals not independently read. Independent finite summation proof in §1."
+      ]
+    }
+  ],
+  "checks": "pdfinfo, sha256sum, pdftotext -layout and -raw; pdftoppm visual check of p. 7 and (E.4) p. 35 after font warning. Open primary copies used locally only.",
+  "local_fts": {
+    "command": "python3 -m research.tools.literature search QUERY --limit 10",
+    "queries": {
+      "\"last iterate\" AND \"almost sure\"": [
+        "https://proceedings.mlr.press/v306/wang26au.html"
+      ],
+      "subgradient AND \"almost surely\"": []
+    },
+    "excluded": "Newton/sketching title, not a direct SGD control."
+  },
+  "web_limit_each": 8,
+  "web": [
+    {
+      "query": "\"2611.24151\" errata citations",
+      "hits": 2,
+      "leads": [
+        "https://arxiv.org/abs/2611.24151",
+        "https://arxiv.org/abs/2611.24151v1"
+      ]
+    },
+    {
+      "query": "\"nearly tight almost sure convergence rates\" last iterate SGD Ou Paudice Wang",
+      "hits": 8,
+      "leads": [
+        "https://arxiv.org/abs/2611.24151v1",
+        "https://arxiv.org/abs/2611.24151",
+        "https://arxiv.org/html/2611.24151",
+        "https://arxiv.org/pdf/2611.24151",
+        "https://research.draconitic.com/paper/ay2nj1czsghys",
+        "https://arxivsignals.io/papers/2611.24151",
+        "https://mail.scholarbro.com/p/553303-nearly-tight-almost-sure-convergence-rates-for-the-last-iterate-of-sgd",
+        "https://readsearch.ai/paper/arxiv/2611.24151v1"
+      ]
+    },
+    {
+      "query": "\"almost sure\" \"last iterate\" SGD convex lower bounds 2026",
+      "hits": 8,
+      "leads": [
+        "https://arxiv.org/abs/2611.24151v1",
+        "https://arxiv.org/abs/2611.24151",
+        "https://arxiv.org/pdf/2611.24151",
+        "https://arxivsignals.io/papers/2611.24151",
+        "https://arxiv.org/html/2611.24151",
+        "https://scholarbro.com/p/553303-nearly-tight-almost-sure-convergence-rates-for-the-last-iterate-of-sgd",
+        "https://research.draconitic.com/paper/ay2nj1czsghys",
+        "https://awesomepapers.io/machine-learning/papers/2611.24151"
+      ]
+    },
+    {
+      "query": "\"almost surely\" final iterate stochastic subgradient lower bounds site:arxiv.org",
+      "hits": 8,
+      "leads": [
+        "https://arxiv.org/pdf/2611.24151",
+        "https://arxiv.org/html/2611.27922",
+        "https://arxiv.org/pdf/2611.27922",
+        "https://arxiv.org/html/2611.24151v1",
+        "https://arxiv.org/html/2606.24879",
+        "https://arxiv.org/pdf/2612.11644",
+        "https://arxiv.org/pdf/2606.24879",
+        "https://arxiv.org/pdf/2606.24879v1"
+      ]
+    },
+    {
+      "query": "discrete weighted Hardy inequality sequences two weights p q prefix Bennett",
+      "hits": 8,
+      "leads": [
+        "https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+        "https://hal.science/hal-02528265/document",
+        "https://arxiv.org/html/1401.7156",
+        "https://www.researchgate.net/publication/226821269_Weighted_Hardy_inequalities_for_decreasing_sequences_and_functions",
+        "https://www.mdpi.com/2075-1680/15/8/613",
+        "https://files.ele-math.com/articles/jmi-19-71.pdf",
+        "https://projecteuclid.org/journals/sut-journal-of-mathematics/volume-33/issue-2/WEIGHTED-INEQUALITIES-FOR-DISCRETE-AND-INTEGRAL-HARDY-OPERATORS/10.55937/sut/1262184322.pdf",
+        "https://link.springer.com/article/10.1186/s13660-026-03446-3"
+      ]
+    },
+    {
+      "query": "\"almost sure\" SGD last iterate lower bounds site:openreview.net",
+      "hits": 8,
+      "leads": [
+        "https://openreview.net/pdf?id=xxaEhwC1I4",
+        "https://openreview.net/pdf?id=unKdm72T5wP",
+        "https://openreview.net/pdf?id=bzpCoHn1Vc_",
+        "https://openreview.net/pdf?id=ld4Tj_0pNHj",
+        "https://openreview.net/pdf/8c0f9b12aebfc2d9a708f02c1951e7450dd736b2.pdf",
+        "https://openreview.net/pdf?id=BiymAD5ETK",
+        "https://openreview.net/notes/edits/attachment?id=rXi7mbRK8K&name=pdf",
+        "https://openreview.net/pdf?id=CiKWAofp7n"
+      ]
+    }
+  ],
+  "search_deviation": {
+    "query": "research/proofs/fixed-instance-audit.md",
+    "hits_excluded": 8,
+    "reason": "Parser also extracted the prospective public proof filename after the query list. No proof text was sent. Unrelated results excluded before comparison."
+  },
+  "arxiv_api": {
+    "endpoint": "https://export.arxiv.org/api/query",
+    "search_query": "(cat:cs.LG OR cat:stat.ML OR cat:math.OC OR cat:math.ST OR cat:math.PR) AND (all:\"last iterate\" AND (all:\"almost sure\" OR au:\"Weiming Ou\"))",
+    "sortBy": "submittedDate",
+    "max_results": 10,
+    "returned": [
+      "2612.30759v1",
+      "2612.22793v1",
+      "2612.11644v2",
+      "2611.39302v1",
+      "2611.24151v1",
+      "2611.14926v1",
+      "2610.35311v1",
+      "2610.34158v2",
+      "2610.33381v4",
+      "2610.14839v2"
+    ],
+    "additional_id_list": "2611.27922,2606.24879",
+    "additional_returned": [
+      "2606.24879v1",
+      "2611.27922v1"
+    ]
+  },
+  "citation_check": {
+    "work": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2611.24151",
+    "id": "https://openalex.org/W7236809731",
+    "cited_by_count": 0,
+    "cites_filter": "https://api.openalex.org/works?filter=cites:W7236809731&per_page=8&select=id,title,doi",
+    "results": 0,
+    "limitation": "Index lag possible; no exhaustive erratum, alias or citation coverage."
+  },
+  "screening": [
+    "First three web sets returned the focal work or its mirrors. No separate correction identified there. Discrete Hardy leads not used beyond the exact matching theorem.",
+    "Abstract screening only: 2606.24879v1 fixed horizon, 2611.27922v1 constant steps and expectation, 2612.11644v2 one-pass IID constant steps, 2610.33381v4 smooth clipped updates, 2612.30759v1 gradient reuse. Other feed titles concern different tasks or algorithms. Not negative theorem evidence.",
+    "OpenReview search leads unverified: seven ID lookups via api2.openreview.net/notes?id= returned 403; public forum pages returned browser checks, not paper content. One further PDF hash without a forum ID not pursued. No conclusion from access failures."
+  ],
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "billing": "Illustrative equivalents, not charges."
+  }
+}
