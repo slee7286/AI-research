@@ -9,3 +9,4 @@
 - 2026-12-26 · [iterated-log-staircase-transfer](iterated-log-staircase-transfer/next.md) · [pass](../iterated-log-staircase-transfer-result.json) · [search](iterated-log-staircase-transfer/decision.json) → weighted-movement-threshold
 - 2026-12-26 · [weighted-movement-threshold](weighted-movement-threshold/next.md) · [pass](../weighted-movement-threshold-result.json) · [search](weighted-movement-threshold/decision.json) → dyadic-noiseless-shadow-transfer
 - 2026-12-26 · [dyadic-noiseless-shadow-transfer](dyadic-noiseless-shadow-transfer/next.md) · [pass](../dyadic-noiseless-shadow-transfer-result.json) · [search](dyadic-noiseless-shadow-transfer/decision.json) → finite-mass-upper-attribution
+- 2026-12-26 · [finite-mass-upper-attribution](finite-mass-upper-attribution/next.md) · [pass](../finite-mass-upper-attribution-result.json) · [search](finite-mass-upper-attribution/decision.json) → tail-capped-mass-enlargement
