@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [deterministic-staircase-implication-audit](deterministic-staircase-implication-audit.md) — registered: reconstruct the ICML D1 lower bound against the closest proof and discrete Hardy.
 - [colt-arrival-only-adaptation-audit](colt-arrival-only-adaptation-audit.md) — fail for the direct implications only: [arrival-only comparison](../proofs/arrival-only.md), level 2 for the mismatches. Existence unresolved. [Manuscript](../paper/colt/equal-delay.md#even-the-delay-histogram-can-lose-information) · [Sources](colt-arrival-only-adaptation-audit-sources.json) · [Result](colt-arrival-only-adaptation-audit-result.json).
 - [colt-equal-delay-graph-implication](colt-equal-delay-graph-implication.md) — pass for prior implication: [known schedules with equal total delay](../proofs/equal-delay.md), level 2. [Related work only](../paper/colt/equal-delay.md) · [Sources](colt-equal-delay-graph-implication-sources.json) · [Result](colt-equal-delay-graph-implication-result.json).
 - [recurrent-projected-shock-certificate](recurrent-projected-shock-certificate.md) — pass: divergent case and [combined deterministic bound](../paper/last-iterate-sgd/lower-bound.md), level 2 overall, [scalar recurrence](../proofs/ProjectedShock/README.md) level 5. [Sources](recurrent-projected-shock-certificate-sources.json) · [Result](recurrent-projected-shock-certificate-result.json).
