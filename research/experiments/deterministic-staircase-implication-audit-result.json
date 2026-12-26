@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "86010e72ac985f0503c1ee5761d3aca7e8dad6621951ff7890835a46a9089f7d",
+  "verdict": "pass",
+  "evidence_level": "comparative",
+  "maturity": 2,
+  "finding": "ICML D1 passes the proof comparison, not a standalone novelty test. The bound survives for deterministic schedules. A finite-energy block schedule breaks the inference at the prescribed times of Ou, Paudice and Wang, not their theorem. Hardy and their proof machinery suffice after an elementary extra choice: use the schedule to select late times, then match the plateau heights. Neither the crossing proof nor the asymmetric shock law is essential. A positive limsup rules out little-o, not big-O.",
+  "statement": "For every infinite deterministic sequence of finite nonnegative steps there is one fixed objective and one fixed oracle protocol, chosen before randomness, such that the limsup of the actual projected SGD last-iterate gap divided by (log(e+n)/n)^(1/4) is at least 1/2 almost surely.",
+  "assumptions": "Euclidean projection onto [0,1]² from (1,0). Globally convex nonsmooth 1-Lipschitz objective. Given the history before each response including the current step, the mean response is a subgradient and the conditional second moment is at most 2. Time and step dependence allowed.",
+  "prior_result": "Ou, Paudice and Wang 2611.24151v1, pp. 3–4, 7, 10, 21–22, 35–38: Thms 4.1–4.2, (B.13)–(B.18), (E.1)–(E.13). Their lower bound has a universal instance for predictable policies but negative log powers. Okpoti, Persson and Wedestig pp. 237–241 (1.3),(1.5),(1.9), Thm 1(i), Remark 1: inclusive two-weight Hardy supplies movement, not selection at prescribed times.",
+  "argument": "research/proofs/fixed-instance-audit.md §§1–3. Finite normalized energy gives arbitrarily late low movement. Simultaneously select decreasing heights small enough for the prior continuous clock to control every step. Divergent energy pays for recurrent symmetric outward shocks about an interior kink. Use one branch and instance per predetermined schedule.",
+  "independent_check": "Reconstructed before comparing with the detailed proofs. Finite Abel summation confirms the Hardy implication. A sparse block schedule defeats the fixed-time shortcut. Reverse event audit and §5 check the written endpoint convention, crossing, conditional moments, truncation, independent designated events and post-update clock. Existing supporting Lean modules replayed, not the full theorem.",
+  "evidence": "research/proofs/fixed-instance-audit.md §§1–5; research/experiments/deterministic-staircase-implication-audit-sources.json; research/paper/last-iterate-sgd/lower-bound.md, Scope and credit.",
+  "limitation": "No claim of priority, optimality, an IID oracle, adaptive schedules or a universal instance. Bounded search, incomplete OpenReview access, no human certification.",
+  "reversal": "Reopen correctness on a failed hypothesis, invalid selection, moment or timing step, or aligned contrary upper theorem. Revisit attribution on a closer prior implication, correction or new version.",
+  "ai_use": "gpt-6.3-astra integrator conducted primary reading, derived two branches and the block obstruction, checked algebra with SymPy, compared with the manuscript and wrote the audit. No study worker. Human proof and contribution review pending.",
+  "paper_delta": "Retain the deterministic lower bound as an attributed baseline; document exactly why matching times to heights matters and why the other mechanisms are inherited. Test the iterated-log conjecture separately.",
+  "cost": "501 s registration to evidence snapshot, local CPU, 1603669 net study scratch bytes. Two local and six registered public searches plus one excluded filename lookup. Parent sample 26 calls, 73956 input, 16507 output, 3863790 cached read, zero cache write; 2024 reasoning not counted again. Standard short/long API equivalents USD 2.80/5.26, not billed cost. CPU seconds, billing and search costs unknown. Setup, grade and closeout excluded; planner usage separate.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D2: Does the regularized iterated-log scale pass the uniform weighted-tail test and both energy branches, forcing an infinite limsup relative to (log(n)/n)^(1/4) almost surely on one fixed instance per deterministic schedule?"
+  }
+}
