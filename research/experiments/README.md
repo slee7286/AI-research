@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [dyadic-noiseless-shadow-transfer](dyadic-noiseless-shadow-transfer.md) — registered: test the ICML D4 upper guarantee at every late iterate.
 - [weighted-movement-threshold](weighted-movement-threshold.md) — pass for [D3](../proofs/weighted-movement.md), level 2. Exact summability test for movement, sufficient condition only for the almost-sure SGD lower bound. [Manuscript](../paper/last-iterate-sgd/lower-bound.md#theorem) · [Sources](weighted-movement-threshold-sources.json) · [Result](weighted-movement-threshold-result.json).
 - [iterated-log-staircase-transfer](iterated-log-staircase-transfer.md) — pass for [D2](../proofs/iterated-log-transfer.md), level 2. One fixed instance per deterministic schedule excludes single-log big-O almost surely. [Manuscript](../paper/last-iterate-sgd/lower-bound.md#theorem) · [Sources](iterated-log-staircase-transfer-sources.json) · [Result](iterated-log-staircase-transfer-result.json).
 - [deterministic-staircase-implication-audit](deterministic-staircase-implication-audit.md) — pass for [D1 reconstruction](../proofs/fixed-instance-audit.md), level 2. Prescribed test times can fail; choosing times before heights lets the prior clock work. [Credit revised](../paper/last-iterate-sgd/lower-bound.md#scope-and-credit), no novelty claim. [Sources](deterministic-staircase-implication-audit-sources.json) · [Result](deterministic-staircase-implication-audit-result.json).
