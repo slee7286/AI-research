@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [iterated-log-staircase-transfer](iterated-log-staircase-transfer.md) — registered: test the ICML D2 endpoint on one fixed instance per deterministic schedule.
 - [deterministic-staircase-implication-audit](deterministic-staircase-implication-audit.md) — pass for [D1 reconstruction](../proofs/fixed-instance-audit.md), level 2. Prescribed test times can fail; choosing times before heights lets the prior clock work. [Credit revised](../paper/last-iterate-sgd/lower-bound.md#scope-and-credit), no novelty claim. [Sources](deterministic-staircase-implication-audit-sources.json) · [Result](deterministic-staircase-implication-audit-result.json).
 - [colt-arrival-only-adaptation-audit](colt-arrival-only-adaptation-audit.md) — fail for the direct implications only: [arrival-only comparison](../proofs/arrival-only.md), level 2 for the mismatches. Existence unresolved. [Manuscript](../paper/colt/equal-delay.md#even-the-delay-histogram-can-lose-information) · [Sources](colt-arrival-only-adaptation-audit-sources.json) · [Result](colt-arrival-only-adaptation-audit-result.json).
 - [colt-equal-delay-graph-implication](colt-equal-delay-graph-implication.md) — pass for prior implication: [known schedules with equal total delay](../proofs/equal-delay.md), level 2. [Related work only](../paper/colt/equal-delay.md) · [Sources](colt-equal-delay-graph-implication-sources.json) · [Result](colt-equal-delay-graph-implication-result.json).
