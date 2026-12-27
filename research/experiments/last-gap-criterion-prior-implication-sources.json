@@ -1,0 +1,102 @@
+{
+  "study": "last-gap-criterion-prior-implication",
+  "accessed_utc": "2026-12-27",
+  "paper": "last-iterate-sgd",
+  "scope": "One primary work, six records per query at most; no citation hops. Versions and mirrors counted once. A test of the closest proof, not an exhaustive novelty search.",
+  "primary": [
+    {
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "history": "https://arxiv.org/abs/2611.24151",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "version": "Preprint v1, 2026-11-18, only revision listed at access. No withdrawal shown.",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "locators": [
+        "§2 pp. 3–4, Assumptions 1–2, (2.1), Definitions 2.1–2.2 and following display; §4 p. 10 Assumption 6, Theorems 4.1–4.2. Compare the weaker schedule quantifier and stronger loss restriction in the draft (audit §1).",
+        "§4 pp. 11–12 (4.1)–(4.4), Appendix B pp. 18–20 (B.1)–(B.11), p. 22 (B.19)–(B.22). Use the support inequality inside the proof of (B.9) and the negative term in (B.10) at the same smoothing parameter. Apply Lemma B.3; coarse (B.22) is not the deduction (audit §2).",
+        "§3.1 p. 7, Appendix B pp. 21–22 (B.13)–(B.18); C.3 p. 24 and C.8 (C.23) p. 28 have different hazard premises. Appendix E p. 35 (E.1)–(E.5), p. 36 (E.6)–(E.9), p. 37 (E.10)–(E.11), p. 38 (E.12)–(E.13). Test the unchanged instance, not merely the size of the lower certificate (audit §§3–5). The dyadic schedule and the weighted selection in §6 are our derivations, not claims in this source."
+      ]
+    }
+  ],
+  "local_fts": {
+    "\"last iterate\" AND \"almost sure\"": "ICML 2026 | Inference of Online {N}ewton Methods with {N}esterov’s Accelerated Sketching | https://proceedings.mlr.press/v306/wang26au.html",
+    "\"stochastic approximation\" AND \"necessary\"": "No local matches; check live literature before inferring a gap."
+  },
+  "web_discovery": {
+    "\"2611.24151\" Ou Paudice Wang last iterate SGD version revision": [
+      {
+        "title": "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/abs/2611.24151v1"
+      },
+      {
+        "title": "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/abs/2611.24151"
+      },
+      {
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/pdf/2611.24151"
+      },
+      {
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research",
+        "url": "https://research.draconitic.com/paper/ay2nj1czsghys"
+      },
+      {
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/html/2611.24151"
+      },
+      {
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ArXivSignals",
+        "url": "https://arxivsignals.io/papers/2611.24151"
+      }
+    ],
+    "almost sure last iterate SGD rates nonsmooth stochastic approximation necessary sufficient stepsizes 2026": [
+      {
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/pdf/2611.24151"
+      },
+      {
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/html/2611.24151"
+      },
+      {
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research",
+        "url": "https://research.draconitic.com/paper/ay2nj1czsghys"
+      },
+      {
+        "title": "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/abs/2611.24151v1"
+      },
+      {
+        "title": "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/abs/2611.24151"
+      },
+      {
+        "title": "Optimal Last-Iterate Rates forStrongly Convex Stochastic Gradient Descent",
+        "url": "https://arxiv.org/html/2612.41420"
+      }
+    ]
+  },
+  "exclusions": "The local sketching record concerned a different algorithm by title. Web results for the identifier and all but one result of the rate query pointed to versions, mirrors or indexes of the same OPW work. Strongly convex lead 2612.41420: metadata only, outside the one-work comparison. Do not infer irrelevance of its proof. No credit or exclusion based on a snippet.",
+  "checks": "Retrieved the version-pinned PDF and unversioned submission history. Compared 38-page PDF digest to the previous record. Re-read critical statements and equations with pdftotext -layout and -raw (font warning; same PDF, not independent sources). Checked constants and block exponents in SymPy 1.14.0 offline. No experiments or third-party review.",
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "billing": "Illustrative equivalents, not charges.",
+    "sha256": "8971453f77d6b98be125f3a2c3d55813c42c1708be682152f29284e4d2037ec2",
+    "accessed": "2026-12-27"
+  }
+}

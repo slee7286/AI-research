@@ -6,7 +6,7 @@ Working manuscript · theorem and proof for review · 27 December 2026. Written 
 
 How small can the **actual last gap** be along almost every trajectory, if the steps must work at every horizon? A rate bound in expectation does not answer this question. Even a lower bound of a constant times the target infinitely often could rule out little-o while allowing big-O.
 
-For convex nonsmooth problems, Ou, Paudice and Wang (OPW), Theorems 4.1–4.2, p. 10, give a lower obstruction at negative logarithmic powers and an upper guarantee at powers above one half, both at polynomial exponent $-1/4$.[1] Their lower statement allows predictable policies and fixes the instance first.[1] We ask a different, narrower question about deterministic schedules. The two stated rates alone do not decide it. Below the answer is a single series test; determining how much of the combined result is already implicit in earlier proofs remains a [priority question](attribution.md).
+For convex nonsmooth problems, Ou, Paudice and Wang (OPW), Theorems 4.1–4.2, p. 10, give a lower obstruction at negative logarithmic powers and an upper guarantee at powers above one half, both at polynomial exponent $-1/4$.[1] Their lower statement allows predictable policies and fixes the instance first.[1] We ask a narrower question about deterministic schedules. We obtain a single series test. Sufficiency follows by combining intermediate OPW estimates. For necessity we replace their pointwise movement bound (E.10) with a weighted liminf, then choose the flat regions **after** the schedule is fixed. This order matters: on their actual hard example a suitable schedule attains $o(n^{-1/4})$ almost surely (Proposition 2). This comparison concerns one proof, not [priority across the literature](attribution.md).
 
 ## Model
 
@@ -106,11 +106,32 @@ the probabilities have divergent sum. The events $U_k<p_k$ are independent becau
 
 For $p\ge0$ set $L_n=(\log(e+n))^{4p}$. Then $L_n/n$ decreases eventually to zero, since $4pn/((e+n)\log(e+n))\to0$. The integral test gives finite mass exactly for $4p>1$. Negative powers are smaller still and are excluded by comparison with the endpoint, not by assuming their $L$ is nondecreasing. Thus the attainable powers in $n^{-1/4}(\log n)^p$ for either guarantee are exactly $p>1/4$. Each target may use its own schedule. The infimum is not attained.
 
+## Proposition 2. Why the fixed example cannot just be reused
+
+On the specific OPW instance (E.3)–(E.5), p. 35, there is a deterministic schedule with $\sum_k\sqrt k\,a_k^2<\infty$ and $\Delta_n=o(n^{-1/4})$ almost surely.[1] This does not contradict their lower bound at smaller, negative-log targets.
+
+**Proof.** In their coordinates the gap is $(|u|+\phi(v))/2$, starting at $(0,2)$, with $\phi(v)=\int_0^{|v|}\psi(t)\,dt$ and $\psi$ continuous nondecreasing, $0<\psi(t)\le\min(t,1)$ for $t>0$ by (B.14)–(B.15), p. 21.[1] For integers $m\ge0$ put $q_m=2^{-m/4}$ and
+
+$$
+ H_m=\int_{\{0<t\le2:\,\phi(t)\ge q_m\}}\frac{dt}{\psi(t)},\quad
+ z_m=q_m(1+H_m),\quad c_m^2=\sum_{i\ge0}2^{-i}z_{m+i},\quad c_m>0.
+$$
+
+Summing the geometric tail inside the integral gives $\sum_m q_m H_m\le(1-2^{-1/4})^{-1}\int_0^2\phi(t)/\psi(t)\,dt<\infty$ since $\phi(t)\le t\psi(t)$. Hence $\sum c_m^2\le2\sum z_m<\infty$. Spread total steps $D_m=4c_m/q_m$ evenly over $2^m\le k<2^{m+1}$, omitting finitely many initial blocks to ensure $a_k\le1$. Each block costs at most $16\sqrt2 c_m^2$ in weighted energy. For every fixed integer $j\ge0$,
+
+$$
+ \frac{D_m}{4(1+H_{m+j})}\ge\frac{2^{-3j/4}}{\sqrt{z_{m+j}}}\to\infty.
+$$
+
+By (E.5) the flat update subtracts $a_k\xi_k\psi(v_k)/2$, $1/2\le\xi_k\le3/2$.[1] It stays positive without clipping. The clock $\int_{v_k}^2 dt/\psi(t)$ increases by at least $a_k/4$ by monotonicity. Thus throughout block $m+1$, eventually $\phi(v_n)\le q_{m+j}$. Multiply by $n^{1/4}$ and then let $j\to\infty$.
+
+By (E.4) the shock size is eventually at least $k^{-1/4}$ and its probability at most $\sqrt k\,a_k^2/2$.[1] Almost surely shocks cease. Thereafter $|u_{k+1}|\le\max(|u_k|-a_k/2,a_k/2)$. Since $D_m\to\infty$, each late block ends with $|u|\le D_m/2^{m+1}$, giving $O(2^{-3m/4})$ throughout the next block. This proves the claim. The schedule uses the given profile; it is not a schedule for all instances.
+
 ## Limits and review materials
 
 The proof does not interchange schedule and instance, handle general adaptive steps, require a fixed IID sample-loss distribution or classify arbitrary targets outside the monotone class. IID uniforms do not make the time-varying shock laws stationary. The upper proof and the hard examples use the same oracle constraints. A stronger restriction may change the answer.
 
-For line-by-line review see [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [retained descent and alternative localization](upper-bound.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [scope of the prior proof](../../proofs/upper-attribution.md). The argument above uses standard convexity, projection and probability results; no empirical estimate or Lean receipt is needed as a hypothesis. These derivations are not substitutes for external review.
+The [combined comparison, §§3–6](../../proofs/criterion-implication.md) checks Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [retained descent and alternative localization](upper-bound.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). These derivations are not substitutes for external review.
 
 ## Sources
 
