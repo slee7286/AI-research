@@ -1,0 +1,129 @@
+{
+  "study": "colt-chain-retirement-obstruction",
+  "paper": "colt",
+  "accessed_utc": "2026-12-27",
+  "registration": "8ddb1af617abc48133ec6df91a5fb719bc251a4d",
+  "local_command": "python3 -m research.tools.literature search QUERY --limit 8",
+  "local_fts": {
+    "\"temporal feedback\"": "COLT 2024 | Adversarial Online Learning with Temporal Feedback Graphs | https://proceedings.mlr.press/v247/gatmiry24b.html",
+    "\"interval coloring\" OR \"online chain partition\"": "No local matches; check live literature before inferring a gap."
+  },
+  "web_command": "web_search(query=QUERY, limit=6)",
+  "web_discovery": [
+    {
+      "query": "online learning temporal feedback graphs unknown delay chain decomposition regret 2026",
+      "results": [
+        {
+          "title": "Adversarial Online Learning with Temporal Feedback Graphs",
+          "url": "https://arxiv.org/html/2407.00571",
+          "disposition": "Same work as the proceedings; check the pinned preprint instead."
+        },
+        {
+          "title": "Decentralized Online Convex Optimization with Unknown Feedback Delays",
+          "url": "https://arxiv.org/html/2601.07901",
+          "disposition": "Decentralized optimization; no matching hidden-departure partition guarantee identified in the hit."
+        },
+        {
+          "title": "arXiv:2407.00571v1 [cs.LG] 30 Jun 2024",
+          "url": "https://arxiv.org/pdf/2407.00571",
+          "disposition": "Same control; use pinned version."
+        },
+        {
+          "title": "The Direction of Feedback Can Determine Online Learnability",
+          "url": "https://arxiv.org/pdf/2612.33697",
+          "disposition": "Prescribed-graph direction, not a matching partition claim in the hit; see prior arrival-only audit for scope."
+        },
+        {
+          "title": "[2407.00571] Adversarial Online Learning with Temporal Feedback Graphs",
+          "url": "https://ar5iv.labs.arxiv.org/html/2407.00571",
+          "disposition": "Mirror of control."
+        },
+        {
+          "title": "The Direction of Feedback Can Determine Online Learnability",
+          "url": "https://arxiv.org/html/2612.33697",
+          "disposition": "Same direction paper as fourth hit."
+        }
+      ]
+    },
+    {
+      "query": "online interval coloring unknown departure times concave cost sum of color class sizes lower bound",
+      "results": [
+        {
+          "title": "Online Interval Coloring and Variants⋆ Leah Epstein1,⋆⋆and Meital Levy2 1",
+          "url": "https://math.haifa.ac.il/lea/cibbsr.pdf",
+          "disposition": "Bandwidth and competitive ratio; no matching class-size cost identified in hit."
+        },
+        {
+          "title": "Online interval coloring and variants",
+          "url": "https://scispace.com/pdf/online-interval-coloring-and-variants-f7la097auj.pdf",
+          "disposition": "Duplicate bandwidth title."
+        },
+        {
+          "title": "Variable Sized Online Interval Coloring with Bandwidth",
+          "url": "https://math.haifa.ac.il/lea/var_SWAT.pdf",
+          "disposition": "Variable color capacities and bandwidth; no matching assertion in hit."
+        },
+        {
+          "title": "Online Conﬂict-Free Coloring for Intervals Amos Fiat∗ Meital Levy†",
+          "url": "https://www.stat.berkeley.edu/~mossel/publications/onlinecf_intervals.pdf",
+          "disposition": "Conflict-free coloring; no matching assertion in hit."
+        },
+        {
+          "title": "Online Coloring of Short Intervals",
+          "url": "https://arxiv.org/html/1802.09503.pdf",
+          "disposition": "Short intervals; no matching objective and observation model identified in hit."
+        },
+        {
+          "title": "Online Coloring of Short Intervals Joanna Chybowska-Sokół",
+          "url": "https://drops.dagstuhl.de/opus/volltexte/2020/12655/pdf/LIPIcs-APPROX52.pdf",
+          "disposition": "Same short-interval title."
+        }
+      ]
+    }
+  ],
+  "scope": "Title/snippet triage only, not proof or priority evidence. Zero hops. One mathematical work in two editions. No second direct contrary lead selected. Hidden departures and sum of square roots required, not just color count or general regret.",
+  "primary": [
+    {
+      "url": "https://arxiv.org/pdf/2407.00571v1",
+      "sha256": "e3088b20277f07585aadc8b105f588c108119b33f7e6164fea0507389d52b965",
+      "check": "arXiv:2407.00571v1 PDF pp. 1, 5–7: graph given, §3.2 (3), Algorithm 1, §3.3 (7), Theorem 2. Appendix C.1 pp. 17–18: row dual. Same work as proceedings."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "sha256": "6f71b09648b26db31f06c7781661eadba7ba40e7add64ebbe3a38ea39978f232",
+      "check": "PMLR 247 (COLT 2024) PDF pp. 1, 5–8: §2.2, §3.2 (3), Algorithm 1 input, definition of UB immediately before Theorem 3, §3.3 (7), Theorem 4. Appendix D.1 pp. 21–22 (17)–(20) and norm cases. No dependence on the Hedge rate."
+    },
+    {
+      "url": "https://learningtheory.org/colt2027/cfp.html",
+      "sha256": "c243fbcc137933d331d7042ec354db770163393188c046fbca488b4ad8d2bb32",
+      "check": "COLT 2027 call: submission deadline, LLM policy and Submission Instructions; no separate abstract date or portal in these instructions as checked."
+    },
+    {
+      "url": "https://learningtheory.org/colt2027/index.html",
+      "sha256": "e094369c08a4f224d52da43148220a456191aa12e8cf3b4141a1a30ec1d5a6a8",
+      "check": "COLT 2027 Important Dates and Submission Instructions anchor; same date, links back to call."
+    }
+  ],
+  "method": "curl -fLsS, pdfinfo, pdftotext -layout and -raw. Verify the same programs, input and dual row separation; HTML check dates and link targets. Primary files local only.",
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "billing": "Illustrative equivalents, not charges.",
+    "sha256": "8971453f77d6b98be125f3a2c3d55813c42c1708be682152f29284e4d2037ec2",
+    "accessed": "2026-12-27"
+  }
+}
