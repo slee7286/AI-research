@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "13818de6f89af93fee2f04ea81844dc794259e254fc180596f92f24299a5a2d2",
+  "verdict": "pass",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "finding": "ICML D1 comparison passes, not a priority clearance. Nguyen et al. v3 test prescribed steps for convergence. The candidate steps pass even for impossible rates. Strong drift gives a restricted upper by normalization. Mixing rescaled jumps gives infinite normalized limsup on a fixed projected example for each infinite target energy schedule, not the finite-energy converse. Keep the criterion and credit both routes. The joint Hardy and slow convergence implication remains open. Interleave COLT for its Dec 31 comparison.",
+  "statement": "For every positive finite nondecreasing L with L_k/k eventually nonincreasing to zero, put B_k=(L_k/k)^(1/4). Steps 1/(k B_k) pass the second-moment series test and give almost-sure gap convergence on every manuscript instance. If the sum of (a_k/B_k)^2 diverges for any deterministic schedule, one admissible instance fixed before sampling has infinite last-gap limsup relative to B almost surely. For the proposed steps this sum equals the target mass. It is finite for harmonic steps regardless of that mass.",
+  "assumptions": "Unit square from (1,0), globally convex 1-Lipschitz objective, Euclidean projection, finite nonnegative deterministic horizon-free steps. Given pre-response history including the step the oracle mean is a global subgradient, raw second moment at most two. Step k gives point k+1. One time- and step-aware law before draws. Probability one separately. The restricted normalized fixed-point deduction additionally assumes the multiplicative Lyapunov drift and quadratic growth of the source.",
+  "prior_result": "Nguyen et al. arXiv:2602.10580v3 pp. 2, 5–7, 9–14, Theorems 2.1–2.3 and Corollary 2.6: prescribed steps for unprojected convergence, not attainable gap rates. Lemma A.2 (44) p. 27 has stronger drift than B.1 (74)–(75) p. 37. Appendix C.2 p. 43 uses constant jumps for powers at or below the critical noise threshold.",
+  "argument": "research/proofs/attainable-rate-comparison.md §§1–5. Project to the minimizer set and use Theorem 3.1 for convergence. Normalize (44) by the next squared scale at finite mass under strong drift. A radial objective defeats the distance substitution for the weaker theorem. For divergent target energy draw independent integer thresholds and symmetric shocks on one linear objective. Their raw gradient second moment is at most two. Each threshold is crossed infinitely often on the same path by countable intersection. Harmonic steps defeat the jump-series inference, not the lower theorem.",
+  "independent_check": "Same integrator, second PDF extraction and reverse audit of schedule, instance, event and constants. Grouped log powers zero, one and two by dyadic blocks. An explicit harmonic contraction converges but misses even an attainable target. At divergent mass the proposed steps converge on the mixed-jump instance yet miss every normalized bound. SymPy checked exponents and moments, not the proof.",
+  "evidence": "research/proofs/attainable-rate-comparison.md; research/experiments/attainable-rate-series-priority.md and attainable-rate-series-priority-sources.json; research/paper/last-iterate-sgd/attribution.md and README.md.",
+  "limitation": "One primary work. Written derivations only, no independent referee, formal verification or novelty clearance. No lower result for all schedules follows from this jump argument alone.",
+  "reversal": "Reopen on a specific mismatch, a revision or a deduction covering the projected upper and finite-energy lower with the same schedule and instance order.",
+  "ai_use": "Hermes gpt-6.3-astra read both PDF extractions, derived and checked the reductions and separating examples, and drafted the comparison and manuscript changes. No research worker or human sign-off.",
+  "paper_delta": "Distinguish step-size criteria from target criteria. Attribute restricted normalization and symmetric jumps. Retain Theorem 1; test the joint finite-energy implication next within ICML. COLT needs the earlier unresolved scientific gate.",
+  "cost": "390.14 s from before registration through evidence checkpoint, local CPU, 1642102 bytes in study directory. Two local and two web queries, one full work, no hops. Parent sample 21 calls, 53447 input, 12827 output including 1976 reasoning, 2904479 cache read, 0 cache write. Standard API equivalents USD 2.10/3.95 short/long, not charges. CPU time, search fees and billing unknown. Setup, grade and closeout excluded; planner separate.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "colt": "Can a causal partition into feedback chains, chosen from past deliveries alone, keep the sum of square roots of chain sizes within a universal constant of the fractional known-graph benchmark UB on every delay schedule?"
+  }
+}
