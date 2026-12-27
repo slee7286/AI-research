@@ -1,0 +1,145 @@
+{
+  "study": "attainable-rate-series-priority",
+  "paper": "last-iterate-sgd",
+  "accessed_utc": "2026-12-27",
+  "registration": "e3ca9dfb470d4df66a5da09a9e0b1daeb5848a46",
+  "local_command": "python3 -m research.tools.literature search QUERY --limit 6",
+  "local_fts": {
+    "\"stochastic approximation\" AND \"almost sure\" AND convergence": "ICML 2026 | Score-Repellent {M}onte Carlo: Toward Efficient Non-{M}arkovian Sampler with Constant Memory in General State Spaces | https://proceedings.mlr.press/v306/hu26g.html",
+    "\"last iterate\" AND (summability OR \"necessary and sufficient\")": "No local matches; check live literature before inferring a gap."
+  },
+  "web_command": "web_search(query, limit=6)",
+  "web_discovery": {
+    "site:arxiv.org 2602.10580 stochastic approximation convergence proof": [
+      {
+        "title": "Almost Sure Convergence of Stochastic Approximation: An",
+        "url": "https://arxiv.org/pdf/2602.10580"
+      },
+      {
+        "title": "[2602.10580] Almost Sure Convergence of Stochastic Approximation: An Interplay of Noise and Step Size",
+        "url": "https://arxiv.org/abs/2602.10580"
+      },
+      {
+        "title": "Almost Sure Convergence of Nonlinear Stochastic Approximation:An Interplay of Noise and Step Size",
+        "url": "https://arxiv.org/html/2602.10580"
+      },
+      {
+        "title": "Formalization of a Stochastic Approximation Theorem",
+        "url": "https://arxiv.org/pdf/2202.05959"
+      },
+      {
+        "title": "Non-Asymptotic Convergence of Stochastic Iterative Algorithms: A Lyapunov Framework",
+        "url": "https://arxiv.org/html/2605.31309v1"
+      },
+      {
+        "title": "An abstract effective convergence theorem for stochastic processes, with applications to stochastic approximation",
+        "url": "https://arxiv.org/html/2504.12922"
+      }
+    ],
+    "stochastic approximation necessary sufficient conditions almost sure convergence rate nonsmooth last iterate SGD 2026": [
+      {
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/pdf/2611.24151"
+      },
+      {
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/html/2611.24151"
+      },
+      {
+        "title": "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/abs/2611.24151"
+      },
+      {
+        "title": "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+        "url": "https://arxiv.org/abs/2611.24151v1"
+      },
+      {
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research",
+        "url": "https://research.draconitic.com/paper/ay2nj1czsghys"
+      },
+      {
+        "title": "Revisiting the Last-Iterate Convergence of Stochastic Gradient Methods",
+        "url": "https://arxiv.org/pdf/2312.08531"
+      }
+    ]
+  },
+  "exclusions": [
+    "Only 2602.10580 in scope, latest public version. HTML, revisions and mirrors count once. No citation hops. Search titles are discovery only.",
+    "Monte Carlo and other records outside the frozen comparison not evaluated. OPW uses the prior audit as control. No inference of absence from either index."
+  ],
+  "primary": [
+    {
+      "history": "https://arxiv.org/abs/2602.10580",
+      "history_sha256": "6345762e124fb37d8cfbcd25243b924b8338ce8ed516a9e0fdec32f82b4f5106",
+      "url": "https://arxiv.org/pdf/2602.10580v3",
+      "version": "2602.10580v3",
+      "date": "2026-10-24",
+      "authors_pdf": [
+        "Hoang Huy Nguyen",
+        "Quang Nguyen",
+        "Anh Duc Nguyen",
+        "Siva Theja Maguluri"
+      ],
+      "title_pdf": "Almost Sure Convergence of Nonlinear Stochastic Approximation: An Interplay of Noise and Step Size",
+      "title_metadata": "Almost Sure Convergence of Stochastic Approximation: An Interplay of Noise and Step Size",
+      "pdf_sha256": "15f91c11ff314994d233f0b65e454cea9b78bb3d05ab440c1f0134ce3fa17a6a",
+      "pages": 46,
+      "double_checked_printed_pages": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        14,
+        27,
+        28,
+        34,
+        35,
+        36,
+        37,
+        43,
+        44,
+        45,
+        46
+      ],
+      "locators": [
+        "p. 2 (1), (2) and tightness discussion; p. 4 (3); pp. 5–6 (4)–(6), (8)–(10), Theorem 2.1",
+        "p. 7 Corollary 2.1, Theorem 2.2; pp. 9–10 (13)–(17), Corollary 2.6; pp. 12–13 (22)–(23), Assumption 6, Theorem 2.3, Proposition 2.4",
+        "pp. 13–14 Theorem 3.1, (24)–(25); pp. 27–28 Lemma A.2 (44), first paragraph of p. 28",
+        "pp. 34–35 Remark A.1 and Lemma B.1; pp. 36–37 B.1 (72)–(75)",
+        "p. 43 C.2 jump law and conditional recurrence, Remark C.2; pp. 44–46 C.3 (104), (107)–(113), (119)–(121)"
+      ],
+      "methods": [
+        "curl -fsSL --max-time 25 for public history and versioned PDF; pdfinfo and sha256sum",
+        "Poppler 26.01.0 pdftotext -layout and -raw, including -f PAGE -l PAGE. Long text previews truncated; used page-specific extractions. Font mismatch warning on title page, checked title against raw and version against history.",
+        "Restricted read for scientific comparison. No PDF, email or extracted full text redistributed. See research/proofs/attainable-rate-comparison.md for the argument."
+      ]
+    }
+  ],
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "billing": "Illustrative equivalents, not charges.",
+    "sha256": "8971453f77d6b98be125f3a2c3d55813c42c1708be682152f29284e4d2037ec2",
+    "accessed": "2026-12-27"
+  }
+}

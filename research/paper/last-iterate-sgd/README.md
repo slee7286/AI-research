@@ -8,6 +8,8 @@ How small can the **actual last gap** be along almost every trajectory, if the s
 
 For convex nonsmooth problems, Ou, Paudice and Wang (OPW), Theorems 4.1–4.2, p. 10, give a lower obstruction at negative logarithmic powers and an upper guarantee at powers above one half, both at polynomial exponent $-1/4$.[1] Their lower statement allows predictable policies and fixes the instance first.[1] We ask a narrower question about deterministic schedules. We obtain a single series test. Sufficiency follows by combining intermediate OPW estimates. For necessity we replace their pointwise movement bound (E.10) with a weighted liminf, then choose the flat regions **after** the schedule is fixed. This order matters: on their actual hard example a suitable schedule attains $o(n^{-1/4})$ almost surely (Proposition 2). This comparison concerns one proof, not [priority across the literature](attribution.md).
 
+A test of step sizes answers a different question. At second moments, Nguyen et al., (2) and Theorems 2.1–2.3, pp. 2, 6–7, 12, study convergence of a prescribed fixed-point iteration.[17] Our steps $1/(kB_k)$ pass their two series conditions even when the target is impossible. Normalizing their (44) gives a rate under stronger drift, and rescaling their Appendix C.2 jumps gives another route to the infinite-energy example.[17] The [comparison](../../proofs/attainable-rate-comparison.md) explains why neither gives the general criterion.
+
 ## Model
 
 On $D=[0,1]^2$, start at $x_1=(1,0)$. Let $f:\mathbb R^2\to\mathbb R$ be convex and globally 1-Lipschitz in Euclidean norm, possibly nonsmooth. Write $f_*=\min_D f$ and $\Delta_n=f(x_n)-f_*$. An admissible schedule is an infinite deterministic sequence of finite $a_k\ge0$. With $\mathcal F_k$ the pre-response history including $x_k,a_k$, let $G_k$ be $\mathcal F_{k+1}$-measurable and require almost surely
@@ -137,3 +139,4 @@ The [combined comparison, §§3–6](../../proofs/criterion-implication.md) chec
 
 [1] https://arxiv.org/pdf/2611.24151v1
 [16] https://arxiv.org/pdf/1201.5156v1
+[17] https://arxiv.org/pdf/2602.10580v3
