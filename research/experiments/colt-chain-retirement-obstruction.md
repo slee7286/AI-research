@@ -41,6 +41,8 @@ Original key: colt-chain-retirement-obstruction:fc589c0ebe65c22f1af00676cf95a4b0
 
 **Disclosure.** The gpt-6.3-astra integrator followed the planner's retirement proposal, checked primary sources, reconstructed the argument, challenged the replay and drafted the text. Human verification, substantive guidance, disclosure and anonymity checks remain open. The search-only handoff planner is separate from this proof. For parent accounting, use the published standard short and long context prices and cached-input rates, not subscription billing.[5]
 
+**Usage.** Pre-registration sample through evidence save: 436.5 s wall, CPU only, 1665414 scratch bytes. Two local FTS and two live literature queries, one work checked in two editions, no research worker. Parent gpt-6.3-astra deltas: 23 calls, 46374 input, 13730 output, 4527704 cache reads, 0 cache writes, 1271 reasoning tokens (not added again); standard short/long equivalents USD 2.73/5.19, not charges. Excludes setup, grading and closeout; planner usage separate in archive. CPU seconds, search fees and actual billing unknown. [Final grade](colt-chain-retirement-obstruction-result.json)
+
 ## Sources
 
 [1] https://arxiv.org/pdf/2407.00571v1

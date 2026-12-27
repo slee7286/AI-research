@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 9814,
+    "output": 1636,
+    "total": 11450,
+    "cache_read": 4551,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Ou Paudice Wang 2611.24151 almost sure last iterate SGD lower bounds Appendix E",
+      "urls": [
+        "https://arxiv.org/abs/2611.24151",
+        "https://arxiv.org/html/2611.24151"
+      ]
+    },
+    {
+      "query": "arbitrarily slow convergence convex gradient descent objective values one dimensional prescribed sequence lower bound summable rates",
+      "urls": [
+        "https://arxiv.org/html/2406.13888v1",
+        "https://arxiv.org/pdf/2406.13888"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "sparse-clock-priority-audit",
+    "ranked": [
+      {
+        "title": "Review the sparse-clock implication",
+        "why": "Unblock: Does a published arbitrary-slow objective-value construction composed with weighted Hardy and OPW already yield the exact D1 converse? This decides the largest ICML reviewer objection: whether the fixed-instance diagonal argument deserves independent credit. Cost 30 minutes. A complete implication changes the attribution and removes a standalone novelty claim. The strongest contrary fact is that OPW's actual profile admits an escaping schedule, which rules out direct reuse but not a routine composition. Rank 1 because an aligned primary-proof audit discriminates between these possibilities before further proof development."
+      },
+      {
+        "title": "Derive a variable-clock transfer",
+        "why": "Advance: Can a one-dimensional smooth convex gradient-flow lower bound be transferred to every bounded nonnegative discrete schedule by a uniform time dilation? Cost 22 minutes. A valid transfer would isolate the discrete contribution and potentially simplify D1. The strongest contrary fact is that a slow trajectory in distance need not give the required objective gaps, even under a valid clock comparison. Rank 2 because this potentially useful lemma cannot establish priority without the primary-source audit."
+      },
+      {
+        "title": "Test the sparse-time quantifiers",
+        "why": "Challenge: Does the closest anytime lower bound permit its hard objective to depend on the witnessing horizon? Cost 12 minutes. An explicit dependence would eliminate that theorem as a direct D1 implication. The strongest contrary fact is that a horizon-dependent theorem statement may conceal a reusable fixed-profile construction in its proof. Rank 3 because excluding one comparator is weaker than resolving the joint implication, and the search lead concerns smooth gradient descent rather than the exact projected-SGD oracle."
+      }
+    ],
+    "lead": "https://arxiv.org/html/2611.24151",
+    "relevance": "Search lead only. Pin OPW v1 and inspect Appendix E, especially (E.10) through (E.12), for the precise dependence of the objective, oracle and witnessing times on the schedule. Trace any cited arbitrary-slow construction to its primary statement and proof. The alternative search returned an anytime gradient-descent open problem, not a verified fixed-instance objective-value theorem. Neither hit establishes the required implication.",
+    "control": "ICML 2027 last-iterate-sgd, D1 only. For every positive finite nondecreasing L with L_n/n eventually nonincreasing to zero and divergent sum of 1/(n L_n), put B_n=(L_n/n)^(1/4). For every deterministic horizon-free sequence of finite nonnegative a_k with finite sum of (a_k/B_k)^2, the target is existence of one instance, chosen after L and the complete schedule but before any oracle draws, for which projected SGD on [0,1]^2 from x_1=(1,0), with x_{k+1}=Proj(x_k-a_k G_k), has limsup of (f(x_n)-min_{[0,1]^2} f)/B_n equal to positive infinity almost surely. Require globally convex globally 1-Lipschitz f on R^2, conditional oracle mean in the global subdifferential at x_k and conditional raw squared norm expectation at most 2 given the past. A deterministic admissible oracle suffices. Compare OPW v1 Appendix E under these exact assumptions, not its headline rate. The packet reports that weighted Hardy yields liminf B_n S_n=0 for S_n=sum_{k strictly before n} a_k; audit that input and the subsequent quantifier change separately.",
+    "test": "One sequential 30-minute proof and attribution audit, local CPU only, at most 5 GB scratch, no runs. Minutes 0\u20136: verify OPW v1 Appendix E line by line against the control and identify the closest primary arbitrary-slow objective-value theorem from its references or a targeted primary-source lookup; record theorem identifiers, exact hypotheses and which objects may depend on the horizon. Treat unavailable text as unknown. Minutes 6\u201311: reproduce the weighted Hardy specialization with strict-prefix indexing, including initial irregularities and zero steps; separate bounded total clock from unbounded clock. Minutes 11\u201319: for the unbounded clock, extract increasing n_j with B_{n_j} S_{n_j} at most 2^(-4j) and B_{n_j} at most 2^(-4j). Check whether the published construction accepts a single prescribed sparse objective-gap envelope with targets j B_{n_j}, or supplies an equivalent construction without changing the objective across j. Verify every required summability, monotonicity and interpolation hypothesis rather than assuming sparse values suffice. Minutes 19\u201324: inspect the decisive inference from a fixed convex profile to actual discrete projected iterates at every selected n_j, including step overshoot, ties, oracle adaptation and global extension. Mark each line as cited, elementary specialization or additional lemma. Minutes 24\u201327: independently check the proposed implication by tracing one fixed objective and oracle through the quantifier order and substituting the packet's escaping-schedule objection against any reuse of OPW's unchanged profile. Verify that simultaneous selected-time bounds imply infinite normalized limsup, not merely a positive constant. Minutes 27\u201330: write an attribution table and the first unsupported inference, if any. Freeze evidence Jan 5, complete the proof chain Jan 10 and draft Jan 12; verify profile activation and author completeness before the Jan 14 23:59 AoE title, abstract and authors lock. Reserve Jan 17 for proof audit, Jan 20 for anonymous artifact and manuscript handoff, and Jan 22 AoE for paper readiness. Protect the Dec 31 COLT, Jan 6 ICALP and Jan 12 UAI checkpoints. No post-lock claim pivot, submission or release.",
+    "budget": 30,
+    "pass": "A complete line-referenced composition establishes the exact control using only published ingredients and explicit elementary specializations, with a single instance satisfying all selected-time bounds and a separate bounded-clock argument. Record D1 as a derived consequence and credit the sources rather than claim a new standalone lower bound. Alternatively, a documented indispensable extra inference precisely localizes the remaining proof obligation but does not establish novelty.",
+    "fail": "A concrete admissible schedule defeating the claimed imported profile, a demonstrated violation of a necessary theorem hypothesis, or an explicit horizon-dependent witness that the proposed composition incorrectly identifies as fixed falsifies that particular implication. Withdraw that attribution route and retain only separately justified D1 claims. Failure of the composition does not refute the target converse or establish priority.",
+    "stop": "Stop at 30 minutes or at the first indispensable inference that cannot be checked from primary evidence. Record its exact statement and leave priority unresolved; a missing citation, unsuccessful derivation or simulation is not a counterexample. Do not repeat the unchanged OPW-profile experiment. After two blocks on the same fact require a new primary source or independent proof instrument. At three stagnant turns consider only a materially different route, with at most one unused blind fresh-context review inside the existing budget. On DEADLOCK switch within the four manuscripts rather than rename the obstacle."
+  },
+  "routing_version": 1,
+  "conference_stage": "ABSTRACT: ICML title, abstract and authors 2027-01-14 23:59 AoE. Verify profile activation and completeness.\nPAPER: ICML 2027-01-22 AoE.\nPAPER: COLT 2027-01-29 AoE.\nPAPER: ICALP Track A 2027-02-10 AoE.\nPAPER: UAI 2027-02-26 AoE. OpenReview account suggested by Jan 25.",
+  "closed": "2026-12-27T06:27:03.050313+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6901,
+  "result_sha256": "8e309bfbe5dc18e0c98df2d8e31afec67908846bcc6648cedca6591193f279fb",
+  "plan_sha256": "fc589c0ebe65c22f1af00676cf95a4b05e548d94fa1369be3b263922e45b7482",
+  "context_sha256": "34a8f2ef508dce574623d4843c493e81bb6e7bce8d11dd7cb8ea4af566d6dfc6",
+  "sources_sha256": "e25e6d7329981ebe9e9d2c9848f2d4def3c37db512fc29699ffe05d70449f96e",
+  "backlog_sha256": "f28848ca423b82f606b0a48a370d34b0941e97becdb2151e49c955af01a5a3d7"
+}

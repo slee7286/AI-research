@@ -13,3 +13,4 @@
 - 2026-12-27 · [tail-capped-mass-enlargement](tail-capped-mass-enlargement/next.md) · [pass](../tail-capped-mass-enlargement-result.json) · [search](tail-capped-mass-enlargement/decision.json) → last-gap-criterion-prior-implication
 - 2026-12-27 · [last-gap-criterion-prior-implication](last-gap-criterion-prior-implication/next.md) · [pass](../last-gap-criterion-prior-implication-result.json) · [search](last-gap-criterion-prior-implication/decision.json) → attainable-rate-series-priority
 - 2026-12-27 · [attainable-rate-series-priority](attainable-rate-series-priority/next.md) · [pass](../attainable-rate-series-priority-result.json) · [search](attainable-rate-series-priority/decision.json) → colt-chain-retirement-obstruction
+- 2026-12-27 · [colt-chain-retirement-obstruction](colt-chain-retirement-obstruction/next.md) · [pass](../colt-chain-retirement-obstruction-result.json) · [search](colt-chain-retirement-obstruction/decision.json) → sparse-clock-priority-audit
