@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 10148,
+    "output": 1548,
+    "total": 11696,
+    "cache_read": 4737,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Ou Paudice Wang almost sure last iterate SGD 2611.24151 convex convergence rates",
+      "urls": [
+        "https://arxiv.org/abs/2611.24151v1",
+        "https://arxiv.org/abs/2611.24151"
+      ]
+    },
+    {
+      "query": "almost sure last iterate stochastic subgradient descent lower bounds anytime stepsizes nonsmooth convex almost surely limsup",
+      "urls": [
+        "https://arxiv.org/html/2611.24151",
+        "https://arxiv.org/pdf/2611.24151"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "last-gap-criterion-prior-implication",
+    "ranked": [
+      {
+        "title": "Review the combined criterion against the closest proof",
+        "why": "Unblock: Does the closest primary work state or immediately imply both directions of the arbitrary-envelope summability criterion with the required oracle and witness order? Rank 1, 30 minutes. This determines whether ICML last-iterate-sgd D1 can claim a new characterization or must narrow its contribution. The strongest contrary evidence is the reported short upper deduction and stronger policy quantifiers in the prior lower proof. A line-level comparison discriminates better than another rate calculation."
+      },
+      {
+        "title": "Test the lower proof against irregular envelopes",
+        "why": "Challenge: Do the published lower-bound clocks already yield infinite normalized limsup for every admissible divergent envelope without a new movement or enlargement lemma? Rank 2, 20 minutes. An affirmative deduction would remove a candidate source of novelty from ICML D1. The strongest contrary evidence is the reported mismatch between the logarithmic clocks and arbitrary admissible plateaus. This narrower challenge cannot establish the attribution of the combined criterion."
+      },
+      {
+        "title": "Derive a minimal dependency certificate",
+        "why": "Advance: Can the ICML D1 characterization be factored into cited inequalities and a single explicitly identified additional lemma? Rank 3, 15 minutes. A successful factorization would sharpen the manuscript's contribution statement and proof organization. The strongest contrary evidence is that the reported lower argument uses separate movement and whole-tail enlargement steps. Without the primary-source audit, a shorter internal proof cannot establish which dependencies are genuinely additional."
+      }
+    ],
+    "lead": "https://arxiv.org/abs/2611.24151v1",
+    "relevance": "Version-pinned search lead only. Verify bibliographic identity, theorem statements, oracle assumptions, intermediate upper estimates and lower proof clocks against the primary text. The search snippets do not establish the reported authorship, page references, theorem contents or priority. A complete prior deduction would change the ICML contribution claim even if the stated rates look weaker.",
+    "control": "ICML 2027 last-iterate-sgd, D1 only. Compare the reported Ou, Paudice and Wang v1 Theorems 4.1 and 4.2, p. 10, proof of (B.9) and (B.10), p. 20, and Appendix E (E.1)\u2013(E.13), pp. 35\u201338, subject to primary verification. For every finite positive nondecreasing sequence L with L_n/n eventually nonincreasing to zero, let B_n=(L_n/n)^(1/4). Target: convergence of sum 1/(n L_n) iff some deterministic horizon-free schedule guarantees almost-sure little-o of B_n on every instance iff some such schedule guarantees almost-sure big-O. Candidate upper steps are 1/(k B_k). Under divergence, for every deterministic sequence of finite nonnegative steps there must exist one instance fixed before the draws with infinite limsup of the actual last objective gap divided by B_n almost surely. Use Euclidean projection onto the unit square from (1,0), globally convex 1-Lipschitz objectives, and step k producing iterate k+1. Conditional on pre-response history including iterate and step, the response mean must be a global subgradient at that iterate and its raw second moment at most two. Time and step dependence are allowed. The upper schedule precedes the instance; probability one is per instance. Do not infer adaptive-policy, IID sample-loss or universal-instance results.",
+    "test": "One sequential primary-source audit, 30 minutes total, local CPU only, at most 5 GB scratch, no experiments. Minutes 0\u20134: verify the version, authors, definitions and cited locations in the primary text; distinguish verified lines from packet assertions. Minutes 4\u20139: construct a comparison table for projection, initialization, objective domain, response conditioning, raw versus centered moment bounds, step indexing, policy class, pathwise event and instance order. Record any valid reduction with its constants. Minutes 9\u201315: substitute the candidate steps and B into the upper proof before its reported relaxation; identify exactly which descent term must survive and whether existing estimates yield little-o at every iterate under finite mass. Minutes 15\u201323: trace Appendix E in equation order, replacing the logarithmic target symbolically by B only where justified. Locate the first implication requiring a new clock comparison, movement estimate, monotonicity-preserving enlargement or fixed-witness argument. Distinguish a direct specialization from an additional mathematical lemma. Minutes 23\u201327: independently reconstruct the lower conclusion by negating almost-sure big-O and checking the stronger infinite-limsup event, including whether the same instance works for all integer thresholds; cross-check the proposed deduction on logarithmic powers and admissible clock ties. Minutes 27\u201330: produce a citation ledger with page, equation, hypotheses, deduction and first missing inference for each direction. Keep the Dec 28 comparison checkpoint and Dec 31 eligibility review. Work backward from the Jan 22 AoE ICML paper deadline through the Jan 20 anonymous copy, Jan 17 proof audit, Jan 14 23:59 AoE title, abstract and author lock including profile and reviewer checks, Jan 12 draft, Jan 10 dependency closure and Jan 5 evidence freeze. Resolve contribution wording before abstract lock; do not pivot claims afterward.",
+    "budget": 30,
+    "pass": "The audit yields a reproducible, primary-cited attribution verdict for both directions and identifies at least one precise missing inference in the closest proof after all aligned specializations are exhausted. Record the earliest unsupported equation transition, its required quantifiers and the manuscript lemma that supplies it. Retain only that defensible contribution for drafting; a gap in one source does not establish global priority.",
+    "fail": "A verified explicit theorem or complete short deduction from the prior proof establishes both directions for every admissible L, including the exact conditional oracle and one fixed infinite-limsup instance per deterministic schedule, without an additional substantive lemma. This falsifies the proposed distinction from that work, not the mathematical criterion. Withdraw the standalone novelty claim and flag the ICML contribution decision before abstract lock; do not substitute a logarithmic corollary or another rate variant.",
+    "stop": "Stop at 30 minutes or earlier if the primary version is inaccessible, a decisive equation cannot be verified, or the required assumption reduction remains unresolved. Mark the exact dependency inconclusive rather than interpreting a failed deduction or empty search as novelty. After two blocks on the same fact require a new primary source or independent proof instrument. At three stagnant turns consider only a materially different route, allowing at most one previously unused blind fresh-context review within the existing review budget. Advice does not reset stagnation. On DEADLOCK switch within the four authorized manuscripts rather than renaming this obstacle. No submission or release."
+  },
+  "routing_version": 1,
+  "conference_stage": "ABSTRACT: ICML title, abstract and authors 2027-01-14 23:59 AoE. Check profiles and reviewers.\nPAPER: ICML 2027-01-22 AoE.\nPAPER: COLT 2027-01-29 AoE.\nPAPER: ICALP Track A 2027-02-10 AoE.\nPAPER: UAI 2027-02-26 AoE. OpenReview account suggested by Jan 25.",
+  "closed": "2026-12-27T05:03:30.019579+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 7455,
+  "result_sha256": "0cd8b29d6bd83fa7b1b652805208a1590da212ad0b835450a013af3b97d9f54b",
+  "plan_sha256": "c347efdd1fc721ec18f47011349a509b1c19534cff139c451b1c92597a8d0c97",
+  "context_sha256": "385c1af0713a1516723b62adfc6e36eea24780214d3aadc7044b66ab577ebef9",
+  "sources_sha256": "0c2399f34ca528d37a7e6035463ecdabbdce7c30911551c1ae533b9ff06ef905",
+  "backlog_sha256": "a2fb9294f8bee9fbc2bf0309762af3d70e1f0c1b39f69acf71a1dbbff067f3bf"
+}
