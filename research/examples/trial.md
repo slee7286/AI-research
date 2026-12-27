@@ -28,3 +28,13 @@ Original key: paste literal slug:digest
 - Claim map change, paper section or sentence affected, strongest reviewer objection, decision and blocker/reopening condition:
 - AI contributions: tool/model/version, purpose, output used, validation, corrections, human checks pending. Record parent, planner and auxiliary usage separately; cache reads, price source and billed cost if known. Unknown is not zero.
 - Minutes spent, decision resolved, new test enabled, repeated blocker, override or verification failure. No unrun alternative is a loss.
+
+## Handoff
+
+Answer all five, even if ICML is deferred; record its unchanged evidence and next gate in that case. Compare all four calendars before selecting a successor. For ICML consult [priorities](../icml-backlog.md#what-to-work-on) and [attribution](../paper/last-iterate-sgd/attribution.md).
+
+1. Established result, quantifiers, proof status and dependencies:
+2. Originality, if established; what is inherited, immediate, extended or still uncertain:
+3. Strongest outstanding reviewer objection and evidence that would change the decision:
+4. Most valuable next investigation for the contribution or publication readiness, and why:
+5. Further research versus consolidation and auditing now, with the next deadline in mind:
