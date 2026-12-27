@@ -37,6 +37,12 @@ class Publication(unittest.TestCase):
         labels = [item['why'].partition(':')[0].lower() for item in example['ranked']]
         self.assertCountEqual(labels, next_search.ROLES)
 
+    def test_icml_reminder_keeps_profile_check_without_reopening_eligibility(self):
+        reminder = pub.stage(datetime.fromisoformat('2026-12-31T18:00:00+00:00')).splitlines()[0]
+        self.assertTrue(reminder.startswith('ABSTRACT: ICML'))
+        self.assertNotIn('reviewer', reminder.lower())
+        self.assertIn('profile activation and completeness', reminder.lower())
+
     def test_aoe_boundaries_keep_later_papers_open(self):
         for day, before, after in [('01-15', 'ABSTRACT: ICML', 'PAPER: ICML'),
                                    ('01-23', 'PAPER: ICML', 'PAPER: COLT'),

@@ -6,12 +6,27 @@ One original paper per [track](README.md#paper-portfolio), including the current
 
 |Track|Submission gate|Other items to verify with the authors|
 |---|---|---|
-|ICML · `last-iterate-sgd`|Jan 14, 23:59: complete title, abstract and authors. Jan 22, 23:59: paper and supplementary material.[1]|OpenReview account suggested by Dec 31, 2026. Check reciprocal reviewer eligibility; fee or granted waiver by Jan 28 if submitted. Eight main pages and AI Disclosure Statement.[1]|
+|ICML · `last-iterate-sgd`|Jan 14, 23:59: complete title, abstract and authors. Jan 22, 23:59: paper and supplementary material.[1]|See [confirmed status and remaining checks](#icml-administrative-readiness). Fee or granted waiver by Jan 28 if submitted. Eight main pages and AI Disclosure Statement.[1]|
 |COLT · `colt`|Jan 29: full manuscript.[2]|Anonymous single PDF, 12 PMLR main pages. Preserve proof details and substantial human guidance. Document model, prompting and contributions in an AI usage section.[2]|
 |ICALP Track A · `icalp`|Feb 10: submission to Algorithms, Complexity, and Games.[3]|Anonymous HotCRP submission. Put contributions and core ideas in the first ten pages after the title page, include proofs and an AI methodology section. Check reviewer obligations and consent to AI-assisted review.[3]|
 |UAI · `uai`|Feb 26, 23:59: paper including supplementary material.[4][5]|Jan 25 is the opening and suggested OpenReview account date, not an abstract deadline.[4] Check reviewer nomination or exemption, final author order, eight main pages and mandatory AI statement before references.[6]|
 
 For ICML also see the [author instructions summary](author-practices.md#icml-2027-fixed-constraints). Do not transfer the ICML abstract requirement to the other venues. Account, consent, reviewer, payment and submission actions are human responsibilities. Flag them early; pending human actions need not stop mathematical work.
+
+## ICML administrative readiness
+
+**Confirmed by the author, Dec 27, 2026:** OpenReview account created; intended author list confirmed. Identifying details stay in the local, Git-ignored author record, not in planner inputs or the anonymous paper.
+
+**Dec 31 reviewer eligibility check: complete.** On the confirmed facts, no author is an eligible reciprocal reviewer. This paper is exempt from designating one. It is the only planned ICML submission and fits the one-submission quota for this exemption. ICML checks quotas at abstract registration. This determination is not a submission receipt or a fee waiver.[7]
+
+Do not flag eligibility again unless new information changes it (for example, a qualifying acceptance by Jan 14 or a change in the author list affecting eligibility) or ICML changes the policy. If submission plans change, reassess the quota separately.[7]
+
+Remaining human checks:
+
+- [ ] Dec 31: verify OpenReview profile activation and completeness, including current affiliation and publication information. Check the record of human contributions against the work performed.[7]
+- [ ] Jan 14: confirm consent, complete the abstract forms, register the final title, abstract and authors, and retain the receipt.[1]
+- [ ] Before submission: personally verify the research, proofs, originality and citations. Check that contribution disclosures are accurate and include the mandatory AI Disclosure Statement covering substantive use. Describe AI methods separately where required.[1]
+- [ ] Jan 22: check anonymity, complete all remaining submission forms and file the paper and supplement. Retain the receipt. By Jan 28, confirm payment or a granted waiver.[1]
 
 ## Internal milestones, not venue deadlines
 
@@ -29,7 +44,7 @@ At each handoff check all four rows, not just the outgoing venue. Record the nex
 |By (AoE)|Evidence required to advance|If missing|
 |---|---|---|
 |Dec 28|One consequential conjecture compared with the nearest theorems, including lower bounds|Narrow or change the question if subsumed|
-|Dec 31|Human confirms author profiles, contributions and reviewer eligibility. Reconstruct the closest proof and isolate the missing step.|Resolve assumptions before claiming an improvement|
+|Dec 31|Closest proof reconstructed; account creation, intended authors and reviewer exemption confirmed. Check profile activation, completeness and contribution record.|Resolve assumptions before claiming an improvement|
 |Jan 5|Prove the key lemma or construct a rigorous counterexample. Identify the regime in which it matters.|Separate failure of this proof strategy from a negative result|
 |Jan 10|Write the main theorem, complete dependency chain, limitations and draft abstract. Seek a competing derivation.|Flag risk if the core claim is not defensible|
 |Jan 12|Assess full draft readiness: complete title, authors with consent and substantive abstract|Do not file a placeholder or promise future results|
@@ -56,3 +71,4 @@ Mark a manuscript ready only after a complete build, claim-by-claim evidence aud
 [4] https://www.auai.org/uai2027/call_for_papers
 [5] https://www.auai.org/uai2027/important_dates
 [6] https://www.auai.org/uai2027/submission_instructions
+[7] https://icml.cc/Conferences/2027/ReciprocalReviewingAndSubmissionQuotas

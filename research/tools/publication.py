@@ -27,7 +27,8 @@ def stage(now=None):
     today = (now or datetime.now(AOE)).astimezone(AOE).date().isoformat()
     reminders, closed = [], []
     if today <= ICML_ABSTRACT:
-        reminders.append(f'ABSTRACT: ICML title, abstract and authors {ICML_ABSTRACT} 23:59 AoE. Check profiles and reviewers.')
+        reminders.append(f'ABSTRACT: ICML title, abstract and authors {ICML_ABSTRACT} 23:59 AoE. '
+                         'Verify profile activation and completeness.')
     for paper, (venue, due) in TRACKS.items():
         if today > due:
             closed.append(venue)

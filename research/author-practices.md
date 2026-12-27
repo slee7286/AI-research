@@ -26,7 +26,7 @@ Capture model, role, outputs used, checks, mistakes, rejected suggestions, human
 All authors need OpenReview accounts; December 31, 2026 AoE is the suggested creation date, not a paper deadline.[1]
 By January 14, 2027 at 23:59 AoE supply the full title, complete abstract and author list; placeholders risk removal and authors cannot subsequently be added or removed.[1]
 January 22 at 23:59 AoE is the full paper deadline, including supplementary material.[1]
-Check reciprocal reviewer eligibility and the exception for teams without an eligible reviewer; the standard submission fee is $20 with waiver and discount provisions.[1]
+The [reviewer exemption is confirmed](publication.md#icml-administrative-readiness). It does not waive the standard $20 submission fee; separate waiver and discount provisions apply.[1]
 Use the official LaTeX style, anonymous PDF and at most eight pages of main text; follow the author instructions’ more specific placement of the unnumbered AI disclosure before references.[7]
 For code via GitHub, author instructions require an anonymous repository and a branch frozen after the deadline, with the link in a standalone text file in a submitted zip.[7]
 Do not submit a link to this identified, evolving development repository. Recheck official instructions before freezing; this summary is not the entire policy.
