@@ -1,0 +1,113 @@
+{
+  "study": "tail-capped-mass-enlargement",
+  "accessed_utc": "2026-12-27",
+  "paper": "last-iterate-sgd",
+  "scope": "Frozen scale transfer. Two distinct works inspected; no citation hops. Not the global priority audit.",
+  "primary": [
+    {
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "history": "https://arxiv.org/abs/2611.24151",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "version": "Preprint v1, 2026-11-18, only revision listed at access. No withdrawal shown.",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "locators": [
+        "Assumptions 1–2, (2.1), Definitions 2.1–2.2, pp. 3–4; Assumption 6 and Theorems 4.1–4.2, p. 10: last-iterate indexing, model, quantifiers and stated rates.",
+        "Appendix E pp. 35–38, (E.1)–(E.3) profile and clock; Lemma E.2 (E.8) p. 36 square-root divisor; (E.10)–(E.13) finite and infinite branches. Different hard set, instance order and log normalization. See proof §5.",
+        "For the manuscript dependency map: (B.2) p. 18, (B.4)–(B.9) p. 19 and proof of (B.9) above (B.10)–(B.11) p. 20. Earlier upper-attribution audit remains the detailed comparison."
+      ]
+    },
+    {
+      "title": "Some open problems concerning the convergence of positive series",
+      "authors": "Constantin P. Niculescu, Gabriel T. Prăjitură",
+      "history": "https://arxiv.org/abs/1201.5156",
+      "pdf": "https://arxiv.org/pdf/1201.5156v1",
+      "version": "Preprint v1, 2012-01-24, only version listed at access. No withdrawal shown.",
+      "sha256": "b1bc8e6ac0a7c0dff35f17aef66fe566daf407e16e654e22882335123e7f8900",
+      "locators": [
+        "§2, Lemma 2 p. 2, divergent series divided by inclusive partial sums. Historical account, not an inspection of Abel’s original note or a theorem ensuring either clock constraint."
+      ]
+    }
+  ],
+  "local_fts_limit_6": {
+    "\"last iterate\" AND \"almost sure\"": "ICML 2026 | Inference of Online {N}ewton Methods with {N}esterov’s Accelerated Sketching | https://proceedings.mlr.press/v306/wang26au.html",
+    "\"summability\" AND \"stochastic\"": "No local matches; check live literature before inferring a gap."
+  },
+  "web_search_limit_6": {
+    "Ou Paudice Wang last iterate SGD almost sure lower bound 2611.24151": [
+      {
+        "url": "https://arxiv.org/abs/2611.24151v1",
+        "title": "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.24151",
+        "title": "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.24151",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2611.24151",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+      },
+      {
+        "url": "https://research.draconitic.com/paper/ay2nj1czsghys",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research"
+      },
+      {
+        "url": "https://arxivsignals.io/papers/2611.24151",
+        "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ArXivSignals"
+      }
+    ],
+    "Abel Dini Pringsheim divergent positive series partial sums divergent theorem proof": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Abel%E2%80%93Dini%E2%80%93Pringsheim_theorem",
+        "title": "Abel–Dini–Pringsheim theorem - Wikipedia"
+      },
+      {
+        "url": "https://arxiv.org/html/1201.5156",
+        "title": "Some open problems concerning the convergence of positive series"
+      },
+      {
+        "url": "https://www.math.ucdavis.edu/~hunter/intro_analysis_pdf/ch4.pdf",
+        "title": "Chapter 4 Series Divergent series are the devil, and it is a shame to base on"
+      },
+      {
+        "url": "https://people.math.binghamton.edu/dikran/478/Ch5.pdf",
+        "title": "Part 3 Infinite series, infinite products, and infinite fractions CHAPTER 5"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Divergent_series",
+        "title": "Divergent series - Wikipedia"
+      },
+      {
+        "url": "https://scholarworks.boisestate.edu/cgi/viewcontent.cgi?article=2052&context=td",
+        "title": "THE CLASSICAL THEORY OF REARRANGEMENTS by Monica Josue Agana A thesis submitted"
+      }
+    ]
+  },
+  "disposition": "Local inference hit is not the rate question; first live query returned OPW versions and discovery pages. Second: follow the positive-series lead to the versioned text. Wikipedia, general course chapters and the rearrangement thesis were not used for proof or exclusion. Other comparisons and historical priority remain open.",
+  "checks": "PDF hashes and arXiv version histories, separate Poppler layout and raw readings including pp. 10, 35–38 and §2 p. 2. OPW font warning, no discrepancy in critical comparisons. Algebra only: uv run --offline --no-project --with sympy python; no simulation.",
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "billing": "Illustrative equivalents, not charges.",
+    "sha256": "8971453f77d6b98be125f3a2c3d55813c42c1708be682152f29284e4d2037ec2",
+    "accessed": "2026-12-27"
+  }
+}

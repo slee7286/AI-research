@@ -15,8 +15,9 @@ Let $L_n$ be positive, finite and nondecreasing, with $L_n/n$ eventually nonincr
 
 1. $\sum_{k\ge1}1/(k L_k)<\infty$.
 2. There exists one deterministic horizon-free sequence of finite nonnegative steps that guarantees $\Delta(x_n)/B_n\to0$ almost surely on every admissible instance.
+3. There exists such a sequence guaranteeing $\Delta(x_n)=O(B_n)$ almost surely on every admissible instance.
 
-The schedule can depend on the target, not on the instance. Probability one is per instance. In the convergent case take $a_k=1/(kB_k)$. In the divergent case the [lower bound](lower-bound.md#theorem) gives, for each schedule, a fixed instance with $\Delta(x_n)\ge B_n/2$ infinitely often almost surely. This proves necessity. It does not in general exclude an eventual finite multiple of $B_n$.
+The schedule can depend on the target, not on the instance. Probability one is per instance. In the convergent case take $a_k=1/(kB_k)$ as proved below; (2) implies (3) pathwise. In the divergent case [enlarge the scale](../../proofs/tail-capped-enlargement.md) and apply the [lower bound](lower-bound.md#theorem) once at $T_n=(M_n/n)^{1/4}$. For each schedule a fixed instance has $\Delta(x_n)\ge T_n/2$ infinitely often almost surely. Since $T_n/B_n\to\infty$, even a finite random eventual multiple is impossible, proving (3) implies (1). See [Theorem 1](README.md) for the combined proof.
 
 ## Sufficiency by retaining descent
 
