@@ -11,3 +11,4 @@
 - 2026-12-26 · [dyadic-noiseless-shadow-transfer](dyadic-noiseless-shadow-transfer/next.md) · [pass](../dyadic-noiseless-shadow-transfer-result.json) · [search](dyadic-noiseless-shadow-transfer/decision.json) → finite-mass-upper-attribution
 - 2026-12-26 · [finite-mass-upper-attribution](finite-mass-upper-attribution/next.md) · [pass](../finite-mass-upper-attribution-result.json) · [search](finite-mass-upper-attribution/decision.json) → tail-capped-mass-enlargement
 - 2026-12-27 · [tail-capped-mass-enlargement](tail-capped-mass-enlargement/next.md) · [pass](../tail-capped-mass-enlargement-result.json) · [search](tail-capped-mass-enlargement/decision.json) → last-gap-criterion-prior-implication
+- 2026-12-27 · [last-gap-criterion-prior-implication](last-gap-criterion-prior-implication/next.md) · [pass](../last-gap-criterion-prior-implication-result.json) · [search](last-gap-criterion-prior-implication/decision.json) → attainable-rate-series-priority
