@@ -1,0 +1,27 @@
+# Decision: Does the printed necessity proof yield infinite normalized limsup?
+
+Original key: `divergent-envelope-necessity-audit:a6c3353c3f2fd989afe9c35b778fb246ca9374e63c1e3a51c72256ee7d0f755d`
+
+## Before looking at outcomes · 28 December 2026
+
+**ICML D1 · last-iterate-sgd.** Diagnose the implication from divergent mass to the last sentence of [Theorem 1](../paper/last-iterate-sgd/README.md#theorem-1-exact-criterion) via its printed §§2–3 at `fe2d789f121d099121cb990b0e755ed1aafbe0a5`. [Backlog](../icml-backlog.md#d1-independent-proof-and-novelty-audit). [Sufficiency checked](moving-envelope-last-iterate-audit.md), zero stagnant turns. Written level 2 before this challenge. Individual [enlargement](tail-capped-mass-enlargement.md), [movement](weighted-movement-threshold.md) and [single-log](deterministic-staircase-implication-audit.md) checks do not certify the interfaces. Nor does a proof that bypasses enlargement. No Lean claim for the joined theorem.
+
+1. **Unblock, selected (30 min).** Do the enlarged target, both branches and actual witness times compose? Require one fixed instance reaching every integer multiplier arbitrarily late, not a family of instances. A failed interface would block the printed argument before evidence freeze.
+2. **Challenge (18 min if selected).** Could alternating long constant clocks and flat L stretches defeat separation? Inclusive sums alone already fail at ties. A legal obstruction could break enlargement, but a pass alone says nothing about the oracle. Stress within the audit only.
+3. **Advance (15 min if selected).** Could a separate shifted-excursion lemma fix a gap in the shock branch? Only relevant if that step fails. Not a separate arm or a substitute for the other branch.
+
+**Control.** For every positive finite nondecreasing L with L_n/n eventually nonincreasing to zero and divergent sum of 1/(n L_n), let B_n=(L_n/n)^(1/4). For each infinite deterministic sequence of finite nonnegative steps, one instance fixed from target and schedule before any response must force infinite limsup of last objective gap divided by B_n almost surely. Unit square from (1,0), Euclidean projection, globally convex 1-Lipschitz objective on the plane. Pre-response history includes current step and iterate, next-measurable response, conditional mean a global subgradient and raw conditional second moment at most two. Test long plateaus at seams, an early large step followed by zeros, and shock saturation. Do not select on realized histories, assume IID losses, interchange the instance and schedule or demand a common event across schedules.
+
+**Protocol.** One sequential proof audit. CPU, 5 GB scratch, at most 30 min inclusive of failures. Stop early on resolution. No simulation, new arm or upper or priority rerun. One integrator, no execution workers: the shared UTC review was used on mixed energy. Reassess at three stagnant turns; allow only a materially different in-scope route; park on practical deadlock or by six. Two blocks on one fact require new evidence or instrument.
+
+- 0–4: pin lines and update convention. Local index `"last iterate" AND stochastic` then at most five hits for each query below. Only two primary comparators, no hops: OPW v1 (Theorems 4.1–4.2, §3.1 and Appendix E, not an assumed converse) and the cited Niculescu–Prăjitură series lemma. Verify matching pages in two PDF text modes, merge editions by work, exclude other leads from evidence.
+  - almost sure last iterate SGD lower bounds bounded second moment projected Ou Paudice Wang 2026
+  - divergent series partial sums Abel Dini lemma Niculescu Prajitura
+- 4–11: check how the tail recursion is initialized, admissibility, divergent mass, whole-tail separation and the exact scale needed for transfer.
+- 11–18: check the strict-prefix branch through simultaneous cutoffs, fixed profile, legal supports, projection, overshoot and objective area, including zero steps and early spikes.
+- 18–25: reconstruct the other branch's conditional law, recurrence, projection and step-to-iterate shift. Check exhaustive branch choice before play.
+- 25–30: independently work backwards from each integer threshold on one event. Locate every broken line separately from a theorem counterexample.
+
+**Rules.** Pass only on a line-referenced complete chain and backward check in the printed model. An admissible counterexample to a step or illegal oracle blocks that line. Refuting the stronger necessity statement itself requires one admissible divergent target and schedule for which every allowed fixed instance fails to give the probability-one infinite limsup. A benign instance is insufficient. Report inconclusive if the printed proof, an essential definition, transfer, cutoff, branch or filtration step is unavailable or unsupported, or at budget exhaustion. Missing primary text blocks only dependent assertions. No originality inference.
+
+**Timing.** ICML has least slack: Dec 31 profile activation, completeness and contribution checks, Jan 5 evidence freeze, Jan 10 proof chain, Jan 12 anonymous draft and artifacts, Jan 14 23:59 AoE title, abstract and authors lock, Jan 17 independent proof and anonymity audit, Jan 20 handoff, Jan 22 paper AoE. COLT and ICALP first comparisons recorded; protect COLT portal and significance check by Jan 12 and draft Jan 19, ICALP freeze Jan 21 and draft Feb 1. UAI first comparison due Jan 12, proof Feb 4, draft Feb 15. Deferred here, not stalled. No pivot after lock, submission or release.
