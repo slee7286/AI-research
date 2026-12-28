@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [divergent-envelope-necessity-audit](divergent-envelope-necessity-audit.md) — pass for [Theorem 1 necessity](../proofs/divergent-necessity-audit.md), written level 2. The enlarged scale survives alternating plateaus. Strict-prefix witnesses and post-shock iterates each give arbitrarily large multiples on one fixed instance per deterministic schedule. [Sources](divergent-envelope-necessity-audit-sources.json).
+- [divergent-envelope-necessity-audit](divergent-envelope-necessity-audit.md) — pass for [Theorem 1 necessity](../proofs/divergent-necessity-audit.md), written level 2. The enlarged scale survives alternating plateaus. Strict-prefix witnesses and post-shock iterates each give arbitrarily large multiples on one fixed instance per deterministic schedule. [Sources](divergent-envelope-necessity-audit-sources.json). [Grade](divergent-envelope-necessity-audit-result.json).
 
 - [moving-envelope-last-iterate-audit](moving-envelope-last-iterate-audit.md) — pass for [Theorem 1 sufficiency](../proofs/moving-envelope-audit.md), written level 2. The conditional drift bound suffices at all indices and survives both kinds of plateau. Its realized-step analogue fails. [OPW comparison](moving-envelope-last-iterate-audit-sources.json). [Grade](moving-envelope-last-iterate-audit-result.json).
 - [mixed-energy-corollary-reconstruction](mixed-energy-corollary-reconstruction.md) — [mixed-law proof](../proofs/mixed-energy-audit.md) reconstructed, written level 2. One instance before the draw even without a first moment. [Sources](mixed-energy-corollary-reconstruction-sources.json) · [Corollary 3](../paper/last-iterate-sgd/README.md#corollary-3-private-randomization-before-play) · [Pass](mixed-energy-corollary-reconstruction-result.json)
@@ -29,6 +29,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- ICML D1/D3: [the energy split](../proofs/divergent-necessity-audit.md#6-what-the-primary-results-supply) at the enlarged scale does not justify importing OPW (E.10). Sparse spikes separate the hypotheses. Select strict-prefix witnesses instead. Shocks certify the next iterate, not the current one. Reopen only for a concrete defect at these interfaces or a changed theorem.
 
 - ICML D1/D4: [conditional descent](../proofs/moving-envelope-audit.md#a-false-stronger-reading) does not cap individual jumps. A legal two-point oracle exceeds the displayed bound infinitely often almost surely, yet those normalized excursions vanish. Do not require realized-step descent or infer all-index convergence from a weighted sum alone.
 
