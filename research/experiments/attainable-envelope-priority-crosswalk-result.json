@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "f5a8d0843b22c33f5c4492a2bef874b848c53f1306b7879ae149d4ed68283a0b",
+  "verdict": "pass",
+  "finding": "Pass the ICML D1 comparison only. None of six inspected statements directly supplies the attainable projected target criterion. De Feo v1 takes a worst case per time; matching the LCW sum gives the squared gap, not the target. Negating a.s. big-O attainability gives positive probability of infinite limsup, not probability one. Keep the result as a short synthesis. Check the older witnesses cited by de Feo, not another broad search.",
+  "evidence_level": "comparative",
+  "maturity": 2,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Do the anytime lower bounds of Jain, Nagaraj and Netrapalli or Kornowski and Shamir already imply a single fixed-instance almost-sure obstruction at divergent targets, or do they require a different rate, event or horizon-dependent witness?"
+  },
+  "statement": "Comparison only: for every admissible L, the dyadic profile test with h equal to square root of L agrees with the mass test but its gap is B squared. The profile matching B always passes there.",
+  "assumptions": "Positive finite nondecreasing L with L_n/n eventually nonincreasing to zero. B is its fourth-root gap scale. LCW uses smooth unconstrained SGD, fresh seeds and centered norm-sub-Gaussian noise, not projected raw second moments.",
+  "prior_result": "LCW v1 Definitions 2.1–2.2 and Theorem 2.3 pp. 3–4; de Feo v1 (1.4), Theorem 1.1 and (2.3) pp. 2–3. The latter permits the problem to follow the time and uses strong convexity.",
+  "argument": "research/proofs/attainable-envelope-priority.md §§1–3: sandwich each dyadic block by endpoint terms. Matching the gap instead makes the dyadic series geometrically bounded even for constant L. Read the supremum before assessing recurrence.",
+  "evidence": "research/proofs/attainable-envelope-priority.md §§1–5 and research/experiments/attainable-envelope-priority-crosswalk-sources.json: four new primary works, two controls, dated versions, locations, status and exclusions.",
+  "independent_check": "Same-integrator second extraction of the definitions, order of quantifiers and both implications. Cross-checked rendered de Feo p. 2 and Bonnerjee–Ramdas p. 57; checked lower events separately. No independent human or formal verification.",
+  "limitation": "No priority claim. Incomplete coverage, citation-index lag and unassessed leads; existing proof ingredients already combine economically. No new SGD theorem.",
+  "reversal": "An aligned primary statement or directly covering result would reverse the distinction. Test an almost-sure infinite limsup witness separately from an equivalence.",
+  "ai_use": "AI integrator searched local and public indexes, retrieved primary versions, compared assumptions and quantifiers, drafted records and manuscript changes and checked extraction and citations. No study worker. Human verification and disclosure remain required.",
+  "paper_delta": "Added the time-wise worst-case distinction, clipped and confidence contrasts and projected weighted comparison to the ICML manuscript and attribution matrix. Retain category 2 for the synthesis.",
+  "cost": "Local CPU only, 14.46 min from just before registration through verified evidence checkpoint, 11 MiB scratch at checkpoint. Parent gpt-6.3-astra session deltas: 45 calls, 119,140 input, 25,460 output, 6,719,981 cache read, 0 cache write; 7,150 reasoning not added again. Standard API equivalents USD 4.66 short or 8.81 long using Dec 28 rates in source receipt, not a bill. OpenAlex filters each reported USD 0.0001. Exact billing, CPU seconds and total search cost unknown. No study workers. Setup, closeout and separate planning excluded."
+}
