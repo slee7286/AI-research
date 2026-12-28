@@ -10,7 +10,7 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import next_search, publication
+from . import committee, common, next_search, planning, publication
 from .common import ROOT, need, sha, trial_matches
 from .dispatch import LENSES
 
@@ -200,7 +200,11 @@ def packet(snapshot, ledger, before, prior, result, prior_turns=None):
     )
 
 
-def validate_decision(decision):
+def validate_decision(decision, result=None):
+    if decision.get("routing_version") == 2:
+        committee.validate(decision, list(result["next_papers"]))
+    else:
+        need("committee" not in decision, "missing committee routing version")
     proposal = decision["proposal"]
     need(re.fullmatch(SLUG, text(proposal["study"])), "unsafe successor name")
     minutes = proposal.get("budget")
@@ -219,7 +223,7 @@ def validate_decision(decision):
     hits = {u for q in decision["queries"] if text(q["query"]) for u in q["urls"]}
     need(lead in hits, "lead was not returned by search")
     if "routing_version" in decision:
-        need(decision["routing_version"] == 1, "unknown routing version")
+        need(decision["routing_version"] in (1, 2), "unknown routing version")
         next_search.validate_queries(decision["queries"])
         next_search.validate_routes(proposal)
     return proposal["study"]
@@ -260,9 +264,19 @@ def render(result, proposal):
         lines.append(f"**{field.title()}:** {value}")
     lines.append("## Why this task, not the alternatives?")
     lines.append("\n".join(f"1. **{c['title']}** — {c['why']}" for c in choices))
+    if "assessment" in proposal:
+        lines.append("## Independent planning advice (not evidence)")
+        lines.extend(f"- **{role.title()}:** {proposal['assessment'][role]}" for role in committee.ROLES)
     lines.append(
         f"**Search lead, not verified evidence:** <{proposal['lead']}> — {proposal['relevance']}"
     )
+    if "assessment" in proposal:
+        lines.append(
+            "Freeze this plan's digest before measuring. Follow `research/agent-lab.md`: "
+            f"save `research/experiments/{proposal['study']}-result.json`, review `make plan`, "
+            "then run `make finish`. History: `research/experiments/archive/README.md`."
+        )
+        return ("\n\n".join(lines) + "\n").encode()
     lines.append(
         "Freeze this plan's digest before measuring. Follow `research/agent-lab.md`: "
         "call `research.tools.handoff.complete(result)` or save "
@@ -290,10 +304,10 @@ def read_archive(folder):
     original = local(folder / "next.md").read_bytes()
     need(study(original) == name, "wrong archived proposal")
     decision = json.loads(local(folder / "decision.json").read_bytes())
-    validate_decision(decision)
     raw = local(folder.parent.parent / f"{name}-result.json").read_bytes()
     need(sha(raw) == decision["result_sha256"], "changed graded result")
     result = read_grade(raw)
+    validate_decision(decision, result)
     production = folder.parent.parent.parent == ROOT / "research"
     tracked = production and isinstance(result, dict) and "next_papers" in result
     validate_result(result, original, require_portfolio=tracked)
@@ -352,24 +366,9 @@ def check(lab=LAB):
     name = study(plan)
     active_papers(lab, plan)
     result = local(lab / "experiments" / f"{name}-result.json")
-    need(not result.exists(), f"{name}: unclosed result; run make finish")
+    need(not result.exists(), f"{name}: unclosed result; review make plan before make finish")
     history(lab, name)
     return name
-
-
-def reserve_planner(store, frozen):
-    """Reserve a planner call, including recovery, against the same daily budget."""
-    day = datetime.now(UTC).date().isoformat()
-    folder = local(store / "planning" / frozen)
-    folder.mkdir(parents=True, exist_ok=True)
-    for attempt in (1, 2):
-        try:
-            with (folder / f"{day}-{attempt}").open("x") as reservation:
-                reservation.write(next_search.MODEL + "\n")
-        except FileExistsError:
-            continue
-        return attempt
-    raise ValueError("planner attempt cap reached for this plan and UTC day")
 
 
 def workers_for(store, frozen):
@@ -387,7 +386,8 @@ def workers_for(store, frozen):
     return workers
 
 
-def complete(result=None, *, lab=LAB, search=None):
+def complete(result=None, *, lab=LAB, search=None, preview=False):
+    need(lab.resolve() != common.ROOT / "research" or search is None, "injected search is for disposable fixtures only")
     directory = os.open(lab, os.O_DIRECTORY)
     try:
         fcntl.flock(directory, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -410,9 +410,9 @@ def complete(result=None, *, lab=LAB, search=None):
                 local(lab / "experiments" / f"{name}-result.json").read_bytes())
             publication.audit(grade)
         with tempfile.TemporaryDirectory(dir=lab) as temporary:
-            successor = advance(lab, Path(temporary), result, search or next_search.search)
+            successor = advance(lab, Path(temporary), result, search, preview=preview)
         # Only the integrator's checkout publishes. A scratch lab never touches Git.
-        if lab == LAB:
+        if lab == LAB and not preview:
             from . import checkpoint
 
             try:
@@ -533,11 +533,11 @@ def review_grade(lab, before, raw, state, *, submitted=None):
         inputs["backlog_sha256"] = sha(backlog)
     if decision is not None:
         need(all(decision.get(k) == v for k, v in inputs.items()), "decision inputs changed")
-        validate_decision(decision)
+        validate_decision(decision, result)
     return raw, result, context, inputs, decision
 
 
-def advance(lab, staging, result, search):
+def advance(lab, staging, result, search, *, preview=False):
     plan = local(lab / "next.md")
     before = plan.read_bytes()
     name = study(before)
@@ -563,37 +563,51 @@ def advance(lab, staging, result, search):
         need(local(receipt).read_bytes() == raw, "grade changed during selection")
         need(local(plan).read_bytes() == before, "plan changed during selection")
 
+    def guard():
+        check_grade_and_plan()
+        need(not pending.exists() and not saved.exists(), "decision appeared during selection")
+        need(closeout_state(lab) == state, "context changed during selection")
+        need(local(index).read_bytes() == previous_index, "history changed during selection")
+
+    def candidate(row):
+        successor = validate_decision(row, result)
+        for exists, reason in (
+            (successor == name or (archive / successor).exists(), "reused study"),
+            (local(experiments / f"{successor}-result.json").exists(), "existing result"),
+            (local(experiments / f"{successor}.md").exists(), "existing trial"),
+        ):
+            if exists:
+                raise planning.Failure("research_decision", reason + ": " + successor)
+        return successor
+
     selecting = decision is None
     if selecting:
+        need(preview or lab.resolve() != common.ROOT / "research", "run make plan and review the decision before make finish")
         store = local(lab.parent / "build/dispatch")
-        workers = workers_for(store, inputs["plan_sha256"])
-        attempt = reserve_planner(store, inputs["plan_sha256"])
-        try:
-            response = search(context)
-        except next_search.PlannerFormatError as error:
-            if attempt != 1:
-                raise
-            check_grade_and_plan()
-            need(not pending.exists() and not saved.exists(), "decision appeared during selection")
-            need(closeout_state(lab) == state, "context changed during selection")
-            print(f"{error}; retrying planner once with the same grade.")
-            attempt = reserve_planner(store, inputs["plan_sha256"])
-            response = search(context)
-        decision = dict(
-            response,
-            routing_version=1,
-            conference_stage=publication.stage(),
-            closed=datetime.now(UTC).isoformat(),
-            workers=workers,
-            planner_attempts=attempt,
-            evidence_bytes=len(context.encode()),
-            **inputs,
-        )
-    successor = validate_decision(decision)
-    need(successor != name and not (archive / successor).exists(), "reused study")
-    need(
-        not local(experiments / f"{successor}-result.json").exists(), "existing result"
-    )
+        frozen = inputs["plan_sha256"]
+        workers = workers_for(store, frozen)
+        journal = planning.Journal(store / "planning" / frozen, inputs, guard)
+        stage = publication.stage()
+        if search is None:
+            response = committee.select(journal, stage + "\n" + context, frozen, list(result["next_papers"]),
+                                        lambda row: candidate(dict(row, **inputs)))
+        else:
+            # Offline integration fixtures exercise the legacy single-planner contract.
+            response = journal.run("planner", context, lambda _: search(context),
+                                   lambda row: candidate(dict(row, routing_version=1)))
+            response = dict(response, routing_version=1)
+        guard()
+        decision = dict(response, conference_stage=stage, closed=datetime.now(UTC).isoformat(),
+                        workers=workers, planner_attempts=len(journal.history),
+                        evidence_bytes=len(context.encode()), **inputs)
+    successor = candidate(decision)
+    # A structurally valid edit of the pending proposal is still a different decision.
+    # Archive replay on a clean clone deliberately needs no ignored files.
+    if cached is not None:
+        folder = local(lab.parent / "build/dispatch/planning" / inputs["plan_sha256"])
+        if decision.get("routing_version") == 2 or (folder / "decision.json").exists():
+            seal = local(folder / "decision.json")
+            need(seal.is_file() and seal.read_bytes() == cached, "preview changed")
     replacement = render(result, decision["proposal"])
     need(study(replacement) == successor, "invalid replacement")
     outgoing = staging / "archive"
@@ -602,6 +616,16 @@ def advance(lab, staging, result, search):
     (outgoing / "decision.json").write_bytes(cached if cached is not None else encode(decision))
     if selecting:
         # Retain the validated search even if publishing the directory fails.
+        if decision.get("routing_version") == 2:
+            seal = local(journal.folder / "decision.json")
+            if not seal.exists():
+                planning.write_once(seal, decision)
+            # A crash may have occurred between sealing and linking. Keep the first timestamp.
+            data = seal.read_bytes()
+            prior = json.loads(data)
+            need(dict(decision, closed=prior["closed"]) == prior, "preview changed")
+            decision = prior
+            (outgoing / "decision.json").write_bytes(data)
         os.link(outgoing / "decision.json", pending)
     (staging / "next.md").write_bytes(replacement)
     line = entry(name, result, decision).encode()
@@ -615,6 +639,9 @@ def advance(lab, staging, result, search):
 
     check_grade_and_plan()
     check_index()
+    if preview:
+        print(encode(decision).decode())
+        return successor
     if not saved.exists():
         outgoing.rename(saved)
     else:
@@ -631,10 +658,13 @@ def advance(lab, staging, result, search):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("finish", "check"))
+    parser.add_argument("action", choices=("plan", "finish", "check"))
     args = parser.parse_args()
     try:
-        active = complete() if args.action == "finish" else check()
-        print(f"Current proposal: {active} (research/next.md)")
+        if args.action == "plan":
+            complete(preview=True)
+        else:
+            active = complete() if args.action == "finish" else check()
+            print(f"Current proposal: {active} (research/next.md)")
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as e:
         parser.exit(1, f"Handoff blocked: {e}\n")

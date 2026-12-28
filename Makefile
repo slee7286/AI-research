@@ -1,4 +1,4 @@
-.PHONY: status check preflight prompt cycle goal finish proofs
+.PHONY: status check preflight prompt cycle goal plan finish proofs
 export PYTHONDONTWRITEBYTECODE=1
 status:
 	@python3 -m research.tools.publication
@@ -20,6 +20,9 @@ prompt goal:
 cycle:
 	@python3 -m research.tools.publication
 	@python3 -m research.tools.study cycle
+
+plan:
+	@python3 -m research.tools.handoff plan
 
 finish:
 	@python3 -m research.tools.handoff finish

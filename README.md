@@ -17,7 +17,8 @@ For the [literature workflow](research/literature.md), run `python3 -m research.
 
 - `make status`, `make check`, `make preflight`: conference reminder, offline integrity and tests, then proposal identity. No model calls. Requires Linux, Python 3.11+, Make and Git.
 - `make goal`: print a scoped alternative for a reviewed foreground study. Never use a repeating goal to continue into the successor.
-- `make finish`: final grades only. Requires a functioning authenticated Hermes CLI with the configured Codex model and web search, and a writable main tracking origin/main. It can retry malformed planner output once within the daily limit, without regrading. This spends calls and pushes reviewed files. It is not a readiness test.
+- `make plan`: final grades only. Runs the [independent planning committee](research/planning.md) through the authenticated Hermes CLI and web search. Review the staged decision, search leads and dissent. Recoverable failures get targeted retries; there is no daily planning quota.
+- `make finish`: publish the validated decision without another model call. Requires a writable main tracking origin/main. Neither command is a readiness check.
 
 The [author research](research/author-practices.md) explains why the loop freezes evaluation, deliberately looks for contrary evidence and requires a separate publication review. Follow the [trial template](research/examples/trial.md) and preserve [negative results](research/experiments/README.md). No topic has been selected by the infrastructure itself.
 

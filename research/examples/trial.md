@@ -26,7 +26,7 @@ Original key: paste literal slug:digest
 - Argument or witness with numbered steps and precise citations. List dependencies and label each proved here, imported with hypotheses checked, or open. Record the first unsupported line; do not conceal it by restating it as an assumption.
 - Independent check and boundary cases. Distinguish a failed argument, a refuted conjecture and a conditional result. Record limitations and the exact narrower statement supported.
 - Claim map change, paper section or sentence affected, strongest reviewer objection, decision and blocker/reopening condition:
-- AI contributions: tool/model/version, purpose, output used, validation, corrections, human checks pending. Record parent, planner and auxiliary usage separately; cache reads, price source and billed cost if known. Unknown is not zero.
+- AI contributions: tool/model/version, purpose, output used, validation, corrections, human checks pending. Record parent and study-worker usage separately from planning. At closeout review each planning role, failed attempt and dissent in the staged decision and local journal; record cache reads, price source and billed cost if known. Unknown is not zero.
 - Minutes spent, decision resolved, new test enabled, repeated blocker, override or verification failure. No unrun alternative is a loss.
 
 ## Handoff

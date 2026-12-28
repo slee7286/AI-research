@@ -92,8 +92,8 @@ def cycle(lab=handoff.LAB):
         receipt = handoff.local(studies / f"{name}-result.json")
         if receipt.exists():
             handoff.review_grade(lab, plan, receipt.read_bytes(), handoff.closeout_state(lab))
-            return (f"RECOVER grade only: {token}\nReview evidence, saved decision and attempt cap. "
-                    "Run make finish without confirmation within the cap. Never remeasure. Verify and stop.")
+            return (f"RECOVER grade only: {token}\nReview evidence and planner receipts. "
+                    "Run make plan, inspect the decision, then make finish without confirmation. Never remeasure. Verify and stop.")
         active(token, lab=lab)
         trial = handoff.local(studies / f"{name}.md")
         if trial.exists():

@@ -702,7 +702,6 @@ class Handoff(unittest.TestCase):
             self.search.return_value["proposal"] = self.proposal | change
             with (
                 self.subTest(change=change),
-                patch.object(handoff, "reserve_planner", return_value=1),
                 self.assertRaises(ValueError),
             ):
                 handoff.complete(self.result, lab=self.lab, search=self.search)
@@ -739,21 +738,12 @@ class Handoff(unittest.TestCase):
             with self.subTest(events=events), self.assertRaises(ValueError):
                 next_search.parse(events)
 
-    def test_default_grader_uses_search_and_the_prior_decisions(self):
-        with patch("research.tools.next_search.search", self.search):
-            handoff.complete(self.result, lab=self.lab)
-            first = self.plan.read_bytes()
-            self.search.return_value["proposal"] = self.proposal | {
-                "study": "check-order"
-            }
-            handoff.complete(
-                dict(
-                    self.result,
-                    verdict="blocked",
-                    plan_sha256=hashlib.sha256(first).hexdigest(),
-                ),
-                lab=self.lab,
-            )
+    def test_legacy_grader_uses_search_and_the_prior_decisions(self):
+        handoff.complete(self.result, lab=self.lab, search=self.search)
+        first = self.plan.read_bytes()
+        self.search.return_value["proposal"] = self.proposal | {"study": "check-order"}
+        handoff.complete(dict(self.result, verdict="blocked", plan_sha256=hashlib.sha256(first).hexdigest()),
+                         lab=self.lab, search=self.search)
         self.assertEqual(self.search.call_count, 2)
         self.assertIn("control: reject", self.search.call_args.args[0])
         self.assertEqual((self.archive / "trace-state/next.md").read_bytes(), first)
@@ -797,20 +787,23 @@ class Handoff(unittest.TestCase):
         self.assertEqual(saved["proposal"], self.proposal)
         self.assertFalse((self.studies / "trace-state.md").exists())
 
-    def test_malformed_planner_output_stops_at_cap_with_original_grade(self):
+    def test_malformed_planner_output_pauses_burst_not_same_day_recovery(self):
         from research.tools import next_search
 
         bad = dict(self.proposal, ranked=[])
         search = Mock(side_effect=lambda _: next_search.parse(self.planner_events(bad)))
-        with patch("builtins.print"), self.assertRaisesRegex(ValueError, "role"):
+        with patch("time.sleep"), patch("builtins.print"), self.assertRaisesRegex(ValueError, "role"):
             handoff.complete(self.result, lab=self.lab, search=search)
-        self.assertEqual(search.call_count, 2)
-        with self.assertRaisesRegex(ValueError, "attempt cap"):
-            handoff.complete(lab=self.lab, search=search)
-        self.assertEqual(search.call_count, 2)
+        self.assertEqual(search.call_count, 3)
         self.assertEqual(json.loads(self.receipt.read_text()), self.result)
         self.assertEqual(self.plan.read_bytes(), self.original)
         self.assertFalse((self.lab / ".handoff-pending.json").exists())
+
+        grade = self.receipt.read_bytes()
+        handoff.complete(lab=self.lab, search=self.search)
+        self.search.assert_called_once()
+        self.assertEqual(handoff.read_archive(self.archive / "control")[1]["planner_attempts"], 4)
+        self.assertEqual(grade, self.receipt.read_bytes())
 
     def test_format_recovery_cannot_spend_on_changed_inputs(self):
         from research.tools import next_search
@@ -1120,17 +1113,17 @@ class Handoff(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Lead"):
             handoff.check(self.lab)
 
-    def test_planner_cannot_delegate_or_make_unlimited_attempts(self):
+    def test_isolated_sessions_never_enable_delegation(self):
         with patch.object(handoff.subprocess, "run", side_effect=OSError) as run:
-            for _ in range(2):
+            for searching in (False, True, False, True):
                 with self.assertRaises(OSError):
-                    handoff.complete(self.result, lab=self.lab)
-            argv = run.call_args.args[0]
-            self.assertEqual(argv[argv.index("-t") + 1], "search")
-            self.assertEqual(argv[argv.index("--max-turns") + 1], "3")
-            with self.assertRaisesRegex(ValueError, "attempt cap"):
-                handoff.complete(self.result, lab=self.lab)
-            self.assertEqual(run.call_count, 2)
+                    handoff.next_search.search("packet", searching=searching)
+                argv = run.call_args.args[0]
+                self.assertIn("--oneshot", argv)
+                self.assertIn("--ignore-rules" if searching else "--safe-mode", argv)
+                self.assertEqual(argv[argv.index("-t") + 1], "search" if searching else "todo")
+                self.assertEqual(argv[argv.index("--max-turns") + 1], "3" if searching else "1")
+            self.assertEqual(run.call_count, 4)
             self.assertEqual(self.plan.read_bytes(), self.original)
 
     def test_fresh_review_is_scoped_to_registration_and_only_metadata_is_archived(self):

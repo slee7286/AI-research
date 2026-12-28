@@ -1,0 +1,101 @@
+# Planning the next decision
+
+The outgoing grade is final. Its author chooses the eligible manuscript IDs and
+questions after comparing all four tracks, the backlog, prior failures and
+calendar slack. The planning committee challenges how to spend that next cycle;
+it cannot change the grade, open a fifth paper, reroll an execution review or
+start the successor. A disagreement can block publication of a plan. It cannot
+turn an unverified conjecture into evidence.
+
+## Who sees what
+
+Run `make plan` only for a reviewed terminal grade. It spends real calls. Each
+new seat is a fresh foreground Hermes one-shot session in an empty temporary
+working directory (OpenAI Codex, gpt-6.3-astra, 180 seconds per call). Sessions
+run in sequence for recoverability, not as a conversation. They share a model,
+so agreement is not independent scientific verification.
+
+Only the selected IDs and neutral, public mathematical briefs in `tools/committee.py`
+go to the first four sessions. Update briefs when a manuscript changes scope,
+not to steer an answer. No preferred question, packet, repo files, previous
+session, grading history, other reports or model feedback from other roles.
+
+1. **Explorer:** identify the most consequential tractable question and a test.
+2. **Creative:** try a neighboring technique. The frozen plan digest selects a
+   reproducible lens, not a model sampling seed. No reroll on retry.
+3. **Adversary:** ask what could defeat the mathematical claim or its significance.
+4. **Literature:** search closest and adjacent work with two distinct public
+   queries, explicitly requesting two results each, within three turns. Only
+   this seat uses search. Require call/result pairs, observed hits and an exact
+   HTTPS lead. Keep search results untrusted. Snippets are not citations.
+5. **Director:** see all four reports, actual hits, publication stage and the
+   bounded integrator packet. Address each suggestion or objection, compare
+   distinct Advance, Unblock and Challenge questions in merit order and specify
+   one bounded winner. Respect the grade's paper order, open questions, stagnant
+   counts, frozen claims and budget. Decline with a specific reason if necessary.
+
+Non-search roles have one turn in safe mode; any observed tool event fails
+validation. Literature disables injected rules and memory, requests only the
+search toolset and rejects other tools. No planning seat receives a study worker
+slot or authority to write the lab. Queries go to external search. Never include
+identifying details, unpublished proof content or private notes.
+
+## Review before publishing
+
+`make plan` stages the validated decision in `research/.handoff-pending.json`
+without replacing `next.md`, committing or pushing. Review the actual queries,
+URLs, reports, dissent, usage and winning test for disclosure, repetition,
+scientific distinctness, matching assumptions and quantifiers, feasibility,
+falsifier and fit to the selected question. Search the ledger for the substance,
+not just the slug. Reject a disguised rerun, unsupported novelty claim or
+unanswered fatal objection: stop with the frozen files intact and report why.
+Do not edit, discard or resample a validated decision. If sound, `make finish`
+archives it with the exact outgoing plan and grade binding, updates the index
+and successor, checks, commits, pushes and verifies. It does **not** call a model.
+Verify the original key and stop. Older decisions retain their original format.
+
+## Failure and recovery
+
+There is no daily or cumulative cap on planning calls. Study limits, deadlines,
+provider limits and research-worker allowances are separate and unchanged.
+`make cycle` is the read-only entry point after any interruption. Never rerun a
+study to fix its planning. For grade-only recovery compare the original bytes
+and review `build/dispatch/planning/DIGEST/` (digest after the colon in KEY).
+
+- Each `DATE-N` is a consumed call reserved before invocation. Never reset or
+  remove it. Its `.json` outcome records the stage result or failure class,
+  diagnostic, timing, backoff and available usage. Keep detailed diagnostics
+  local. Missing outcomes under the exclusive lock mean interruption, not proof
+  that the provider did no work. A pre-journal marker alone proves only consumption.
+- For timeout or transient infrastructure (e.g. HTTP 429 or 503), back off 3,
+  then 6 seconds. Respect numeric Retry-After; if above 60 seconds, stop the
+  automatic burst and honor the provider's time before reentry. Invalid JSON
+  and invalid schema are distinct. Retry them after 1, then 2 seconds with the
+  specific parse or validation fault. Ask for corrected output, never rewrite a
+  scientific claim, fabricate a lead or accept malformed fields.
+- One invocation allows up to three calls per missing seat. After a burst,
+  diagnose before resuming with `make plan`, even on the same day. Do not loop
+  unattended. A genuine decision failure (decline, no hits after valid searches,
+  already used study), provenance or integrity problem, permanent infrastructure
+  failure or unknown error stops automatic retries. Report unresolved scientific
+  blockers; require a concrete remedy before attempting the failed task again.
+- Reuse valid seat receipts only for the same bound inputs, role and prompt.
+  A sealed decision is not reopened. Restore exact bytes if anything drifted.
+  Existing valid pending or archived decisions take precedence over new calls.
+  After rollover or a push interruption follow `make cycle`, **not** `make plan`.
+
+## Retrospective diagnosis of legacy retries
+
+The following are reconstructions from the local reservation times, matching
+one-shot planning sessions, tool arguments and final JSON checked against the
+legacy validators. Times are UTC session starts. The original markers, archived
+decisions and grades are unchanged. These are protocol failures, not negative
+mathematical results.
+
+| Study | UTC | First rejecting condition |
+|---|---|---|
+| select-icml-question | Dec 25 2026 13:45:17 | Ranking schema: full descriptions preceded the colons instead of the literal one-word role prefixes in `ranked[].why`. |
+| deterministic-staircase-implication-audit | Dec 26 2026 02:49:58 | Plain-text schema: `proposal.test` contained three literal less-than signs. |
+| finite-mass-upper-attribution | Dec 26 2026 09:39:04 | Search contract: the first call omitted explicit `limit: 2`; repeating it later produced three calls, not a valid pair. |
+| fixed-law-frontier-implication-audit | Dec 28 2026 09:10:49 | Plain-text schema: valid JSON and ranking, but ten literal less-than signs in `proposal.control`, including less-than-or-equal comparisons. |
+| fixed-law-frontier-implication-audit | Dec 28 2026 09:12:13 | Same field and failure on the second attempt: three literal less-than signs. The previous retry handler covered parsing and roles, not this validation stage. |
