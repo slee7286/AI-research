@@ -64,7 +64,9 @@ and review `build/dispatch/planning/DIGEST/` (digest after the colon in KEY).
 
 - Each `DATE-N` is a consumed call reserved before invocation. Never reset or
   remove it. Its `.json` outcome records the stage result or failure class,
-  diagnostic, timing, backoff and available usage. Keep detailed diagnostics
+  diagnostic, timing, backoff and available usage, including rejected output.
+  Each outcome binds the original reservation, including role and prompt. Stop
+  on missing or mismatched reservations; do not reroll. Keep detailed diagnostics
   local. Missing outcomes under the exclusive lock mean interruption, not proof
   that the provider did no work. A pre-journal marker alone proves only consumption.
 - For timeout or transient infrastructure (e.g. HTTP 429 or 503), back off 3,

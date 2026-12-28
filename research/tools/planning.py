@@ -17,6 +17,7 @@ class Failure(ValueError):
     def __init__(self, kind, reason, *, wait=0):
         self.kind = kind
         self.wait = wait
+        self.usage = None
         super().__init__(reason)
 
 
@@ -95,6 +96,8 @@ class Journal:
         for path in folder.iterdir():
             need(not path.is_symlink(), "unexpected planning symlink")
             match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})-(\d+)", path.name)
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}-\d+\.json", path.name):
+                need(path.with_suffix("").is_file(), "outcome without reservation")
             if match:
                 reservations.append((match[1], int(match[2]), path))
         for _, _, path in sorted(reservations):
@@ -105,6 +108,8 @@ class Journal:
         outcome = path.with_suffix(".json")
         if not raw.startswith(b"{"):
             # A legacy marker proves consumption, NOT success or a failure category.
+            need(not outcome.exists() and re.fullmatch(rb"[A-Za-z0-9][A-Za-z0-9._ -]{0,79}\n", raw),
+                 "damaged planning reservation")
             self.history.append(dict(attempt=path.name, role="legacy", status="unknown"))
             return
         start = json.loads(raw)
@@ -112,14 +117,15 @@ class Journal:
         need(start["binding"] == self.binding, "planning inputs changed; restore reviewed inputs")
         if not outcome.exists():
             # Called under the exclusive lab lock; no live writer can own this reservation.
-            write_once(outcome, dict(status="failed", kind="interrupted", end=now().isoformat(),
+            write_once(outcome, dict(reservation=sha(raw), status="failed", kind="interrupted", end=now().isoformat(),
                                      reason="no terminal receipt; remote completion unknown"))
         row = json.loads(outcome.read_bytes())
+        need(row.get("reservation") == sha(raw), "outcome does not match reservation")
         need(row["status"] in {"ok", "failed"}, "invalid planner outcome")
         summary = {k: v for k, v in row.items() if k != "result"}
         self.history.append(dict(start, **summary))
         if row["status"] == "ok":
-            need(row["digest"] == sha(canonical(row["result"])), "changed planner receipt")
+            need(row["digest"] == sha(canonical([row["reservation"], row["result"]])), "changed planner receipt")
             self.cache[start["role"]] = start["prompt"], row["result"]
 
     def reserve(self, role, prompt, correction=""):
@@ -147,21 +153,22 @@ class Journal:
             if n:
                 self.guard()
             path = self.reserve(role, prompt, correction)
+            reservation = sha(path.read_bytes())
             value = None
             try:
                 value = invoke(prompt + correction)
                 need(isinstance(value, dict), "invalid planner response envelope")
                 validate(value)
                 self.guard()
-                digest = sha(canonical(value))
+                digest = sha(canonical([reservation, value]))
             except BaseException as exc:
                 issue = diagnose(exc)
                 delay = max(issue.wait, DELAYS.get(issue.kind, 0) * 2**n)
                 retry = n + 1 < BURST and issue.kind in DELAYS and delay <= 60
                 write_once(path.with_suffix(".json"), dict(
-                    status="failed", kind=issue.kind, reason=str(issue), end=now().isoformat(),
+                    reservation=reservation, status="failed", kind=issue.kind, reason=str(issue), end=now().isoformat(),
                     retry_seconds=delay if retry else None, retry_after=issue.wait,
-                    usage=value.get("usage") if isinstance(value, dict) else None))
+                    usage=value.get("usage") if isinstance(value, dict) else issue.usage))
                 self.load(path)
                 print(f"{path.name} {role}: {issue.kind}: {issue}")
                 if not retry:
@@ -174,6 +181,6 @@ class Journal:
                 time.sleep(delay)
                 continue
             write_once(path.with_suffix(".json"), dict(status="ok", end=now().isoformat(),
-                       digest=digest, result=value, usage=value.get("usage")))
+                       reservation=reservation, digest=digest, result=value, usage=value.get("usage")))
             self.load(path)
             return value

@@ -88,6 +88,46 @@ class Attempts(unittest.TestCase):
         call.assert_called_once()
         sleep.assert_not_called()
 
+    def test_accepted_reports_cannot_move_to_another_seat(self):
+        j = self.journal()
+        for role in ('explorer', 'creative'):
+            j.run(role, 'brief ' + role, lambda p: {'question': p}, Mock())
+        a, b = sorted(self.folder.glob('*.json'))
+        first, second = a.read_bytes(), b.read_bytes()
+        a.write_bytes(second)
+        b.write_bytes(first)
+        with self.assertRaisesRegex(ValueError, 'reservation'):
+            self.journal()
+
+    def test_corrupt_or_missing_reservation_does_not_reopen_a_seat(self):
+        j = self.journal()
+        call = Mock(return_value={'question': 'fixed'})
+        j.run('explorer', 'P', call, Mock())
+        marker = self.folder / j.history[0]['attempt']
+        original = json.loads(marker.read_bytes())
+        for damage in (b'', b'old model\n', json.dumps(dict(original, role='creative')).encode(), None):
+            if damage is not None:
+                marker.write_bytes(damage)
+            else:
+                marker.unlink()
+            with self.subTest(damage=damage), self.assertRaisesRegex(ValueError, 'reservation'):
+                self.journal()
+        call.assert_called_once()
+
+    @patch('time.sleep')
+    def test_terminal_usage_survives_parse_and_research_failure(self, sleep):
+        def invoke(prompt):
+            reply = '{"decline":"No valid research decision"}' if 'Correction' in prompt else 'bad JSON'
+            start, end = Output().events(reply)
+            return next_search.unpack([start, dict(end, tokens={'input': 5, 'output': 7, 'notes': 'private'})],
+                                      searching=False)
+
+        with self.assertRaisesRegex(ValueError, 'No valid research decision'):
+            self.journal().run('director', 'packet', invoke, Mock())
+        rows = self.journal().history
+        self.assertEqual([r['kind'] for r in rows], ['malformed_output', 'research_decision'])
+        self.assertEqual([r['usage'] for r in rows], [{'input': 5, 'output': 7}] * 2)
+
     def test_interruption_is_diagnosed_and_corruption_blocks(self):
         j = self.journal()
         j.reserve('explorer', 'packet')

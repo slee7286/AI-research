@@ -6,7 +6,7 @@ import tempfile
 
 from .common import need
 from .publication import GOAL
-from .planning import Failure, transport
+from .planning import Failure, diagnose, transport
 
 MODEL = "gpt-6.3-astra"
 MODES = ("benchmark", "bound", "diagnose", "instrument", "review", "derive", "reproduce", "test")
@@ -138,6 +138,18 @@ def unpack(events, *, searching):
     if len(ends) != 1:
         raise Failure("infrastructure", f"expected one terminal event, received {len(ends)}")
     end = ends[0]
+    try:
+        return read_response(events, end, searching)
+    except ValueError as exc:
+        # The terminal event is the usage source even if no proposal is admissible.
+        issue = diagnose(exc)
+        issue.usage = usage(end)
+        if issue is exc:
+            raise
+        raise issue from exc
+
+
+def read_response(events, end, searching):
     if end.get("exit_code") != 0:
         raise transport(end.get("error") or end.get("text"), "planner failed")
     calls, queries, seen = {}, [], set()
@@ -200,7 +212,9 @@ def parse(events):
     try:
         validate_routes(row["proposal"])
     except (ValueError, KeyError, TypeError, AttributeError) as error:
-        raise PlannerFormatError(f"invalid planner roles: {error}") from error
+        issue = PlannerFormatError(f"invalid planner roles: {error}")
+        issue.usage = row["usage"]
+        raise issue from error
     return row
 
 
@@ -214,10 +228,14 @@ def search(prompt, *, searching=False):
     with tempfile.TemporaryDirectory() as tmp:
         run = subprocess.run(argv, cwd=tmp, text=True, input=prompt,
                              capture_output=True, timeout=180, check=False)
-    if run.returncode:
-        raise transport(run.stderr + "\n" + run.stdout, f"Hermes CLI exit {run.returncode}")
     events = [json.loads(line, object_pairs_hook=unique, parse_constant=invalid_number)
               for line in run.stdout.splitlines() if line.startswith("{")]
+    if run.returncode:
+        issue = transport(run.stderr + "\n" + run.stdout, f"Hermes CLI exit {run.returncode}")
+        ends = [e for e in events if e.get("type") == "result"]
+        if len(ends) == 1:
+            issue.usage = usage(ends[0])
+        raise issue
     if not events:
         raise transport(run.stderr, "empty Hermes event stream")
     return unpack(events, searching=searching)
