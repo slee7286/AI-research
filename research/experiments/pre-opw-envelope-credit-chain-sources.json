@@ -1,0 +1,177 @@
+{
+  "study": "pre-opw-envelope-credit-chain",
+  "plan_sha256": "350abc9d73cca3130e4f338305774d1902c6688b70ef684d07609da5f1c13582",
+  "paper": "last-iterate-sgd",
+  "date_utc": "2026-12-28",
+  "registration": "d76c530eac73080f409b3e6f9b92adf7225dafe8",
+  "scope": "One hop from OPW v1, only the earlier envelope estimates and convergence step. Inspect dated primary proofs, not snippets. No claim to first priority or exhaustive search.",
+  "primary": {
+    "OPW": {
+      "url": "https://arxiv.org/pdf/2611.24151v1",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "pages": 38,
+      "use": "Ou, Paudice and Wang. Citation map only. Bibliography p. 14; Appendix B pp. 18–20, in particular proof of (B.9) and Lemma B.7 on p. 20. No OPW inequality needed as a premise.",
+      "history": "https://arxiv.org/abs/2611.24151",
+      "edition": "2611.24151v1",
+      "submitted_utc": "Wed, 18 Nov 2026 09:55:52 UTC"
+    },
+    "DD": {
+      "url": "https://arxiv.org/pdf/1803.06523v3",
+      "sha256": "44346a60e87b66c014e288ab378c5d386a0e0b0e1283e83910a2af997b17c240",
+      "pages": 33,
+      "use": "Davis and Drusvyatskiy. Lemma 2.2 p. 11; A1–A3 and Algorithm 3.1 p. 12; projection and Theorem 3.1 p. 13, (3.6)–(3.8) and conditional display p. 14 before (3.3) is obtained. Use this version, not journal pagination.",
+      "history": "https://arxiv.org/abs/1803.06523",
+      "edition": "1803.06523v3",
+      "submitted_utc": "Sun, 26 Aug 2018 21:35:36 UTC"
+    },
+    "BB": {
+      "url": "https://arxiv.org/pdf/1905.06553v1",
+      "sha256": "bca29156c0be2a1eb716abede9e5f219f60099d527ba32917d9c06acfa344498",
+      "pages": 30,
+      "use": "Boţ and Böhm. Lemma 2.1 p. 3, Lemmas 2.6–2.7 p. 5, proof near (10) p. 10, Algorithm 4.1 p. 15, Corollary 4.1 pp. 22–23. Same comparison as BBj with different numbering.",
+      "history": "https://arxiv.org/abs/1905.06553",
+      "edition": "1905.06553v1",
+      "submitted_utc": "Thu, 16 May 2019 06:26:24 UTC"
+    },
+    "BW": {
+      "url": "https://arxiv.org/pdf/2003.07612v3",
+      "sha256": "0f9b3c59c69690d58beac88c66fadd7dc7c5d6e01b5c85749a9eb81166b83cc8",
+      "pages": 21,
+      "use": "Böhm and Wright. Lemma 3.1 p. 7, Algorithm 1 and Theorem 4.1 p. 11, Lemma 4.1 and its proof pp. 11–12, (26) and following comparison p. 12. Match title/authors rather than importing the DOI for the distinct BB journal paper.",
+      "history": "https://arxiv.org/abs/2003.07612",
+      "edition": "2003.07612v3",
+      "submitted_utc": "Mon, 31 May 2021 11:06:13 UTC"
+    },
+    "DDa": {
+      "url": "https://sites.math.washington.edu/~ddrusv/stochasticmodel.pdf",
+      "sha256": "72a5efee5903df174fb64280816046baf29aec3445471acc4e70e5f1fd2367d7",
+      "pages": 11,
+      "use": "Different pagination; author-hosted copy excluded from line attribution. Not an extra source."
+    },
+    "BBj": {
+      "url": "https://d-nb.info/1224377877/34",
+      "sha256": "7a85a1a362cd527e0fdf372c3bbd08321ba3ef9ed1739a50a2c1445499ecb08d",
+      "pages": 29,
+      "use": "Boţ and Böhm. J Sci Comput 85:33, published online 2020-10-22 (p. 1), doi:10.1007/s10915-020-01332-8. Lemmas 2.5–2.6 (5) p. 5, use p. 10. Reference 28 p. 29 is a further lead, not checked. Count BB and BBj once."
+    }
+  },
+  "checks": [
+    "Number PDF pages from one. For layout rows, split pdftotext -layout output at form feeds, then Python splitlines, strip and remove empty rows per page. Compare to -raw and inspect rendered mathematics, including BBj overbar and parameter indices. Row counts may vary by extractor; use equation numbers first.",
+    "arXiv submission histories accessible (HTTP 200); use version dates, not PDF creation timestamps. OPW text extraction gave a font warning; checked the displayed formulas. Missing pypdf did not block pdfinfo and Poppler. PDF copies retained outside Git."
+  ],
+  "local_fts": [
+    {
+      "query": "\"Moreau\" AND stochastic",
+      "output": [
+        "ALT 2026 | Quantitative Convergence Analysis of Projected Stochastic Gradient Descent for Non-Convex Losses via the Goldstein Subdifferential | https://proceedings.mlr.press/v313/zheng26a.html",
+        "ICML 2026 | {M}o{SSP}: A Momentum-Based Single-Loop Stochastic Penalty Method for Nonconvex Constrained {DC}-regularized Optimization | https://proceedings.mlr.press/v306/li26ab.html",
+        "ICML 2026 | Towards Understanding Generalization of Federated Adversarial Learning: Perspective of Algorithmic Stability | https://proceedings.mlr.press/v306/yang26f.html"
+      ]
+    },
+    {
+      "query": "\"variable smoothing\"",
+      "output": [
+        "No local matches; check live literature before inferring a gap."
+      ]
+    }
+  ],
+  "web_discovery": {
+    "limit_per_query": 5,
+    "searches": [
+      {
+        "query": "\"Stochastic model-based minimization of weakly convex functions\" Davis Drusvyatskiy arxiv",
+        "urls": [
+          "https://arxiv.org/abs/1803.06523",
+          "https://arxiv.org/html/1803.06523.pdf",
+          "https://arxiv.org/pdf/1803.06523",
+          "https://epubs.siam.org/doi/10.1137/18M1178244",
+          "https://sites.math.washington.edu/~ddrusv/stochasticmodel.pdf"
+        ]
+      },
+      {
+        "query": "\"Variable smoothing for convex optimization problems using stochastic gradients\" Boţ Böhm arxiv",
+        "urls": [
+          "https://arxiv.org/html/1905.06553",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581594/",
+          "https://arxiv.org/abs/1905.06553",
+          "https://arxiv.org/pdf/1905.06553",
+          "https://d-nb.info/1224377877/34"
+        ]
+      },
+      {
+        "query": "\"Variable smoothing for weakly convex composite functions\" Böhm Wright arxiv",
+        "urls": [
+          "https://arxiv.org/abs/2003.07612",
+          "https://arxiv.org/pdf/2003.07612",
+          "https://arxiv.org/html/2003.07612v2.pdf",
+          "https://arxiv.org/abs/2003.07612v2",
+          "https://arxiv.org/html/2003.07612.pdf"
+        ]
+      },
+      {
+        "query": "Moreau envelope last iterate projected stochastic subgradient almost sure convergence rates 2026",
+        "urls": [
+          "https://arxiv.org/html/2611.24151",
+          "https://arxiv.org/pdf/2611.24151v1",
+          "https://openreview.net/attachment?id=h4ZQAfx7qg&name=pdf",
+          "https://sites.math.washington.edu/~ddrusv/subgradient_method.pdf",
+          "https://arxiv.org/pdf/2611.32428"
+        ]
+      },
+      {
+        "query": "\"A convergence theorem for non negative almost supermartingales\" Robbins Siegmund 1971 pdf",
+        "urls": [
+          "https://www.sciencedirect.com/science/article/abs/pii/B9780126045505500158",
+          "https://www.semanticscholar.org/paper/A-CONVERGENCE-THEOREM-FOR-NON-NEGATIVE-ALMOST-AND-Robbins-Siegmund/6dfb8675ee15d21928814044427bb3ee1bc21b3e",
+          "https://www.semanticscholar.org/paper/A-Convergence-Theorem-for-Non-Negative-Almost-and-Robbins-Siegmund/0688fbcbfb08d7b91238bc90589209b31f97290f",
+          "https://scholar.google.com/scholar_lookup?title=A+convergence+theorem+for+non+negative+almost+supermartingales+and+some+applications&amp=&author=H.+Robbins&amp=&author=D.+Siegmund&amp=&publication_year=1971&amp=&pages=233-257",
+          "https://mathscinet.ams.org/mathscinet/relay-station?mr=343355"
+        ]
+      },
+      {
+        "query": "Robbins Siegmund 1971 almost supermartingales filetype:pdf original 233 257",
+        "urls": [
+          "https://kejineri.github.io/Papers/Martingale.pdf",
+          "https://andreaarfe.files.wordpress.com/2016/05/stochastic-approximation.pdf",
+          "https://arxiv.org/pdf/2410.15986",
+          "https://souravchatterjee.su.domains/stats310notes.pdf",
+          "https://arxiv.org/pdf/2509.26442"
+        ]
+      }
+    ]
+  },
+  "screen": [
+    "Local hits concern nonconvex stationarity, penalties or generalization. Live title searches identify DD, BB and BW. Merge mirrors, revisions and alternate formats. The 2026 query returned the OPW lead; other leads outside the cited chain are not exclusions of prior art.",
+    "Robbins–Siegmund publisher page unavailable; alternate search gave secondary leads only. Do not impute a primary theorem. The finite stopped sum in the proof removes this dependency. DD publisher unavailable; cite arXiv v3 directly. No claim about unchecked editions."
+  ],
+  "unavailable": [
+    {
+      "url": "https://epubs.siam.org/doi/10.1137/18M1178244",
+      "http": 403
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/B9780126045505500158",
+      "http": 403
+    }
+  ],
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-28",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

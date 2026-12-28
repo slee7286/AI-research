@@ -6,7 +6,7 @@ Working manuscript · theorem and proof for review · 28 December 2026. Written 
 
 How small can the **actual last gap** be along almost every trajectory, if the steps must work at every horizon? A rate bound in expectation does not answer this question. Even a lower bound of a constant times the target infinitely often could rule out little-o while allowing big-O.
 
-For convex nonsmooth problems, Ou, Paudice and Wang (OPW), Theorems 4.1–4.2, p. 10, give a lower obstruction at negative logarithmic powers and an upper guarantee at powers above one half, both at polynomial exponent $-1/4$.[1] Their lower statement allows predictable policies and fixes the instance first.[1] We first ask about deterministic schedules, then allow a private draw of the schedule before play (Corollary 3). We obtain a single series test. Sufficiency follows by combining intermediate OPW estimates. For necessity we replace their pointwise movement bound (E.10) with a weighted liminf, then choose the flat regions **after** the schedule is fixed. This order matters: on their actual hard example a suitable schedule attains $o(n^{-1/4})$ almost surely (Proposition 2). For a private schedule, we apply the same movement argument to a weighted mean of its steps and fix the instance before the draw. We present the criterion as a synthesis of earlier proofs, not as a new lower-bound mechanism; see the [attribution matrix](attribution.md).
+For convex nonsmooth problems, Ou, Paudice and Wang (OPW), Theorems 4.1–4.2, p. 10, give a lower obstruction at negative logarithmic powers and an upper guarantee at powers above one half, both at polynomial exponent $-1/4$.[1] Their lower statement allows predictable policies and fixes the instance first.[1] We first ask about deterministic schedules, then allow a private draw of the schedule before play (Corollary 3). We obtain a single series test. Sufficiency follows by combining intermediate OPW estimates and can also be deduced from earlier projection and smoothing arguments.[21][24] For necessity we replace their pointwise movement bound (E.10) with a weighted liminf, then choose the flat regions **after** the schedule is fixed. This order matters: on their actual hard example a suitable schedule attains $o(n^{-1/4})$ almost surely (Proposition 2). For a private schedule, we apply the same movement argument to a weighted mean of its steps and fix the instance before the draw. We present the criterion as a synthesis of earlier proofs, not as a new lower-bound mechanism; see the [attribution matrix](attribution.md).
 
 A test of step sizes answers a different question. At second moments, Nguyen et al., (2) and Theorems 2.1–2.3, pp. 2, 6–7, 12, study convergence of a prescribed fixed-point iteration.[17] Our steps $1/(kB_k)$ pass their two series conditions even when the target is impossible. Normalizing their (44) gives a rate under stronger drift, and rescaling their Appendix C.2 jumps gives another route to the infinite-energy example.[17] The [comparison](../../proofs/attainable-rate-comparison.md) explains why neither gives the general criterion.
 
@@ -46,29 +46,36 @@ In terms of the target itself, the same series is $\sum_n1/(n^2 B_n^4)$ because 
 
 ### 1. A schedule for finite mass
 
-Set $r_k=1/B_k$, $a_k=r_k/k$ and write $\mathbb E_k$ for conditional expectation. Fix a minimizer $z_*$. Projection and the supporting plane at $x_k$ evaluated at $z_*$ give
+Write $\mathbb E_k$ for conditional expectation, $r_k=1/B_k$ and $a_k=r_k/k$. For any $\mathcal F_k$-measurable $z\in D$, expand the projected step against $z$ and use the supporting plane at $x_k$:
 
 $$
- 2a_k\Delta_k\le\|x_k-z_*\|^2-\mathbb E_k\|x_{k+1}-z_*\|^2+2a_k^2.
+ \mathbb E_k\|x_{k+1}-z\|^2\le\|x_k-z\|^2-2a_k(f(x_k)-f(z))+2a_k^2.
 $$
 
-Since $a_k^2\le k^{-3/2}/\sqrt{L_1}$, telescoping expectations yields $\sum a_k\mathbb E\Delta_k<\infty$. To pass from this sum to the last iterate, retain the descent term in OPW (B.10) and combine it with the intermediate estimate in their proof of (B.9), p. 20, **before** the relaxation to (B.11).[1]
+Taking $z$ to be a minimizer and telescoping expectations gives $\sum_k a_k\mathbb E\Delta_k<\infty$ since $a_k^2\le k^{-3/2}/\sqrt{L_1}$. To control excursions between small gaps, use the same calculation with a moving comparator. This is the projected square of Davis and Drusvyatskiy, proof of Theorem 3.1, (3.6)–(3.8), pp. 13–14, used conditionally rather than importing their IID theorem.[21] For the change of parameter we test the old minimizer directly, as in Böhm and Wright, proof of Lemma 4.1, pp. 11–12.[23] See also Boţ and Böhm, Lemma 2.6 (5), p. 5, and OPW's proof of (B.9) and (B.10) on p. 20 for an [alternative signed argument](../../proofs/pre-opw-envelope-chain.md#3-combining-the-earlier-estimates).[24][1]
 
-Define $Y_\mu(x)=\min_{z\in D}(f(z)-f_*+\|x-z\|^2/(2\mu))$ for $\mu>0$. Compactness and strict convexity give a unique minimizer $z$, continuous in $x$ by uniqueness and compactness. With $x=x_k$ and $v=(x-z)/\mu$, optimality gives $f(y)\ge f(z)+\langle v,y-z\rangle$ for $y\in D$: compare with $z+t(y-z)$, use convexity and let $t\downarrow0$. Taking $y=x$ and using the support at $x$ gives $\langle s_k,v\rangle\ge\|v\|^2$. Minimizing the affine lower bound with the penalty of parameter $\lambda\ge\mu$ over the whole plane gives $Y_\lambda(x)\ge Y_\mu(x)-(\lambda-\mu)\|v\|^2/2$. At $x_{k+1}$ use the same $z$ computed at $x_k$. It is $\mathcal F_k$-measurable. After projection, expanding the square gives cross term $-a_k\langle v,s_k\rangle$ in conditional expectation and remainder at most $a_k^2/\mu$. Thus
-
-$$
- \mathbb E_k Y_\mu(x_{k+1})\le Y_\lambda(x_k)
- +\big((\lambda-\mu)/2-a_k\big)\|v\|^2+a_k^2/\mu.
-$$
-
-Fix $d>0$, $Y_k=Y_{dB_k}(x_k)$, and take $\lambda=dB_k$, $\mu=dB_{k+1}$ on the nonincreasing tail. Since $B_{k+1}/B_k\ge(1+1/k)^{-1/4}\ge1-1/(4k)$, we have $(\lambda-\mu)/(2a_k)\le d B_k^2/8\to0$. Hence the coefficient is eventually nonpositive. Also $0\le r_{k+1}-r_k\le r_k/(4k)$ eventually, by concavity of the fourth root. Thus $\mathbb E_k[r_{k+1}Y_{k+1}]-r_kY_k$, not necessarily the realized increment, is at most
+Put $Y_\lambda(x)=\min_{z\in D}(f(z)-f_*+\|x-z\|^2/(2\lambda))$. Write $x=x_k$, $\lambda=B_k$, $\mu=B_{k+1}$. The unique minimizer $w$ at $(x,\lambda)$ depends continuously on $x$ by compactness and uniqueness, hence is known at step $k$. Comparing with $x$ gives $f(x)-f(w)\ge\|x-w\|^2/(2\lambda)$. Use $w$ as a competitor at $(x_{k+1},\mu)$ and apply the projected square:
 
 $$
- (r_{k+1}-r_k)Y_k+\frac{a_k^2}{d B_{k+1}^2}
- \le a_k\Delta_k/4+\frac{\sqrt2}{d kL_k}.
+ \mathbb E_kY_\mu(x_{k+1})-Y_\lambda(x)
+ \le \frac{\lambda-\mu-a_k}{2\lambda\mu}\|x-w\|^2+\frac{a_k^2}{\mu}.
 $$
 
-The two terms have summable expectations by the distance estimate and (1), respectively. The processes are nonnegative, adapted and integrable at each index since $Y_k\le\Delta_k\le\sqrt2$. Robbins–Siegmund in the form of OPW Theorem B.2, (B.2) p. 18, with zero multiplicative error and zero decrease, gives a finite almost-sure limit of $r_kY_k$.[1] The limit must be zero: $\sum_k (r_kY_k)/k=\sum_k a_kY_k<\infty$ almost surely by Tonelli and the distance estimate, whereas $\sum_k 1/k=\infty$. By Lipschitzness $0\le\Delta_k-Y_k\le d B_k/2$ (maximize $u-u^2/(2dB_k)$ for $u\ge0$). Intersect the events for $d=1/q$ over positive integers $q$ on the **same** trajectory. This proves (2), and (2) implies (3).
+Eventually $1\le q=\lambda/\mu\le(1+1/k)^{1/4}\le1+1/(4k)$ by the two monotonicities and concavity. Thus $\lambda-\mu\le\lambda/(4k)\le a_k$ once $B_k^2\le4$. For $Z_k=r_kY_{B_k}(x_k)$ we get
+
+$$
+ \mathbb E_kZ_{k+1}-Z_k\le (r_{k+1}-r_k)Y_\lambda(x)+a_k^2/\mu^2
+ \le a_k\Delta_k/4+\sqrt2/(kL_k)=:C_k,
+$$
+
+since $a_k^2/\mu^2=q^2/(kL_k)$. The errors have summable expectations by the distance sum and (1). Also $0\le Y_\lambda(x)\le\Delta_k\le\sqrt2$, so $Z_k$ is integrable at each index and $\sum_k\mathbb E Z_k/k<\infty$. Choose deterministic $n\to\infty$ along which $\mathbb E Z_n\to0$. For $\varepsilon>0$ let $\tau$ be the first $j\ge n$ with $Z_j\ge\varepsilon$, or infinity. Multiplying the conditional drift by $1_{\{\tau>k\}}$ and summing expectations yields
+
+$$
+ \varepsilon\,\mathbb P(\tau\le N)\le\mathbb E Z_{\tau\wedge N}
+ \le\mathbb E Z_n+\sum_{k=n}^{N-1}\mathbb E C_k.
+$$
+
+Let $N\to\infty$ and then take the chosen subsequence of $n$. Infinitely many hits have probability zero. Intersecting for $\varepsilon=1/j$, $j\ge1$, gives $Z_k\to0$ almost surely. Finally $f(w)-f_*\le Y_\lambda(x)$ and $\|x-w\|^2\le2\lambda Y_\lambda(x)$. Lipschitzness gives $0\le\Delta_k/B_k\le Z_k+\sqrt{2Z_k}$, proving (2). Clearly (2) implies (3).
 
 ### 2. Enlarge the scale without losing divergence
 
@@ -159,7 +166,7 @@ Fix any infinite-energy schedule. For each fixed mark $m$, hits with that mark, 
 
 Corollary 3 does not fix one instance before all laws. With feedback the distribution used to choose the slow times could depend on the very instance being constructed. We do not settle adaptive steps, fixed IID losses or arbitrary targets outside the monotone class. IID uniforms do not make the time-varying shock laws stationary. The upper proof and the hard examples use the same oracle constraints. A stronger restriction may change the answer.
 
-The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [joined necessity audit](../../proofs/divergent-necessity-audit.md), [retained descent and alternative localization](upper-bound.md), [a second check of conditional drift and all-index convergence](../../proofs/moving-envelope-audit.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). These derivations are not substitutes for external review.
+The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [joined necessity audit](../../proofs/divergent-necessity-audit.md), [retained descent and alternative localization](upper-bound.md), [a second check of conditional drift and all-index convergence](../../proofs/moving-envelope-audit.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). The [earlier proof chain](../../proofs/pre-opw-envelope-chain.md) checks the two residual conventions and the single-scale transfer. These derivations are not substitutes for external review.
 
 ## Sources
 
@@ -169,3 +176,6 @@ The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.
 [18] https://arxiv.org/pdf/2310.17610v1
 [19] https://arxiv.org/pdf/2609.08537v1
 [20] https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf
+[21] https://arxiv.org/pdf/1803.06523v3
+[23] https://arxiv.org/pdf/2003.07612v3
+[24] https://d-nb.info/1224377877/34
