@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [pre-opw-envelope-credit-chain](pre-opw-envelope-credit-chain.md) — fail the separate sufficiency distinction, not Theorem 1. [Earlier estimates](../proofs/pre-opw-envelope-chain.md) already yield the full upper implication (written level 2). [Primary checks](pre-opw-envelope-credit-chain-sources.json). [Draft](../paper/last-iterate-sgd/README.md) now uses one comparator and one scale.
+- [pre-opw-envelope-credit-chain](pre-opw-envelope-credit-chain.md) — fail the separate sufficiency distinction, not Theorem 1. [Earlier estimates](../proofs/pre-opw-envelope-chain.md) already yield the full upper implication (written level 2). [Primary checks](pre-opw-envelope-credit-chain-sources.json). [Draft](../paper/last-iterate-sgd/README.md) now uses one comparator and one scale. [Grade](pre-opw-envelope-credit-chain-result.json).
 - [divergent-envelope-necessity-audit](divergent-envelope-necessity-audit.md) — pass for [Theorem 1 necessity](../proofs/divergent-necessity-audit.md), written level 2. The enlarged scale survives alternating plateaus. Strict-prefix witnesses and post-shock iterates each give arbitrarily large multiples on one fixed instance per deterministic schedule. [Sources](divergent-envelope-necessity-audit-sources.json). [Grade](divergent-envelope-necessity-audit-result.json).
 
 - [moving-envelope-last-iterate-audit](moving-envelope-last-iterate-audit.md) — pass for [Theorem 1 sufficiency](../proofs/moving-envelope-audit.md), written level 2. The conditional drift bound suffices at all indices and survives both kinds of plateau. Its realized-step analogue fails. [OPW comparison](moving-envelope-last-iterate-audit-sources.json). [Grade](moving-envelope-last-iterate-audit-result.json).
@@ -30,6 +30,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- ICML D1/D4: [the earlier projected square and variable smoothing](../proofs/pre-opw-envelope-chain.md) suffice. BB and BW use different residuals. Do not discard the prox penalty and then infer that one smoothing scale cannot work. Do not rerun the upper attribution comparison without a new primary text or a concrete defect.
 
 - ICML D1/D3: [the energy split](../proofs/divergent-necessity-audit.md#6-what-the-primary-results-supply) at the enlarged scale does not justify importing OPW (E.10). Sparse spikes separate the hypotheses. Select strict-prefix witnesses instead. Shocks certify the next iterate, not the current one. Reopen only for a concrete defect at these interfaces or a changed theorem.
 
