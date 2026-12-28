@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [pre-opw-envelope-credit-chain](pre-opw-envelope-credit-chain.md) — registered D1: compare the earlier envelope proofs to Theorem 1 sufficiency.
 - [divergent-envelope-necessity-audit](divergent-envelope-necessity-audit.md) — pass for [Theorem 1 necessity](../proofs/divergent-necessity-audit.md), written level 2. The enlarged scale survives alternating plateaus. Strict-prefix witnesses and post-shock iterates each give arbitrarily large multiples on one fixed instance per deterministic schedule. [Sources](divergent-envelope-necessity-audit-sources.json). [Grade](divergent-envelope-necessity-audit-result.json).
 
 - [moving-envelope-last-iterate-audit](moving-envelope-last-iterate-audit.md) — pass for [Theorem 1 sufficiency](../proofs/moving-envelope-audit.md), written level 2. The conditional drift bound suffices at all indices and survives both kinds of plateau. Its realized-step analogue fails. [OPW comparison](moving-envelope-last-iterate-audit-sources.json). [Grade](moving-envelope-last-iterate-audit-result.json).
