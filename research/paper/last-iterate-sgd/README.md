@@ -1,6 +1,6 @@
 # A Sharp Summability Criterion for Almost-Sure Last-Iterate Convergence of Projected SGD
 
-Working manuscript · theorem and proof for review · 27 December 2026. Written derivation, not an originality claim, formal verification or independent sign-off.
+Working manuscript · theorem and proof for review · 28 December 2026. Written derivation, not an originality claim, formal verification or independent sign-off.
 
 ## Question
 
@@ -9,6 +9,10 @@ How small can the **actual last gap** be along almost every trajectory, if the s
 For convex nonsmooth problems, Ou, Paudice and Wang (OPW), Theorems 4.1–4.2, p. 10, give a lower obstruction at negative logarithmic powers and an upper guarantee at powers above one half, both at polynomial exponent $-1/4$.[1] Their lower statement allows predictable policies and fixes the instance first.[1] We ask a narrower question about deterministic schedules. We obtain a single series test. Sufficiency follows by combining intermediate OPW estimates. For necessity we replace their pointwise movement bound (E.10) with a weighted liminf, then choose the flat regions **after** the schedule is fixed. This order matters: on their actual hard example a suitable schedule attains $o(n^{-1/4})$ almost surely (Proposition 2). This comparison concerns one proof, not [priority across the literature](attribution.md).
 
 A test of step sizes answers a different question. At second moments, Nguyen et al., (2) and Theorems 2.1–2.3, pp. 2, 6–7, 12, study convergence of a prescribed fixed-point iteration.[17] Our steps $1/(kB_k)$ pass their two series conditions even when the target is impossible. Normalizing their (44) gives a rate under stronger drift, and rescaling their Appendix C.2 jumps gives another route to the infinite-energy example.[17] The [comparison](../../proofs/attainable-rate-comparison.md) explains why neither gives the general criterion.
+
+Nor do we claim the finite-energy obstruction as a new slow-convergence principle. The [alternative proof](../../proofs/sparse-clock-priority.md) combines the two-weight Hardy test (Okpoti, Persson and Wedestig, Theorem 1(i) and Remark 1(i)*, pp. 239–241) with the finite-length construction of Siegel and Wojtowytsch (Lemma 2.7 and Example 2.9, pp. 8–11).[20][18] Replacing their rectangular speeds by exponential tails controls the slope of the gradient, so OPW's discrete clock bound (B.13), p. 21, applies even to the largest step.[1] One objective then witnesses all the slow times.
+
+Li, Chen and Wang (Theorem 2.3, p. 4) give a series frontier for time-uniform confidence bounds in smooth unconstrained SGD with sub-Gaussian noise.[19] Their bias comparison (Lemma 4.3, p. 7; proof p. 22) can select curvature separately for each horizon.[19] That is sufficient to test a common boundary but does not itself produce a single trajectory with unbounded normalized gaps.
 
 ## Model
 
@@ -140,3 +144,6 @@ The [combined comparison, §§3–6](../../proofs/criterion-implication.md) chec
 [1] https://arxiv.org/pdf/2611.24151v1
 [16] https://arxiv.org/pdf/1201.5156v1
 [17] https://arxiv.org/pdf/2602.10580v3
+[18] https://arxiv.org/pdf/2310.17610v1
+[19] https://arxiv.org/pdf/2609.08537v1
+[20] https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf

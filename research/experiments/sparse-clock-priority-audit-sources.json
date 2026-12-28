@@ -1,0 +1,184 @@
+{
+  "study": "sparse-clock-priority-audit",
+  "date_utc": "2026-12-28",
+  "scope": "Finite normalized energy, schedule-dependent fixed objective. See research/proofs/sparse-clock-priority.md. Rechecked decisive PDF passages via layout and raw extraction, then verified the substitutions. Same integrator; no external referee. No inference of novelty from screens.",
+  "primary": [
+    {
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "history": "https://arxiv.org/abs/2611.24151",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "version": "Preprint v1, 2026-11-18, only version listed, no withdrawal shown. Latest PDF and v1 identical.",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "locators": [
+        "pp. 3–4, Assumptions 1–2, (2.1), Definitions 2.1–2.2, pre-response protocol and stronger proof conclusion; p. 10 Assumption 6 and Theorems 4.1–4.2.",
+        "§3.1 p. 7 and Appendix E pp. 35–38: prespecified scales and times (E.1)–(E.3); step-aware shocks (E.4)–(E.9), (E.11); movement (E.10), clock and gap (E.12)–(E.13). Compare weighted-movement.md §1."
+      ],
+      "check": "Fresh v1 PDF matches the recorded digest; only v1 listed. Also check Lemma B.9 (B.13) and Lemma B.10 (B.14)–(B.18), pp. 21–22."
+    },
+    {
+      "title": "Scales of Weight Characterizations for Discrete Hardy and Carleman Type Inequalities",
+      "authors": "Christopher A. Okpoti, Lars-Erik Persson, Anna Wedestig",
+      "pdf": "https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+      "sha256": "080c9c9e68fffc0a83ca6de97c8359bf7763c5d9107dab526cbd4eedfb1c0946",
+      "version": "DiVA diva2:1004536 FULLTEXT01, printed pages 236–258",
+      "locators": [
+        "Printed pp. 237–238 (1.3), (1.5), (1.9), pp. 239–241 (2.1), Theorem 1(i), Remark 1(i)*. Inclusive prefix with p=q=2, s=p; alternative check in weighted-movement.md §3."
+      ],
+      "check": "Live PDF returned HTTP 403; used local primary PDF matching the prior audit digest, re-extracted. No claim of live access or update check."
+    },
+    {
+      "title": "A qualitative difference between gradient flows of convex functions in finite- and infinite-dimensional Hilbert spaces",
+      "authors": "Jonathan W. Siegel, Stephan Wojtowytsch",
+      "history": "https://arxiv.org/abs/2310.17610",
+      "pdf": "https://arxiv.org/pdf/2310.17610v1",
+      "version": "Preprint v1, 2023-10-26; only v1 listed. Latest PDF byte-identical.",
+      "sha256": "da9fbb1322ba13f795a9af6a77f701618c350fb3b9b8d8c8a8f90d37e8209bbd",
+      "locators": [
+        "Lemma 2.7 with proof pp. 8–9 (invert remaining length); Example 2.9 p. 11 (sparse speed); contrast Lemma 3.1 p. 13."
+      ],
+      "edition_lead": "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+      "edition_limit": "HTTP 503. No inference of identical numbering, proof or priority for the book chapter."
+    },
+    {
+      "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives",
+      "authors": "Ruijie Li, Kang Chen, Tianyu Wang",
+      "history": "https://arxiv.org/abs/2609.08537",
+      "pdf": "https://arxiv.org/pdf/2609.08537v1",
+      "version": "Preprint v1, arXiv submission 2026-09-08, only v1 listed.",
+      "sha256": "c64ccb34bc25ab6475f42f9f3bdb7f1a184cd00ec9d654c5a7bf6d46dc837ea9",
+      "locators": [
+        "Definitions 2.1–2.2 p. 3; Theorems 2.3 and 4.1 pp. 4, 6. Lemma 4.3 p. 7, proof Appendix C.1 p. 22 via Lemma C.3. Comparison limited to bias step: curvature chosen per horizon."
+      ]
+    }
+  ],
+  "planner": "OPW HTML lead checked in the versioned PDF. Anytime GD open-problem lead not used as evidence.",
+  "local_fts": [
+    {
+      "query": "\"arbitrarily slow\" OR \"arbitrary slow\"",
+      "limit": 8,
+      "urls": [
+        "https://proceedings.mlr.press/v247/attias24a.html",
+        "https://proceedings.mlr.press/v291/hanneke25b.html",
+        "https://proceedings.mlr.press/v291/koehler25a.html",
+        "https://proceedings.mlr.press/v247/kalavasis24a.html",
+        "https://proceedings.mlr.press/v291/hanneke25c.html"
+      ],
+      "screen": "No aligned fixed-objective gradient descent lower result apparent in this metadata screen. Not excluded by proof."
+    },
+    {
+      "query": "\"gradient flow\" AND (rate OR lower)",
+      "limit": 8,
+      "urls": [
+        "https://proceedings.mlr.press/v291/huanjian25a.html",
+        "https://proceedings.mlr.press/v306/cayci26a.html",
+        "https://proceedings.mlr.press/v291/chen25g.html",
+        "https://proceedings.mlr.press/v272/warmuth25a.html",
+        "https://proceedings.mlr.press/v306/pillaud-vivien26a.html",
+        "https://proceedings.mlr.press/v306/kramp26a.html",
+        "https://proceedings.mlr.press/v291/wibisono25a.html"
+      ],
+      "screen": "No aligned fixed-objective gradient descent lower result apparent in this metadata screen. Not excluded by proof."
+    }
+  ],
+  "web_discovery": [
+    {
+      "query": "arbitrarily slow convergence convex gradient flow objective values prescribed decay rates Siegel Wojtowytsch",
+      "limit": 6,
+      "urls": [
+        "https://arxiv.org/pdf/2310.17610",
+        "https://arxiv.org/abs/2310.17610",
+        "https://arxiv.org/html/2310.17610",
+        "https://ar5iv.labs.arxiv.org/html/2310.17610",
+        "https://www.semanticscholar.org/paper/A-qualitative-difference-between-gradient-flows-of-Siegel-Wojtowytsch/98c1a6f6f697ea40c8c731923581cebfc7cdbac3",
+        "https://awesomepapers.io/machine-learning/papers/2310.17610"
+      ],
+      "screen": "SW primary and duplicates. Read v1."
+    },
+    {
+      "query": "gradient descent convex objective values arbitrarily slow rates summable sequence discrete lower bounds 2026",
+      "limit": 6,
+      "urls": [
+        "https://arxiv.org/pdf/2609.08537",
+        "https://arxiv.org/pdf/2310.17610",
+        "https://www.alphaxiv.org/abs/2609.02855",
+        "https://arxiv.org/html/2607.02053v1",
+        "https://arxiv.org/abs/2406.17506",
+        "https://arxiv.org/html/2609.04032v1"
+      ],
+      "screen": "Read Li et al. for the bias obstruction and SW for the profile. Acceleration and worst-case leads not used for simultaneous sparse gaps."
+    },
+    {
+      "query": "Ou Paudice Wang almost sure last iterate rates SGD 2611.24151 subsequent work lower bounds",
+      "limit": 6,
+      "urls": [
+        "https://arxiv.org/abs/2611.24151",
+        "https://arxiv.org/abs/2611.24151v1",
+        "https://arxiv.org/html/2611.24151",
+        "https://arxiv.org/pdf/2611.24151",
+        "https://research.draconitic.com/paper/ay2nj1czsghys",
+        "https://arxivsignals.io/papers/2611.24151"
+      ],
+      "screen": "OPW and duplicate listings; inspected v1 instead of HTML."
+    },
+    {
+      "query": "arbitrary slow convergence function values diminishing step sizes convex gradient descent one dimensional lower bounds",
+      "limit": 6,
+      "urls": [
+        "http://papers.neurips.cc/paper/8624-tight-dimension-independent-lower-bound-on-the-expected-convergence-rate-for-diminishing-step-sizes-in-sgd.pdf",
+        "https://arxiv.org/html/2406.17506v2",
+        "https://arxiv.org/pdf/2406.17506v2",
+        "https://arxiv.org/pdf/1810.04723",
+        "https://ar5iv.labs.arxiv.org/html/1810.04723",
+        "https://bytez.com/docs/arxiv/2608.10418/paper"
+      ],
+      "screen": "Expectation, fixed-step worst cases and acceleration not sufficient as stated. No proof-level exclusion of these leads."
+    },
+    {
+      "query": "\"A qualitative difference between gradient flows\" Siegel Wojtowytsch journal 2026 pdf",
+      "limit": 6,
+      "urls": [
+        "https://ar5iv.labs.arxiv.org/html/2310.17610",
+        "https://arxiv.org/html/2310.17610v1",
+        "https://arxiv.org/abs/2310.17610",
+        "https://www.semanticscholar.org/paper/A-qualitative-difference-between-gradient-flows-of-Siegel-Wojtowytsch/98c1a6f6f697ea40c8c731923581cebfc7cdbac3",
+        "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+        "https://awesomepapers.io/machine-learning/papers/2310.17610"
+      ],
+      "screen": "SW edition check only."
+    },
+    {
+      "query": "Siegel Wojtowytsch \"A Qualitative Difference\" 978-3-031-66497-7_10 pdf \"Lemma\"",
+      "limit": 6,
+      "urls": [
+        "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+        "https://arxiv.org/pdf/2310.17610",
+        "https://ar5iv.labs.arxiv.org/html/2310.17610",
+        "https://arxiv.org/html/2310.17610",
+        "http://arxiv.org/list/cs/2023-10?skip=10285&show=10",
+        "https://arxiv.org/list/math.OC/2023-10?show=2000&skip=250"
+      ],
+      "screen": "SW edition check only; listings not evidence."
+    }
+  ],
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "as_of": "2026-12-28",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "8971453f77d6b98be125f3a2c3d55813c42c1708be682152f29284e4d2037ec2"
+  }
+}
