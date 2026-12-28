@@ -6,7 +6,7 @@ Working manuscript · theorem and proof for review · 28 December 2026. Written 
 
 How small can the **actual last gap** be along almost every trajectory, if the steps must work at every horizon? A rate bound in expectation does not answer this question. Even a lower bound of a constant times the target infinitely often could rule out little-o while allowing big-O.
 
-For convex nonsmooth problems, Ou, Paudice and Wang (OPW), Theorems 4.1–4.2, p. 10, give a lower obstruction at negative logarithmic powers and an upper guarantee at powers above one half, both at polynomial exponent $-1/4$.[1] Their lower statement allows predictable policies and fixes the instance first.[1] We ask a narrower question about deterministic schedules. We obtain a single series test. Sufficiency follows by combining intermediate OPW estimates. For necessity we replace their pointwise movement bound (E.10) with a weighted liminf, then choose the flat regions **after** the schedule is fixed. This order matters: on their actual hard example a suitable schedule attains $o(n^{-1/4})$ almost surely (Proposition 2). This comparison concerns one proof, not [priority across the literature](attribution.md).
+For convex nonsmooth problems, Ou, Paudice and Wang (OPW), Theorems 4.1–4.2, p. 10, give a lower obstruction at negative logarithmic powers and an upper guarantee at powers above one half, both at polynomial exponent $-1/4$.[1] Their lower statement allows predictable policies and fixes the instance first.[1] We first ask about deterministic schedules, then allow a private draw of the schedule before play (Corollary 3). We obtain a single series test. Sufficiency follows by combining intermediate OPW estimates. For necessity we replace their pointwise movement bound (E.10) with a weighted liminf, then choose the flat regions **after** the schedule is fixed. This order matters: on their actual hard example a suitable schedule attains $o(n^{-1/4})$ almost surely (Proposition 2). This comparison concerns one proof, not [priority across the literature](attribution.md).
 
 A test of step sizes answers a different question. At second moments, Nguyen et al., (2) and Theorems 2.1–2.3, pp. 2, 6–7, 12, study convergence of a prescribed fixed-point iteration.[17] Our steps $1/(kB_k)$ pass their two series conditions even when the target is impossible. Normalizing their (44) gives a rate under stronger drift, and rescaling their Appendix C.2 jumps gives another route to the infinite-energy example.[17] The [comparison](../../proofs/attainable-rate-comparison.md) explains why neither gives the general criterion.
 
@@ -16,7 +16,7 @@ Li, Chen and Wang (Theorem 2.3, p. 4) give a series frontier for time-uniform co
 
 ## Model
 
-On $D=[0,1]^2$, start at $x_1=(1,0)$. Let $f:\mathbb R^2\to\mathbb R$ be convex and globally 1-Lipschitz in Euclidean norm, possibly nonsmooth. Write $f_*=\min_D f$ and $\Delta_n=f(x_n)-f_*$. An admissible schedule is an infinite deterministic sequence of finite $a_k\ge0$. With $\mathcal F_k$ the pre-response history including $x_k,a_k$, let $G_k$ be $\mathcal F_{k+1}$-measurable and require almost surely
+On $D=[0,1]^2$, start at $x_1=(1,0)$. Let $f:\mathbb R^2\to\mathbb R$ be convex and globally 1-Lipschitz in Euclidean norm, possibly nonsmooth. Write $f_*=\min_D f$ and $\Delta_n=f(x_n)-f_*$. In Theorem 1 an admissible schedule is an infinite deterministic sequence of finite $a_k\ge0$. With $\mathcal F_k$ the pre-response history including $x_k,a_k$, let $G_k$ be $\mathcal F_{k+1}$-measurable and require almost surely
 
 $$
  s_k:=\mathbb E[G_k\mid\mathcal F_k]\in\partial f(x_k),\qquad
@@ -133,9 +133,29 @@ By (E.5) the flat update subtracts $a_k\xi_k\psi(v_k)/2$, $1/2\le\xi_k\le3/2$.[1
 
 By (E.4) the shock size is eventually at least $k^{-1/4}$ and its probability at most $\sqrt k\,a_k^2/2$.[1] Almost surely shocks cease. Thereafter $|u_{k+1}|\le\max(|u_k|-a_k/2,a_k/2)$. Since $D_m\to\infty$, each late block ends with $|u|\le D_m/2^{m+1}$, giving $O(2^{-3m/4})$ throughout the next block. This proves the claim. The schedule uses the given profile; it is not a schedule for all instances.
 
+## Corollary 3. Private randomization before play
+
+Theorem 1 and its logarithmic threshold still hold if the learner can choose any Borel law $\mu$ on infinite sequences of finite nonnegative steps, then draw the schedule privately before play, independently of oracle innovations. On divergence **for each law there is one instance, fixed before the draw**, with infinite normalized limsup almost surely jointly over the schedule and oracle. The oracle observes the current step, not the seed or future steps.
+
+**Proof.** A point mass suffices on convergence. For divergence, the deterministic theorem alone is insufficient: it could give a different objective for each draw. Write $S_n=\sum_{k<n}a_k$, $E=\sum_k(a_k/B_k)^2$ and $w_n=1/(nL_n)$. A direct weighted Hardy estimate (compare the general test [20]) gives $\sum_n w_n(B_n S_n)^2\le16E$: multiply $S_n^2\le4n^{1/4}\sum_{k<n}k^{3/4}a_k^2$ by $w_n B_n^2$ and use $\sum_{n>k}n^{-5/4}\le4 k^{-1/4}$ and monotonicity of $L$. Put $\delta_j=2^{-4j}$. Integrating only over $E\le j$ gives
+
+$$
+ \sum_n w_n\mu\{E\le j,\ B_n S_n>\delta_j\}\le16j/\delta_j^2.
+$$
+
+As every tail has infinite mass, choose increasing deterministic $n_j$ with this event's probability at most $2^{-j}$ and $T_j=\delta_j/B_{n_j}\ge j$. By Borel–Cantelli, almost surely on finite energy, $S_{n_j}\le T_j$ eventually. No moment condition on the schedule was imposed.
+
+Smooth the sparse speeds of Siegel and Wojtowytsch (Lemma 2.7, Example 2.9)[18] using exponentials: set $R_j=4T_j$ and $z(t)=\sum_{j\ge1}2^{-j-1}e^{-t/R_j}$ for $t\ge0$. Let $q=-z'$, and define $F(z(t))=\int_t^\infty q(s)^2ds$ and $F(0)=0$. The series and two derivatives converge uniformly, $z$ decreases from $1/2$ to zero, $0<q\le1/8$ and $0\le-q'\le q/4$. Thus $F'(z(t))=q(t)$ and $0\le F''(z(t))\le1/4$ in the interior. Since $F(z(t))\le q(t)z(t)$, $F'(0)=0$ on extending evenly. Extend by tangents outside $[-1/2,1/2]$. The resulting function is convex. Keeping the $j$th squared term gives $F(z(R_j))\ge4^j B_{n_j}/(32e^2)$.
+
+Take $f(u,v)=F(u-1/2)+v/2$, with minimum zero on $D$ and Lipschitz constant at most $\sqrt{17}/8$. Return $(\xi F'(u-1/2),1/2+Z)$ at each round, with fresh independent $\xi$ uniform on $[1/2,3/2]$ and mark $m\ge1$ of mass $2^{-m}$. For $a_k>0$, set $A=1+mB_{k+1}/a_k$ and take $Z=\pm A$ with probability $1/(4A^2)$ each, zero otherwise; at zero steps set $Z=0$. Use independent fresh draws for this last choice. Even given the schedule and past innovations the mean is the gradient and the raw second moment is at most $13/(12\cdot64)+1/4+1/2<2$. The kernel is Borel. Both components are always present, as in OPW (E.4)–(E.7).[1]
+
+Almost surely $y_k=|u_k-1/2|$ never vanishes: clipping cannot hit the interior center and each positive step would require a single exact $\xi$. On finite energy, eventually $a_k\le1$, so $y_{k+1}=y_k-a_k\xi F'(y_k)\ge y_k/2$ with no clipping. Since $F'$ is $1/4$-Lipschitz, $F'(y_{k+1})\ge F'(y_k)/2$. The clock $C(y)=\int_y^{1/2}ds/F'(s)$ therefore advances at most $3a_k$ per step, as in OPW (B.13), (E.12).[1] Since $C(z(t))=t$, eventually $C(y_{n_j})\le C_0+3T_j\le R_j$ for a finite pathwise initial clock $C_0$. Thus $\Delta_{n_j}/B_{n_j}\to\infty$.
+
+Fix any infinite-energy schedule. For each fixed mark $m$, hits with that mark and $Z=-A$ are independent across rounds, with probabilities eventually at least $2^{-m}\min(1,(a_k/B_k)^2)/(4(1+m)^2)$ since $B_{k+1}\le B_k$. The sum diverges, so infinitely often $v_{k+1}\ge\min(1,mB_{k+1})$. The normalized gap is then at least $m/2$ arbitrarily late. Intersect over the marks and integrate the probability-one conclusions over schedules. See the [full derivation and alternative checks](../../proofs/randomized-schedules.md).
+
 ## Limits and review materials
 
-The proof does not interchange schedule and instance, handle general adaptive steps, require a fixed IID sample-loss distribution or classify arbitrary targets outside the monotone class. IID uniforms do not make the time-varying shock laws stationary. The upper proof and the hard examples use the same oracle constraints. A stronger restriction may change the answer.
+Corollary 3 does not fix one instance before all laws. With feedback the distribution used to choose the slow times could depend on the very instance being constructed. We do not settle adaptive steps, fixed IID losses or arbitrary targets outside the monotone class. IID uniforms do not make the time-varying shock laws stationary. The upper proof and the hard examples use the same oracle constraints. A stronger restriction may change the answer.
 
 The [combined comparison, §§3–6](../../proofs/criterion-implication.md) checks Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [retained descent and alternative localization](upper-bound.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). These derivations are not substitutes for external review.
 

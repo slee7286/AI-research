@@ -1,0 +1,99 @@
+{
+  "study": "law-selected-sparse-clocks",
+  "checked_utc": "2026-12-28",
+  "scope": "One law-level proof, not novelty clearance. Compare rendered layout and raw extraction at the pinned passages. No inference from snippets or unavailable versions.",
+  "primary": [
+    {
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "history": "https://arxiv.org/abs/2611.24151",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "version": "Preprint v1, 2026-11-18. Pinned PDF retrieved; only v1 listed on arXiv, no withdrawal shown.",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "locators": [
+        "pp. 3–4, (2.1), Definition 2.1: pre-response history and finite predictable steps including zero. Assumption 6 and Theorem 4.1 p. 10: example before policies, negative log powers.",
+        "Lemma B.9 (B.13) p. 21 for discrete clocks. Appendix E pp. 35–36 (E.4)–(E.7): current-step shocks, continuous multiplier, 49/48 conditional bound, no-hit induction. (E.10)–(E.13) pp. 37–38: weighted energy, projected shocks, pathwise restart and rate."
+      ]
+    },
+    {
+      "title": "Scales of Weight Characterizations for Discrete Hardy and Carleman Type Inequalities",
+      "authors": "Christopher A. Okpoti, Lars-Erik Persson, Anna Wedestig",
+      "pdf": "https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+      "sha256": "080c9c9e68fffc0a83ca6de97c8359bf7763c5d9107dab526cbd4eedfb1c0946",
+      "version": "DiVA diva2:1004536 FULLTEXT01, printed pages 236–258",
+      "locators": [
+        "Printed pp. 237–238 (1.3), (1.5), (1.9), pp. 239–241 (2.1), Theorem 1(i), Remark 1(i)*. Inclusive prefix with p=q=2, s=p; alternative check in weighted-movement.md §3."
+      ],
+      "access": "Cached full text matching prior audit hash; live access previously returned 403, not redone. Test independently reproved for these weights in proof §2."
+    },
+    {
+      "title": "A qualitative difference between gradient flows of convex functions in finite- and infinite-dimensional Hilbert spaces",
+      "authors": "Jonathan W. Siegel, Stephan Wojtowytsch",
+      "history": "https://arxiv.org/abs/2310.17610",
+      "pdf": "https://arxiv.org/pdf/2310.17610v1",
+      "version": "Preprint v1, 2023-10-26. Cached full text matching prior audit hash. No new edition check.",
+      "sha256": "da9fbb1322ba13f795a9af6a77f701618c350fb3b9b8d8c8a8f90d37e8209bbd",
+      "locators": [
+        "Lemma 2.7 with proof pp. 8–9 (invert remaining length); Example 2.9 p. 11 (sparse speed); contrast Lemma 3.1 p. 13."
+      ],
+      "edition_lead": "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+      "edition_limit": "Book chapter previously unavailable (503); not used or rechecked. Do not infer matching numbering or contents."
+    }
+  ],
+  "local_index": {
+    "query": "(\"last iterate\" OR \"last-iterate\") AND (randomized OR \"almost sure\")",
+    "limit": 6,
+    "hits": [
+      {
+        "venue": "COLT 2026",
+        "title": "Last-Iterate Convergence of Randomized Kaczmarz and SGD with Greedy Step Size",
+        "url": "https://proceedings.mlr.press/v336/derezinski26b.html",
+        "screen": "Kaczmarz and greedy updates; headline does not settle a pre-play law."
+      },
+      {
+        "venue": "ICML 2026",
+        "title": "Convergence Rate of the Last Iterate of Stochastic Proximal Algorithms",
+        "url": "https://proceedings.mlr.press/v306/vaidyan26a.html",
+        "screen": "Proximal algorithms: retain for broader comparison, not checked here."
+      },
+      {
+        "venue": "ICML 2026",
+        "title": "Inference of Online {N}ewton Methods with {N}esterov’s Accelerated Sketching",
+        "url": "https://proceedings.mlr.press/v306/wang26au.html",
+        "screen": "Online Newton inference; no matched theorem identified at screening."
+      }
+    ]
+  },
+  "live": {
+    "query": "projected SGD almost sure last iterate convergence randomized stepsizes predictable schedules lower bounds Ou Paudice Wang",
+    "limit": 5,
+    "urls": [
+      "https://arxiv.org/pdf/2611.24151",
+      "https://arxiv.org/html/2611.24151",
+      "https://research.draconitic.com/paper/ay2nj1czsghys",
+      "https://arxiv.org/abs/2611.24151v1",
+      "https://arxiv.org/abs/2611.24151"
+    ],
+    "screen": "Same OPW work, counted once. Check the proposed HTML lead against the pinned v1 PDF, not mirrors or a secondary summary. No citation hops."
+  },
+  "pricing": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "as_of": "2026-12-28",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "8971453f77d6b98be125f3a2c3d55813c42c1708be682152f29284e4d2037ec2"
+  }
+}
