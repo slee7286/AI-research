@@ -20,3 +20,4 @@
 - 2026-12-28 · [fixed-law-frontier-implication-audit](fixed-law-frontier-implication-audit/next.md) · [fail](../fixed-law-frontier-implication-audit-result.json) · [search](fixed-law-frontier-implication-audit/decision.json) → watermark-rank-priority
 - 2026-12-28 · [watermark-rank-priority](watermark-rank-priority/next.md) · [pass](../watermark-rank-priority-result.json) · [search](watermark-rank-priority/decision.json) → opw-escape-attribution-audit
 - 2026-12-28 · [opw-escape-attribution-audit](opw-escape-attribution-audit/next.md) · [pass](../opw-escape-attribution-audit-result.json) · [search](opw-escape-attribution-audit/decision.json) → mixed-energy-corollary-reconstruction
+- 2026-12-28 · [mixed-energy-corollary-reconstruction](mixed-energy-corollary-reconstruction/next.md) · [pass](../mixed-energy-corollary-reconstruction-result.json) · [search](mixed-energy-corollary-reconstruction/decision.json) → moving-envelope-last-iterate-audit

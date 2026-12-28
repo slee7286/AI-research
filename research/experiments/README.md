@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [mixed-energy-corollary-reconstruction](mixed-energy-corollary-reconstruction.md) — [mixed-law proof](../proofs/mixed-energy-audit.md) reconstructed, written level 2. One instance before the draw even without a first moment. [Sources](mixed-energy-corollary-reconstruction-sources.json) · [Corollary 3](../paper/last-iterate-sgd/README.md#corollary-3-private-randomization-before-play)
+- [mixed-energy-corollary-reconstruction](mixed-energy-corollary-reconstruction.md) — [mixed-law proof](../proofs/mixed-energy-audit.md) reconstructed, written level 2. One instance before the draw even without a first moment. [Sources](mixed-energy-corollary-reconstruction-sources.json) · [Corollary 3](../paper/last-iterate-sgd/README.md#corollary-3-private-randomization-before-play) · [Pass](mixed-energy-corollary-reconstruction-result.json)
 - [opw-escape-attribution-audit](opw-escape-attribution-audit.md) — pass the [escape implication](../proofs/opw-escape-credit.md), written level 2. [Primary checks](opw-escape-attribution-audit-sources.json) · [Attribution](../paper/last-iterate-sgd/attribution.md) · [Result](opw-escape-attribution-audit-result.json)
 - [watermark-rank-priority](watermark-rank-priority.md) — pass the [restricted bit comparison](../proofs/watermark-rank.md), level 2. Retire the fixed-alphabet regime through delay of order log W divided by ε; no disorder premium proved. [Result](watermark-rank-priority-result.json) · [Sources](watermark-rank-priority-sources.json) · [ICALP scope](../paper/icalp/README.md)
 - [fixed-law-frontier-implication-audit](fixed-law-frontier-implication-audit.md) — fail the originality distinction, not the theorem. [Joint derivation](../proofs/fixed-law-frontier.md), level 2: weighted mean steps suffice to select one hard instance before the private draw. [Sources](fixed-law-frontier-implication-audit-sources.json) · [Result](fixed-law-frontier-implication-audit-result.json)
@@ -26,6 +26,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- ICML D1: [private-law audit](../proofs/mixed-energy-audit.md). A raw mean step can be infinite. Choose prefixes from the law, not by minimizing on a draw. Restart the clock pathwise, not uniformly. The same kernel operates on both branches. Reopen for a specific proof defect or changed information model.
 
 - ICML D1: [OPW escape](../proofs/opw-escape-credit.md) is a short consequence. Do not reverse (E.12), use a different schedule for each offset or substitute a fixed-step convergence theorem. A slow deterministic comparison and one-step distance inequality suffice. Reopen for changed law, proof defect or direct prior.
 - ICALP: [clock and population](../proofs/watermark-rank.md). Pending ticks are not a record bound. Current observed sums can include a newer burst. Keep zeros silent in the counting reduction; filler keys inflate the denominator. Revisit only for a stronger aligned bound or a defect.

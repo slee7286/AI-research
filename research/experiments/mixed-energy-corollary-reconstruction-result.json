@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "1ccfbed261041c37843e1419fc63e3c08685a19f21043c37234587c3e16aab0c",
+  "verdict": "pass",
+  "finding": "ICML D1: Retain Corollary 3. Even if the first step has infinite mean and the law mixes both energy regimes, one instance fixed before the draw forces infinite normalized last-gap limsup almost surely jointly at divergent mass. Capped strict-prefix estimates and a pathwise restart agree with the shorter proof. No extension to feedback or new priority claim.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does the finite-mass proof of Theorem 1 give almost-sure little-o at every last iterate for the printed schedule under the stated conditional oracle, including irregular admissible targets?"
+  },
+  "statement": "For each admissible target with divergent sum of 1/(n L_n) and each Borel law of finite nonnegative steps drawn before play, independent of oracle innovations, one instance fixed before the draw gives infinite limsup of last objective gap divided by B_n almost surely jointly.",
+  "assumptions": "Positive finite nondecreasing L_n, L_n/n eventually nonincreasing to zero, B_n=(L_n/n)^(1/4). Project onto unit square from (1,0), global convex 1-Lipschitz loss, visible current step and iterate, conditional global subgradient mean and raw second moment at most two. No step moments.",
+  "prior_result": "Ou, Paudice and Wang 2611.24151v1, Definition 2.1 p. 4, Theorem 4.1 p. 10 and (E.3)–(E.13) pp. 35–38 fix an instance before predictable policies at negative log powers. We fix one after the law but before the draw, on a different box and profile.",
+  "argument": "research/proofs/mixed-energy-audit.md sections 2–5. Expand strict-prefix squares, minimize the capped integral over high-mass windows, sum exceptional probabilities. One exponential profile and marked response give divergence via finite restart or recurrent hits. Integrate Borel sections.",
+  "independent_check": "Reconstructed by integrator without earlier grades. Compared window caps with weighted means, inverse-profile increments with the integral clock, and conditional miss products with projected thresholds. A two-atom law and a countable law with infinite first moment agree. One focused worker critique checked conditioning, not a proof or human audit.",
+  "evidence": "research/proofs/mixed-energy-audit.md sections 1–7; research/experiments/mixed-energy-corollary-reconstruction-sources.json",
+  "limitation": "Only exogenous pre-play schedules, one instance per law, not one before all laws. No feedback or IID claim. Full-chain review and originality remain open.",
+  "reversal": "Suspend this proof for a broken prefix, clock or kernel. Refutation requires a divergent target and law giving positive probability of finite normalized limsup on every admissible fixed instance.",
+  "ai_use": "gpt-6.3-astra integrator derived the proof, checked the primary PDF in two text orders and edited the manuscript. One gpt-6-astra challenge, independently checked, no grade change. Exact arithmetic checks only. Human verification pending.",
+  "paper_delta": "Corollary 3 retains the weighted mean proof. Made integrability, observation versus conditioning, restart, projection and integration of sections explicit. Added a separate capped proof; attribution unchanged.",
+  "cost": "9.87 min wall from registration through the evidence checkpoint, local CPU, 1,194,474 bytes in the study scratch directory at save. Parent gpt-6.3-astra observed session delta: 27 calls, 85809 input, 19940 output, 3520069 cache read, 0 cache write; 7479 reasoning not added again. Standard short/long context equivalents USD 2.8921/5.3854. One gpt-6-astra challenge: 3740 input, 490 output, no cache reads or writes, USD 0.06190/0.11155 equivalent. Actual charges, CPU seconds and search costs unknown. Excludes setup, closeout and separately journaled planning."
+}
