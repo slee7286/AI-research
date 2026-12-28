@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "656c98bd48062f5691332b07edcadf937c22bf4dd76ae16f80ab76312c2ad398",
+  "verdict": "pass",
+  "finding": "Pass D3 counterexample: one positive nonincreasing staircase tending to zero has divergent target mass, but every eventual majorant T with n T_n^4 eventually nondecreasing has finite mass. Each late block inherits a lower bound on n T_n^4 from the preceding plateau, making the new block masses summable. This rejects whole-tail comparison, not SGD necessity. Keep Theorem 1 restricted. Return to the named D1 primary proof check.",
+  "evidence_level": "counterexample",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does the full ICML 2026 proximal paper indexed as PMLR v306/vaidyan26a already imply the finite-mass almost-sure last-gap guarantee for our projected update, by statement or intermediate estimates?"
+  },
+  "maturity": 2,
+  "statement": "There exists a positive finite nonincreasing B tending to zero with W(B) infinite such that for every positive finite T, if T eventually dominates B and n T_n^4 is eventually nondecreasing, then W(T) is finite.",
+  "assumptions": "Positive integer indices; W(B) is the sum of 1/(n^2 B_n^4). The two cutoffs may depend on T. No probability assumptions or SGD behavior are needed in the sequence counterexample.",
+  "prior_result": "Theorem 1 and proof sections 2 and 3 at intake assume n B_n^4 nondecreasing and B eventually nonincreasing to zero. The capped enlargement preserves those constraints; it does not restore regularity after downward jumps.",
+  "argument": "N_k=2^(k^2), B_1^4=1/2 and B_n^4=1/N_k from N_k through N_(k+1)-1. The first doubling of each block contributes at least 1/2. At N_k-1 the preceding plateau forces n T_n^4 at least 4^(k-1) across each late block, leaving at most a linear harmonic factor against geometric decay. See research/proofs/plateau-majorant.md sections 2 and 3.",
+  "independent_check": "Section 4: use N_k/2 on the preceding plateau instead of N_k-1. Count 2k+1 dyadic intervals each costing at most 4^(1-k); the block bounds have successive ratio at most 7/20 from k=2. Internal derivation with arbitrary cutoffs; not Lean or external review.",
+  "evidence": "research/proofs/plateau-majorant.md and research/experiments/plateau-majorant-obstruction.md; evidence checkpoint 5aff4ae15892b0f3cc4ded968e10c3d1c00a7331.",
+  "limitation": "No assertion about attainability or direct necessity for irregular targets. A comparison only at selected indices would be a different argument. No priority claim.",
+  "reversal": "Reopen for an error in the block mass, index or universal bound; consider a genuinely different witness-index transfer separately. A new smoothing formula alone is not a reason to rerun.",
+  "ai_use": "Planner suggested the staircase. Integrator gpt-6.3-astra derived and checked both estimates and updated the paper. No study workers. Human proof and disclosure review pending.",
+  "paper_delta": "Added the counterexample to the ICML manuscript limits, claim map and attribution matrix. No change to the theorem, upper implication, private-law result or originality assessment.",
+  "cost": "Local CPU only, 4.20 min from before registration through remote evidence check, 28,938 bytes study directory including rate card. Parent gpt-6.3-astra deltas: 13 calls, 28,638 input, 7,537 output, 2,299,505 cache read, 0 write; 1,002 reasoning not added again. Dec 28 standard API equivalents USD 1.45 all short or 2.75 all long, not billing. Actual charge, per-request context mix and CPU seconds unknown. No execution workers. Setup, closeout and planning separate."
+}

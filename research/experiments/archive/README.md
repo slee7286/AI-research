@@ -26,3 +26,4 @@
 - 2026-12-28 · [pre-opw-envelope-credit-chain](pre-opw-envelope-credit-chain/next.md) · [fail](../pre-opw-envelope-credit-chain-result.json) · [search](pre-opw-envelope-credit-chain/decision.json) → attainable-envelope-priority-crosswalk
 - 2026-12-28 · [attainable-envelope-priority-crosswalk](attainable-envelope-priority-crosswalk/next.md) · [pass](../attainable-envelope-priority-crosswalk-result.json) · [search](attainable-envelope-priority-crosswalk/decision.json) → anytime-witness-quantifier-audit
 - 2026-12-28 · [anytime-witness-quantifier-audit](anytime-witness-quantifier-audit/next.md) · [pass](../anytime-witness-quantifier-audit-result.json) · [search](anytime-witness-quantifier-audit/decision.json) → plateau-majorant-obstruction
+- 2026-12-28 · [plateau-majorant-obstruction](plateau-majorant-obstruction/next.md) · [pass](../plateau-majorant-obstruction-result.json) · [search](plateau-majorant-obstruction/decision.json) → proximal-proof-attribution-audit
