@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 9149,
+    "output": 1515,
+    "total": 10664,
+    "cache_read": 4226,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Li Chen Wang time-uniform frontier SGD almost sure convergence rates lower bounds arxiv",
+      "urls": [
+        "https://arxiv.org/pdf/2609.08537",
+        "https://arxiv.org/html/2609.08537"
+      ]
+    },
+    {
+      "query": "Orabona P\u00e1l Woodworth SGD almost sure last iterate lower bounds stepsizes slow convergence convex Lipschitz",
+      "urls": [
+        "https://par.nsf.gov/servlets/purl/10065931",
+        "https://proceedings.mlr.press/v89/li19c/li19c.pdf"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "fixed-law-frontier-implication-audit",
+    "ranked": [
+      {
+        "title": "Review the frontier proof for a fixed-law implication",
+        "why": "Unblock: Do Li, Chen and Wang alone or combined with OPW and the earlier slow-gradient argument imply the complete D1 criterion with one fixed witness per schedule law? Rank 1, 30 minutes. This determines whether last-iterate-sgd has a defensible central contribution before evidence freeze. The strongest contrary fact is that smooth unconstrained confidence bounds and horizon-dependent witnesses need not imply the required almost-sure obstruction, but a short proof combination could erase originality."
+      },
+      {
+        "title": "Test the horizon-dependent witness against private schedules",
+        "why": "Challenge: Can a family of horizon-specific hard instances be converted into one admissible two-dimensional instance independent of the sampled schedule? Rank 2, 20 minutes. A valid conversion would undermine the proposed novelty distinction. The strongest contrary fact is that pointwise witnesses do not supply a common almost-sure event. This narrower test cannot settle whether another prior proof already supplies the conversion."
+      },
+      {
+        "title": "Derive a law-independent clock selection lemma",
+        "why": "Advance: Can the finite-energy clock argument select a deterministic slow-gradient profile from the schedule distribution without observing the realized steps? Rank 3, 25 minutes. A complete derivation would strengthen the necessity proof. The strongest contrary fact is that the supplied D6 grade already reports a law-selection argument using truncated energy, so another derivation risks duplicating work without resolving priority."
+      }
+    ],
+    "lead": "https://arxiv.org/pdf/2609.08537",
+    "relevance": "The search result identifies a candidate smooth convex time-uniform SGD frontier, not a verified implication. Locate v1 Theorems 2.3 and 4.1, Lemma 4.3 and Appendix C.1. Check the actual noise assumptions, schedule class, probability events and dependence of each hard objective on the horizon, confidence level and schedule. Determine whether the proof rather than its headline rate supplies the missing fixed-law reduction. The alternative search did not establish an OPW source; verify its identity from primary references before relying on it.",
+    "control": "ICML last-iterate-sgd, D1 only. Compare the named Li, Chen and Wang v1 results individually and jointly with verified OPW, weighted Hardy and Siegel\u2013Wojtowytsch slow-gradient arguments. Projected SGD starts at (1,0) on the unit square; the objective is convex and globally 1-Lipschitz. Conditional on the observed history and current step, the oracle mean is a global subgradient and its raw conditional second moment is at most 2. The oracle sees no future steps. Steps are finite, nonnegative and horizon-free, deterministic or sampled privately as an entire exogenous schedule before play independently of oracle innovations. For every positive nondecreasing L with L(n)/n eventually nonincreasing to zero, set B(n)=(L(n)/n)^(1/4). Target, not established here: convergence of the series sum 1/(n L(n)) is equivalent to existence of a schedule guaranteeing almost-sure last-iterate objective gap o(B(n)) on every admissible instance and equivalent to existence of one guaranteeing O(B(n)) on every instance. On divergence, for every schedule law there must exist one admissible objective and oracle fixed before the draw such that the normalized gap has infinite limsup with joint probability one. The witness may depend on L and the law, never on the realized schedule.",
+    "test": "One sequential 30-minute primary-proof audit, local CPU only, at most 5 GB scratch, no experiments. Minutes 0\u20135: obtain the specified v1 text and identify the primary OPW and slow-gradient sources; record versions, theorem and proof locations, marking unavailable evidence unknown. Minutes 5\u201312: transcribe the relevant hypotheses and conclusions into a comparison table with separate rows for sufficiency, deterministic necessity and private-law necessity; distinguish confidence-uniform bounds from almost-sure asymptotics and raw moments from centered noise bounds. Minutes 12\u201320: reconstruct the shortest proposed implication first from the frontier alone, then with earlier proofs. Trace each choice of objective, oracle, horizon, exceptional event and clock profile. The decisive step is selecting a common admissible witness from the law before sampling while retaining joint almost-sure infinite normalized limsup; reject any inference that merely conditions on a realized schedule and then chooses its witness. Minutes 20\u201325: independently rewrite the candidate reduction as nested quantifiers and check its probability-one sections by conditioning on the exogenous schedule with the same fixed witness. Check finite and infinite normalized-energy branches, zero steps, arbitrarily large finite initial steps, projection, global Lipschitz extension and the raw moment bound. Minutes 25\u201330: record a sourced dependency table separating direct implication, short combination, genuinely additional lemma and unresolved gap. Use the Dec 31 profile activation, completeness and contributions check and Jan 5 evidence freeze to gate claims; preserve ICALP Jan 6 and COLT and UAI Jan 12. Require a checked proof chain by Jan 10, anonymous draft and artifact inventory by Jan 12, and supported title, abstract and authors by Jan 14 23:59 AoE. Freeze claims then; reserve Jan 17 for independent proof and anonymity audit, Jan 20 for manuscript and anonymous artifact handoff, and Jan 22 AoE for the ICML paper deadline. No submission or release.",
+    "budget": 30,
+    "pass": "The audit identifies a precise additional fixed-law proof obligation after checking every named primary proof and their shortest aligned combination, and independently verifies that the proposed D1 argument discharges it without changing the oracle or quantifier order. Retain only that documented incremental contribution for the evidence freeze; describe inherited mechanisms as prior work. A gap in the inspected proofs alone is not proof of novelty.",
+    "fail": "A fully sourced direct implication or short combination establishes both directions and the same fixed-before-draw, joint almost-sure divergence witness under aligned assumptions. This falsifies the proposed originality distinction, not the mathematical criterion. Remove the independent frontier claim and classify the result as an adaptation; do not relabel it as another direction or initiate a fifth manuscript. An explicit admissible counterexample to the target instead blocks the affected theorem itself.",
+    "stop": "Stop at 30 minutes or sooner if primary versions cannot be verified, a necessary probability or oracle assumption remains ambiguous, or a proposed witness still depends on the sampled steps. Record the first unresolved implication and its exact missing evidence; do not infer novelty or falsity from a failed derivation. After two blocks on the same fact require a new primary source or independent proof-checking instrument. At three stagnant turns consider only a materially different route, allowing one blind fresh-context review within the existing review budget if unused. On DEADLOCK switch within the four manuscripts rather than retrying this obstacle under another name."
+  },
+  "routing_version": 1,
+  "conference_stage": "ABSTRACT: ICML title, abstract and authors 2027-01-14 23:59 AoE. Verify profile activation and completeness.\nPAPER: ICML 2027-01-22 AoE.\nPAPER: COLT 2027-01-29 AoE.\nPAPER: ICALP Track A 2027-02-10 AoE.\nPAPER: UAI 2027-02-26 AoE. OpenReview account suggested by Jan 25.",
+  "closed": "2026-12-28T08:49:32.998032+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 5655,
+  "result_sha256": "e9b2f29a974b2142b68942a724499e4a76dda87d9a567dcbb065201d47a3f5d8",
+  "plan_sha256": "e5bbbd4121e4a37df8bb241a7774b76aa713669e424848cdd590c2154e7f8e89",
+  "context_sha256": "3fd0199a462a687b3441b07a3ed44683ddf775f8d1c7842e98c575a0aabb04ac",
+  "sources_sha256": "b648b0957d6fb226475a608f80ac3c2fd89845edd430a650a097e6e9f04bee04",
+  "backlog_sha256": "8aa3ed5e2b29d1ce11e4d3985b9fc33c36c4eb05557ef458816d859aa8f988a7"
+}

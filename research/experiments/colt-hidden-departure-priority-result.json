@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "e5bbbd4121e4a37df8bb241a7774b76aa713669e424848cdd590c2154e7f8e89",
+  "verdict": "fail",
+  "evidence_level": "comparative",
+  "maturity": 2,
+  "stalled_turns": {
+    "colt": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does the time-uniform frontier of Li, Chen and Wang or a short combination with earlier proofs imply the exact target criterion including one fixed instance per exogenous schedule law?"
+  },
+  "finding": "COLT: the direct prior transfers fail, not the deterministic partition lower bound. Serializing a known long-job example invalidates conditioning on final bins. A rank calculation recovers order T^(1/4), not the target constant by that averaging argument. Keep the exact result as a short adaptation, claim neither rate novelty nor a regret lower bound. Portal instructions still pending. Return to ICML D1 before the evidence freeze.",
+  "statement": "For every integer m at least 2, known T=m² and deterministic arrival-only chain rule, some fixed table forces F/I at least sqrt(m)/2. The serial independent-mark adaptation gives at least m/(2 sqrt(2m-1)) by comparing expectations. For the rule reusing one chain until blocked and m at least 100, that ratio of expectations is strictly below sqrt(m)/2.",
+  "assumptions": "Two zero-loss experts. Irrevocable assignments given previous choices and labeled end-of-round deliveries and absences through t-1 only. Delivery b_s is an integer from s to T. F sums square roots of chain sizes; I is its minimum integral value on the same table. For the averaging test alone, mark labels independently before play with probability 1/m, delivering marked labels at T and the rest immediately.",
+  "prior_result": "Gatmiry and Schneider COLT 2024 (3), Theorems 3–4 use a given graph. Mellou, Molinaro and Zhou arXiv:2408.13178v1 Fig. 2 and Appendix D Lemma 9, via Appendix A (4)–(6), use simultaneous fractional loads and total active time. A final serial chain exposes past marks, contrary to the independence needed in (5).",
+  "argument": "research/proofs/hidden-departure-priority.md §§2–5. A marked rank equals the final chain size. The current mark is independent of its rank, giving expected sum of squared lengths at most (2m-1)T. Apply Jensen at a uniform label and bound the offline cost by the unmarked chain and singletons. Geometric lengths and a marked clique refute the exact expectation shortcut. The deterministic control marks only completions and replays identical histories.",
+  "independent_check": "Checked program and proof locators in both editions and decisive passages in two PDF extractions. Closed-interval conflicts, equal color counts with unbounded cost gap, per-label charge, all singletons, and table (1,4,3,4) verify direction and endpoint cases. No independent human or Lean sign-off.",
+  "evidence": "research/proofs/hidden-departure-priority.md §§1–5; research/experiments/colt-hidden-departure-priority-sources.json; trial Evidence section for official call and home page, 2026-12-28.",
+  "limitation": "Six-work screen, not a novelty certificate. Earlier packing sources and concurrent leads remain. The witness has zero regret; no lower bound on actual learning performance or private-coin claim. COLT submission instructions still coming soon.",
+  "reversal": "An earlier serial construction or reduction preserving the information, same-input integral cost, fixed table and constant changes attribution. A direct placement-sensitive learning result could change significance.",
+  "ai_use": "gpt-6.3-astra integrator checked primary passages, adapted the packing example, derived and challenged rank and cost estimates, and edited the manuscript. No auxiliary worker. Search-only planner separate. Human guidance, verification, redaction and AI usage disclosure pending.",
+  "paper_delta": "COLT chain-retirement manuscript now credits the long-job precedent, states the weaker transfer and separates color count from cost. ICML claims unchanged; D1 comparison next.",
+  "cost": "Parent session delta from registration through verified evidence save: 12.97 min wall, 41 calls, 121147 input, 26843 output, 6385423 cache reads, 0 cache writes, 8375 reasoning tokens reported separately (not added). Standard API equivalent USD 4.60 short or 8.66 long, not a bill. Local CPU only; 6477222 bytes study scratch. No auxiliary workers. Excludes setup and closeout; planner accounted separately. CPU seconds, actual billing and retrieval costs unknown."
+}

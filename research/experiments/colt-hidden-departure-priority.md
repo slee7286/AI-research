@@ -55,6 +55,8 @@ The [paper](../paper/colt/chain-retirement.md#what-is-inherited-from-packing-and
 
 **Disclosure.** The gpt-6.3-astra integrator followed the prior search planner's comparison prompt, inspected the publications and official pages, developed the rank accounting and counterexamples, checked the deductions and drafted the edits. Human guidance, verification, redaction, disclosure and anonymity checks remain necessary. The successor planner contributes search and ranking only. See the [search and price record](colt-hidden-departure-priority-sources.json) for accounting inputs.[1]
 
+**Usage.** Parent session delta from registration through verified evidence save: 12.97 min wall, 41 calls, 121147 input, 26843 output, 6385423 cache reads, 0 cache writes, 8375 reasoning tokens reported separately (not added). Standard API equivalent USD 4.60 short or 8.66 long, not a bill. Local CPU only; 6477222 bytes study scratch. No auxiliary workers. Excludes setup and closeout; planner accounted separately. CPU seconds, actual billing and retrieval costs unknown. Pricing basis.[1] [Final grade](colt-hidden-departure-priority-result.json)
+
 ## Sources
 
 [1] https://developers.openai.com/api/docs/pricing
