@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "f1771e900402360768b2e4245498a0f146fad5b3cd81c32be9405fd1a95b3507",
+  "verdict": "fail",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "icalp": "For ICALP Track A by Jan 6, do existing streaming results already determine the memory needed for approximate event-time window quantiles under bounded out-of-order arrivals? Specify a precise model and the smallest unresolved gap, if any."
+  },
+  "finding": "ICML D1: reject separate credit for the private schedule argument, not the criterion. The smooth confidence frontier alone changes the model and gap. Weighting before averaging lets earlier proof estimates recover both directions, including one hard instance fixed before the draw. Present this as an adaptation.",
+  "statement": "For each admissible target B, finite sum 1/(n L_n) iff some deterministic schedule guarantees almost-sure little-o(B) on every instance iff some such schedule guarantees almost-sure big-O(B). Both equivalences persist for exogenous laws: on divergence, for every law there is one fixed instance before the draw with infinite last-gap limsup relative to B jointly almost surely.",
+  "assumptions": "B_n=(L_n/n)^(1/4) eventually nonincreasing to zero, L finite positive nondecreasing. Unit square, start (1,0), globally convex 1-Lipschitz objective, projected steps, step-aware conditional global subgradient in mean, raw conditional second moment at most two. Borel law on sequences of finite nonnegative steps drawn independently of innovations before play, including point masses.",
+  "prior_result": "Li, Chen and Wang v1 Theorems 2.3 and 4.1 pp. 4, 6 and Appendix C pp. 21–28: smooth unprojected confidence boundary, matching the dyadic series gives the squared target. Ou, Paudice and Wang v1 Theorems 4.1–4.2 p. 10 have different logarithmic scales; use their proof lines, not the stated conclusions.",
+  "argument": "research/proofs/fixed-law-frontier.md §§2–4: retain the shared vector in OPW (B.9)–(B.10) p. 20 at steps 1/(k B_k). On divergence divide each sequence by the square root of one plus its target energy, zeroing infinite energy. Jensen bounds energy of the mean. Apply two-weight Hardy (Okpoti et al., Theorem 1(i), Remark 1(i)*) to that mean. Tonelli transfers a single choice of times to almost every finite-energy draw. Retune OPW §3.1 and Appendix E pp. 35–38 for those times and this scale. Both coordinates run on all paths; raw moment at most 49/48. Integrate sections only after fixing the witness.",
+  "independent_check": "Same integrator rederived the prefix conclusion from reweighted LCW Lemma 4.8 proof p. 28, checked the alternative Siegel–Wojtowytsch Lemma 2.7 profile with current-step marks, and found a finite-mass target where direct schedule transplantation fails (§§3, 5). No independent human or full formal audit.",
+  "evidence": "research/proofs/fixed-law-frontier.md §§1–5; research/experiments/fixed-law-frontier-implication-audit-sources.json",
+  "limitation": "This is a short combination, not an explicit prior theorem or an exhaustive priority finding. No adaptive feedback or stationary IID conclusion. The synthesis may be insufficiently original.",
+  "reversal": "Reopen for a counterexample to the common-time selection or conditional transfer, a changed primary edition, an aligned theorem or a materially different prior implication. A gap alone would not prove novelty.",
+  "ai_use": "AI integrator searched and read primary editions, derived and challenged the reduction, checked the alternative proof, updated attribution and manuscript and verified citation records. Human review outstanding.",
+  "paper_delta": "Replaced the energy cutoffs in Corollary 3 with weighted mean steps. Classify Theorem 1 and Corollary 3 as a synthesis; check priority for the Proposition 2 escape schedule next within ICML, then reconstruct independently. Protect the Jan 6 ICALP comparison first.",
+  "cost": "Parent session delta from registration through verified evidence save: 14.47 min wall, 45 calls, 144907 input, 28991 output, 7684642 cache reads, 0 cache writes, 8307 reasoning tokens reported separately (not added). Standard API equivalent USD 5.39 short or 10.21 long, not a bill. Local CPU only; 2703273 bytes study scratch. No auxiliary workers. Excludes setup and closeout; planner accounted separately. CPU seconds, actual billing and retrieval costs unknown."
+}

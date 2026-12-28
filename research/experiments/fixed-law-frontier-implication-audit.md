@@ -41,6 +41,8 @@ Original key: `fixed-law-frontier-implication-audit:f1771e900402360768b2e4245498
 
 Pricing basis for the usage record: standard short and long context rates, 30-minute write assumption.[5]
 
+**Usage.** Parent session delta from registration through verified evidence save: 14.47 min wall, 45 calls, 144907 input, 28991 output, 7684642 cache reads, 0 cache writes, 8307 reasoning tokens reported separately (not added). Standard API equivalent USD 5.39 short or 10.21 long, not a bill. Local CPU only; 2703273 bytes study scratch. No auxiliary workers. Excludes setup and closeout; planner accounted separately. CPU seconds, actual billing and retrieval costs unknown. [Final grade](fixed-law-frontier-implication-audit-result.json)
+
 ## Sources
 
 [1] https://arxiv.org/pdf/2611.24151v1

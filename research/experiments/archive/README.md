@@ -17,3 +17,4 @@
 - 2026-12-28 · [sparse-clock-priority-audit](sparse-clock-priority-audit/next.md) · [pass](../sparse-clock-priority-audit-result.json) · [search](sparse-clock-priority-audit/decision.json) → law-selected-sparse-clocks
 - 2026-12-28 · [law-selected-sparse-clocks](law-selected-sparse-clocks/next.md) · [pass](../law-selected-sparse-clocks-result.json) · [search](law-selected-sparse-clocks/decision.json) → colt-hidden-departure-priority
 - 2026-12-28 · [colt-hidden-departure-priority](colt-hidden-departure-priority/next.md) · [fail](../colt-hidden-departure-priority-result.json) · [search](colt-hidden-departure-priority/decision.json) → fixed-law-frontier-implication-audit
+- 2026-12-28 · [fixed-law-frontier-implication-audit](fixed-law-frontier-implication-audit/next.md) · [fail](../fixed-law-frontier-implication-audit-result.json) · [search](fixed-law-frontier-implication-audit/decision.json) → watermark-rank-priority
