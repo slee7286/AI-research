@@ -1,0 +1,286 @@
+{
+  "study": "colt-hidden-departure-priority",
+  "paper": "colt",
+  "accessed_utc": "2026-12-28",
+  "registration": "f5f544a23d6af968f8ae1d56c2ead61a016d197f",
+  "local_command": "python3 -m research.tools.literature search QUERY --limit 8",
+  "local_fts": {
+    "\"temporal feedback\" OR \"online interval coloring\"": "COLT 2024 | Adversarial Online Learning with Temporal Feedback Graphs | https://proceedings.mlr.press/v247/gatmiry24b.html",
+    "\"chain partition\" OR \"dynamic bin packing\" OR \"concave cost\"": "No local matches; check live literature before inferring a gap."
+  },
+  "web_command": "web_search(query=QUERY, limit=6)",
+  "web_discovery": [
+    {
+      "query": "online interval coloring lower bound unknown endpoints departure times color class sizes online chain partition interval orders",
+      "results": [
+        {
+          "title": "Online Interval Coloring and Variants⋆ Leah Epstein1,⋆⋆and Meital Levy2 1",
+          "url": "https://math.haifa.ac.il/lea/cibbsr.pdf",
+          "disposition": "Read author PDF; also in earlier screen."
+        },
+        {
+          "title": "Online coloring of short interval graphs and two-count interval graphs",
+          "url": "https://arxiv.org/html/2412.17193v1",
+          "disposition": "Short and two-count intervals: lead only; prioritize direct unit-interval argument."
+        },
+        {
+          "title": "Online interval coloring and variants",
+          "url": "https://scispace.com/pdf/online-interval-coloring-and-variants-f7la097auj.pdf",
+          "disposition": "Same title as author PDF; mirror not used."
+        },
+        {
+          "title": "Online Coloring of Short Intervals",
+          "url": "https://arxiv.org/html/1802.09503",
+          "disposition": "Short intervals: metadata only; no further edition checked."
+        },
+        {
+          "title": "ON-LINE CHAIN PARTITIONS OF ORDERS: A SURVEY",
+          "url": "https://piotrmicek.staff.tcs.uj.edu.pl/pubs/survey.pdf",
+          "disposition": "Chain partition survey: secondary lead, not checked for a transfer."
+        },
+        {
+          "title": "Online coloring of short intervals - ScienceDirect",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S0195669824000040",
+          "disposition": "Short intervals: publisher lead only."
+        }
+      ]
+    },
+    {
+      "query": "online minimum entropy coloring concave cost coloring interval graphs competitive algorithm",
+      "results": [
+        {
+          "title": "chromatic-entropy_JOCO-revised.dvi",
+          "url": "https://gjoret.be/papers/entropy-coloring.pdf",
+          "disposition": "Read author PDF."
+        },
+        {
+          "title": "Online Coloring of Short Intervals | Tomesphere",
+          "url": "https://tomesphere.com/paper/1802.09503",
+          "disposition": "Short intervals: alternate page only."
+        },
+        {
+          "title": "Online coloring of short intervals - ScienceDirect",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S0195669824000040",
+          "disposition": "Short intervals: repeated lead."
+        },
+        {
+          "title": "Online Coloring of Short Intervals",
+          "url": "https://arxiv.org/html/1802.09503v4",
+          "disposition": "Short intervals: version lead, not checked."
+        },
+        {
+          "title": "Online Capacitated Interval Coloring",
+          "url": "https://math.haifa.ac.il/lea/escape.pdf",
+          "disposition": "Capacitated coloring: lead only; selected bandwidth comparison instead."
+        },
+        {
+          "title": "Online coloring of short interval graphs and two-count interval graphs",
+          "url": "https://arxiv.org/html/2412.17193",
+          "disposition": "Two-count intervals: alternate record."
+        }
+      ]
+    },
+    {
+      "query": "nonclairvoyant dynamic bin packing lower bound unknown durations adversary online minimizing usage time selected long jobs",
+      "results": [
+        {
+          "title": "(PDF) The Power of Migrations in Dynamic Bin Packing",
+          "url": "https://www.researchgate.net/publication/383413199_The_Power_of_Migrations_in_Dynamic_Bin_Packing",
+          "disposition": "Read pinned arXiv PDF instead of mirror."
+        },
+        {
+          "title": "Tight Bounds for Clairvoyant Dynamic Bin Packing Yossi Azar Tel-Aviv University",
+          "url": "http://library.usc.edu.ph/ACM/SPAA%202017/pdfs/p77.pdf",
+          "disposition": "Read SPAA PDF, also frozen lead."
+        },
+        {
+          "title": "Dynamic Vector Bin Packing for Online Resource Allocation in the Cloud Aniket",
+          "url": "https://arxiv.org/pdf/2304.08648",
+          "disposition": "Vector packing: not checked; prioritized nonclairvoyant scalar forcing."
+        },
+        {
+          "title": "The Power of Migrations in Dynamic Bin Packing",
+          "url": "https://arxiv.org/html/2408.13178",
+          "disposition": "Read pinned v1 PDF rather than HTML."
+        },
+        {
+          "title": "arXiv:2011.06250v1 [cs.DS] 12 Nov 2020 Online Virtual Machine Allocation with",
+          "url": "https://arxiv.org/pdf/2011.06250",
+          "disposition": "Virtual machines: screened title only; scalar examples prioritized."
+        },
+        {
+          "title": "Dynamic Vector Bin Packing for Online Resource Allocation in the Cloud",
+          "url": "https://arxiv.org/html/2304.08648v1",
+          "disposition": "Vector packing: alternate version lead only."
+        }
+      ]
+    },
+    {
+      "query": "online interval scheduling color costs unknown lengths online concave cost bin packing number of items in a bin",
+      "results": [
+        {
+          "title": "Bin packing problem - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bin_packing_problem",
+          "disposition": "General reference, not primary."
+        },
+        {
+          "title": "Comparing Online Algorithms for Bin Packing Problems",
+          "url": "https://math.haifa.ac.il/lea/rwor_bp.pdf",
+          "disposition": "Bin packing comparisons: title only."
+        },
+        {
+          "title": "Online Bin Packing with Item Size Estimates",
+          "url": "https://arxiv.org/html/2505.09321v1",
+          "disposition": "Size estimates: title only."
+        },
+        {
+          "title": "Online Colored Bin Packing",
+          "url": "https://arxiv.org/pdf/1404.5548",
+          "disposition": "Colored bin packing: title only."
+        },
+        {
+          "title": "On bin packing with conﬂicts Leah Epstein1 and Asaf Levin2",
+          "url": "https://math.haifa.ac.il/lea/bpc.pdf",
+          "disposition": "Packing with conflicts: title only."
+        },
+        {
+          "title": "Online Colored Bin Packing Martin B¨ohm∗1, Jiˇr´ı Sgall∗1, and Pavel Vesel´y∗1",
+          "url": "https://iuuk.mff.cuni.cz/~vesely/papers/colbins-waoa.pdf",
+          "disposition": "Colored bin packing: alternate lead only."
+        }
+      ]
+    },
+    {
+      "query": "2026 online learning delayed feedback unknown temporal feedback graphs chain partition lower bound",
+      "results": [
+        {
+          "title": "arXiv:2407.00571v1 [cs.LG] 30 Jun 2024",
+          "url": "https://arxiv.org/pdf/2407.00571",
+          "disposition": "Read pinned v1 PDF and proceedings."
+        },
+        {
+          "title": "Adversarial Online Learning with Temporal Feedback Graphs",
+          "url": "https://arxiv.org/html/2407.00571",
+          "disposition": "Same work, HTML not relied on."
+        },
+        {
+          "title": "[2407.00571] Adversarial Online Learning with Temporal Feedback Graphs",
+          "url": "https://ar5iv.labs.arxiv.org/html/2407.00571",
+          "disposition": "Same work, mirror not used."
+        },
+        {
+          "title": "The Direction of Feedback Can Determine Online Learnability | Read Paper on Bytez",
+          "url": "https://bytez.com/docs/arxiv/2612.33697/paper",
+          "disposition": "Direction of Feedback: lead only, unverified."
+        },
+        {
+          "title": "The Direction of Feedback Can Determine Online Learnability",
+          "url": "https://arxiv.org/pdf/2612.33697",
+          "disposition": "Concurrent preprint 2612.33697 not examined under six-work limit."
+        },
+        {
+          "title": "The Direction of Feedback Can Determine Online Learnability",
+          "url": "https://arxiv.org/html/2612.33697",
+          "disposition": "Same unreviewed preprint."
+        }
+      ]
+    }
+  ],
+  "prior_planner_leads": [
+    {
+      "query": "Gatmiry Schneider COLT 2024 delayed feedback chain partition square root graph theorem",
+      "results": [
+        {
+          "url": "https://mlanthology.org/colt/2024/gatmiry2024colt-adversarial/",
+          "disposition": "Index; preferred proceedings."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2407.00571",
+          "disposition": "Matched to v1 and compared with proceedings."
+        }
+      ]
+    },
+    {
+      "query": "online interval coloring unknown departure times lower bound concave cost dynamic bin packing min usage time online scheduling",
+      "results": [
+        {
+          "url": "https://nbjl.nankai.edu.cn/_upload/article/files/b8/df/788a01c9442a8597ae8379cb37f1/4e6e6970-d0e9-4a7e-bd5a-adb7440f5b00.pdf",
+          "disposition": "Read ToN PDF."
+        },
+        {
+          "url": "http://library.usc.edu.ph/ACM/SPAA%202017/pdfs/p77.pdf",
+          "disposition": "Read SPAA PDF."
+        }
+      ]
+    }
+  ],
+  "scope": "One review. Six mathematical works in seven PDF editions. Selection by direct graph match, objective or construction; alternate identifiers do not count again. Unchecked leads are not exclusions on substance. No general priority claim.",
+  "primary": [
+    {
+      "url": "https://arxiv.org/pdf/2407.00571v1",
+      "sha256": "e3088b20277f07585aadc8b105f588c108119b33f7e6164fea0507389d52b965",
+      "check": "Gatmiry and Schneider, arXiv:2407.00571v1 (30 Jun 2024), pp. 1, 5–7, (3), Algorithm 1, Theorems 1–2, (7), Appendix C.1 pp. 17–18. Same work as PMLR; checked the graph input, regret and duality, not the learning rate."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "sha256": "6f71b09648b26db31f06c7781661eadba7ba40e7add64ebbe3a38ea39978f232",
+      "check": "Gatmiry and Schneider, PMLR 247, COLT 2024, pp. 1, 5–8, §§2.2, 3.2–3.3, (3), Algorithm 1, Theorems 3–4, (5)–(7); Appendix D.1 (17)–(20) and norm cases pp. 21–22. Appendix A, Theorem 15 p. 17: worst-case regret and loss construction."
+    },
+    {
+      "url": "https://math.haifa.ac.il/lea/cibbsr.pdf",
+      "sha256": "8df7b916980027d8f9c2b0b32a0c8b15f791d5092b66e16739e92197f46a16d8",
+      "check": "Epstein and Levy, Online Interval Coloring and Variants, author PDF. §1 p. 1; §3.2 Theorem 5 pp. 8–9, all three phases; §4 Lemma 5 p. 10, palette stopping rule. Prior direct lead."
+    },
+    {
+      "url": "https://nbjl.nankai.edu.cn/_upload/article/files/b8/df/788a01c9442a8597ae8379cb37f1/4e6e6970-d0e9-4a7e-bd5a-adb7440f5b00.pdf",
+      "sha256": "43c91f2606bf1b0b308278979909caaf00c2b35a4b9e76be1879b818b533bd5d",
+      "check": "Ren, Tang, Li and Cai, Competitiveness of Dynamic Bin Packing for Online Cloud Server Allocation, IEEE/ACM ToN June 2017, §§III–IV printed pp. 1326–27, Fig. 2 and Theorem 1: Any Fit, repacking comparator and second batch."
+    },
+    {
+      "url": "http://library.usc.edu.ph/ACM/SPAA%202017/pdfs/p77.pdf",
+      "sha256": "00082c81705277dbfa3dc2791311de93d5a665f35704c178a7e9c1c0a25da05a",
+      "check": "Azar and Vainstein, Tight Bounds for Clairvoyant Dynamic Bin Packing, SPAA 2017, printed pp. 77, 79, 82. §4 Definition 4.1, Theorems 4.2–4.3, (1)–(4): arrival disclosure, prefix and time charges, comparison via Dual Coloring."
+    },
+    {
+      "url": "https://gjoret.be/papers/entropy-coloring.pdf",
+      "sha256": "6730a844d2415106d965f2ded8755f2ca99ff16b1775f337d7ef6d568c42f868",
+      "check": "Cardinal, Fiorini and Joret, Minimum Entropy Coloring, undated author manuscript, p. 2, Lemmas 1–2 p. 4, Theorem 1 pp. 5–7: probability masses, dominance, circular-arc cut and offline complexity."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2408.13178v1",
+      "sha256": "cc7cf427d61d460bb99edf2b5ac1278926c27631b3aa1f6c76fc552f028d1d82",
+      "check": "Mellou, Molinaro and Zhou, The Power of Migrations in Dynamic Bin Packing, arXiv:2408.13178v1 (23 Aug 2024). PDF pp. 2, 8, 20, 22, 26 (printed 1, 7, 19, 21, 25): §1 Fig. 2, §2 Theorem 6 and Corollary 1, reference 40, Appendix A Theorem 3 (4)–(6), Appendix D Lemma 9. Simultaneous allocation, assignment conditioning, independent long jobs and time objective. Earlier Li et al. not independently checked."
+    },
+    {
+      "url": "https://learningtheory.org/colt2027/cfp.html",
+      "sha256": "c243fbcc137933d331d7042ec354db770163393188c046fbca488b4ad8d2bb32",
+      "check": "Official call, Important Dates, LLM policy and Submission Instructions. Jan 29 AoE. Instructions still coming soon; no separate abstract deadline listed. CMT acknowledgement is not a submission link."
+    },
+    {
+      "url": "https://learningtheory.org/colt2027/index.html",
+      "sha256": "e094369c08a4f224d52da43148220a456191aa12e8cf3b4141a1a30ec1d5a6a8",
+      "check": "Official home, Important Dates, Submission Instructions links back to cfp.html#submission. No separate abstract deadline listed."
+    }
+  ],
+  "method": "Retrieve public URLs with curl, check SHA-256 and PDF identity. Compare pdftotext -raw and -layout around definitions, proof steps and statements; per-work locators in primary. Check arXiv version histories and pinned PDFs, official call text and navigation links. See proofs/hidden-departure-priority.md for deductions, failures and boundaries. HTML and PDF captures local only.",
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "as_of": "2026-12-28",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "8971453f77d6b98be125f3a2c3d55813c42c1708be682152f29284e4d2037ec2"
+  }
+}

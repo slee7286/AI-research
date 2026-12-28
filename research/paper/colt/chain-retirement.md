@@ -29,9 +29,33 @@ A marked round prevents any further use of its chain. Thus $|D|\le m$ for all pa
 
 The loss is in committing without knowing which reports will be late: even an **integral** offline partition suffices. This rules out a constant-factor comparison based solely on summing these square-root bounds. It does not show any learner suffers large regret. On the witness, regret is zero for every learner. Nor does the replay argument give one schedule independent of a randomized rule's private coins.
 
-[Proof audit and boundary cases](../../proofs/chain-retirement.md) · [What aggregate delay measures miss](equal-delay.md)
+## What is inherited from packing and coloring?
+
+There is a close precedent for the adversary. In Figure 2 of Mellou, Molinaro and Zhou, $k^2$ jobs of size $1/k$ arrive together, filling $k$ bins in the illustration. One job per bin stays for a long time, whereas the offline packing groups those jobs together.[7]
+In our setting there is no capacity limit on a chain's **total** use. The rule can also open more than $m$ chains. Choosing an earlier label to keep after observing the whole assignment could change the very decisions that filled its chain. Choosing only the label that completes a chain of size $m$ avoids both problems.
+
+The randomized construction in their Appendix D, Lemma 9, uses independent long jobs; Appendix A, (5), conditions on the assignment made before any departures.[7]
+That conditioning fails after sequential release: reusing a chain tells us its previous label was not held. But the idea still gives the **order** of our bound. Independently mark each label before play with probability $1/m$, holding it to $T$ if marked and delivering it immediately otherwise. Write $X_t$ for the mark and $H_t$ for the rank of label $t$ within its chain. Only $H_t$'s independence of its own $X_t$ is needed. Each mark ends a distinct chain, so
+
+$$
+ \sum_t X_t H_t\le T,\qquad
+ \mathbb E\sum_{D\in P}|D|^2=2\mathbb E\sum_t H_t-T\le(2m-1)T.
+$$
+
+The part of an independent uniform label has expected size at most $2m-1$. Charging each label the inverse square root of its part size and using Jensen's inequality gives $\mathbb E F\ge T/\sqrt{2m-1}$. Meanwhile $\mathbb E I\le 2m$ by the same offline partition as before. Thus some table has ratio at least $T^{1/4}/(2\sqrt2)$. This adaptation uses a different cost from total bin usage time, also the objective in Ren et al., Theorem 1, and Azar and Vainstein, Theorem 4.3.[4][5]
+With one unit of demand per label, total busy time is independent of how the labels are partitioned.
+
+Nor does the number of colors in online interval coloring (Epstein and Levy, Theorem 5) specify the cost.[3]
+For example, deliver only the multiples of $m$ at $T$, all other labels immediately. Reusing the current chain until it is blocked produces $m$ equal parts. The $m$ multiples conflict at $T$, so this is color-optimal. But the same number of colors suffices to put the first $m-1$ multiples alone and everything else together, cutting the cost from $m\sqrt m$ to less than $2m$. The preference for uneven sizes resembles minimum entropy coloring (Cardinal, Fiorini and Joret, Lemmas 1–2), but that objective uses Shannon entropy of color masses.[6]
+
+[Comparison proofs and the limit of the random argument](../../proofs/hidden-departure-priority.md) · [Proof audit and boundary cases](../../proofs/chain-retirement.md) · [What aggregate delay measures miss](equal-delay.md)
 
 ## Sources
 
 [1] https://arxiv.org/pdf/2407.00571v1
 [2] https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf
+[3] https://math.haifa.ac.il/lea/cibbsr.pdf
+[4] https://nbjl.nankai.edu.cn/_upload/article/files/b8/df/788a01c9442a8597ae8379cb37f1/4e6e6970-d0e9-4a7e-bd5a-adb7440f5b00.pdf
+[5] http://library.usc.edu.ph/ACM/SPAA%202017/pdfs/p77.pdf
+[6] https://gjoret.be/papers/entropy-coloring.pdf
+[7] https://arxiv.org/pdf/2408.13178v1
