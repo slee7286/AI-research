@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 10039,
+    "output": 1482,
+    "total": 11521,
+    "cache_read": 4644,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Gatmiry Schneider COLT 2024 delayed feedback chain partition square root graph theorem",
+      "urls": [
+        "https://mlanthology.org/colt/2024/gatmiry2024colt-adversarial/",
+        "https://arxiv.org/pdf/2407.00571"
+      ]
+    },
+    {
+      "query": "online interval coloring unknown departure times lower bound concave cost dynamic bin packing min usage time online scheduling",
+      "urls": [
+        "https://nbjl.nankai.edu.cn/_upload/article/files/b8/df/788a01c9442a8597ae8379cb37f1/4e6e6970-d0e9-4a7e-bd5a-adb7440f5b00.pdf",
+        "http://library.usc.edu.ph/ACM/SPAA%202017/pdfs/p77.pdf"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "colt-hidden-departure-priority",
+    "ranked": [
+      {
+        "title": "Review prior lower-bound reductions",
+        "why": "Unblock: Does an earlier online partition or scheduling lower bound imply the COLT hidden-departure obstruction with its exact objective and quantifiers? This determines whether the proved certificate gap survives the strongest novelty objection. Cost 30 minutes. A valid reduction removes the standalone novelty claim; a documented separation narrows the comparison. The strongest contrary fact is that known-graph partition results and usage-time scheduling bounds may optimize different quantities. Rank 1 because primary-proof comparison discriminates directly between implication and resemblance."
+      },
+      {
+        "title": "Test the coloring objective boundary",
+        "why": "Challenge: Can a lower bound on the number of online colors alone force the required square-root cost ratio against the same offline optimum? Cost 15 minutes. A separating family would invalidate a tempting shortcut in the COLT comparison. The strongest contrary fact is that restrictions on chain occupancy in a particular prior construction could restore the implication. Rank 2 because an objective-level counterexample cannot exclude a construction-specific reduction."
+      },
+      {
+        "title": "Derive a retirement occupancy lemma",
+        "why": "Advance: Can the COLT retirement argument be expressed as a general occupancy lemma isolating the assumptions needed for the certificate gap? Cost 12 minutes. A precise lemma would simplify the manuscript's proof and comparison table. The strongest contrary fact is that the existing deterministic retirement proof already establishes the target bound. Rank 3 because repackaging it does not resolve priority or establish a regret lower bound."
+      }
+    ],
+    "lead": "https://arxiv.org/pdf/2407.00571",
+    "relevance": "Check Gatmiry and Schneider's Theorems 3 and 4, equation (3), graph disclosure assumptions, partition integrality and proof dependencies against the arrival-only model. The search identifies a candidate primary source, not a verified implication. Follow relevant primary citations for online partition lower bounds. The alternative search surfaced dynamic bin packing with usage-time costs, not a verified square-root occupancy theorem.",
+    "control": "COLT (colt) only. Pin Gatmiry and Schneider COLT 2024 equation (3) and Theorems 3 and 4 as the closest candidate comparison, subject to primary verification. For every integer m at least 2, T=m^2 is known. For every deterministic irrevocable rule there exists one schedule fixed before play, with each b_s an integer from s through T. At time t the rule sees previous assignments, labeled arrivals through the end of t-1 and absences, not future departures; it assigns t to a new chain or one whose last label has arrived. Label s arrives at the end of b_s. Two experts have identically zero losses. The comparison target is online sum of square roots of chain sizes at least T^(1/4)/2 times the minimum integral offline cost under the same feasibility constraints. No private coins, fractional optimum substitution or regret claim. The review asks whether an earlier result implies this target, not whether the target is true.",
+    "test": "One sequential COLT comparison, 30 minutes total, local CPU only, at most 5 GB scratch, no experiments. Minutes 0\u20133: recheck the official COLT 2027 call for portal instructions by Dec 31; record exact wording or unknown, without account or submission action. Minutes 3\u201310: inspect the primary graph theorem statements and proofs, recording version, theorem, page, disclosure time, feasible chains, comparator and quantifier order. Minutes 10\u201317: inspect the closest primary online coloring, chain partition or nonclairvoyant scheduling lower bound available from the leads and citations; distinguish cumulative bin usage, color count and concave occupancy costs. Minutes 17\u201324: attempt an explicit reduction from each eligible prior construction. Map labels to intervals including both endpoints, verify that assignment precedes same-round arrivals, preserve known square horizons, and derive both online and offline cost inequalities with constants. The decisive step is compiling any adaptive deterministic construction into one preplay schedule by offline simulation and induction on identical observable histories without revealing endpoints. Minutes 24\u201328: independently audit the reduction against the retirement control: delay each label completing occupancy m until T, return others immediately, verify every chain has size at most m, at most m labels are designated, online cost is at least T/sqrt(m), and the offline immediate-label chain plus designated singletons costs at most 2m. Check m=2 and the final-round endpoint separately. Minutes 28\u201330: record a theorem-by-theorem implication or mismatch table and unresolved portal status. Protect the Dec 31 ICML profile and contributions check, Jan 5 ICML evidence freeze, Jan 6 ICALP and Jan 12 UAI comparisons. For COLT complete comparison Dec 31, assess claim and abstract readiness Jan 12, freeze supporting evidence and draft by Jan 19, audit proof and anonymous artifact Jan 24, prepare manuscript handoff Jan 27 before Jan 29 AoE. Verify any separate COLT abstract lock from the official call; do not assume one or change claims after lock. No submission or release.",
+    "budget": 30,
+    "pass": "A primary theorem or proof with an exact locator and a complete assumption-preserving reduction establishes the target for every square horizon and deterministic rule, including the fixed-before-play schedule, integral comparator and stated constant. Classify the obstruction as prior-implied and remove standalone novelty language. If only the asymptotic order transfers, record that narrower implication and do not claim rate novelty.",
+    "fail": "An explicit legal history, objective separation or quantifier counterexample falsifies a proposed reduction, or a primary proof demonstrably requires information unavailable to the simulated rule with no valid transfer in that argument. Reject that reduction and document the precise mismatch. If every inspected candidate is separated, retain the obstruction as a provisional COLT contribution, not a claim of exhaustive originality. Failure to find a proof is not a refutation.",
+    "stop": "Stop at 30 minutes or sooner if primary statements are inaccessible and no independent primary source is available. Mark unresolved constants, horizon conversion, comparator direction, adversary compilation and portal instructions unknown rather than inferring them from snippets. After two blocks on the same fact require a new primary source or exact instrument. At three stagnant turns consider only a materially different route; allow at most one unused blind fresh-context review within the existing review budget, without resetting stagnation. On DEADLOCK switch within the four manuscripts rather than renaming the obstacle."
+  },
+  "routing_version": 1,
+  "conference_stage": "ABSTRACT: ICML title, abstract and authors 2027-01-14 23:59 AoE. Verify profile activation and completeness.\nPAPER: ICML 2027-01-22 AoE.\nPAPER: COLT 2027-01-29 AoE.\nPAPER: ICALP Track A 2027-02-10 AoE.\nPAPER: UAI 2027-02-26 AoE. OpenReview account suggested by Jan 25.",
+  "closed": "2026-12-28T08:31:28.102451+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 7059,
+  "result_sha256": "11109a2373aead32a74947bc2ca39bd0b5a83227876d02f22b8dc3fbe0267a27",
+  "plan_sha256": "4293aef148c993530505b0c93dad08d504c7924d33d108aeed276df109b7843d",
+  "context_sha256": "6b1f8938660bd340c0dae38128284fa7d700bfec9cad78807e56d4c9134bbb52",
+  "sources_sha256": "675532410202004a5981c8df4be33757878efb154bcc7241211b871241fa68e4",
+  "backlog_sha256": "c60feec984d93bfe1ba07bc3c34aaff937a3b21e670a1090814195cc7364be99"
+}

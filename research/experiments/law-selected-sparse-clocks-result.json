@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "4293aef148c993530505b0c93dad08d504c7924d33d108aeed276df109b7843d",
+  "verdict": "pass",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "colt": "By Dec 31, do earlier online coloring, chain partition or scheduling bounds imply the deterministic hidden-departure obstruction for the sum of square roots of chain lengths? Recheck the official COLT submission portal instructions."
+  },
+  "finding": "ICML D6: choosing an entire schedule privately before play does not improve the series threshold. On divergence one instance per law forces infinite normalized last-gap limsup almost surely jointly over steps and oracle. A witness chosen after seeing the seed would not suffice. Add Corollary 3, not a feedback or priority claim. Protect the COLT Dec 31 comparison next.",
+  "statement": "For every finite positive nondecreasing L with B_n=(L_n/n)^(1/4) eventually nonincreasing to zero and sum 1/(n L_n) divergent, and every Borel law on sequences of finite nonnegative steps, there is one instance fixed before all draws with limsup Delta_n/B_n infinite almost surely. Together with Theorem 1 on convergence, a law attaining almost-sure big-O exists iff one attaining little-o exists iff the series converges.",
+  "assumptions": "Horizon-free schedule privately drawn before play independently of oracle innovations, no feedback. Euclidean projected SGD on the unit square from (1,0). Actual objective gap at x_n. Convex globally 1-Lipschitz objective on the plane; conditional mean a global subgradient and raw second moment at most two. Fixed response kernel may observe time, iterate and current step, not private seed or future steps.",
+  "prior_result": "Ou, Paudice and Wang v1 Theorem 4.1 p. 10, Lemma B.9 (B.13) p. 21 and Appendix E (E.4)–(E.13) pp. 35–38: common instance for predictable policies at weaker negative-log scales. Okpoti et al. Theorem 1(i), Remark 1(i)* pp. 239–241 and Siegel–Wojtowytsch v1 Lemma 2.7, Example 2.9 pp. 8–11 support the deterministic mechanism, not a stated law-level characterization.",
+  "argument": "research/proofs/randomized-schedules.md §§1–7. Integrate Hardy on energy at most j, select deterministic times with summable exception probabilities. Prescribe a single smooth profile with interior minimizer, fresh continuous multiplier and finite pathwise clock restart. Couple to a marked linear-coordinate shock on every round. For each infinite-energy sequence favorable hits recur for every mark. Integrate the probability-one sections, never branching the instance on the seed.",
+  "independent_check": "Strict-prefix Cauchy–Schwarz gives constant 16 versus 24 by the inclusive test. Finite blocks independently validate the selection without a finite mean energy. Direct Euler comparison recovers the same gap. Checked mixed laws, unbounded first steps, zero steps, filtration, raw bound 589/768 and the next-index projection: height is bounded below, not displacement from a saturated coordinate. Same-agent derivations, not external review.",
+  "evidence": "research/experiments/law-selected-sparse-clocks.md and law-selected-sparse-clocks-sources.json; research/proofs/randomized-schedules.md §§2–7; research/paper/last-iterate-sgd/README.md Corollary 3.",
+  "limitation": "An exogenous schedule law only. Under feedback the law may depend on the instance and conditioning may bias innovations. No universal witness across all laws, fixed IID losses or originality clearance. The combination may be a short deduction.",
+  "reversal": "Reopen on a failure of truncated selection, interior restart, conditional admissibility, shifted shock recurrence or joint probability. A prior implication revises attribution; a violation of the certificate alone would not refute the theorem.",
+  "ai_use": "AI planner proposed the test. Parent agent inspected pinned primary texts, derived and cross-checked the proof, updated manuscript and attribution and graded. No auxiliary workers, human review or new formal verification.",
+  "paper_delta": "ICML: retain deterministic Theorem 1 and add Corollary 3, exact criterion for private pre-play laws. Update the attribution matrix. Audit joint prior implications before further extensions. COLT has the closest unmet comparison gate.",
+  "cost": "Parent session delta from registration through verified evidence save: 9.84 min wall, 27 calls, 95556 input, 21833 output, 4121264 cache reads, 0 cache writes, 7106 reasoning tokens reported separately (not added). Standard API equivalent USD 3.29 short or 6.14 long, not a bill. Local CPU only; 1624333 bytes study scratch. No auxiliary workers. Excludes setup and closeout; planner accounted separately. CPU seconds, actual billing and retrieval costs unknown."
+}

@@ -42,6 +42,8 @@ Original key: law-selected-sparse-clocks:4293aef148c993530505b0c93dad08d504c7924
 - **Next investigation?** COLT has least slack: its Dec 31 portal recheck and hidden-departure prior comparison are both pending; the ICML closest proof is already reconstructed. Check whether online coloring or scheduling already implies the [chain-cost obstruction](../paper/colt/chain-retirement.md), not a regret lower bound. Protect COLT Jan 12 result assessment, ICALP Jan 6 and UAI Jan 12 initial comparisons. No successor work here.
 - **More research or consolidation?** Read primary proofs before further extensions. At ICML return, test the Li–Chen–Wang frontier and joint prior implications for this criterion, then independently try to break it. Preserve the deterministic theorem. Dec 31 profile activation, completeness and accurate contributions; Jan 5 evidence freeze, Jan 10 chain, Jan 12 full anonymous draft, Jan 14 lock, Jan 17 proof audit, Jan 20 handoff, Jan 22 paper. Retain human verification, AI Disclosure Statement, forms and payment checks in [readiness](../publication.md#icml-administrative-readiness).
 
+**Usage.** Parent session delta from registration through verified evidence save: 9.84 min wall, 27 calls, 95556 input, 21833 output, 4121264 cache reads, 0 cache writes, 7106 reasoning tokens reported separately (not added). Standard API equivalent USD 3.29 short or 6.14 long, not a bill. Local CPU only; 1624333 bytes study scratch. No auxiliary workers. Excludes setup and closeout; planner accounted separately. CPU seconds, actual billing and retrieval costs unknown. Pricing basis.[1] [Final grade](law-selected-sparse-clocks-result.json)
+
 ## Sources
 
 [1] https://developers.openai.com/api/docs/pricing
