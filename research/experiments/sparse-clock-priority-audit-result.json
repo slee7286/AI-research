@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "bcb9ba587d8717cc5734423bbdd51adcfc287eca55d84559cb004985b6c48c42",
+  "verdict": "pass",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D6: For a schedule drawn before play from an arbitrary fixed law independent of the oracle, does divergent mass force infinite normalized limsup almost surely on one instance chosen from the law, not the realized steps?"
+  },
+  "finding": "ICML D1: for each deterministic schedule of finite normalized energy at divergent mass, weighted Hardy, a smoothed Siegel–Wojtowytsch speed profile and OPW’s discrete clock give one fixed objective with infinite normalized last-gap limsup almost surely. A marginal quadratic chosen per horizon would not suffice. Keep the characterization but credit this branch as a short joint deduction, not standalone novelty. Test a random schedule law next, not feedback policies.",
+  "statement": "For each target under the control and every deterministic horizon-free sequence of finite nonnegative steps with sum (a_k/B_k)^2 finite, one objective and one deterministic oracle chosen before play give actual gaps at least j B_{n_j} at increasing indices n_j for every positive integer j, hence infinite normalized limsup almost surely.",
+  "assumptions": "L positive finite nondecreasing, L_n/n eventually nonincreasing to zero, B_n=(L_n/n)^(1/4), sum 1/(n L_n) divergent. Euclidean projected SGD on the unit square from (1,0), globally convex 1-Lipschitz objective on the plane, oracle with conditional global subgradient mean and conditional raw second moment at most two.",
+  "prior_result": "Okpoti, Persson and Wedestig Theorem 1(i), Remark 1(i)* pp. 239–241 handle inclusive prefixes. Siegel and Wojtowytsch v1 Lemma 2.7, Example 2.9 pp. 8–11 construct continuous flows. OPW v1 (B.13) p. 21 gives discrete control; their (E.10) pp. 37–38 uses stronger energy and cannot just be transplanted.",
+  "argument": "research/proofs/sparse-clock-priority.md §§1–3: dominate strict prefixes by Hardy and select small products of target and elapsed step sum. Use an affine objective for bounded total steps. Otherwise sum exponential speeds at twice the selected clocks. The log derivative bound controls gradient Lipschitzness; inversion gives one convex profile, and (B.13) transfers every selected gap without clipping.",
+  "independent_check": "Same integrator, §§4–5: strict-prefix rearrangement and Cauchy–Schwarz recover selection; compare the monotone Euler update directly with twice the flow time. Both agree, including zero steps and early spikes. A sparse-block example refutes transplanting (E.10); escape from the original profile does not reverse the order of choices.",
+  "evidence": "research/experiments/sparse-clock-priority-audit.md and sparse-clock-priority-audit-sources.json in the same directory; research/proofs/sparse-clock-priority.md §5 maps dependencies.",
+  "limitation": "One profile per deterministic schedule, not one over seeds. No priority clearance, independent referee or formal verification. Li et al. 2609.08537v1 Lemma 4.3 p. 7 and Appendix C.1 p. 22 use horizon-specific curvature; the rest of that frontier merits comparison. SW chapter inaccessible; used v1.",
+  "reversal": "Reopen for a defect in the weight estimates, curvature, order of choices or discrete transfer, or a closer primary statement. A failed reduction would not refute the separate staircase proof.",
+  "ai_use": "Hermes integrator gpt-6.3-astra: literature screens, primary PDF checks, proof specialization, alternative derivation and edits. No worker or external review. Human verification, credit and AI disclosure pending. Separate search-only planner for the successor.",
+  "paper_delta": "Updated the question and attribution matrix together. Retain the shorter main proof; the smooth derivation weakens standalone novelty enough to prioritize one D6 test before returning to consolidation and audit.",
+  "cost": "Parent session delta from registration through verified evidence save: 11.33 min wall, 34 calls, 136861 input, 24197 output, 5289397 cache reads, 0 cache writes, 7654 reasoning tokens reported separately (not added). Standard API equivalent USD 4.18 short or 7.87 long, not a bill. Local CPU only; 3793522 bytes study scratch. No auxiliary calls to workers. Excludes setup and closeout; planner accounted separately. CPU seconds, actual billing and retrieval costs unknown."
+}

@@ -42,6 +42,8 @@ Original key: sparse-clock-priority-audit:bcb9ba587d8717cc5734423bbdd51adcfc287e
 
 **AI use.** Hermes integrator, OpenAI Codex gpt-6.3-astra, searched, compared the primary proofs, developed and cross-checked the explicit specialization and edited the manuscript. Corrected the potential misreading of a smooth flow or a marginal bound as a discrete fixed-instance result. No auxiliary agent, independent referee, Lean change, GPU or experiment. Human verification of the argument, credit and contributions, mandatory AI Disclosure Statement, forms and payment remain separate. Planner handles only the successor, with its own usage in the archived decision.
 
+**Usage.** Parent session delta from registration through verified evidence save: 11.33 min wall, 34 calls, 136861 input, 24197 output, 5289397 cache reads, 0 cache writes, 7654 reasoning tokens reported separately (not added). Standard API equivalent USD 4.18 short or 7.87 long, not a bill. Local CPU only; 3793522 bytes study scratch. No auxiliary calls to workers. Excludes setup and closeout; planner accounted separately. CPU seconds, actual billing and retrieval costs unknown. Pricing basis.[1] [Final grade](sparse-clock-priority-audit-result.json)
+
 ## Sources
 
 [1] https://developers.openai.com/api/docs/pricing
