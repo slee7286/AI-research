@@ -46,7 +46,7 @@ In terms of the target itself, the same series is $\sum_n1/(n^2 B_n^4)$ because 
 
 ### 1. A schedule for finite mass
 
-Set $r_k=1/B_k$, $a_k=r_k/k$ and write $\mathbb E_k$ for conditional expectation. Projection and the subgradient inequality at a minimizer $z_*$ give
+Set $r_k=1/B_k$, $a_k=r_k/k$ and write $\mathbb E_k$ for conditional expectation. Fix a minimizer $z_*$. Projection and the supporting plane at $x_k$ evaluated at $z_*$ give
 
 $$
  2a_k\Delta_k\le\|x_k-z_*\|^2-\mathbb E_k\|x_{k+1}-z_*\|^2+2a_k^2.
@@ -54,21 +54,21 @@ $$
 
 Since $a_k^2\le k^{-3/2}/\sqrt{L_1}$, telescoping expectations yields $\sum a_k\mathbb E\Delta_k<\infty$. To pass from this sum to the last iterate, retain the descent term in OPW (B.10) and combine it with the intermediate estimate in their proof of (B.9), p. 20, **before** the relaxation to (B.11).[1]
 
-Define $Y_\mu(x)=\min_{z\in D}(f(z)-f_*+\|x-z\|^2/(2\mu))$ for $\mu>0$. Compactness and strict convexity give a unique minimizer $z$, continuous in $x$ by uniqueness and compactness. With $x=x_k$ and $v=(x-z)/\mu$, optimality gives $f(y)\ge f(z)+\langle v,y-z\rangle$ for $y\in D$: compare with $z+t(y-z)$, use convexity and let $t\downarrow0$. Taking $y=x$ and using the support at $x$ gives $\langle s_k,v\rangle\ge\|v\|^2$. Minimizing the affine lower bound with the penalty of parameter $\lambda\ge\mu$ over the whole plane gives $Y_\lambda(x)\ge Y_\mu(x)-(\lambda-\mu)\|v\|^2/2$. At the next point use $z$ as competitor, project and expand the square. Thus
+Define $Y_\mu(x)=\min_{z\in D}(f(z)-f_*+\|x-z\|^2/(2\mu))$ for $\mu>0$. Compactness and strict convexity give a unique minimizer $z$, continuous in $x$ by uniqueness and compactness. With $x=x_k$ and $v=(x-z)/\mu$, optimality gives $f(y)\ge f(z)+\langle v,y-z\rangle$ for $y\in D$: compare with $z+t(y-z)$, use convexity and let $t\downarrow0$. Taking $y=x$ and using the support at $x$ gives $\langle s_k,v\rangle\ge\|v\|^2$. Minimizing the affine lower bound with the penalty of parameter $\lambda\ge\mu$ over the whole plane gives $Y_\lambda(x)\ge Y_\mu(x)-(\lambda-\mu)\|v\|^2/2$. At $x_{k+1}$ use the same $z$ computed at $x_k$. It is $\mathcal F_k$-measurable. After projection, expanding the square gives cross term $-a_k\langle v,s_k\rangle$ in conditional expectation and remainder at most $a_k^2/\mu$. Thus
 
 $$
  \mathbb E_k Y_\mu(x_{k+1})\le Y_\lambda(x_k)
  +\big((\lambda-\mu)/2-a_k\big)\|v\|^2+a_k^2/\mu.
 $$
 
-Fix $d>0$, $Y_k=Y_{dB_k}(x_k)$, and take $\lambda=dB_k$, $\mu=dB_{k+1}$ on the nonincreasing tail. Since $B_{k+1}/B_k\ge(1+1/k)^{-1/4}\ge1-1/(4k)$, we have $(\lambda-\mu)/(2a_k)\le d B_k^2/8\to0$. Hence the coefficient is eventually nonpositive. Also $0\le r_{k+1}-r_k\le r_k/(4k)$ eventually, by concavity of the fourth root. The conditional expected increase of $r_kY_k$ is therefore at most
+Fix $d>0$, $Y_k=Y_{dB_k}(x_k)$, and take $\lambda=dB_k$, $\mu=dB_{k+1}$ on the nonincreasing tail. Since $B_{k+1}/B_k\ge(1+1/k)^{-1/4}\ge1-1/(4k)$, we have $(\lambda-\mu)/(2a_k)\le d B_k^2/8\to0$. Hence the coefficient is eventually nonpositive. Also $0\le r_{k+1}-r_k\le r_k/(4k)$ eventually, by concavity of the fourth root. Thus $\mathbb E_k[r_{k+1}Y_{k+1}]-r_kY_k$, not necessarily the realized increment, is at most
 
 $$
  (r_{k+1}-r_k)Y_k+\frac{a_k^2}{d B_{k+1}^2}
  \le a_k\Delta_k/4+\frac{\sqrt2}{d kL_k}.
 $$
 
-The right side has summable expectations by (1). The processes are nonnegative, adapted and integrable at each index since $Y_k\le\Delta_k\le\sqrt2$. Robbins–Siegmund in the form of OPW Theorem B.2, (B.2) p. 18, with zero multiplicative error and zero decrease, gives a finite almost-sure limit of $r_kY_k$.[1] It must be zero: $\sum a_kY_k<\infty$ almost surely by Tonelli, whereas $\sum a_k/r_k=\infty$. By Lipschitzness $0\le\Delta_k-Y_k\le d B_k/2$ (maximize $u-u^2/(2dB_k)$ for $u\ge0$). Intersect the events for $d=1/q$ over positive integers $q$ on the **same** trajectory. This proves (2), and (2) implies (3).
+The two terms have summable expectations by the distance estimate and (1), respectively. The processes are nonnegative, adapted and integrable at each index since $Y_k\le\Delta_k\le\sqrt2$. Robbins–Siegmund in the form of OPW Theorem B.2, (B.2) p. 18, with zero multiplicative error and zero decrease, gives a finite almost-sure limit of $r_kY_k$.[1] The limit must be zero: $\sum_k (r_kY_k)/k=\sum_k a_kY_k<\infty$ almost surely by Tonelli and the distance estimate, whereas $\sum_k 1/k=\infty$. By Lipschitzness $0\le\Delta_k-Y_k\le d B_k/2$ (maximize $u-u^2/(2dB_k)$ for $u\ge0$). Intersect the events for $d=1/q$ over positive integers $q$ on the **same** trajectory. This proves (2), and (2) implies (3).
 
 ### 2. Enlarge the scale without losing divergence
 
@@ -159,7 +159,7 @@ Fix any infinite-energy schedule. For each fixed mark $m$, hits with that mark, 
 
 Corollary 3 does not fix one instance before all laws. With feedback the distribution used to choose the slow times could depend on the very instance being constructed. We do not settle adaptive steps, fixed IID losses or arbitrary targets outside the monotone class. IID uniforms do not make the time-varying shock laws stationary. The upper proof and the hard examples use the same oracle constraints. A stronger restriction may change the answer.
 
-The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [retained descent and alternative localization](upper-bound.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). These derivations are not substitutes for external review.
+The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [retained descent and alternative localization](upper-bound.md), [a second check of conditional drift and all-index convergence](../../proofs/moving-envelope-audit.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). These derivations are not substitutes for external review.
 
 ## Sources
 

@@ -1,0 +1,100 @@
+{
+  "study": "moving-envelope-last-iterate-audit",
+  "checked_utc": "2026-12-28",
+  "manuscript_commit": "ee0837ec4a9e27b36dc7530be385cceb9986d995",
+  "target": "research/paper/last-iterate-sgd/README.md lines 17–71, Theorem 1, implication (1) to (2). Proof check, not a novelty review.",
+  "discovery": {
+    "local_command": "python3 -m research.tools.literature search '\"last iterate\" AND stochastic' --limit 5",
+    "local_metadata_only": [
+      "https://proceedings.mlr.press/v306/ito26a.html",
+      "https://proceedings.mlr.press/v306/vaidyan26a.html",
+      "https://proceedings.mlr.press/v336/derezinski26b.html",
+      "https://proceedings.mlr.press/v306/sohrabi26a.html",
+      "https://proceedings.mlr.press/v291/ito25a.html"
+    ],
+    "web": [
+      {
+        "query": "\"last iterate\" \"almost sure\" convex SGD projected subgradient second moment Ou Paudice Wang 2026",
+        "limit": 5,
+        "urls": [
+          "https://arxiv.org/html/2611.24151",
+          "https://arxiv.org/pdf/2611.24151",
+          "https://arxiv.org/abs/2611.24151",
+          "https://arxiv.org/abs/2611.24151v1",
+          "https://research.draconitic.com/paper/ay2nj1czsghys"
+        ]
+      },
+      {
+        "query": "stochastic approximation almost sure rates convex Moreau envelope variable smoothing last iterate 2026",
+        "limit": 5,
+        "urls": [
+          "https://arxiv.org/pdf/2605.07104",
+          "https://arxiv.org/abs/2605.07104",
+          "https://arxiv.org/html/2611.24151",
+          "https://arxiv.org/html/2605.07104",
+          "https://mail.scholarbro.com/p/431940-almost-sure-convergence-rates-of-stochastic-approximation-and-reinforc"
+        ]
+      }
+    ],
+    "exclusions": "Local titles, search snippets, duplicate renderings, third-party summaries and the 2605.07104 lead are not proof evidence. All 2611.24151 hits resolved against the one versioned PDF. No claim about absent or later results."
+  },
+  "primary": {
+    "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+    "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+    "pdf": "https://arxiv.org/pdf/2611.24151v1",
+    "history": "https://arxiv.org/abs/2611.24151",
+    "version": "Preprint v1, 2026-11-18, only version listed, no withdrawal shown.",
+    "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+    "access": {
+      "pdf": "HTTP 200; 38 pages; SHA-256 matches the previous local v1 copy.",
+      "html": "https://arxiv.org/html/2611.24151v1",
+      "html_status": "HTTP 200, corroborative only; locators refer to PDF page numbers.",
+      "history": "HTTP 200; checked arXiv submission history for revisions and withdrawal."
+    },
+    "scope": "Only primary comparator for this bounded proof audit; same paper across formats. No independent priority determination.",
+    "locators": [
+      "pp. 3–4, Assumptions 1–2 and (2.1): convex setup, projection, history, update and iterate indexing.",
+      "p. 10, Assumption 6 and Theorem 4.2: conditional mean and raw second moment; existence result at log exponent 1/2 plus any positive epsilon, not the general target assertion.",
+      "pp. 11–12, (4.1)–(4.4): distance control and normalized envelope route with the relaxed smoothing error. Compare p. 22, Lemma B.11 (B.19)–(B.22) for the schedules and smoothing.",
+      "p. 18, Theorem B.2 (B.2): deterministic summable multiplicative coefficients; adapted nonnegative integrable processes; summable expected additive errors. Both the multiplicative term and decrease can be set to zero.",
+      "pp. 19–20, Lemma B.6 (B.7)–(B.9): retain the residual at smaller smoothing on p. 20, not just the final upper bound by the squared subgradient norm.",
+      "p. 20, Lemma B.7 (B.10)–(B.11): fixed smoothing descent is signed before dropping the decrease. Match the old iterate and new smoothing before combining."
+    ]
+  },
+  "recheck": {
+    "method": "For each relevant page compare pdftotext -f PAGE -l PAGE -layout opw.pdf - and the same command with -raw. Two readings of one source, not independent publications.",
+    "pages": [
+      3,
+      4,
+      10,
+      11,
+      12,
+      18,
+      19,
+      20,
+      22
+    ],
+    "diagnostic": "Optional metadata reader exited 2 (pypdf unavailable); pdfinfo supplied metadata and Poppler supplied both text passes. No locator rests on a snippet.",
+    "math": "Exact rational exponent, two-point moment and common-competitor polynomial coefficient checks only. Full reasoning in research/proofs/moving-envelope-audit.md."
+  },
+  "accounting": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-28",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
