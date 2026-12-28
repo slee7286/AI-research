@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "ce9ec0594311ef6c9f85beace3025057441b2ec31cf9a4e5798794397e00fbcb",
+  "verdict": "pass",
+  "finding": "ICALP: ordered counting matches completed-rank space for fixed alphabets when N and T are polynomial in W, N is at least W, T at least 2W plus L, inverse epsilon above four through square root W and delay at most order log W divided by epsilon. Retire this regime. The larger-delay gap between controls is not a separation.",
+  "evidence_level": "comparative",
+  "maturity": 2,
+  "stalled_turns": {
+    "icalp": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Is Proposition 2, the finite-energy schedule escaping the original OPW hard instance at little-o of n^(-1/4) almost surely, already explicit or a short implication of prior inverse-clock or slow-gradient proofs?"
+  },
+  "statement": "For the stated deterministic event-time rank model, minimum worst-case working space including pending state is Theta(epsilon inverse times log squared W) bits in the covered regime. No extra asymptotic cost versus event order there.",
+  "assumptions": "Fixed U, fixed c above one, W at most N at most W^c, 2W+L at most T at most W^c, inverse epsilon above four and at most sqrt W, integer L from zero to W-1 of order at most log W divided by epsilon. At most N events, delay zero through L, ties and bursts legal. For every stream, external tick t from W+L through T and supplied threshold, count keys at most that threshold on the W event ticks ending at t-L after arrivals, within epsilon times their population.",
+  "prior_result": "Datar, Gionis, Indyk and Motwani, SIAM J. Comput. 31 (2002), pp. 1799–1805, Theorems 1, 2 and 5, Lemma 1 and section 4. Use the bucket and packing arguments, not a verbatim current-window theorem. Asynchronous journal proof not accessible.",
+  "argument": "Accumulate exact multiplicities in L+1 stamp rows. Release the completed row into ordered per-key exponential histograms, deleting all expired buckets. Full retained total errs by at most C-1 for oldest bucket size C and newer mass at least ceil(1/epsilon) times C-1. Sum through threshold. For necessity send only selected ticks at maximum delay and query the largest key after a common silent continuation. A differing subblock yields disjoint allowable intervals; distinct prefix states give the matching bit count.",
+  "independent_check": "Integrator reconstructed the tied six-record trace, silent releases, empty and zero-delay cases, and separately checked a 64-tick hard pair giving 1 versus 3 at report 84. Checked primary layout and raw transcriptions plus rendered formulas. No external audit or Lean claim.",
+  "evidence": "research/proofs/watermark-rank.md sections 1–5; research/experiments/watermark-rank-priority-sources.json records searches, access limits and edition hashes.",
+  "limitation": "Only the covered regime. For binary keys, N=W, T=2W+L, epsilon one eighth and L rounded up from log W times log log W, the compared bounds differ by a log log W factor. Immediate observed sums and median guarantees are not a completed-rank proof.",
+  "reversal": "Reopen the covered comparison on a broken cut, error or bit charge. Resolve the residual comparison with an aligned direct summary or stronger admissible lower family, not by counting pending records alone.",
+  "ai_use": "GPT-6.3-astra screened and read primary sources, adapted the proofs and drafted the comparison. Direct arithmetic and independent cuts checked by the same integrator. Singleton correction included. Human verification and disclosure pending. No execution workers.",
+  "paper_delta": "research/paper/icalp/README.md now treats the matched regime as an inherited baseline and isolates one larger-delay comparison. ICML proofs and attribution unchanged.",
+  "cost": "Parent study window from registration through evidence save: 11.72 min, local CPU, 4,871,997 bytes scratch at evidence review; no execution workers or experiments. GPT-6.3-astra session deltas: 40 calls, 80184 input, 20493 output (includes 3016 reasoning), 5847376 cache read, 0 cache write. Standard API-equivalent USD 3.80 short or 7.19 long at Dec 28 rates in the source receipt, not a bill. Actual billing, retrieval cost and CPU seconds unknown. Setup, closeout and separate planner excluded."
+}
