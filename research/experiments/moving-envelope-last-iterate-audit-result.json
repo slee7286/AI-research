@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "cf50b1f92f44080040840d47c62ea8d95d65758522b227c0b27c16c290c70115",
+  "verdict": "pass",
+  "finding": "Theorem 1 sufficiency survives line by line. At finite mass the printed deterministic schedule gives almost-sure little-o at all last iterates per instance. The signed comparison uses the same pre-response residual at next smoothing; both normalized charges have summable expectations, even across long plateaus. A two-point oracle violates the analogous realized-increment bound infinitely often, not the conditional estimate. Keep the short proof with explicit conditioning and summability references. No new technique or priority claim.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Do Theorem 1 sections 2 and 3 as printed force infinite normalized limsup almost surely on one fixed instance per deterministic schedule for every admissible divergent target, including irregular plateaus and shifted shock indices?"
+  },
+  "statement": "For every admissible finite-mass target, set a_k=1/(k B_k) before the instance. For each admissible instance separately the normalized last objective gap tends to zero almost surely on one run.",
+  "assumptions": "Positive finite nondecreasing L with L_k/k eventually nonincreasing to zero, B_k=(L_k/k)^(1/4), finite sum of 1/(k L_k). Unit square from (1,0), Euclidean projection, globally convex 1-Lipschitz loss, pre-response iterate and step, next-measurable response with conditional mean a global subgradient and raw conditional second moment at most two.",
+  "prior_result": "Ou, Paudice and Wang arXiv:2611.24151v1, Theorem 4.2 p. 10 states log powers above one half. Combine their proof of (B.9) and signed (B.10) p. 20 before (B.11), then use Theorem B.2 p. 18. Short deduction, not an original descent lemma.",
+  "argument": "research/proofs/moving-envelope-audit.md §§1–5. Distance descent sums the expected weighted gap. With d fixed, the residual absorbs smoothing variation; conditional normalized drift costs at most a_k times the gap divided by four plus sqrt(2)/(d k L_k). The finite limit vanishes by harmonic divergence. Intersect over d=1/q on the same trajectory.",
+  "independent_check": "Same integrator, §§4–6: completed a square at a common competitor, stopped at first exceedance and checked flat L and flat B seams. Both derivations agree. Realized increments fail the stronger reading on a linear instance. No external or formal verification.",
+  "evidence": "research/experiments/moving-envelope-last-iterate-audit.md, research/experiments/moving-envelope-last-iterate-audit-sources.json and research/proofs/moving-envelope-audit.md; audited manuscript lines 17–71 at intake.",
+  "limitation": "Written sufficiency only. Does not certify the printed necessity argument, novelty, other models or a common null set over instances.",
+  "reversal": "Reopen on a defect in the retained coefficient, normalized drift or all-index limit passage. A positive probability of nonzero normalized limsup on an admissible instance would refute these steps, not all schedules.",
+  "ai_use": "gpt-6.3-astra integrator reconstructed and challenged the proof, checked OPW v1 in two PDF text modes, verified exact coefficients and moments with Python and edited the draft. No execution worker; human verification and disclosure pending.",
+  "paper_delta": "Theorem 1 section 1 retained. Specify pre-response comparator, conditional increase, both summability inputs and harmonic limit argument. Credit unchanged.",
+  "cost": "Local CPU only, 8.38 min from just before registration through verified evidence checkpoint, including recovery checks and metadata failure; about 1.6 MB study scratch. Parent gpt-6.3-astra session deltas: 21 calls, 77,653 input, 18,908 output, 3,179,271 cache read, 0 cache write; 7,638 reasoning not added again. Standard API equivalents USD 2.65 short or 4.92 long using the Dec 28 rates in the source receipt, not a bill. Exact billing, CPU seconds and search cost unknown. No study workers. Setup, closeout and separate planning excluded."
+}

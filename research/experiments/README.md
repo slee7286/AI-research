@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [moving-envelope-last-iterate-audit](moving-envelope-last-iterate-audit.md) — pass for [Theorem 1 sufficiency](../proofs/moving-envelope-audit.md), written level 2. The conditional drift bound suffices at all indices and survives both kinds of plateau. Its realized-step analogue fails. [OPW comparison](moving-envelope-last-iterate-audit-sources.json).
+- [moving-envelope-last-iterate-audit](moving-envelope-last-iterate-audit.md) — pass for [Theorem 1 sufficiency](../proofs/moving-envelope-audit.md), written level 2. The conditional drift bound suffices at all indices and survives both kinds of plateau. Its realized-step analogue fails. [OPW comparison](moving-envelope-last-iterate-audit-sources.json). [Grade](moving-envelope-last-iterate-audit-result.json).
 - [mixed-energy-corollary-reconstruction](mixed-energy-corollary-reconstruction.md) — [mixed-law proof](../proofs/mixed-energy-audit.md) reconstructed, written level 2. One instance before the draw even without a first moment. [Sources](mixed-energy-corollary-reconstruction-sources.json) · [Corollary 3](../paper/last-iterate-sgd/README.md#corollary-3-private-randomization-before-play) · [Pass](mixed-energy-corollary-reconstruction-result.json)
 - [opw-escape-attribution-audit](opw-escape-attribution-audit.md) — pass the [escape implication](../proofs/opw-escape-credit.md), written level 2. [Primary checks](opw-escape-attribution-audit-sources.json) · [Attribution](../paper/last-iterate-sgd/attribution.md) · [Result](opw-escape-attribution-audit-result.json)
 - [watermark-rank-priority](watermark-rank-priority.md) — pass the [restricted bit comparison](../proofs/watermark-rank.md), level 2. Retire the fixed-alphabet regime through delay of order log W divided by ε; no disorder premium proved. [Result](watermark-rank-priority-result.json) · [Sources](watermark-rank-priority-sources.json) · [ICALP scope](../paper/icalp/README.md)
@@ -27,6 +27,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- ICML D1/D4: [conditional descent](../proofs/moving-envelope-audit.md#a-false-stronger-reading) does not cap individual jumps. A legal two-point oracle exceeds the displayed bound infinitely often almost surely, yet those normalized excursions vanish. Do not require realized-step descent or infer all-index convergence from a weighted sum alone.
 
 - ICML D1: [private-law audit](../proofs/mixed-energy-audit.md). A raw mean step can be infinite. Choose prefixes from the law, not by minimizing on a draw. Restart the clock pathwise, not uniformly. The same kernel operates on both branches. Reopen for a specific proof defect or changed information model.
 
