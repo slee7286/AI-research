@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "caeec2cede1ceccbd308384bd001d39ea2f3b41ab66fe20af354de5fdb08eda6",
+  "verdict": "pass",
+  "finding": "ICML D1: Proposition 2 is a short deduction, not a separate novelty claim. On the original OPW example, one deterministic comparison schedule has finite weighted energy and almost-sure last gap little-o of n^(-1/4). This does not contradict the negative-log lower bound or establish priority for the synthesis.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Can an independent reconstruction falsify Corollary 3 for a private pre-play law mixing finite and infinite energy, with one admissible instance fixed before the draw and infinite normalized limsup almost surely at divergent mass?"
+  },
+  "statement": "For the fixed OPW v1 Appendix E instance there exists one profile-dependent deterministic positive horizon-free schedule, chosen before any draws, with sum of sqrt(k) times squared steps finite and n^(1/4) times the last objective gap tending to zero almost surely. The same sequence clears each fixed dyadic offset.",
+  "assumptions": "Euclidean projection on the original box from (0,2). Half the sum of absolute value and the fixed flat potential; sign at zero is zero. Preserve the conditional three-point shock law after step selection and independent uniform multiplier on [1/2,3/2], not an IID loss distribution.",
+  "prior_result": "Ou, Paudice and Wang 2611.24151v1 p. 10 Theorem 4.1 concerns strictly negative log powers. Use pp. 21, 35-38 (B.13)-(B.16), (E.3)-(E.6), not a converse to (E.12). Siegel and Wojtowytsch 2310.17610v1 Lemma 2.3 p. 6 controls flow area; Lemma 3.1 proof Step 2 p. 14 supplies the one-step distance estimate, not a variable-step stochastic conclusion.",
+  "argument": "Set steps to the deterministic comparison gap divided by twice the square root of time. Move that comparison by one eighth of the step times its flat slope. Its clock trails the actual clock. Squared distance pays at least a quarter of each original energy term. The terms are decreasing and summable, so time times the energy term tends to zero, giving all-offset little-o. The shock count has finite expectation. Divergent total steps and adjacent ratios above one half control the remaining sign updates.",
+  "independent_check": "Backward calculation by the integrator, research/proofs/opw-escape-credit.md section 4: order preservation without clocks and a factored distance drop force a forbidden positive last-half energy tail for bad flat gaps. Tracing bad sign gaps backwards would require unbounded displacement after shocks cease. One full event covers all offsets. No outside certification.",
+  "evidence": "research/proofs/opw-escape-credit.md sections 1-4; research/experiments/opw-escape-attribution-audit-sources.json; research/experiments/opw-escape-attribution-audit.md",
+  "limitation": "Only the specified OPW example and protocol. This is not a schedule for all instances, a negative-log escape, or exhaustive priority clearance. Springer chapter unavailable. Written proof only.",
+  "reversal": "Reopen if an original-law mismatch, faulty energy, clock or sign argument, changed edition or earlier explicit escape is documented.",
+  "ai_use": "GPT-6.3-astra compared pinned primary PDFs, derived the schedule and backward checks, and revised the manuscript and credit. Raw and layout transcriptions plus rendered formula checks. No study worker. Human verification and disclosure pending; independent planners provide no evidence.",
+  "paper_delta": "Replaced the main Proposition 2 dyadic argument with a scalar comparison. Retained the alternate proof and moved escape credit to category 2. The criterion and private-law extension are unchanged.",
+  "cost": "Study window 9.09 min from registration through evidence checkpoint including failed access, local CPU, 2818819 bytes study scratch, no GPU or study workers. GPT-6.3-astra parent observed deltas: 28 calls, 69109 input, 18825 output including 4622 reasoning, 4345704 cache read, 0 write. Standard USD 3.04 short or 5.71 long API equivalents at Dec 28 rates in source receipt, not a bill. Actual billing, retrieval cost and CPU seconds unknown. Setup, closeout and separate planner excluded."
+}

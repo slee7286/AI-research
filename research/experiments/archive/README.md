@@ -19,3 +19,4 @@
 - 2026-12-28 · [colt-hidden-departure-priority](colt-hidden-departure-priority/next.md) · [fail](../colt-hidden-departure-priority-result.json) · [search](colt-hidden-departure-priority/decision.json) → fixed-law-frontier-implication-audit
 - 2026-12-28 · [fixed-law-frontier-implication-audit](fixed-law-frontier-implication-audit/next.md) · [fail](../fixed-law-frontier-implication-audit-result.json) · [search](fixed-law-frontier-implication-audit/decision.json) → watermark-rank-priority
 - 2026-12-28 · [watermark-rank-priority](watermark-rank-priority/next.md) · [pass](../watermark-rank-priority-result.json) · [search](watermark-rank-priority/decision.json) → opw-escape-attribution-audit
+- 2026-12-28 · [opw-escape-attribution-audit](opw-escape-attribution-audit/next.md) · [pass](../opw-escape-attribution-audit-result.json) · [search](opw-escape-attribution-audit/decision.json) → mixed-energy-corollary-reconstruction

@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [opw-escape-attribution-audit](opw-escape-attribution-audit.md) — [escape implication](../proofs/opw-escape-credit.md), written level 2. [Primary checks](opw-escape-attribution-audit-sources.json) · [Attribution](../paper/last-iterate-sgd/attribution.md)
+- [opw-escape-attribution-audit](opw-escape-attribution-audit.md) — pass the [escape implication](../proofs/opw-escape-credit.md), written level 2. [Primary checks](opw-escape-attribution-audit-sources.json) · [Attribution](../paper/last-iterate-sgd/attribution.md) · [Result](opw-escape-attribution-audit-result.json)
 - [watermark-rank-priority](watermark-rank-priority.md) — pass the [restricted bit comparison](../proofs/watermark-rank.md), level 2. Retire the fixed-alphabet regime through delay of order log W divided by ε; no disorder premium proved. [Result](watermark-rank-priority-result.json) · [Sources](watermark-rank-priority-sources.json) · [ICALP scope](../paper/icalp/README.md)
 - [fixed-law-frontier-implication-audit](fixed-law-frontier-implication-audit.md) — fail the originality distinction, not the theorem. [Joint derivation](../proofs/fixed-law-frontier.md), level 2: weighted mean steps suffice to select one hard instance before the private draw. [Sources](fixed-law-frontier-implication-audit-sources.json) · [Result](fixed-law-frontier-implication-audit-result.json)
 - [colt-hidden-departure-priority](colt-hidden-departure-priority.md) — fail for direct prior implication, not the [proposition](../paper/colt/chain-retirement.md). [Proof comparison](../proofs/hidden-departure-priority.md), level 2: serializing the long-job example recovers the order after a new rank calculation, not the exact constant. No rate novelty claim. [Sources](colt-hidden-departure-priority-sources.json) · [Result](colt-hidden-departure-priority-result.json)
@@ -26,6 +26,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML D1: [OPW escape](../proofs/opw-escape-credit.md) is a short consequence. Do not reverse (E.12), use a different schedule for each offset or substitute a fixed-step convergence theorem. A slow deterministic comparison and one-step distance inequality suffice. Reopen for changed law, proof defect or direct prior.
 - ICALP: [clock and population](../proofs/watermark-rank.md). Pending ticks are not a record bound. Current observed sums can include a newer burst. Keep zeros silent in the counting reduction; filler keys inflate the denominator. Revisit only for a stronger aligned bound or a defect.
 - ICML D1: [match both the profile and the gap](../proofs/fixed-law-frontier.md). The same dyadic test can correspond to the squared gap scale. Weight steps before averaging, not objectives after sampling. The fixed-law proof is a short adaptation; revisit for a defect, closer theorem or changed edition.
 - COLT: [hidden departures](../proofs/hidden-departure-priority.md). A final chain reveals which earlier jobs departed. Condition only on choices made before the current mark. Neither a count-optimal coloring nor a bound for busy time controls the square-root certificate. Revisit for an exact serial comparison or a direct regret argument.
