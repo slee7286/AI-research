@@ -8,7 +8,7 @@ Produce **exactly four distinct, submission-ready manuscripts** for 2027, one pe
 |---|---|---|---|
 |[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Theorem 1, Proposition 2 and Corollary 3](paper/last-iterate-sgd/README.md), written. [Short joint derivation](proofs/fixed-law-frontier.md) covers even the private-law criterion.|Dec 28 comparison and Dec 31 closest-proof reconstruction done. [Account creation, intended authors and reviewer exemption confirmed](publication.md#icml-administrative-readiness). Dec 31: verify profile activation, completeness and contributions. Check [escape priority](paper/last-iterate-sgd/attribution.md) and stress-test proofs before Jan 5 evidence freeze.|
 |[colt](#colt)|Proof development · COLT 2027, no separate abstract date listed|[Retirement proposition](paper/colt/chain-retirement.md): a deterministic certificate gap, not regret. A packing argument already suggests the order.|[Dec 28 comparison and portal recheck](experiments/colt-hidden-departure-priority.md) done for Dec 31; instructions still pending. Recheck on release or by Jan 12; assess learning significance and priority then. Draft Jan 19.|
-|[icalp](#icalp)|Scoping · ICALP 2027 Track A|No result yet|Jan 6: compare memory bounds for sliding-window quantiles with bounded out-of-order arrivals.|
+|[icalp](#icalp)|Scoping · ICALP 2027 Track A|[Fixed-alphabet baseline](paper/icalp/README.md): matching bits through logarithmic delay at constant accuracy, inherited.|Jan 6 comparison recorded Dec 28. Check direct coverage just beyond the matched range before Jan 21 evidence freeze. Draft Feb 1.|
 |[uai](#uai)|Scoping · UAI 2027|No result yet|Jan 12: compare bounds on group calibration error with selective labels and a small random audit.|
 
 Count a paper only after the [promotion checks](publication.md#promotion-criteria) and a complete, independently audited manuscript with a dated handoff. A scoped question, negative study, checked lemma, abstract or empty directory is not a paper. Never count the same central result twice.
@@ -21,12 +21,12 @@ Protect the written characterization first. Check whether [escape from the origi
 
 ## Decision context
 
-- Claim: ICALP Track A scoping only. Determine whether bounded lateness changes the space needed for approximate rank queries over an event-time sliding window. No novelty claim.
-- Control: Compare in-order quantile sketches plus a reorder buffer with direct out-of-order summaries and lower bounds. Match memory units, key universe, errors, randomization and time guarantees.
-- Venue: ICALP first comparison Jan 6, freeze Jan 21, draft Feb 1, audit Feb 5, handoff Feb 8, paper Feb 10 AoE. Protect ICML Dec 31 checks and Jan 5 freeze, COLT and UAI Jan 12 gates.
-- Lead: Read primary results on asynchronous streams, sliding-window quantiles and bounded disorder. Pin one exact query, ties, observations and reporting time, and identify the closest theorem and proof.
-- Blocker: Lateness in timestamps need not bound the number of pending arrivals. State any density assumption. A delayed answer cannot be compared with an immediate answer about unseen data.
-- Counterevidence: An existing asynchronous sketch or lower bound may subsume bounded lateness, or simulation by buffering may suffice. Require a nonempty separation before proposing a new theorem.
+- Claim: ICML D1, Proposition 2 only. On the specific Ou, Paudice and Wang (OPW) instance there exists a deterministic schedule with sum of sqrt(k) times a_k squared finite and almost-sure last-iterate objective gap little-o of n^(-1/4). Test attribution, not the whole criterion again.
+- Control: Match the actual two-coordinate stochastic example, start and oracle. The schedule may use the fixed profile, not the realized draws or a horizon. Distinguish gradient norm, function gap, expectation, big-O and almost-sure little-o.
+- Venue: ICML Dec 31 profile completeness, activation and contributions, Jan 5 evidence freeze, Jan 10 proof chain, Jan 12 draft, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 AoE paper. Protect COLT and UAI Jan 12 and ICALP Jan 21.
+- Lead: Read OPW arXiv:2611.24151 pp. 21, 35, equations B.14 to B.15 and E.3 to E.5, against primary inverse-level clock and arbitrarily slow convex descent proofs. Check individual and joint implications, including intermediate estimates.
+- Blocker: Identify what supplies one finite-energy step sequence that clears every fixed dyadic level offset and still handles the shocks. Earlier audits checked correctness and the converse, not this priority question.
+- Counterevidence: The full criterion including private schedules already admits a short recombination. A similar deduction may erase separate credit here; a failed literature match alone cannot establish novelty.
 
 ## Paper map
 
@@ -63,7 +63,9 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 
 ### icalp
 
-Working question, not a novelty claim. For a timestamped stream, quantify how bounded lateness changes the space needed to answer approximate rank queries over an event-time window. Specify when a query must be answered, which arrivals are observable and how ties count. Compare the best in-order sketch plus a reorder buffer against a direct sketch and an information lower bound. A mere buffering wrapper is not the intended contribution.
+|Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
+|---|---|---|---|---|
+|[Completed ranks](experiments/watermark-rank-priority.md), constant alphabet, polynomial horizons and delay at most order log W divided by epsilon under the stated restrictions|DGIM Thms 1–2, Lemma 1 and §4; group pending records by stamp and key, turn zeros into silence.|[Matching bit bounds](proofs/watermark-rank.md), level 2. The observed endpoint substitution fails on a six-record trace. Asynchronous journal proof not checked.|This is a counting corollary. Charging exact pending counts may create the entire remaining gap.|[Retire the covered regime](paper/icalp/README.md). Reassess binary keys and delay log W times log log W only with an aligned direct summary, a stronger legal lower family or a broken transfer.|
 
 ### uai
 

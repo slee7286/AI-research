@@ -1,0 +1,423 @@
+{
+  "study": "watermark-rank-priority",
+  "as_of": "2026-12-28",
+  "registration": "93bf388bf22aa6ed50024e51a27e033416ecaa23",
+  "scope": "Bounded primary proof screen. Unknown is not negative; no comprehensive priority inference. Full locators, assumptions and conversions in ../proofs/watermark-rank.md.",
+  "local_search": {
+    "command": "python3 -m research.tools.literature search '\"sliding window\" AND (quantiles OR asynchronous)'",
+    "exit": 0,
+    "disposition": "One irrelevant sparse decoding result; no streaming proof."
+  },
+  "inherited_search_leads": [
+    {
+      "query": "approximate quantiles sliding windows out of order streams space complexity timestamps",
+      "urls": [
+        "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/quantiles.pdf",
+        "http://infolab.stanford.edu/~arvind/papers/sw-stat-tr04.pdf"
+      ]
+    },
+    {
+      "query": "asynchronous data streams time based sliding window order statistics quantile sketches bounded delay",
+      "urls": [
+        "https://dl.acm.org/doi/10.1145/1146381.1146397",
+        "https://link.springer.com/article/10.1007/s00446-007-0048-7"
+      ]
+    }
+  ],
+  "live_search": {
+    "method": "Brave search, six distinct strings. Top six requested, widened first two result pages to limit 32 using the same strings. Deduplicate by URL and by work for claims. Two-hop depth for reference or edition lookup; mirror and metadata access attempts below.",
+    "queries": [
+      {
+        "q": "\"asynchronous\" \"sliding windows\" quantiles streaming time data streams Tirthapura pdf",
+        "urls": [
+          "https://www.ece.iastate.edu/snt/files/2015/10/podc07-sketch.pdf",
+          "https://www.ece.iastate.edu/snt/files/2015/10/pods08.pdf",
+          "https://link.springer.com/article/10.1007/s00446-007-0048-7",
+          "https://link.springer.com/chapter/10.1007/978-3-540-70918-3_40",
+          "https://www.semanticscholar.org/paper/Exponentially-Decayed-Aggregates-on-Data-Streams-Cormode-Korn/5b1edb3c1202a2acd277bad91e63c05026bc57e8",
+          "https://www.researchgate.net/publication/221559557_Time-decaying_Aggregates_in_Out-of-order_Streams",
+          "https://dblp.uni-trier.de/pid/40/3710.html",
+          "https://www.researchgate.net/publication/283489011_An_Evaluation_of_Streaming_Algorithms_for_Distinct_Counting_Over_a_Sliding_Window",
+          "https://www.researchgate.net/publication/221559611_Variance_estimation_over_sliding_windows",
+          "https://sodata.win.tue.nl/papers/vldb12.pdf",
+          "https://www.researchgate.net/publication/2857553_Distributed_Streams_Algorithms_for_Sliding_Windows",
+          "https://web.cs.ucla.edu/~rafail/PUBLIC/82.pdf",
+          "https://dl.acm.org/doi/10.1145/1146381.1146397",
+          "https://www.semanticscholar.org/paper/Maintaining-Stream-Statistics-over-Sliding-Windows-Datar-Gionis/21d141bc7ae0046f4015321e7669f6259339fa17",
+          "https://www.cse.ust.hk/~yike/cdhh4.pdf",
+          "https://www.researchgate.net/publication/45891900_Continuous_Monitoring_of_Distributed_Data_Streams_over_a_Time-Based_Sliding_Window",
+          "https://www.researchgate.net/publication/300379037_Quality-driven_processing_of_sliding_window_aggregates_over_out-of-order_data_streams",
+          "https://www.semanticscholar.org/paper/Effective-Computations-on-Sliding-Windows-Braverman-Ostrovsky/c26d8cc2f67722d00525ddf2f3f865db807738fd",
+          "https://link.springer.com/article/10.1007/s00453-011-9506-5"
+        ]
+      },
+      {
+        "q": "\"Maintaining stream statistics over sliding windows\" Datar pdf counts lower bound",
+        "urls": [
+          "http://www-cs-students.stanford.edu/~datar/papers/sicomp_streams.pdf",
+          "https://www.researchgate.net/publication/220618140_Maintaining_Stream_Statistics_over_Sliding_Windows",
+          "https://www.semanticscholar.org/paper/Maintaining-Stream-Statistics-over-Sliding-Windows-Datar-Gionis/21d141bc7ae0046f4015321e7669f6259339fa17",
+          "https://dl.acm.org/doi/10.5555/545381.545466",
+          "https://www.researchgate.net/publication/220780304_Maintaining_stream_statistics_over_sliding_windows_extended_abstract",
+          "https://epubs.siam.org/doi/10.1137/S0097539701398363",
+          "https://www.semanticscholar.org/paper/Maintaining-stream-statistics-over-sliding-windows:-Datar-Gionis/0ff08cadd56bf40913b36654c74f1ca18e5a948f",
+          "https://scholar.google.com/scholar_lookup?title=Maintaining+stream+statistics+over+sliding+windows&amp=&author=M.+Datar&amp=&author=A.+Gionis&amp=&author=P.+Indyk&amp=&author=R.+Motwani&amp=&publication_year=2002&amp=&journal=SIAM+J.+Comput.&amp=&pages=1794-1813&amp=&doi=10.1137/S0097539701398363",
+          "https://infolab.usc.edu/csci599/Fall2003/Data%20Streams/Maintaining%20variance%20and%20k-medians%20over%20data%20stream%20windows.pdf",
+          "https://www.researchgate.net/publication/220778927_Maintaining_Significant_Stream_Statistics_over_Sliding_Windows",
+          "https://www.semanticscholar.org/paper/Maintaining-Stream-Statistics-over-Sliding-Windows-Datar-Gionis/21d141bc7ae0046f4015321e7669f6259339fa17/figure/0",
+          "https://www.researchgate.net/publication/221559503_Maintaining_variance_and_k-medians_over_data_stream_windows",
+          "https://www.facom.ufu.br/~elaine/disc/MFCD/histograms.pdf",
+          "https://www.slideserve.com/slone/maintaining-stream-statistics-over-sliding-windows",
+          "https://www.slideshare.net/slideshow/internet-of-things-data-science/56257953",
+          "https://www.ece.iastate.edu/snt/files/2015/10/tocs04.pdf",
+          "https://people.scs.carleton.ca/~maheshwa/courses/ADS/Lectures/DGIM/dgim.pdf",
+          "https://people.scs.carleton.ca/~maheshwa/courses/3801/F25/Notes/dgim.pdf",
+          "https://www.researchgate.net/publication/4294380_Smooth_Histograms_for_Sliding_Windows"
+        ]
+      },
+      {
+        "q": "\"s00446-007-0048-7\" asynchronous streams quantiles pdf",
+        "urls": [
+          "https://link.springer.com/article/10.1007/s00446-007-0048-7",
+          "https://dblp.uni-trier.de/rec/journals/dc/XuTB08.html?view=bibtex",
+          "https://www.wikidata.org/wiki/Q60148596"
+        ]
+      },
+      {
+        "q": "event time sliding window approximate rank bounded delay out of order streaming quantiles memory lower bounds 2025 2026",
+        "urls": [
+          "https://www.researchgate.net/profile/Michael-Crouch-3/publication/303704827_Online_Algorithm_for_Approximate_Quantile_Queries_on_Sliding_Windows/links/600eb1a0a6fdccdcb87af4cf/Online-Algorithm-for-Approximate-Quantile-Queries-on-Sliding-Windows.pdf",
+          "https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=a48b9dacde8068225cf9dba6cb3052f1c90ab049",
+          "https://akmalkhaniub.github.io/blog/out-of-order-event-processing-windowing-watermarks.html",
+          "https://sites.cs.ucsb.edu/~suri/psdir/ency.pdf",
+          "https://github.com/RRamrakhya/streaming-event-time-windows",
+          "https://arxiv.org/pdf/2611.26852"
+        ]
+      },
+      {
+        "q": "\"Sketching asynchronous data streams over sliding windows\" Xu Tirthapura pdf site:iastate.edu",
+        "urls": [
+          "https://www.ece.iastate.edu/snt/files/2015/10/chh-journal.pdf"
+        ]
+      },
+      {
+        "q": "\"A Deterministic Algorithm\" asynchronous streams sliding window lower bound quantiles pdf Tirthapura order",
+        "urls": [
+          "https://pdfs.semanticscholar.org/ef09/61d8a865c7e6c11d346b67754fb6bf2a8f2a.pdf",
+          "https://link.springer.com/chapter/10.1007/978-3-540-70918-3_40",
+          "http://www.vldb.org/pvldb/vol10/p433-tirthapura.pdf",
+          "https://www.ece.iastate.edu/snt/files/2015/10/pods08.pdf",
+          "https://www.researchgate.net/publication/221559557_Time-decaying_Aggregates_in_Out-of-order_Streams",
+          "https://www.semanticscholar.org/paper/Approximate-counts-and-quantiles-over-sliding-Arasu-Manku/a48b9dacde8068225cf9dba6cb3052f1c90ab049"
+        ]
+      }
+    ],
+    "selection": "Inspect supplied work and primary count or quantile proofs needed for the same statistic. Exclude items on different estimands, unrelated systems or models, blogs, duplicate index hits and unverifiable snippets. No theorem imported from the recent event-time hits. No negative inference from unreviewed results."
+  },
+  "editions": [
+    {
+      "file": "ms.pdf",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/quantiles.pdf",
+      "sha256": "c8fceffd32f8a8dca3478116dc7c5aa0c5053498b57a5f2af766693118ce50e5",
+      "use": "[1] Arasu and Manku, PODS 2004 pp. 286–87, 291, 293–95. Ordered selection and timestamp extension, not direct rank in disorder."
+    },
+    {
+      "file": "asyn.pdf",
+      "url": "https://pdfs.semanticscholar.org/ef09/61d8a865c7e6c11d346b67754fb6bf2a8f2a.pdf",
+      "sha256": "ff964f8a5dfe195497e2fef4a4fab965e88966b9758462f2b7f43eef527e4793",
+      "use": "[2] Busch and Tirthapura author talk, slides 4, 6, 9, 14–19, 38–41, 53–58. Current sum. Nonfatal PDF default-config warning; rendered slide 9 checked."
+    },
+    {
+      "file": "bo.pdf",
+      "url": "https://web.cs.ucla.edu/~rafail/PUBLIC/82.pdf",
+      "sha256": "c0c776cf8e1c235073a8e2dc9d3fd6ac33a940bac9e82b93b7e01d74a7ba876e",
+      "use": "[4] Braverman and Ostrovsky, SIAM J. Comput. 2010 pp. 2115, 2119–20. Smooth histogram cross-check, not a lower bound."
+    },
+    {
+      "file": "podcm.pdf",
+      "url": "https://pdfs.semanticscholar.org/8181/dac7e50940761a312e1d12e511d90796f9a6.pdf",
+      "sha256": "5dc5fb769ac3e191a4ce97913f25094e8e5ea585f1710ee232f7c0b7c8559397",
+      "use": "[5] Tirthapura, Xu and Busch author talk, slides 6, 9, 12, 16–17, 26, 29, 31. Randomized, not assumed identical to the journal text."
+    },
+    {
+      "file": "dga.pdf",
+      "url": "https://web.archive.org/web/20260719214933/http://www-cs-students.stanford.edu/~datar/papers/sicomp_streams.pdf",
+      "sha256": "32503e4dadfc72a7d8d025e777cc31a1cf8b0e159011c2d2a6083e08a03b6eb5",
+      "use": "[8] Datar, Gionis, Indyk and Motwani, SIAM J. Comput. 2002 pp. 1799–1805. Author PDF via Wayback (2026-07-19), identical raw snapshot dgb. Decisive proofs; exact singleton and all-expired handling spelled out in transfer."
+    },
+    {
+      "file": "springmeta",
+      "url": "https://web.archive.org/web/20230814142943/https://link.springer.com/article/10.1007/s00446-007-0048-7",
+      "sha256": "090314731301f922879dd54eff504c5ff6a425db8d22c90456b3e65adcc2464b",
+      "use": "[9] Xu, Tirthapura and Busch, Distributed Computing 20 (2008) pp. 359–374. Wayback 2023-08-14 subscription preview; metadata and abstract only. Theorems and proof unknown."
+    }
+  ],
+  "access_notes": [
+    "HTTP is not proof of content. ct.pdf and tirth returned rejection HTML with 200. dgmirror.pdf was a seminar deck by Beckerle, not the article. Maheshwari notes and notes2 are two teaching versions without the required lower proof. Exclude these from the bibliography. Non-paper pages and metadata were discovery only.",
+    "Springer returned 503 live. The archived journal landing page is not the paper. ACM 403; the talk is not a proof of the proceedings or journal statements. Stanford technical report host unreachable. The Stanford DGIM live URL was unreachable also in browser. Search-only extractor unavailable for page bodies. Wayback availability by host and path recovered the actual SIAM edition. No author PDFs redistributed.",
+    "For each included PDF use pdftotext -layout and -raw and compare printed pages; inspect rendered pages via pdftoppm -f P -l P -singlefile -r 96 -png on dga pages 6 and 9, asyn 9, podcm 26. Extraction agreement is a transcription check, not independent review."
+  ],
+  "fetch_format": "curl -sSL --max-time 22 -o FILE -w HTTP_STATUS_CONTENT_TYPE_SIZE_EFFECTIVE_URL URL. Rows: local label, requested URL, observed status or transport error. Non-2xx, redirects to empty responses and HTML blocks supply no proof.",
+  "fetches": [
+    [
+      "acm",
+      "https://dl.acm.org/doi/10.1145/1146381.1146397",
+      "403 text/html; charset=UTF-8 5075"
+    ],
+    [
+      "acm.json",
+      "https://api.crossref.org/works/10.1145/1146381.1146397",
+      "200 application/json 4624"
+    ],
+    [
+      "asyn.pdf",
+      "https://pdfs.semanticscholar.org/ef09/61d8a865c7e6c11d346b67754fb6bf2a8f2a.pdf",
+      "200 application/pdf 319326"
+    ],
+    [
+      "bo.pdf",
+      "https://web.cs.ucla.edu/~rafail/PUBLIC/82.pdf",
+      "200 application/pdf 316651"
+    ],
+    [
+      "ct.pdf",
+      "https://www.ece.iastate.edu/snt/files/2015/10/pods08.pdf",
+      "200 text/html; charset=utf-8 246"
+    ],
+    [
+      "dg.pdf",
+      "https://www-cs-students.stanford.edu/~datar/papers/sicomp_streams.pdf",
+      "curl: (7) Failed to connect to www-cs-students.stanford.edu port 443 after 156 ms: Could not connect to server\n000  0"
+    ],
+    [
+      "dga.pdf",
+      "https://web.archive.org/web/20260719214933/http://www-cs-students.stanford.edu/~datar/papers/sicomp_streams.pdf",
+      "200 application/pdf 212861"
+    ],
+    [
+      "dgalt",
+      "https://www.cs.helsinki.fi/u/gionis/papers/",
+      "403 text/html; charset=iso-8859-1 284"
+    ],
+    [
+      "dgarchives",
+      "https://archive.org/wayback/available?url=www-cs-students.stanford.edu/~datar/papers/sicomp_streams.pdf",
+      "200 application/json 297"
+    ],
+    [
+      "dgarchives2",
+      "https://archive.org/wayback/available?url=https://link.springer.com/article/10.1007/s00446-007-0048-7",
+      "200 application/json 286"
+    ],
+    [
+      "dgb.pdf",
+      "https://web.archive.org/web/20260719214933id_/http://www-cs-students.stanford.edu/~datar/papers/sicomp_streams.pdf",
+      "200 application/pdf 212861"
+    ],
+    [
+      "dgfaculty",
+      "https://www.kth.se/profile/argioni/",
+      "200 text/html; charset=utf-8 48321"
+    ],
+    [
+      "dghttp.pdf",
+      "http://www-cs-students.stanford.edu/~datar/papers/sicomp_streams.pdf",
+      "curl: (7) Failed to connect to www-cs-students.stanford.edu port 80 after 139 ms: Could not connect to server\n000  0"
+    ],
+    [
+      "dgmeta",
+      "https://api.openalex.org/works/https://doi.org/10.1137/S0097539701398363",
+      "200 application/json 15906"
+    ],
+    [
+      "dgmirror.pdf",
+      "https://pdfs.semanticscholar.org/21d1/41bc7ae0046f4015321e7669f6259339fa17.pdf",
+      "200 application/pdf 225269"
+    ],
+    [
+      "dgps0.pdf",
+      "https://citeseerx.ist.psu.edu/document?doi=10.1.1.78.3412&rep=rep1&type=pdf",
+      "404 text/html 4661 https://web.archive.org/web/20251230112235/https://citeseerx.ist.psu.edu//document?doi=10.1.1.78.3412&rep=rep1&type=pdf"
+    ],
+    [
+      "dgps1.pdf",
+      "https://citeseerx.ist.psu.edu/document?doi=10.1.1.87.8246&rep=rep1&type=pdf",
+      "404 text/html 4661 https://web.archive.org/web/20251230112235/https://citeseerx.ist.psu.edu//document?doi=10.1.1.87.8246&rep=rep1&type=pdf"
+    ],
+    [
+      "dgrg",
+      "https://www.researchgate.net/publication/220618140_Maintaining_Stream_Statistics_over_Sliding_Windows",
+      "403 text/html; charset=UTF-8 21289"
+    ],
+    [
+      "dgsi.pdf",
+      "https://epubs.siam.org/doi/pdf/10.1137/S0097539701398363",
+      "403 text/html; charset=UTF-8 5131"
+    ],
+    [
+      "dgss",
+      "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1137/S0097539701398363?fields=title,openAccessPdf",
+      "200 application/json 186"
+    ],
+    [
+      "dgstan.pdf",
+      "https://www.stanford.edu/~datar/papers/sicomp_streams.pdf",
+      "403  0"
+    ],
+    [
+      "dgtr",
+      "https://www-cs.stanford.edu/~datar/papers/sicomp_streams.pdf",
+      "curl: (7) Failed to connect to www-cs-students.Stanford.Edu port 80 after 141 ms: Could not connect to server\n302 text/html; charset=iso-8859-1 0 http://www-cs-students.Stanford.Edu/~datar/papers/sicomp_streams.pdf"
+    ],
+    [
+      "dgw",
+      "https://archive.org/wayback/available?url=http://www-cs-students.stanford.edu/~datar/papers/sicomp_streams.pdf",
+      "503 text/html; charset=utf-8 11832"
+    ],
+    [
+      "gib",
+      "https://www.cs.cmu.edu/~gibbons/",
+      "200 text/html 24584"
+    ],
+    [
+      "gibb",
+      "https://www.cs.cmu.edu/~gibbons/papers.html",
+      "404 text/html; charset=iso-8859-1 196"
+    ],
+    [
+      "gtlg",
+      "https://www.cs.cmu.edu/~gibbons/papers/",
+      "404 text/html; charset=iso-8859-1 197"
+    ],
+    [
+      "indyk",
+      "https://people.csail.mit.edu/indyk/publications.html",
+      "404 text/html; charset=iso-8859-1 196"
+    ],
+    [
+      "indykhome",
+      "https://people.csail.mit.edu/indyk/",
+      "200 text/html 90447"
+    ],
+    [
+      "ms.pdf",
+      "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/quantiles.pdf",
+      "200 application/pdf 204761"
+    ],
+    [
+      "notes.pdf",
+      "https://people.scs.carleton.ca/~maheshwa/courses/ADS/Lectures/DGIM/dgim.pdf",
+      "200 application/pdf 208501"
+    ],
+    [
+      "notes2.pdf",
+      "https://people.scs.carleton.ca/~maheshwa/courses/3801/F25/Notes/dgim.pdf",
+      "200 application/pdf 264635"
+    ],
+    [
+      "podc.pdf",
+      "https://dl.acm.org/doi/pdf/10.1145/1146381.1146397",
+      "403 text/html; charset=UTF-8 5087"
+    ],
+    [
+      "podcapi",
+      "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/1146381.1146397?fields=title,openAccessPdf",
+      "200 application/json 238"
+    ],
+    [
+      "podcm.pdf",
+      "https://pdfs.semanticscholar.org/8181/dac7e50940761a312e1d12e511d90796f9a6.pdf",
+      "200 application/pdf 457280"
+    ],
+    [
+      "prof",
+      "https://faculty.sites.iastate.edu/snt/publications",
+      "404 text/html; charset=iso-8859-1 196"
+    ],
+    [
+      "siampage",
+      "https://epubs.siam.org/doi/10.1137/S0097539701398363",
+      "403 text/html; charset=UTF-8 5106"
+    ],
+    [
+      "soda",
+      "https://dl.acm.org/doi/10.5555/545381.545466",
+      "403 text/html; charset=UTF-8 5059"
+    ],
+    [
+      "sodaapi",
+      "https://api.semanticscholar.org/graph/v1/paper/DOI:10.5555/545381.545466?fields=title,openAccessPdf",
+      "404 application/json 62"
+    ],
+    [
+      "sodam.pdf",
+      "https://pdfs.semanticscholar.org/0ff0/8cadd56bf40913b36654c74f1ca18e5a948f.pdf",
+      "202 text/html; charset=UTF-8 0 https://www.semanticscholar.org/paper/Maintaining-stream-statistics-over-sliding-windows%3A-Datar-Gionis/0ff08cadd56bf40913b36654c74f1ca18e5a948f?p2df"
+    ],
+    [
+      "spring",
+      "https://link.springer.com/article/10.1007/s00446-007-0048-7",
+      "503 text/html; charset=utf-8 8731"
+    ],
+    [
+      "spring.json",
+      "https://api.crossref.org/works/10.1007/s00446-007-0048-7",
+      "200 application/json 8531"
+    ],
+    [
+      "springmeta",
+      "https://web.archive.org/web/20230814142943/https://link.springer.com/article/10.1007/s00446-007-0048-7",
+      "200 text/html;charset=utf-8 193740"
+    ],
+    [
+      "stan.pdf",
+      "http://infolab.stanford.edu/~arvind/papers/sw-stat-tr04.pdf",
+      "curl: (7) Failed to connect to infolab.stanford.edu port 80 after 154 ms: Could not connect to server\n000  0"
+    ],
+    [
+      "stan1.pdf",
+      "https://infolab.stanford.edu/~arvind/papers/sw-stat-tr04.pdf",
+      "curl: (7) Failed to connect to infolab.stanford.edu port 443 after 142 ms: Could not connect to server\n000  0"
+    ],
+    [
+      "tirth",
+      "https://www.ece.iastate.edu/snt/",
+      "200 text/html; charset=utf-8 246"
+    ],
+    [
+      "xtb",
+      "https://api.openalex.org/works/https://doi.org/10.1007/s00446-007-0048-7",
+      "200 application/json 14480"
+    ],
+    [
+      "xtmirror.pdf",
+      "https://pdfs.semanticscholar.org/be8b/7eeba7a7d85cf7777388cfd552cb67f9fd30.pdf",
+      "202 text/html; charset=UTF-8 0 https://www.semanticscholar.org/paper/Sketching-asynchronous-data-streams-over-sliding-Xu-Tirthapura/be8b7eeba7a7d85cf7777388cfd552cb67f9fd30?p2df"
+    ],
+    [
+      "xtss",
+      "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/s00446-007-0048-7?fields=title,openAccessPdf",
+      "200 application/json 192"
+    ]
+  ],
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "as_of": "2026-12-28",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "8971453f77d6b98be125f3a2c3d55813c42c1708be682152f29284e4d2037ec2"
+  }
+}
