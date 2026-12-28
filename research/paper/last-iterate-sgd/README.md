@@ -168,6 +168,14 @@ Fix any infinite-energy schedule. For each fixed mark $m$, hits with that mark, 
 
 ## Limits and review materials
 
+**Why not compare with a larger target?** To transfer the lower bound one would like $T_n\ge B_n$ eventually, with $nT_n^4$ nondecreasing and $\sum_n1/(n^2 T_n^4)$ still divergent. This need not be possible. Put $N_k=2^{k^2}$ for $k\ge1$, $B_1^4=1/2$ and $B_n^4=1/N_k$ for $N_k\le n<N_{k+1}$. Then $B_n\downarrow0$, and the first $N_k$ terms of each block contribute at least $1/2$ to the original sum by telescoping $1/n-1/(n+1)\le 1/n^2$. Yet if $T_n\ge B_n$ eventually and $nT_n^4$ is nondecreasing, then for all $n$ in every sufficiently late block,
+
+$$
+ nT_n^4\ge (N_k-1)/N_{k-1}\ge4^{k-1}\qquad (N_k\le n<N_{k+1}),
+$$
+
+by comparison at the last index **before** the drop. Each block has $2k+1$ dyadic intervals, each with harmonic sum at most one, so its new contribution is at most $(2k+1)4^{1-k}$, summable in $k$. This [obstruction](../../proofs/plateau-majorant.md) rules out that reduction, not a direct lower bound for irregular targets.
+
 Corollary 3 does not fix one instance before all laws. With feedback the distribution used to choose the slow times could depend on the very instance being constructed. We do not settle adaptive steps, fixed IID losses or arbitrary targets outside the monotone class. IID uniforms do not make the time-varying shock laws stationary. The upper proof and the hard examples use the same oracle constraints. A stronger restriction may change the answer.
 
 The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [joined necessity audit](../../proofs/divergent-necessity-audit.md), [retained descent and alternative localization](upper-bound.md), [a second check of conditional drift and all-index convergence](../../proofs/moving-envelope-audit.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). The [earlier proof chain](../../proofs/pre-opw-envelope-chain.md) checks the two residual conventions and the single-scale transfer. These derivations are not substitutes for external review.
