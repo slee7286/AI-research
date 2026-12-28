@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "fd9d0a68e73d34279589e970be93488dd7a37859a5ad34fb3ddc6ec232aeafe6",
+  "verdict": "pass",
+  "finding": "Pass D1 comparison only. JNN v2 contains genuine fixed-instance recurrence at a smaller scale; KS v3 uses terminal examples. On steps n^(-2/3) both families have gap little-o of n^(-1/4) almost surely. This rules out direct reuse for every schedule, not other transfers or priority. Keep the short synthesis. Test lower-side target regularity next, not the upper side.",
+  "evidence_level": "comparative",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D3: For positive nonincreasing targets B tending to zero with divergent sum of 1/(n^2 B_n^4), can one remove monotonicity of n B_n^4 on the lower side by finding an admissible majorant with divergent mass, or does an irregular target defeat that reduction?"
+  },
+  "maturity": 2,
+  "statement": "One schedule n^(-2/3) gives almost-sure little-o of every admitted B for both inspected families, per instance. Neither family can directly witness the claimed almost-sure infinite limsup for every schedule.",
+  "assumptions": "Positive finite nondecreasing L with L_n/n eventually nonincreasing to zero and divergent reciprocal mass; B_n fourth root of L_n/n. Projected last gap. The separating upper checks use bounded scalar responses with strong convexity or bounded deterministic subgradients on a finite-diameter domain, not the full two-moment class.",
+  "argument": "A projected suffix telescope gives deterministic order n^(-1/3). In both JNN examples, strong drift and bounded responses yield a sixteenth displacement moment of order n^(-16/3), so probabilities of exceeding any fixed positive multiple of n^(-1/4) are summable. See research/proofs/anytime-witness-quantifiers.md sections 2–4.",
+  "prior_result": "Jain, Nagaraj and Netrapalli 1904.12443v2 Theorem 5 and Appendix B (24)–(25), pp. 5, 13–19; Kornowski and Shamir 2604.13870v3 Definition 1, Theorems 3, 5 and Appendix A (6)–(8), pp. 3–5, 12–15. The fixed sign runs have the wrong guaranteed scale and KS coefficients can change with time.",
+  "independent_check": "Internal reverse and forward proof traces, raw and layout extraction plus page images. Recounted disjoint sign runs including the last update, reconstructed scaled scalar examples on the square, checked conditional small-ball probabilities and the zero-form tie in the max-of-linear trajectory. No external sign-off.",
+  "evidence": "research/proofs/anytime-witness-quantifiers.md and research/experiments/anytime-witness-quantifier-audit-sources.json; evidence checkpoint c11c1842dbdca43761d7ed89cc7b70beae1663a9.",
+  "limitation": "Preprint-specific. SIAM text unavailable. A fixed-problem lower bound for a narrower rate is precedent, not our entire criterion. Does not exclude other proofs, imply priority, or settle fixed IID losses.",
+  "reversal": "Reopen for a defect in the common schedule check, a changed edition or a legal transfer with the full target scale, every schedule and one instance with probability-one unbounded normalized limsup.",
+  "ai_use": "gpt-6.3-astra integrator retrieved, checked and compared original proofs, derived restricted transfers and common schedule bounds, and edited the research notes. No execution workers. Human proof, citation and contribution checks remain.",
+  "paper_delta": "Added JNN and KS credit to the introduction and contribution matrix. Keep Theorem 1 at written level 2 and position as a short joint deduction, not an original mechanism.",
+  "cost": "Local CPU only, 11.18 min from just before registration through verified evidence checkpoint; 4.8 MiB scratch at checkpoint. Parent gpt-6.3-astra session deltas: 33 calls, 93,700 input, 21,168 output, 5,523,560 cache read, 0 cache write; 3,580 reasoning not added again. Standard API equivalents USD 3.81 short or 7.19 long using Dec 28 rates in source receipt, not a bill. Exact billing, CPU seconds and search cost unknown. No study workers. Setup, closeout and separate planning excluded."
+}

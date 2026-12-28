@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [anytime-witness-quantifier-audit](anytime-witness-quantifier-audit.md) — D1 pass, comparison only: [one schedule escapes both families](../proofs/anytime-witness-quantifiers.md#4-one-schedule-separates-both-families). JNN already has fixed recurrence on one branch. [Edition checks](anytime-witness-quantifier-audit-sources.json). No priority claim.
+- [anytime-witness-quantifier-audit](anytime-witness-quantifier-audit.md) — D1 pass, comparison only: [one schedule escapes both families](../proofs/anytime-witness-quantifiers.md#4-one-schedule-separates-both-families). JNN already has fixed recurrence on one branch. [Edition checks](anytime-witness-quantifier-audit-sources.json). No priority claim. [Grade](anytime-witness-quantifier-audit-result.json).
 
 - [attainable-envelope-priority-crosswalk](attainable-envelope-priority-crosswalk.md) — D1 pass, comparison only: [an exact anytime worst case need not give one bad trajectory](../proofs/attainable-envelope-priority.md). [Editions and queries](attainable-envelope-priority-crosswalk-sources.json). Priority open. [Grade](attainable-envelope-priority-crosswalk-result.json).
 - [pre-opw-envelope-credit-chain](pre-opw-envelope-credit-chain.md) — fail the separate sufficiency distinction, not Theorem 1. [Earlier estimates](../proofs/pre-opw-envelope-chain.md) already yield the full upper implication (written level 2). [Primary checks](pre-opw-envelope-credit-chain-sources.json). [Draft](../paper/last-iterate-sgd/README.md) now uses one comparator and one scale. [Grade](pre-opw-envelope-credit-chain-result.json).
@@ -33,6 +33,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- ICML D1: [the original anytime examples](../proofs/anytime-witness-quantifiers.md) do not cover steps $n^{-2/3}$ at the target scale. Do not dismiss JNN as expectation only, or sum KS terminal bounds as if from one path. Reopen on a changed edition, defect or different transfer that covers the missing schedules.
 
 - ICML D1: [statement comparison](attainable-envelope-priority-crosswalk.md). Do not repeat these six comparisons without a new version, implication or defect. A supremum at each time, weighted averages and one confidence crossing do not give one bad trajectory. Check earlier witnesses from their original proofs.
 
