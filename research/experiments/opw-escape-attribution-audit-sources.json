@@ -1,0 +1,145 @@
+{
+  "study": "opw-escape-attribution-audit",
+  "date_utc": "2026-12-28",
+  "scope": "Bounded primary proof comparison, two works, one hop to OPW and SW from the prior records. No clearance of priority. Equations and backward check in research/proofs/opw-escape-credit.md.",
+  "primary": [
+    {
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "history": "https://arxiv.org/abs/2611.24151",
+      "version": "Preprint v1, 2026-11-18, only version listed, no withdrawal shown.",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "scope": "OPW discrete clock and exact law",
+      "locators": [
+        "pp. 3–4, pre-response filtration, (2.1), Definition 2.1 (Sfin and S1); p. 10 Assumption 6 and Theorem 4.1. Negative log power p positive, not p zero.",
+        "§3.1 p. 7 profile only, rho_i=2^(-3i), beta_i=rho_i exp(-2^(i^2))/4. Lemmas B.9–B.10 p. 21 (B.13)–(B.16), sign of the integral bound.",
+        "p. 35 (E.3)–(E.5) exact product set, start, objective half-sum, h, pi and independent conditional draws. Lemma E.1 p. 36 (E.6)–(E.7), second moment and no-hit statement.",
+        "Lemma B.1 (B.1) p. 18 and pp. 37–38 (E.10)–(E.13): their divergent branch and finite-energy upper clock are not converse implications. Use the definition of the shock probability and a lower bound on flat clock increments."
+      ],
+      "access": "Live PDF and abstract history HTTP 200, only v1 listed. Cached file build/sparse-clock-priority-audit/opw.pdf matched the live v1 and fixed-law-frontier-implication-audit-sources.json SHA-256. Re-extracted from that identical file."
+    },
+    {
+      "title": "A qualitative difference between gradient flows of convex functions in finite- and infinite-dimensional Hilbert spaces",
+      "authors": "Jonathan W. Siegel, Stephan Wojtowytsch",
+      "pdf": "https://arxiv.org/pdf/2310.17610v1",
+      "history": "https://arxiv.org/abs/2310.17610",
+      "version": "Preprint v1, 2023-10-26; only v1 listed.",
+      "sha256": "da9fbb1322ba13f795a9af6a77f701618c350fb3b9b8d8c8a8f90d37e8209bbd",
+      "scope": "SW continuous and discrete controls",
+      "locators": [
+        "Lemma 2.3, Corollary 2.4 p. 6: integrable flow excess; little-o in flow time. Lemma 2.7 pp. 8–9 and Example 2.9 p. 11: direction of inverse construction and slow curve, not control of a fixed stochastic example.",
+        "Lemma 3.1 pp. 13–14, proof Step 2 first distance display, discrete decreasing-series observation immediately before Corollary 3.2 p. 14. Insert varying scalar steps before summation. No use of the constant-step conclusion.",
+        "§3.2, Lemma 3.3 p. 15: smooth multiplicative-noise expected series, not this projected kink."
+      ],
+      "access": "Live PDF and abstract history HTTP 200, only v1 listed. Cached file build/sparse-clock-priority-audit/sw.pdf matched the live v1 and fixed-law-frontier-implication-audit-sources.json SHA-256. Re-extracted from that identical file."
+    }
+  ],
+  "verification": {
+    "commands": [
+      "curl -LsS --max-time 22 -o FILE URL (record status, size and content type); sha256sum FILE",
+      "pdftotext -layout -f FIRST -l LAST FILE OUT; repeat -raw. Poppler 26.01.0. OPW pp. 3–4, 7, 10, 17–22, 35–38; SW pp. 1–2, 3–6, 7–11, 13–16. Also extracted whole documents for navigation.",
+      "pdftoppm -f P -l P -singlefile -scale-to 1220 -png FILE PREFIX for OPW P=7 and 35. Checked printed exponents, parentheses, probabilities and placement of the factor 1/2."
+    ],
+    "limits": "Exit 0. OPW whole-document extraction gave font mismatch warnings; do not parse flattened exponents. Raw and layout are two transcriptions, not two independent studies. No external proof certification."
+  },
+  "discovery": {
+    "local_command": "python3 -m research.tools.literature search '\"gradient flow\" AND convex'",
+    "local_hits": [
+      "Gradient Flow Sampler-based Distributionally Robust Optimization",
+      "Decision-focused Sparse Tangent Portfolio Optimization",
+      "The Adaptive Complexity of Finding a Stationary Point",
+      "Joint Learning in the {G}aussian Single Index Model",
+      "Mixing Time of the Proximal Sampler in Relative Fisher Information via Strong Data Processing Inequality (Extended Abstract)"
+    ],
+    "local_screen": "No returned title identified this stochastic instance or the inverse-clock comparison. Metadata screen only.",
+    "web_search": [
+      {
+        "query": "\"2611.24151\" last iterate SGD lower bound arbitrary schedules nearly optimal almost sure",
+        "limit": 6,
+        "hits": [
+          "https://arxiv.org/abs/2611.24151v1",
+          "https://arxiv.org/abs/2611.24151",
+          "https://arxiv.org/html/2611.24151",
+          "https://arxiv.org/pdf/2611.24151",
+          "https://research.draconitic.com/paper/ay2nj1czsghys",
+          "https://arxivsignals.io/papers/2611.24151"
+        ]
+      },
+      {
+        "query": "convex gradient flow convergence \"arbitrarily slow\" Siegel Wojtowytsch inverse levels integrable proof",
+        "limit": 6,
+        "hits": [
+          "https://arxiv.org/pdf/2310.17610",
+          "https://ar5iv.labs.arxiv.org/html/2310.17610",
+          "https://arxiv.org/abs/2310.17610",
+          "https://arxiv.org/html/2310.17610",
+          "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+          "https://www.semanticscholar.org/paper/A-qualitative-difference-between-gradient-flows-of-Siegel-Wojtowytsch/98c1a6f6f697ea40c8c731923581cebfc7cdbac3"
+        ]
+      },
+      {
+        "query": "gradient descent hitting time convex objective inverse level sets integrability trajectory finite length slow decay",
+        "limit": 6,
+        "hits": [
+          "https://ar5iv.labs.arxiv.org/html/2310.17610",
+          "https://arxiv.org/pdf/2310.17610",
+          "https://arxiv.org/html/2310.17610",
+          "https://arxiv.org/abs/2310.17610",
+          "https://awesomepapers.io/federated-learning/papers/2310.17610",
+          "https://en.wikipedia.org/wiki/Gradient_descent"
+        ]
+      },
+      {
+        "query": "2026 almost sure last iterate stochastic subgradient hard instance stepsize lower bound convex nonsmooth Ou Paudice Wang",
+        "limit": 6,
+        "hits": [
+          "https://arxiv.org/abs/2611.24151v1",
+          "https://arxiv.org/abs/2611.24151",
+          "https://arxiv.org/pdf/2611.24151",
+          "https://arxiv.org/html/2611.24151v1",
+          "https://research.draconitic.com/paper/ay2nj1czsghys",
+          "https://mail.scholarbro.com/p/553303-nearly-tight-almost-sure-convergence-rates-for-the-last-iterate-of-sgd"
+        ]
+      },
+      {
+        "query": "convex gradient flow dissipation function value rate integrable inverse clock convergence time change gradient descent 2026",
+        "limit": 6,
+        "hits": [
+          "https://ar5iv.labs.arxiv.org/html/2310.17610",
+          "https://arxiv.org/pdf/2610.01426",
+          "https://arxiv.org/pdf/2310.17610",
+          "https://arxiv.org/html/2310.17610v1",
+          "https://arxiv.org/html/2511.20370",
+          "https://academic.oup.com/imajna/article-pdf/45/3/1269/58379271/drae037.pdf"
+        ]
+      }
+    ],
+    "screen": "Repeated listings, summaries, HTML, PDFs and bibliographic records count once per work. Exclude encyclopedia and summary pages. Least-time flow, nonlinear preconditioning and geometric integration leads concern other dynamics on title/metadata screening; no exclusion of implications from their uninspected proofs. No inference from missing hits.",
+    "edition_gap": {
+      "url": "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+      "status": "Springer chapter returned HTTP 503. Wayback available endpoint had no snapshot. Crossref DOI metadata only; used the openly accessible primary arXiv edition. No locator or conclusion transferred to the chapter.",
+      "metadata": "https://api.crossref.org/works/10.1007/978-3-031-66497-7_10"
+    }
+  },
+  "pricing_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "as_of": "2026-12-28",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "8971453f77d6b98be125f3a2c3d55813c42c1708be682152f29284e4d2037ec2"
+  }
+}

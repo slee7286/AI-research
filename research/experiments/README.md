@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [opw-escape-attribution-audit](opw-escape-attribution-audit.md) — registered: ICML D1, test attribution of the fixed-example escape.
+- [opw-escape-attribution-audit](opw-escape-attribution-audit.md) — [escape implication](../proofs/opw-escape-credit.md), written level 2. [Primary checks](opw-escape-attribution-audit-sources.json) · [Attribution](../paper/last-iterate-sgd/attribution.md)
 - [watermark-rank-priority](watermark-rank-priority.md) — pass the [restricted bit comparison](../proofs/watermark-rank.md), level 2. Retire the fixed-alphabet regime through delay of order log W divided by ε; no disorder premium proved. [Result](watermark-rank-priority-result.json) · [Sources](watermark-rank-priority-sources.json) · [ICALP scope](../paper/icalp/README.md)
 - [fixed-law-frontier-implication-audit](fixed-law-frontier-implication-audit.md) — fail the originality distinction, not the theorem. [Joint derivation](../proofs/fixed-law-frontier.md), level 2: weighted mean steps suffice to select one hard instance before the private draw. [Sources](fixed-law-frontier-implication-audit-sources.json) · [Result](fixed-law-frontier-implication-audit-result.json)
 - [colt-hidden-departure-priority](colt-hidden-departure-priority.md) — fail for direct prior implication, not the [proposition](../paper/colt/chain-retirement.md). [Proof comparison](../proofs/hidden-departure-priority.md), level 2: serializing the long-job example recovers the order after a new rank calculation, not the exact constant. No rate novelty claim. [Sources](colt-hidden-departure-priority-sources.json) · [Result](colt-hidden-departure-priority-result.json)

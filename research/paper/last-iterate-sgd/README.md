@@ -116,22 +116,24 @@ For $p\ge0$ set $L_n=(\log(e+n))^{4p}$. Then $L_n/n$ decreases eventually to zer
 
 On the specific OPW instance (E.3)–(E.5), p. 35, there is a deterministic schedule with $\sum_k\sqrt k\,a_k^2<\infty$ and $\Delta_n=o(n^{-1/4})$ almost surely.[1] This does not contradict their lower bound at smaller, negative-log targets.
 
-**Proof.** In their coordinates the gap is $(|u|+\phi(v))/2$, starting at $(0,2)$, with $\phi(v)=\int_0^{|v|}\psi(t)\,dt$ and $\psi$ continuous nondecreasing, $0<\psi(t)\le\min(t,1)$ for $t>0$ by (B.14)–(B.15), p. 21.[1] For integers $m\ge0$ put $q_m=2^{-m/4}$ and
+**Proof.** On $[-1,1]\times[-2,2]$ from $(0,2)$ the gap is $(|u|+\phi(v))/2$ with $\phi(v)=\int_0^{|v|}\psi(t)\,dt$, $0<\psi(t)\le\min(t,1)$ for $t>0$ and $0\le\psi'\le1$ by OPW (B.14)–(B.15).[1] Precompute the steps from the profile:
 
 $$
- H_m=\int_{\{0<t\le2:\,\phi(t)\ge q_m\}}\frac{dt}{\psi(t)},\quad
- z_m=q_m(1+H_m),\quad c_m^2=\sum_{i\ge0}2^{-i}z_{m+i},\quad c_m>0.
+ y_1=2,\quad g_k=\phi(y_k),\quad a_k=\frac{g_k}{2\sqrt k},\quad
+ \eta_k=a_k/8,\quad y_{k+1}=y_k-\eta_k\psi(y_k).
 $$
 
-Summing the geometric tail inside the integral gives $\sum_m q_m H_m\le(1-2^{-1/4})^{-1}\int_0^2\phi(t)/\psi(t)\,dt<\infty$ since $\phi(t)\le t\psi(t)$. Hence $\sum c_m^2\le2\sum z_m<\infty$. Spread total steps $D_m=4c_m/q_m$ evenly over $2^m\le k<2^{m+1}$, omitting finitely many initial blocks to ensure $a_k\le1$. Each block costs at most $16\sqrt2 c_m^2$ in weighted energy. For every fixed integer $j\ge0$,
+Inductively $0<y_k\le2$ and $0<a_k\le k^{-1/2}$. By (E.5) the flat coordinate subtracts $a_k\xi_k\psi(v_k)/2$ with $1/2\le\xi_k\le3/2$, so stays positive without clipping.[1] Since $x\mapsto x-\eta_k\psi(x)$ is increasing and $a_k\xi_k/2\ge\eta_k$, we have $v_k\le y_k$ throughout.
+
+The one-step distance estimate of Siegel and Wojtowytsch (proof of Lemma 3.1, Step 2, p. 14), **before** summing with a constant step, gives[18]
 
 $$
- \frac{D_m}{4(1+H_{m+j})}\ge\frac{2^{-3j/4}}{\sqrt{z_{m+j}}}\to\infty.
+ y_k^2-y_{k+1}^2\ge 2\eta_k g_k-\eta_k^2\psi(y_k)^2\ge\eta_k g_k=\sqrt k\,a_k^2/4.
 $$
 
-By (E.5) the flat update subtracts $a_k\xi_k\psi(v_k)/2$, $1/2\le\xi_k\le3/2$.[1] It stays positive without clipping. The clock $\int_{v_k}^2 dt/\psi(t)$ increases by at least $a_k/4$ by monotonicity. Thus throughout block $m+1$, eventually $\phi(v_n)\le q_{m+j}$. Multiply by $n^{1/4}$ and then let $j\to\infty$.
+Thus $e_k=\sqrt k\,a_k^2=g_k^2/(4\sqrt k)$ is decreasing and summable. Hence $ke_k\to0$ by summing over the last half of each prefix, so $k^{1/4}\phi(v_k)\le2\sqrt{ke_k}\to0$. Also $y_k\to0$, forcing $\sum a_k=\infty$ since $y_{k+1}\ge(1-a_k/8)y_k$.
 
-By (E.4) the shock size is eventually at least $k^{-1/4}$ and its probability at most $\sqrt k\,a_k^2/2$.[1] Almost surely shocks cease. Thereafter $|u_{k+1}|\le\max(|u_k|-a_k/2,a_k/2)$. Since $D_m\to\infty$, each late block ends with $|u|\le D_m/2^{m+1}$, giving $O(2^{-3m/4})$ throughout the next block. This proves the claim. The schedule uses the given profile; it is not a schedule for all instances.
+In (E.4), $h_k\ge k^{-1/4}$ for $k\ge16$, so shock probabilities are at most $e_k/2$.[1] Almost surely shocks cease. As $g_{k+1}\ge g_k-\eta_k\ge15g_k/16$, we have $a_{k+1}\ge a_k/2$. Thereafter, if $|u_k|>a_k$, its magnitude decreases by $a_k/2$. Divergent total steps force entry into $|u_k|\le a_k$, whence $|u_{k+1}|\le a_k/2\le a_{k+1}$. Thus $k^{1/4}|u_k|\to0$. This [short deduction](../../proofs/opw-escape-credit.md) explains the change of witness; we claim no separate novelty.
 
 ## Corollary 3. Private randomization before play
 
@@ -157,7 +159,7 @@ Fix any infinite-energy schedule. For each fixed mark $m$, hits with that mark a
 
 Corollary 3 does not fix one instance before all laws. With feedback the distribution used to choose the slow times could depend on the very instance being constructed. We do not settle adaptive steps, fixed IID losses or arbitrary targets outside the monotone class. IID uniforms do not make the time-varying shock laws stationary. The upper proof and the hard examples use the same oracle constraints. A stronger restriction may change the answer.
 
-The [combined comparison, §§3–6](../../proofs/criterion-implication.md) checks Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [retained descent and alternative localization](upper-bound.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). These derivations are not substitutes for external review.
+The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [retained descent and alternative localization](upper-bound.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). These derivations are not substitutes for external review.
 
 ## Sources
 
