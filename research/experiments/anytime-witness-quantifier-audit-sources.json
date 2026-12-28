@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-28",
+  "plan_sha256": "fd9d0a68e73d34279589e970be93488dd7a37859a5ad34fb3ddc6ec232aeafe6",
+  "registered_commit": "ab733083b414b331a70d04cd70409d7824360bf6",
+  "decision": "D1. Compare the two original anytime proofs to Theorem 1 necessity, not a new lower construction. See research/proofs/anytime-witness-quantifiers.md, sections 1–4.",
+  "local_first": [
+    {
+      "fts": "\"making the last iterate\"",
+      "exit": 0,
+      "result": "No local matches; check live literature before inferring a gap."
+    },
+    {
+      "fts": "\"gradient descent\" AND \"last iterate\" AND suboptimal",
+      "exit": 0,
+      "result": "No local matches; check live literature before inferring a gap."
+    }
+  ],
+  "inherited_leads": {
+    "19": "Supplied HTML fetched, OPW not either target; no bibliographic hit in stripped text for Netrapalli, Kornowski, Making the Last Iterate, 2604.13870 or 1904.12443. Discarded.",
+    "20": {
+      "edition": "de Feo v1, Dec 24; PDF reused locally. Matched previous attainable-envelope-priority-crosswalk-sources.json hash and re-extracted pp. 2, 10 twice. Section 1.2 and references 10 and 12 are pointers, not evidence of the two proofs.",
+      "sha256": "d854c1a8da6b5c9f396790712abc351f8bdcd52bb5c9e52a268151d421d7763a"
+    }
+  },
+  "public_search": [
+    {
+      "query": "\"Making the Last Iterate\" Jain Nagaraj Netrapalli lower bound arxiv",
+      "limit": 6,
+      "hits": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "query": "\"Making the Last Iterate\" SIAM 1108 1130 authors pdf",
+      "limit": 6,
+      "hits": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "query": "Kornowski Shamir gradient descent last iterate lower bounds 2604.13870 latest version",
+      "limit": 6,
+      "hits": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "query": "\"Making the Last Iterate of SGD\" \"1108\" Netrapalli \"SIAM\" filetype:pdf 19M128908X",
+      "limit": 6,
+      "hits": [
+        26,
+        27,
+        9,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "query": "\"bad almost surely\" \"Jain\" Nagaraj \"last iterate\" lower bound SIAM published author version",
+      "limit": 6,
+      "hits": [
+        31,
+        32,
+        33,
+        4
+      ]
+    }
+  ],
+  "readout": "Search results are leads only. Deduplicated into JNN and KS. Other authors, related shuffling and clipped variants, bibliographies, mirrors and snippets excluded as evidence. No inference from missing hits. Two alternate-edition searches after SIAM 403.",
+  "primary": {
+    "JNN": {
+      "versions": {
+        "1": "Mon, 29 Apr 2019 04:33:53 UTC",
+        "2": "Wed, 29 May 2019 16:47:01 UTC"
+      },
+      "records": [
+        1,
+        3,
+        21,
+        23,
+        31
+      ],
+      "control": "PMLR 99 extended abstract p. 1 identifies full v2 (21). Theorem 5 p. 5 and Appendix B pp. 13–19. Signed cusp, quadratic and dyadic runs. Compared v1 and v2 raw lower appendix excluding running heads and whitespace; matched. Author preprint dated May 30, 2019 confirms Theorem 5 p. 5; not the journal.",
+      "unavailable": "7: publisher PDF HTTP 403 HTML, not evidence. The 2021 SIAM edition remains unchecked. No locator transferred from v2."
+    },
+    "KS": {
+      "versions": {
+        "1": "Wed, 15 Apr 2026 13:33:08 UTC",
+        "2": "Fri, 2 Oct 2026 06:36:41 UTC",
+        "3": "Mon, 26 Oct 2026 08:14:54 UTC"
+      },
+      "records": [
+        13,
+        22,
+        24,
+        25
+      ],
+      "control": "v3 (22), Definition 1 p. 3, Theorems 3 and 5 and Remark 4 p. 4, suffix (2)–(3) p. 5, Lemmas 6–8 pp. 6–7, (4)–(5) and footnote 2 p. 8, contradiction p. 9, Appendix A Lemma 9 (6)–(7) and (8) pp. 12–15.",
+      "earlier": "Only version comparison for v1 Theorem 3 p. 3 and Lemma 8 p. 11; v2 Theorem 3 p. 4 and Lemma 9 p. 13. Different exponents and proof numbering."
+    }
+  },
+  "retrievals": {
+    "Author.pdf": {
+      "source": 31,
+      "http_type_bytes": "200 application/pdf 443654",
+      "sha256": "463dd9537e45a702e1660b36119fb425d40e10f233059e8ac26106dfde77b38b",
+      "pages": 19
+    },
+    "J.html": {
+      "source": 1,
+      "http_type_bytes": "200 text/html; charset=utf-8 42297"
+    },
+    "J.pdf": {
+      "source": 21,
+      "http_type_bytes": "200 application/pdf 373458",
+      "sha256": "b21e6c5a7ee389758a82022d2c578d8f78417be14de939a745dbd34e00e6afca",
+      "pages": 19
+    },
+    "J1.pdf": {
+      "source": 23,
+      "http_type_bytes": "200 application/pdf 372840",
+      "sha256": "e0cc28f557bbc82aa5f25bea2c0c9de211787e4a87467b1b3b0aaed9c2244bd2",
+      "pages": 19
+    },
+    "K.html": {
+      "source": 13,
+      "http_type_bytes": "200 text/html; charset=utf-8 39522"
+    },
+    "K.pdf": {
+      "source": 22,
+      "http_type_bytes": "200 application/pdf 327544",
+      "sha256": "85763364288c20270a1f89f64b6c870f3580c4cd23fc3418130e7da67baa84a6",
+      "pages": 15
+    },
+    "K1.pdf": {
+      "source": 24,
+      "http_type_bytes": "200 application/pdf 370034",
+      "sha256": "def7752c6222c5d2e6c9e173cca5a9e18272053e563d8dc1c3732f7c26580b60",
+      "pages": 13
+    },
+    "K2.pdf": {
+      "source": 25,
+      "http_type_bytes": "200 application/pdf 315826",
+      "sha256": "b2631aaa79220cc6912505ddefdb549aece61e436488c16a056796d0cbc37dee",
+      "pages": 16
+    },
+    "Lead.html": {
+      "source": 19,
+      "http_type_bytes": "200 text/html; charset=utf-8 963884"
+    },
+    "P.pdf": {
+      "source": 3,
+      "http_type_bytes": "200 application/pdf 145630",
+      "sha256": "2ac445e010c570b1eda69ca5e20f25f6839b97ef288de46fb810c00f75a2a50a",
+      "pages": 4
+    },
+    "SI.pdf": {
+      "source": 7,
+      "http_type_bytes": "403 text/html; charset=UTF-8 5093"
+    }
+  },
+  "notes": [
+    "Anonymous curl -sSL --max-time 20 --max-filesize 24000000. PDF edition pages and headers checked with pdfinfo and pdftotext (Poppler 26.01.0), -layout and -raw. PDF text is local only. Two readings, not independent sources.",
+    "Corrected a page request: v3 p. 16 out of range (15 pages; v2 has 16). Used the correct endpoints. A font mismatch warning on KS extraction is not proof text. Inspected pdftoppm PNGs of JNN v2 pp. 14, 18 and KS v3 pp. 12, 14 for exact signs, indices and ties. No claim from the failed fetch or a snippet.",
+    "Checks of the printed recurrence and the minimum-index issue use the original instances. Restricted transfers and common upper control are our written deductions, not quotations or novelty claims. No threshold search, model judge or simulation."
+  ],
+  "urls": {
+    "1": "https://arxiv.org/abs/1904.12443",
+    "2": "https://arxiv.org/html/1904.12443.pdf",
+    "3": "https://proceedings.mlr.press/v99/jain19a/jain19a.pdf",
+    "4": "https://arxiv.org/pdf/1904.12443",
+    "5": "https://ui.adsabs.harvard.edu/abs/2019arXiv190412443J/abstract",
+    "6": "https://epubs.siam.org/doi/abs/10.1137/19M128908X",
+    "7": "https://epubs.siam.org/doi/pdf/10.1137/19M128908X",
+    "8": "https://www.sciencegate.app/document/10.1137/19m128908x",
+    "9": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/liu24cg/liu24cg.pdf",
+    "10": "https://iclr.cc/media/iclr-2024/Slides/17432.pdf",
+    "11": "https://epubs.siam.org/doi/abs/10.1137/24M1717762",
+    "12": "https://pith.science/paper/1904.12443",
+    "13": "https://arxiv.org/abs/2604.13870",
+    "14": "https://arxiv.org/html/2604.13870",
+    "15": "https://arxiv.org/pdf/2604.13870",
+    "16": "https://awesomepapers.io/machine-learning/papers/2604.13870",
+    "17": "https://paperswithcode.co/paper/2604.13870",
+    "18": "https://pith.science/paper/2604.13870",
+    "19": "https://arxiv.org/html/2611.24151",
+    "20": "https://arxiv.org/pdf/2612.41420v1",
+    "21": "https://arxiv.org/pdf/1904.12443v2",
+    "22": "https://arxiv.org/pdf/2604.13870v3",
+    "23": "https://arxiv.org/pdf/1904.12443v1",
+    "24": "https://arxiv.org/pdf/2604.13870v1",
+    "25": "https://arxiv.org/pdf/2604.13870v2",
+    "26": "https://arxiv.org/pdf/2312.08531",
+    "27": "https://proceedings.mlr.press/v167/li22a/li22a.pdf",
+    "28": "https://arxiv.org/pdf/2610.21026",
+    "29": "https://par.nsf.gov/servlets/purl/10342577",
+    "30": "https://arxiv.org/pdf/2505.23056",
+    "31": "https://www.prateekjain.org/publications/all_papers/JainNN19.pdf",
+    "32": "https://www.researchgate.net/publication/332750601_Making_the_Last_Iterate_of_SGD_Information_Theoretically_Optimal",
+    "33": "https://arxiv.org/html/1904.12443"
+  },
+  "api_estimate_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-28",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

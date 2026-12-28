@@ -16,6 +16,8 @@ Li, Chen and Wang (Definitions 2.1–2.2 and Theorem 2.3, pp. 3–4) give a seri
 
 The order of the quantifiers also separates this question from other anytime results. De Feo, (1.4) and Theorem 1.1, p. 2, obtains a sharp $(\log t)/t$ rate for strongly convex projected SGD. The worst-case expected gap takes a supremum at each time. Even the deterministic lower construction in (2.3), p. 3, can choose a new problem after $t$ is fixed.[25] In contrast, our lower bound must return to large relative errors on one problem. Other recent results control a time-uniform exponent for clipping, a fixed-time confidence cost, or an accumulated weighted gap rather than the last gap under our assumptions.[26][27][28] See the [statement comparison](../../proofs/attainable-envelope-priority.md).
 
+Fixed-instance recurrence itself has precedent. Jain, Nagaraj and Netrapalli, Theorem 5 and Appendix B, especially Lemma 12 and (25), use bounded noise on an interval. One branch gives almost-sure excursions of size at least a constant times $(\log t)/t$ infinitely often, enough to violate $O(1/t)$.[29] Kornowski and Shamir, Theorem 3 and Appendix A (6)–(8), exclude a uniform anytime $o(\sqrt{\log(t)/t})$ bound even for deterministic subgradients; their max-of-linear examples depend on the evaluation horizon.[30] The scale matters even more than that dependence: at $a_n=n^{-2/3}$ both families of examples have gap $o(n^{-1/4})$ almost surely. See the [witness comparison and common schedule](../../proofs/anytime-witness-quantifiers.md#4-one-schedule-separates-both-families).
+
 ## Model
 
 On $D=[0,1]^2$, start at $x_1=(1,0)$. Let $f:\mathbb R^2\to\mathbb R$ be convex and globally 1-Lipschitz in Euclidean norm, possibly nonsmooth. Write $f_*=\min_D f$ and $\Delta_n=f(x_n)-f_*$. In Theorem 1 an admissible schedule is an infinite deterministic sequence of finite $a_k\ge0$. With $\mathcal F_k$ the pre-response history including $x_k,a_k$, let $G_k$ be $\mathcal F_{k+1}$-measurable and require almost surely
@@ -185,3 +187,5 @@ The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.
 [26] https://arxiv.org/pdf/2610.33381v4
 [27] https://zenodo.org/api/records/25608491/files/confidence_cost.pdf/content
 [28] https://arxiv.org/pdf/2610.23570v2
+[29] https://arxiv.org/pdf/1904.12443v2
+[30] https://arxiv.org/pdf/2604.13870v3
