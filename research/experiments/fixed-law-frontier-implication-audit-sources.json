@@ -1,0 +1,217 @@
+{
+  "study": "fixed-law-frontier-implication-audit",
+  "date_utc": "2026-12-28",
+  "scope": "One ICML D1 audit. Proof and comparison: research/proofs/fixed-law-frontier.md. Four primary works. Read decisive lines twice (Poppler raw and layout from the same PDFs); checked formulas, events and assumptions separately by the integrator. No broad priority clearance or independent human review.",
+  "primary": [
+    {
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "history": "https://arxiv.org/abs/2611.24151",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "locators": [
+        "pp. 3–4, Assumptions 1–2, (2.1), Definition 2.1 (Sfin); p. 10 Assumption 6, Theorems 4.1–4.2. Predictable order, raw moments, negative-log obstruction, not this series theorem.",
+        "pp. 18–20, Lemma B.1, Theorem B.2 and (B.6)–(B.11). Match the support line inside the proof of (B.9) to the negative term of (B.10) before either relaxation.",
+        "p. 7 §3.1; pp. 21–22 Lemmas B.9–B.10; pp. 35–38 Appendix E (E.1)–(E.13). Keep cubic interpolation, no-hit, divisor, truncation and restart. Substitute target, times and heights; do not import (E.10) at changed energy."
+      ],
+      "version": "Preprint v1, 2026-11-18, only version listed, no withdrawal shown.",
+      "check": "Live v1 PDF and abstract submission history; v1 header and bytes match the pinned edition. Only v1 listed. No claim about another edition."
+    },
+    {
+      "title": "Scales of Weight Characterizations for Discrete Hardy and Carleman Type Inequalities",
+      "authors": "Christopher A. Okpoti, Lars-Erik Persson, Anna Wedestig",
+      "pdf": "https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+      "sha256": "080c9c9e68fffc0a83ca6de97c8359bf7763c5d9107dab526cbd4eedfb1c0946",
+      "locators": [
+        "Printed pp. 237–238 (1.3), (1.5), (1.9), pp. 239–241 (2.1), Theorem 1(i), Remark 1(i)*. Inclusive prefix with p=q=2, s=p; alternative check in weighted-movement.md §3."
+      ],
+      "version": "DiVA diva2:1004536 FULLTEXT01, printed pages 236–258",
+      "check": "DiVA returned HTTP 403; re-extracted previously retrieved primary PDF matching the recorded SHA-256 in sparse-clock-priority-audit-sources.json. Freshness unknown."
+    },
+    {
+      "title": "A qualitative difference between gradient flows of convex functions in finite- and infinite-dimensional Hilbert spaces",
+      "authors": "Jonathan W. Siegel, Stephan Wojtowytsch",
+      "history": "https://arxiv.org/abs/2310.17610",
+      "pdf": "https://arxiv.org/pdf/2310.17610v1",
+      "sha256": "da9fbb1322ba13f795a9af6a77f701618c350fb3b9b8d8c8a8f90d37e8209bbd",
+      "locators": [
+        "pp. 8–9 Lemma 2.7, proof via the remaining length; p. 11 Example 2.9. Finite-length sparse speeds: exponential substitution and derivative bounds checked separately, not quoted."
+      ],
+      "version": "Preprint v1, 2023-10-26; only v1 listed.",
+      "check": "Live v1 PDF and abstract submission history; v1 header and bytes match the pinned edition. Only v1 listed. No claim about another edition."
+    },
+    {
+      "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives",
+      "authors": "Ruijie Li, Kang Chen, Tianyu Wang",
+      "history": "https://arxiv.org/abs/2609.08537",
+      "pdf": "https://arxiv.org/pdf/2609.08537v1",
+      "sha256": "c64ccb34bc25ab6475f42f9f3bdb7f1a184cd00ec9d654c5a7bf6d46dc837ea9",
+      "locators": [
+        "p. 1 (1), p. 3 Definitions 2.1–2.2; p. 4 Theorem 2.3, Corollary 2.4; Appendix A pp. 10–11. Deterministic schedule independent of confidence for sufficiency, all instances, one event per confidence and instance.",
+        "pp. 5–6 Algorithm 1, Theorems 3.2, 3.4 and union bound; Appendix B pp. 19–20 (9) and Lemma B.13. Smoothness and centered exponential control for conditional restarts.",
+        "pp. 6–8 Theorem 4.1, Remark 4.2, Lemmas 4.3–4.4, Corollary 4.5; C.1 pp. 21–23 Lemmas C.1–C.3, both marginal tests: curvature depends on n and cumulative steps.",
+        "§4.2, §4.3 pp. 7–8 Lemmas 4.6–4.8, proof of Theorem 4.1; C.2–C.4 pp. 23–28. Single quartic-flat Gaussian instance, shrinking radius, independent block sums and ceiling; separate marginal inputs for recurrence. Reweight only the deterministic arithmetic in the proof of 4.8 p. 28."
+      ],
+      "version": "Preprint v1, arXiv submission 2026-09-08, only v1 listed.",
+      "check": "Live v1 PDF and abstract submission history; v1 header and bytes match the pinned edition. Only v1 listed. No claim about another edition."
+    }
+  ],
+  "planner": [
+    {
+      "query": "Li Chen Wang time-uniform frontier SGD almost sure convergence rates lower bounds arxiv",
+      "urls": [
+        "https://arxiv.org/pdf/2609.08537",
+        "https://arxiv.org/html/2609.08537"
+      ],
+      "screen": "Duplicate LCW lead; read versioned PDF, not the generated summary."
+    },
+    {
+      "query": "Orabona Pál Woodworth SGD almost sure last iterate lower bounds stepsizes slow convergence convex Lipschitz",
+      "urls": [
+        "https://par.nsf.gov/servlets/purl/10065931",
+        "https://proceedings.mlr.press/v89/li19c/li19c.pdf"
+      ],
+      "screen": "Misidentified OPW authors; exclude these unverified alternatives. OPW verified from the v1 title page."
+    }
+  ],
+  "local_fts": [
+    {
+      "query": "\"time uniform\" AND SGD",
+      "limit": 8,
+      "response": "No local matches; check live literature before inferring a gap.",
+      "screen": "No local match."
+    },
+    {
+      "query": "\"last iterate\" AND \"almost sure\"",
+      "limit": 8,
+      "response": "ICML 2026 | Inference of Online {N}ewton Methods with {N}esterov’s Accelerated Sketching | https://proceedings.mlr.press/v306/wang26au.html",
+      "screen": "Newton inference; not a projected SGD rate theorem."
+    }
+  ],
+  "web_discovery": {
+    "limit_per_query": 6,
+    "rule": "One hop to the four named works. Repeated titles, mirrors and versions count once per work. Everything else title/snippet only; exclusion is not evidence of non-implication.",
+    "searches": [
+      {
+        "query": "\"time-uniform\" frontier Li Chen Wang SGD 2609.08537 convex optimization",
+        "results": [
+          {
+            "title": "[2609.08537] The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives",
+            "url": "https://arxiv.org/abs/2609.08537",
+            "screen": "LCW: same preprint or secondary index. Used the pinned primary v1 only."
+          },
+          {
+            "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives",
+            "url": "https://arxiv.org/html/2609.08537",
+            "screen": "LCW: same preprint or secondary index. Used the pinned primary v1 only."
+          },
+          {
+            "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives",
+            "url": "https://arxiv.org/pdf/2609.08537",
+            "screen": "LCW: same preprint or secondary index. Used the pinned primary v1 only."
+          },
+          {
+            "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives — Draconitic Research",
+            "url": "https://research.draconitic.com/paper/1fkgpq5k1mxnb",
+            "screen": "LCW: same preprint or secondary index. Used the pinned primary v1 only."
+          },
+          {
+            "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives · ArXivSignals",
+            "url": "https://arxivsignals.io/papers/2609.08537",
+            "screen": "LCW: same preprint or secondary index. Used the pinned primary v1 only."
+          },
+          {
+            "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives · Pith",
+            "url": "https://pith.science/paper/2609.08537",
+            "screen": "LCW: same preprint or secondary index. Used the pinned primary v1 only."
+          }
+        ]
+      },
+      {
+        "query": "\"almost sure\" last iterate SGD Ou Paudice Wang lower bound 2026",
+        "results": [
+          {
+            "title": "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+            "url": "https://arxiv.org/abs/2611.24151",
+            "screen": "OPW: same preprint or secondary index. Used the pinned primary v1 only."
+          },
+          {
+            "title": "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+            "url": "https://arxiv.org/abs/2611.24151v1",
+            "screen": "OPW: same preprint or secondary index. Used the pinned primary v1 only."
+          },
+          {
+            "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD — Draconitic Research",
+            "url": "https://research.draconitic.com/paper/ay2nj1czsghys",
+            "screen": "OPW: same preprint or secondary index. Used the pinned primary v1 only."
+          },
+          {
+            "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+            "url": "https://arxiv.org/html/2611.24151",
+            "screen": "OPW: same preprint or secondary index. Used the pinned primary v1 only."
+          },
+          {
+            "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD · ArXivSignals",
+            "url": "https://arxivsignals.io/papers/2611.24151",
+            "screen": "OPW: same preprint or secondary index. Used the pinned primary v1 only."
+          },
+          {
+            "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+            "url": "https://arxiv.org/pdf/2611.24151",
+            "screen": "OPW: same preprint or secondary index. Used the pinned primary v1 only."
+          }
+        ]
+      },
+      {
+        "query": "stochastic convex optimization \"randomized stepsizes\" last iterate almost surely necessary sufficient SGD 2026",
+        "results": [
+          {
+            "title": "Acceleration by Random Stepsizes: Hedging, Equalization, and the Arcsine Stepsize Schedule",
+            "url": "https://arxiv.org/pdf/2412.05790",
+            "screen": "Random-step acceleration, not admitted to the fixed four-proof comparison."
+          },
+          {
+            "title": "Acceleration by Random Stepsizes: Hedging, Equalization, and the Arcsine Stepsize Schedule",
+            "url": "https://arxiv.org/html/2412.05790v1",
+            "screen": "Same random-step acceleration work as previous hit."
+          },
+          {
+            "title": "Cyclic and Randomized StepsizesInvoke Heavier Tails in SGD than Constant Stepsize",
+            "url": "https://arxiv.org/html/2302.05516",
+            "screen": "Tail behavior under random or cyclic steps; not one of the four controls."
+          },
+          {
+            "title": "Coupling-based Convergence Diagnostic and Stepsize Scheme for Stochastic Gradient Descent | NSF Public Access Repository",
+            "url": "https://par.nsf.gov/biblio/10610148",
+            "screen": "Convergence diagnostic; index-only, retain for broader SGD search."
+          },
+          {
+            "title": "Randomized Block Subgradient Methods for Convex Nonsmooth and Stochastic Optimization",
+            "url": "https://arxiv.org/html/1509.04609",
+            "screen": "Block updates; not a named primary."
+          }
+        ]
+      }
+    ]
+  },
+  "cost_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "as_of": "2026-12-28",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "8971453f77d6b98be125f3a2c3d55813c42c1708be682152f29284e4d2037ec2"
+  }
+}
