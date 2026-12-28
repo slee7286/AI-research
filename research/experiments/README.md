@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [attainable-envelope-priority-crosswalk](attainable-envelope-priority-crosswalk.md) — registered D1: distinguish an explicit attainable-target theorem from prescribed-step and confidence criteria.
+- [attainable-envelope-priority-crosswalk](attainable-envelope-priority-crosswalk.md) — D1 pass, comparison only: [an exact anytime worst case need not give one bad trajectory](../proofs/attainable-envelope-priority.md). [Editions and queries](attainable-envelope-priority-crosswalk-sources.json). Priority open.
 - [pre-opw-envelope-credit-chain](pre-opw-envelope-credit-chain.md) — fail the separate sufficiency distinction, not Theorem 1. [Earlier estimates](../proofs/pre-opw-envelope-chain.md) already yield the full upper implication (written level 2). [Primary checks](pre-opw-envelope-credit-chain-sources.json). [Draft](../paper/last-iterate-sgd/README.md) now uses one comparator and one scale. [Grade](pre-opw-envelope-credit-chain-result.json).
 - [divergent-envelope-necessity-audit](divergent-envelope-necessity-audit.md) — pass for [Theorem 1 necessity](../proofs/divergent-necessity-audit.md), written level 2. The enlarged scale survives alternating plateaus. Strict-prefix witnesses and post-shock iterates each give arbitrarily large multiples on one fixed instance per deterministic schedule. [Sources](divergent-envelope-necessity-audit-sources.json). [Grade](divergent-envelope-necessity-audit-result.json).
 
