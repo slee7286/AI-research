@@ -78,7 +78,7 @@ $$
  h_n=\min\{S_n,\sqrt{t_n},h_{n-1}t_n/t_{n-1}\}\quad(n>N),\qquad M_n=L_n h_n.
 $$
 
-Each candidate is at least $h_{n-1}$ by induction. Thus $M$ is positive, finite and nondecreasing while $M_n/n=h_n/t_n$ is nonincreasing on the tail and at most $1/\sqrt{t_n}\to0$. For any $C>0$, choose $m\ge N$ with both external caps at least $C$. Induction gives $h_n\ge\min(C,h_m t_n/t_m)$ for $n\ge m$, hence $h_n\to\infty$ even through arbitrarily long plateaus.
+At $N$ both external caps are at least one. For $n>N$ each candidate is at least $h_{n-1}$ by induction. Thus $M$ is positive, finite and nondecreasing while $M_n/n=h_n/t_n$ is nonincreasing on the tail and at most $1/\sqrt{t_n}\to0$. For any $C>0$, choose $m\ge N$ with both external caps at least $C$. Induction gives $h_n\ge\min(C,h_m t_n/t_m)$ for $n\ge m$, hence $h_n\to\infty$ even through arbitrarily long plateaus.
 
 The mass comparison $\sum w_n/S_n=\infty$ is classical (Niculescu and Prăjitură, §2, Lemma 2, p. 2).[16] Indeed, each successive doubling of $S$ from index $i$ to $j$ contributes at least $(S_j-S_i)/S_j\ge1/2$. Thus $\sum1/(nM_n)=\sum w_n/h_n=\infty$. The extra cap on relative growth matters: using $S_n$ alone would increase $M_n/n$ at every tie of $t_n$.
 
@@ -96,9 +96,9 @@ Indeed, the coefficient in parentheses is at most $4T_k M_k^{-3/4}k^{-1/4}=4\sqr
 
 For $b_j=4^{-j}$, $j\ge1$, choose increasing $n_j$ with $m_j=T_{n_j}/b_j$ satisfying $H m_j\le b_j/8$, $m_j A_{n_j}\le b_j/16$ and $m_j\le m_{j-1}/2$ for $j>1$ (last condition only). Decay gives the first and third on a common tail; take $T_n A_n\le b_j^2/16$ there. Define $g=m_j$ on $(b_j/2,2b_j]$, $g=m_1$ above $2b_1$ and $g=0$ on the nonpositive half-line. The bands meet, and the monotone function $g$ takes values in $[0,1]$. Its integral $f(t,s)=\int_0^t g(v)\,dv$ is convex, globally 1-Lipschitz and minimized at zero. The deterministic response $(g(t),0)$ is a global supporting slope even at jumps.
 
-Writing $x_k=(y_k,0)$, we have $a_k g(y_k)\le y_k/4$ by construction, so projection is inactive. First entry below or at $2b_j$ is from above and leaves $y_k>3b_j/2$. Subsequent travel through $n_j$ is at most $m_j A_{n_j}\le b_j/16$. Hence $y_{n_j}>b_j$, also if there was no entry. Integrating just over $(b_j/2,b_j]$ gives $\Delta_{n_j}\ge T_{n_j}/2$.
+Writing $x_k=(y_k,0)$, we have $a_k g(y_k)\le y_k/4$ by construction, so projection is inactive. If $e\le n_j$ is the first index with $y_e\le2b_j$, then $e>1$ and $y_e\ge3y_{e-1}/4>3b_j/2$. From entry onward the slope is at most $m_j$, so $y_e-y_{n_j}\le m_j\sum_{k=e}^{n_j-1}a_k\le b_j/16$, including the empty sum. Hence $y_{n_j}>b_j$, also if there was no entry. Integrating just over $(b_j/2,b_j]$ gives $\Delta_{n_j}\ge T_{n_j}/2$.
 
-**Infinite energy.** Take $f(t,s)=|t|$ and independent uniforms $U_k$ on $[0,1]$, with $\mathcal F_k=\sigma(U_i:i<k)$. At a zero step return $(1,0)$ and set $p_k=0$. Otherwise set $d_k=1+T_k/a_k$, $p_k=1/(1+d_k^2)$ and return $(1-d_k,0)$ when $U_k<p_k$, $(1+1/d_k,0)$ otherwise. The process is adapted by induction. The conditional mean is $(1,0)$, a subgradient on the whole box. The raw second moment at positive steps is $((1-d_k)^2+(d_k+1)^2)/(1+d_k^2)=2$ and at zero steps it is one. Since
+**Infinite energy.** Take $f(t,s)=|t|$ and independent uniforms $U_k$ on $[0,1]$, with $\mathcal F_k=\sigma(U_i:i<k)$. At a zero step return $(1,0)$ and set $p_k=0$. Otherwise set $d_k=1+T_k/a_k$, $p_k=1/(1+d_k^2)$ and return $(1-d_k,0)$ when $U_k<p_k$, $(1+1/d_k,0)$ otherwise. By induction $x_k$ is $\mathcal F_k$-measurable, while $G_k$ and $x_{k+1}$ are $\mathcal F_{k+1}$-measurable. The conditional mean is $(1,0)$, a subgradient on the whole box. The raw second moment at positive steps is $((1-d_k)^2+(d_k+1)^2)/(1+d_k^2)=2$ and at zero steps it is one. Since
 
 $$
  p_k=\frac{a_k^2}{a_k^2+(a_k+T_k)^2}\ge\tfrac15\min\{1,(a_k/T_k)^2\},
@@ -106,7 +106,7 @@ $$
 
 the probabilities have divergent sum. The events $U_k<p_k$ are independent because the thresholds are deterministic. They recur almost surely by Borel–Cantelli. Each late event pushes the first coordinate up by $T_k$ before clipping, leaving $\Delta_{k+1}\ge T_k\ge T_{k+1}$ since eventually $T_k\le1$ and $T$ does not increase.
 
-**Conclusion.** In either case on one probability-one event there are arbitrarily late $n$ with $\Delta_n/B_n\ge T_n/(2B_n)=h_n^{1/4}/2$. The right side tends to infinity on the whole tail. Thus the limsup is infinite on that instance, excluding even random eventual constants. This proves (3) implies (1).
+**Conclusion.** In either case on one probability-one event there are arbitrarily late iterate indices $n$ ($n_j$ or $k+1$, respectively) with $\Delta_n/B_n\ge T_n/(2B_n)=h_n^{1/4}/2$. For any integer $q\ge1$, the whole tail eventually satisfies $h_n\ge [2(q+1)]^4$. Thus the same instance and event witness every threshold $q$ arbitrarily late, excluding even random eventual constants. This proves (3) implies (1).
 
 ## Corollary. No smallest attainable logarithmic exponent
 
@@ -159,7 +159,7 @@ Fix any infinite-energy schedule. For each fixed mark $m$, hits with that mark, 
 
 Corollary 3 does not fix one instance before all laws. With feedback the distribution used to choose the slow times could depend on the very instance being constructed. We do not settle adaptive steps, fixed IID losses or arbitrary targets outside the monotone class. IID uniforms do not make the time-varying shock laws stationary. The upper proof and the hard examples use the same oracle constraints. A stronger restriction may change the answer.
 
-The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [retained descent and alternative localization](upper-bound.md), [a second check of conditional drift and all-index convergence](../../proofs/moving-envelope-audit.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). These derivations are not substitutes for external review.
+The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [joined necessity audit](../../proofs/divergent-necessity-audit.md), [retained descent and alternative localization](upper-bound.md), [a second check of conditional drift and all-index convergence](../../proofs/moving-envelope-audit.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). These derivations are not substitutes for external review.
 
 ## Sources
 

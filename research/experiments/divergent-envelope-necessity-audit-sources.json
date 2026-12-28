@@ -1,0 +1,108 @@
+{
+  "study": "divergent-envelope-necessity-audit",
+  "checked_utc": "2026-12-28",
+  "manuscript_commit": "fe2d789f121d099121cb990b0e755ed1aafbe0a5",
+  "target": "research/paper/last-iterate-sgd/README.md lines 17–43 and 73–109. Joined necessity, not a new priority review.",
+  "primary": [
+    {
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "history": "https://arxiv.org/abs/2611.24151",
+      "version": "Preprint v1, 2026-11-18, only revision listed at access. No withdrawal shown.",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "lead": "https://arxiv.org/html/2611.24151v1",
+      "checked_pages": [
+        3,
+        4,
+        6,
+        10,
+        35,
+        36,
+        37,
+        38
+      ],
+      "locators": [
+        "pp. 3–4, Assumptions 1–2, (2.1), Definition 2.1: projection, feasible minimizer, finite nonnegative predictable steps in Sfin.",
+        "p. 6, §3.1 overview: movement on flat regions versus fresh noise. p. 10, Assumption 6, Theorems 4.1–4.2: conditional subgradient mean and second moment; one fixed example before policies at negative logarithmic powers versus existence of upper schedules above power 1/2.",
+        "p. 35, (E.1)–(E.5): prescribed clocks, box [−1,1] times [−2,2], initial (0,2), step-aware shocks. p. 36, Lemmas E.1–E.2 (E.6)–(E.9): raw second moment at most 49/48, divisor and projection.",
+        "p. 37, Lemma E.3 (E.10), (E.11) and following proof: strict prefix, energy with weight sqrt(k), shock probability and next iterate. p. 38 (E.12)–(E.13) and conclusion: prescribed times and infinite limsup in that normalization. Not the enlarged-scale energy hypothesis."
+      ]
+    },
+    {
+      "title": "Some open problems concerning the convergence of positive series",
+      "authors": "Constantin P. Niculescu, Gabriel T. Prăjitură",
+      "pdf": "https://arxiv.org/pdf/1201.5156v1",
+      "history": "https://arxiv.org/abs/1201.5156",
+      "version": "Preprint v1, 2012-01-24, only version listed at access. No withdrawal shown.",
+      "sha256": "b1bc8e6ac0a7c0dff35f17aef66fe566daf407e16e654e22882335123e7f8900",
+      "checked_pages": [
+        2
+      ],
+      "locators": [
+        "§2, Lemma 2 p. 2: divide the terms of a divergent positive series by their inclusive partial sums. Prepend a unit term; our doubling argument proves what is used. No clock constraint in that lemma and no inspection of the historical original."
+      ]
+    }
+  ],
+  "discovery": {
+    "local_command": "python3 -m research.tools.literature search '\"last iterate\" AND stochastic' --limit 5",
+    "metadata_only": [
+      "https://proceedings.mlr.press/v306/ito26a.html",
+      "https://proceedings.mlr.press/v306/vaidyan26a.html",
+      "https://proceedings.mlr.press/v336/derezinski26b.html",
+      "https://proceedings.mlr.press/v306/sohrabi26a.html",
+      "https://proceedings.mlr.press/v291/ito25a.html"
+    ],
+    "web": [
+      {
+        "query": "almost sure last iterate SGD lower bounds bounded second moment projected Ou Paudice Wang 2026",
+        "limit": 5,
+        "urls": [
+          "https://arxiv.org/html/2611.24151v1",
+          "https://arxiv.org/pdf/2611.24151v1",
+          "https://arxiv.org/abs/2611.24151v1",
+          "https://arxiv.org/abs/2611.24151",
+          "https://mail.scholarbro.com/p/553303-nearly-tight-almost-sure-convergence-rates-for-the-last-iterate-of-sgd"
+        ]
+      },
+      {
+        "query": "divergent series partial sums Abel Dini lemma Niculescu Prajitura",
+        "limit": 5,
+        "urls": [
+          "https://arxiv.org/html/1201.5156",
+          "https://arxiv.org/pdf/1201.5156",
+          "https://en.wikipedia.org/wiki/Abel%E2%80%93Dini%E2%80%93Pringsheim_theorem",
+          "https://www.researchgate.net/publication/317931802_A_note_on_Abel's_partial_summation_formula",
+          "https://en.wikipedia.org/wiki/Abel_sum"
+        ]
+      }
+    ],
+    "exclusions": "Only the two registered primary texts were in scope. Deduplicated arXiv formats by paper, no citation hops. Local metadata, other papers, secondary sources and snippets not used as proof evidence."
+  },
+  "recheck": {
+    "access": "Both versioned PDFs, both histories and the supplied HTML lead returned HTTP 200. Only v1 shown for each, no withdrawal found. Both PDF hashes match the prior enlargement receipt.",
+    "metadata": "pdfinfo: OPW 38 pages, Niculescu and Prăjitură 11, neither encrypted. Poppler used directly because pypdf not installed.",
+    "method": "Compare pdftotext -f PAGE -l PAGE -raw PDF - and -layout at the cited pages. Full OPW raw extraction for evidence quotes reported a font-type warning, exit 0. Also rendered OPW pp. 10 and 37 and series p. 2 using pdftoppm: checked theorem exponents and policy order, strict N−1 in (E.10) obscured by layout extraction, next index and inclusive denominator. These are multiple readings, not separate sources.",
+    "math": "Exact rational checks of powers, band constants, two-point moments and probability denominator. General proof and backward reconstruction in research/proofs/divergent-necessity-audit.md."
+  },
+  "accounting": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-28",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

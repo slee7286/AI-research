@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [divergent-envelope-necessity-audit](divergent-envelope-necessity-audit.md) — registered: ICML D1, test Theorem 1 necessity through both branches at their actual iterate indices.
+- [divergent-envelope-necessity-audit](divergent-envelope-necessity-audit.md) — pass for [Theorem 1 necessity](../proofs/divergent-necessity-audit.md), written level 2. The enlarged scale survives alternating plateaus. Strict-prefix witnesses and post-shock iterates each give arbitrarily large multiples on one fixed instance per deterministic schedule. [Sources](divergent-envelope-necessity-audit-sources.json).
 
 - [moving-envelope-last-iterate-audit](moving-envelope-last-iterate-audit.md) — pass for [Theorem 1 sufficiency](../proofs/moving-envelope-audit.md), written level 2. The conditional drift bound suffices at all indices and survives both kinds of plateau. Its realized-step analogue fails. [OPW comparison](moving-envelope-last-iterate-audit-sources.json). [Grade](moving-envelope-last-iterate-audit-result.json).
 - [mixed-energy-corollary-reconstruction](mixed-energy-corollary-reconstruction.md) — [mixed-law proof](../proofs/mixed-energy-audit.md) reconstructed, written level 2. One instance before the draw even without a first moment. [Sources](mixed-energy-corollary-reconstruction-sources.json) · [Corollary 3](../paper/last-iterate-sgd/README.md#corollary-3-private-randomization-before-play) · [Pass](mixed-energy-corollary-reconstruction-result.json)
