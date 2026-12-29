@@ -1,6 +1,6 @@
 # A Sharp Summability Criterion for Almost-Sure Last-Iterate Convergence of Projected SGD
 
-Working manuscript · theorem and proof for review · 28 December 2026. Written derivation, not an originality claim, formal verification or independent sign-off.
+Working manuscript · theorem and proof for review · 29 December 2026. Written derivation, not an originality claim, formal verification or independent sign-off.
 
 ## Question
 
@@ -56,7 +56,9 @@ $$
  \mathbb E_k\|x_{k+1}-z\|^2\le\|x_k-z\|^2-2a_k(f(x_k)-f(z))+2a_k^2.
 $$
 
-Taking $z$ to be a minimizer and telescoping expectations gives $\sum_k a_k\mathbb E\Delta_k<\infty$ since $a_k^2\le k^{-3/2}/\sqrt{L_1}$. To control excursions between small gaps, use the same calculation with a moving comparator. This is the projected square of Davis and Drusvyatskiy, proof of Theorem 3.1, (3.6)–(3.8), pp. 13–14, used conditionally rather than importing their IID theorem.[21] For the change of parameter we test the old minimizer directly, as in Böhm and Wright, proof of Lemma 4.1, pp. 11–12.[23] See also Boţ and Böhm, Lemma 2.6 (5), p. 5, and OPW's proof of (B.9) and (B.10) on p. 20 for an [alternative signed argument](../../proofs/pre-opw-envelope-chain.md#3-combining-the-earlier-estimates).[24][1]
+Taking $z$ to be a minimizer and telescoping expectations gives $\sum_k a_k\mathbb E\Delta_k<\infty$ since $a_k^2\le k^{-3/2}/\sqrt{L_1}$. To control excursions between small gaps, use the same calculation with a moving comparator. This is the projected square of Davis and Drusvyatskiy, proof of Theorem 3.1, (3.6)–(3.8), pp. 13–14, used conditionally rather than importing their IID theorem.[21] The same projected square follows from Vaidyan, Friedlander and Alacaoglu (3.3), p. 5: set the regularizer to the indicator and [complete the square](../../proofs/proximal-attribution.md#2-a-deduction-using-just-the-proximal-inequalities) **before** conditioning. Their Corollary 3.4, p. 6, instead gives an expected gap with smooth components and a horizon-dependent step.[31]
+
+For the change of parameter we test the old minimizer directly, as in Böhm and Wright, proof of Lemma 4.1, pp. 11–12.[23] See also Boţ and Böhm, Lemma 2.6 (5), p. 5, and OPW's proof of (B.9) and (B.10) on p. 20 for an [alternative signed argument](../../proofs/pre-opw-envelope-chain.md#3-combining-the-earlier-estimates).[24][1]
 
 Put $Y_\lambda(x)=\min_{z\in D}(f(z)-f_*+\|x-z\|^2/(2\lambda))$. Write $x=x_k$, $\lambda=B_k$, $\mu=B_{k+1}$. The unique minimizer $w$ at $(x,\lambda)$ depends continuously on $x$ by compactness and uniqueness, hence is known at step $k$. Comparing with $x$ gives $f(x)-f(w)\ge\|x-w\|^2/(2\lambda)$. Use $w$ as a competitor at $(x_{k+1},\mu)$ and apply the projected square:
 
@@ -197,3 +199,4 @@ The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.
 [28] https://arxiv.org/pdf/2610.23570v2
 [29] https://arxiv.org/pdf/1904.12443v2
 [30] https://arxiv.org/pdf/2604.13870v3
+[31] https://raw.githubusercontent.com/mlresearch/v306/main/assets/vaidyan26a/vaidyan26a.pdf
