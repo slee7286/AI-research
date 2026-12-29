@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [diameter-free-envelope-transfer](diameter-free-envelope-transfer.md) — D4 [proof](../proofs/diameter-free-envelope.md): same steps suffice on finite-dimensional closed convex sets with attainment. The exit jump is integrable, not bounded by the radius.
+- [diameter-free-envelope-transfer](diameter-free-envelope-transfer.md) — D4 [proof](../proofs/diameter-free-envelope.md): same steps suffice on finite-dimensional closed convex sets with attainment. The exit jump is integrable, not bounded by the radius. [Pass](diameter-free-envelope-transfer-result.json).
 - [revised-chain-referee-audit](revised-chain-referee-audit.md) — D1 [reconstruction](../proofs/revised-chain-referee.md): both proofs close. Wrote the ratio explicitly. The private-law argument uses the original target. [Pass](revised-chain-referee-audit-result.json).
 - [constrained-divergence-credit-audit](constrained-divergence-credit-audit.md) — D1 [proof](../proofs/constrained-divergence-credit.md) · [sources](constrained-divergence-credit-audit-sources.json): Dini gives inclusive division. A unit added to the product keeps the ratio decreasing at ties. [Pass](constrained-divergence-credit-audit-result.json).
 - [proximal-proof-attribution-audit](proximal-proof-attribution-audit.md) — D1 [proof](../proofs/proximal-attribution.md) · [sources](proximal-proof-attribution-audit-sources.json): VFA supplies the pathwise input, not the almost-sure rate by statement. [Pass](proximal-proof-attribution-audit-result.json).
@@ -38,6 +38,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- ICML D4: [exit split](../proofs/diameter-free-envelope.md#4-independent-checks-including-localization). Stopping at a radius does not cap the exit value. Keep the crossing increment, or use finite-time moments and stop only at a normalized hit. A large first exit does not refute convergence. Reopen on a precise defect or changed hypothesis.
 
 - ICML D1: [the revised proof](../proofs/revised-chain-referee.md) needs separation, not monotonicity of the enlarged ratio. Do not select private-law times from the realized steps or import an enlarged energy test. Reopen for a specific defect, changed dependency or admissible contradiction, not a new abbreviation.
 

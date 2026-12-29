@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "fc2c81771ba17078ca6d746d18b174332ef7f834c6369ebca57a2af9ea938402",
+  "verdict": "pass",
+  "finding": "D4 passes in writing. The finite-mass upper schedule needs no diameter bound in finite dimensions with an attained minimum. Finite-time second moments and a square-integrable proximal comparator justify direct stopping. A half-line example refutes a radius cap on the exit value, not the rate. Broaden sufficiency only. The transfer follows from earlier estimates; check explicit prior coverage before freeze.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Do forward citations, revisions or concurrent preprints around Ou–Paudice–Wang and Li–Chen–Wang explicitly state the same summability criterion or either sharp direction for almost-sure last gaps of projected SGD, beyond the editions already checked?"
+  },
+  "statement": "For each positive finite nondecreasing L with L_k/k eventually nonincreasing to zero and finite sum 1/(k L_k), take B_k the fourth root of L_k/k and a_k=1/(k B_k) before the instance. On each admissible instance separately the actual last objective gap divided by B_k tends to zero almost surely.",
+  "assumptions": "Euclidean projection onto any nonempty closed convex set in finite dimensions. Fixed feasible start, globally convex Lipschitz objective with attained constrained minimum. Given pre-response history including iterate and step, the response has mean in the global subdifferential at that iterate and uniformly bounded conditional raw second moment. Finite instance constants. No independence or bounded jumps.",
+  "prior_result": "Control: Dec 29 manuscript lines 21–47 and 53–84, unit square. Ou, Paudice and Wang v1 Assumptions 1–2, 6, (2.1), Theorem 4.2 pp. 3–4, 10–12, (4.1)–(4.3), Lemmas B.3–B.7 pp. 18–20 already supply closed-set integrability and descent. Their shifted log powers above one half do not state the general schedule conclusion. Short deduction using the support display for (B.9) and (B.10) before (B.11).",
+  "argument": "research/proofs/diameter-free-envelope.md sections 2–3. Bound distance in L2 before expanding the projected square. Comparison to a minimizer gives prox continuity and integrability. Test the old prox at the next scale. The negative coefficient absorbs variation; the distance telescope and finite mass pay for normalized drift. Stop on a hit from a deterministic subsequence with vanishing mean. Retain the penalty to recover the last gap.",
+  "independent_check": "Same integrator, sections 4–5: expanded the distance change at the new point, proved path boundedness by a compensated distance supermartingale and localized at deterministic radii with the exit term, including simultaneous hits. A reverse gap dichotomy, specialization to the square and the prior-estimate route agree. Exact index arithmetic is supplementary. No specialist or Lean sign-off.",
+  "evidence": "research/proofs/diameter-free-envelope.md sections 1–5, pinned control and primary edition. research/experiments/diameter-free-envelope-transfer.md records source checks and exclusions. research/paper/last-iterate-sgd/README.md lines 49–86 and attribution.md, Diameter-free sufficiency.",
+  "limitation": "Informal proof only. Attainment and target regularity remain. The divergent lower witness is on the square, not on each domain. No stronger novelty or feedback claim.",
+  "reversal": "Reopen for an error in measurability, integrability, scale indices or stopping. Refute the schedule only with a fixed admissible instance and eligible target with positive probability of failure. New direct prior evidence changes credit.",
+  "ai_use": "AI integrator gpt-6.3-astra derived the transfer and exit check, compared the primary PDF in two extraction modes, verified algebra and updated the manuscript and attribution. Human verification pending.",
+  "paper_delta": "Theorem 1 now states finite-mass sufficiency for closed convex domains in arbitrary finite dimensions under attainment. Added the finite-time moment and prox arguments, general constants, and the distinction from class-level necessity.",
+  "cost": "Local CPU only, 5.58 min from just before registration through verified evidence push. Study scratch 25,508 bytes by du. Parent gpt-6.3-astra deltas: 15 calls, 35,731 input, 12,465 output, 2,812,406 cache read, 0 cache write; 820 reasoning not added again. Standard API equivalents USD 1.91 short or 3.57 long at the Dec 29 rates in constrained-divergence-credit-audit-sources.json, not a bill. Actual billing and CPU seconds unknown. No study workers or paid search. Excludes setup, closeout and separate planning."
+}
