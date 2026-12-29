@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [envelope-contribution-clause-audit](envelope-contribution-clause-audit.md) — D1 [clause audit](../proofs/envelope-contribution.md): keep [one synthesis claim](../paper/last-iterate-sgd/README.md#theorem-1-exact-criterion) per target, not priority. [Source checks](envelope-contribution-clause-audit-sources.json).
+- [envelope-contribution-clause-audit](envelope-contribution-clause-audit.md) — D1 [clause audit](../proofs/envelope-contribution.md): keep [one synthesis claim](../paper/last-iterate-sgd/README.md#theorem-1-exact-criterion) per target, not priority. [Source checks](envelope-contribution-clause-audit-sources.json). [Pass](envelope-contribution-clause-audit-result.json).
 - [colt-shared-depth-regret](colt-shared-depth-regret.md) — [Written proof](../proofs/shared-depth-regret.md) of expected regret against one expert for isolated copies. Existing graph lower bounds give the order after replay. [Source checks](colt-shared-depth-regret-sources.json) · [Manuscript](../paper/colt/chain-retirement.md#regret-of-isolated-copies). [Pass](colt-shared-depth-regret-result.json).
 - [sharp-envelope-priority-trace](sharp-envelope-priority-trace.md) — D1 [statement matrix](../proofs/sharp-envelope-priority.md): credit anytime projected expectations, not all-index almost-sure guarantees. [Queries and editions](sharp-envelope-priority-trace-sources.json). [Pass](sharp-envelope-priority-trace-result.json).
 - [diameter-free-envelope-transfer](diameter-free-envelope-transfer.md) — D4 [proof](../proofs/diameter-free-envelope.md): same steps suffice on finite-dimensional closed convex sets with attainment. The exit jump is integrable, not bounded by the radius. [Pass](diameter-free-envelope-transfer-result.json).
@@ -42,6 +42,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML: [wording check](envelope-contribution-clause-audit.md) closed. Do not infer a schedule for all targets or priority from the target-by-target equivalence. Reopen only for a scope error, broken implication or new primary match.
 - COLT: [shared depth](../proofs/shared-depth-regret.md) hides a sign from the assigned copy, not from all returned reports. Do not sum per-copy lower bounds or claim a new exponent. Reopen for a legal local leak, a different information model or a concrete prior implication.
 
 - ICML D1: [four primary comparisons](../proofs/sharp-envelope-priority.md). An anytime step plus a last-gap expectation is not an all-times a.s. event. Neither tuning constant steps per horizon nor a sharp fixed-horizon extremizer gives a single recurrent witness. Reopen for an explicit transfer, revised statement or incorrect comparison, not another identical citation sweep.

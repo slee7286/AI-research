@@ -1,0 +1,19 @@
+{
+  "plan_sha256": "af0c49316d0202b2694fe4c82199fb89963f47369a2800951e0dd328337a7e58",
+  "verdict": "pass",
+  "evidence_level": "comparative",
+  "maturity": 0,
+  "finding": "ICML D1: one contribution sentence survives reverse translation on the square. For each admissible target, finite mass iff some deterministic horizon-free schedule gives almost-sure last-gap little-o on every instance, equivalently one exists for big-O. Divergence yields infinite normalized limsup almost surely on one fixed instance per schedule. Earlier proofs jointly give both directions by short deductions. Retain synthesis, not priority or a new mechanism.",
+  "evidence": "research/proofs/envelope-contribution.md, clause ledger, transfers 1–3 and reverse reading; research/experiments/envelope-contribution-clause-audit-sources.json pins the manuscript, matrix and OPW v1, Siegel and Wojtowytsch v1 and discrete Hardy editions.",
+  "limitation": "Comparative wording check by the integrator, not independent specialist review or novelty clearance. Neither feedback schedules nor a fixed IID lower oracle are asserted. The Hardy PDF was checked from the matching cache after HTTP 403.",
+  "reversal": "Reopen for a primary passage covering the exact distinction, a failed transfer, or a demonstrated scope or quantifier mismatch.",
+  "cost": "9.51 min registration through verified evidence push; local CPU, 2768954 scratch bytes at checkpoint. Parent session deltas: 33 calls, 112723 uncached input, 19787 output (includes 7084 reasoning), 4794026 cache read, 0 cache write. API equivalents USD 3.61 short / 6.83 long at the Dec 29 card in the source record. Actual billing, search charges and CPU seconds unknown. Setup, grading and planning excluded; no execution workers.",
+  "ai_use": "gpt-6.3-astra compared the primary texts, traced the proofs, drafted and reverse-checked one sentence and tested expected-only and varying-horizon interpretations. No execution workers. Human verification and disclosure remain due.",
+  "paper_delta": "Theorem 1 now states the contribution per target; the matrix records short joint credit. The broader upper result, private randomization and escape stay separate. No proof or originality promotion.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Can two admissible targets indistinguishable by comparison with every fixed finite product of iterated log powers have opposite attainability, showing what the series criterion decides beyond named thresholds?"
+  }
+}
