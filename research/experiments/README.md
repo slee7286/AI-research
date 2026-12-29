@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [colt-shared-depth-regret](colt-shared-depth-regret.md) — [Written proof](../proofs/shared-depth-regret.md) of expected regret against one expert for isolated copies. Existing graph lower bounds give the order after replay. [Source checks](colt-shared-depth-regret-sources.json) · [Manuscript](../paper/colt/chain-retirement.md#regret-of-isolated-copies).
+- [colt-shared-depth-regret](colt-shared-depth-regret.md) — [Written proof](../proofs/shared-depth-regret.md) of expected regret against one expert for isolated copies. Existing graph lower bounds give the order after replay. [Source checks](colt-shared-depth-regret-sources.json) · [Manuscript](../paper/colt/chain-retirement.md#regret-of-isolated-copies). [Pass](colt-shared-depth-regret-result.json).
 - [sharp-envelope-priority-trace](sharp-envelope-priority-trace.md) — D1 [statement matrix](../proofs/sharp-envelope-priority.md): credit anytime projected expectations, not all-index almost-sure guarantees. [Queries and editions](sharp-envelope-priority-trace-sources.json). [Pass](sharp-envelope-priority-trace-result.json).
 - [diameter-free-envelope-transfer](diameter-free-envelope-transfer.md) — D4 [proof](../proofs/diameter-free-envelope.md): same steps suffice on finite-dimensional closed convex sets with attainment. The exit jump is integrable, not bounded by the radius. [Pass](diameter-free-envelope-transfer-result.json).
 - [revised-chain-referee-audit](revised-chain-referee-audit.md) — D1 [reconstruction](../proofs/revised-chain-referee.md): both proofs close. Wrote the ratio explicitly. The private-law argument uses the original target. [Pass](revised-chain-referee-audit-result.json).
@@ -40,6 +40,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- COLT: [shared depth](../proofs/shared-depth-regret.md) hides a sign from the assigned copy, not from all returned reports. Do not sum per-copy lower bounds or claim a new exponent. Reopen for a legal local leak, a different information model or a concrete prior implication.
 
 - ICML D1: [four primary comparisons](../proofs/sharp-envelope-priority.md). An anytime step plus a last-gap expectation is not an all-times a.s. event. Neither tuning constant steps per horizon nor a sharp fixed-horizon extremizer gives a single recurrent witness. Reopen for an explicit transfer, revised statement or incorrect comparison, not another identical citation sweep.
 

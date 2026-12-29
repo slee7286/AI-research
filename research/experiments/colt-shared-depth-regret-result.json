@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "b51348ca66814ff33a7fac7161420b9c98301994f14a0e21ccbefa85200242a0",
+  "verdict": "pass",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "finding": "COLT: isolated copies with deterministic arrival-only routing can incur expected regret at least T^(3/4)/(2 sqrt(3)) against one fixed expert at square horizons even when full graph UB is at most 2 sqrt(T). This goes beyond the zero-loss certificate but follows in order from the transitive-graph theorem after replay. Even the sign method has precedent. No unrestricted lower bound. Return to ICML contribution wording before Jan 5.",
+  "statement": "For every integer m at least two, T=m squared, and every eligible learner, one fixed schedule and one fixed sequence of binary loss pairs chosen before learner coins give expected external regret at least T^(3/4)/(2 sqrt(3)) with sqrt(T) at most UB and UB at most 2 sqrt(T).",
+  "assumptions": "Two experts, one best fixed expert over all rounds. Irrevocable deterministic legal routing by time, assignments and past labeled arrivals only. End-of-round returns strictly before reuse, no advance signals. Predictions use only public timing and assignments, own-chain past losses and independent-of-input private randomness, which may be shared.",
+  "prior_result": "Joulani et al. 1306.0686v2 pp. 4–5 Algorithm 1 and Theorem 1 give an upper reduction. Gatmiry and Schneider COLT 2024 (3) p. 6 gives the benchmark; Theorem 15 p. 17 on the induced copy graph already implies the order. Li and Li 2612.33697v1 (5) p. 6 and Lemma 10 pp. 23–24 with depth basis vectors give the same sign law and a stronger constant.",
+  "argument": "research/proofs/shared-depth-regret.md §§1–5: replay m-th-use retirement, share a fair sign across all uses at each depth. Local conditional mean loss is one half, the global comparator saves half the absolute weighted sum. Hölder and Cauchy give the rate. Average over sign arrays, extend offline parts to maximal orders and use the row norm inequality twice.",
+  "independent_check": "Fixed all other signs and the tape, paired opposite current signs; expanded the fourth moment by multiplicities; checked terminal ties, shared state and m=2. Compared a known-graph projected update and two separate prior reductions (§§5–6). Integrator derivations, not external or Lean review.",
+  "evidence": "research/proofs/shared-depth-regret.md; research/experiments/colt-shared-depth-regret-sources.json; research/experiments/colt-shared-depth-regret.md.",
+  "limitation": "Not a lower bound for unrestricted delayed learners, randomized routing, cross-copy information transfer or high-probability regret. Synthesis only; originality and significance unresolved.",
+  "reversal": "Reopen for a permitted disclosure of the current sign, failure of fixed replay or depth cap, a global-comparator calculation error or infeasible graph allocation. Matching prior work changes attribution, not validity.",
+  "ai_use": "gpt-6.3-astra used the frozen shared-depth design, derived and checked the proof, located the prior implications and drafted the manuscript changes. Integrator checked paired signs, fourth moments and two PDF extractions. Human verification, significance review and AI disclosure still required.",
+  "paper_delta": "research/paper/colt/chain-retirement.md now separates the zero-loss cost result from regret of isolated copies and credits the prior graph implications. No change to ICML evidence.",
+  "cost": "Before registration through evidence checkpoint: 380.8 s wall, local CPU only, 1698775 scratch bytes. Two FTS, three web searches, three primary texts, no simulations or execution workers. Parent gpt-6.3-astra: 24 calls, 56633 uncached input, 12309 output, 3164764 cache read, 0 cache write; 819 reasoning not added twice. Dec 29 standard API equivalents USD 2.21 short / 4.18 long (price card in source log), not billed totals. Setup, grading and planner excluded; planning usage separately in journal and decision. CPU seconds, search fees and charges unknown.",
+  "stalled_turns": {
+    "colt": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Before evidence freeze, can the manuscript justify one precise contribution sentence and trace each clause to a proof and a primary comparison, without implying priority, independent mechanisms or a stronger oracle model?"
+  }
+}
