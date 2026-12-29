@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [iterated-log-envelope-separation](iterated-log-envelope-separation.md) — D1: [two rates](../proofs/iterated-log-pair.md), same strict comparisons to all fixed log monomials, opposite attainability. [Sources](iterated-log-envelope-separation-sources.json).
+- [iterated-log-envelope-separation](iterated-log-envelope-separation.md) — D1: [two rates](../proofs/iterated-log-pair.md), same strict comparisons to all fixed log monomials, opposite attainability. [Sources](iterated-log-envelope-separation-sources.json). [Pass](iterated-log-envelope-separation-result.json).
 - [envelope-contribution-clause-audit](envelope-contribution-clause-audit.md) — D1 [clause audit](../proofs/envelope-contribution.md): keep [one synthesis claim](../paper/last-iterate-sgd/README.md#theorem-1-exact-criterion) per target, not priority. [Source checks](envelope-contribution-clause-audit-sources.json). [Pass](envelope-contribution-clause-audit-result.json).
 - [colt-shared-depth-regret](colt-shared-depth-regret.md) — [Written proof](../proofs/shared-depth-regret.md) of expected regret against one expert for isolated copies. Existing graph lower bounds give the order after replay. [Source checks](colt-shared-depth-regret-sources.json) · [Manuscript](../paper/colt/chain-retirement.md#regret-of-isolated-copies). [Pass](colt-shared-depth-regret-result.json).
 - [sharp-envelope-priority-trace](sharp-envelope-priority-trace.md) — D1 [statement matrix](../proofs/sharp-envelope-priority.md): credit anytime projected expectations, not all-index almost-sure guarantees. [Queries and editions](sharp-envelope-priority-trace-sources.json). [Pass](sharp-envelope-priority-trace-result.json).
@@ -43,6 +43,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML D1: [two rates](../proofs/iterated-log-pair.md) share all fixed log comparisons. A terminal iterate alone loses one unit per reset. Credit the earlier primitive. Reopen only for a specific estimate, transfer or attribution issue.
 - ICML: [wording check](envelope-contribution-clause-audit.md) closed. Do not infer a schedule for all targets or priority from the target-by-target equivalence. Reopen only for a scope error, broken implication or new primary match.
 - COLT: [shared depth](../proofs/shared-depth-regret.md) hides a sign from the assigned copy, not from all returned reports. Do not sum per-copy lower bounds or claim a new exponent. Reopen for a legal local leak, a different information model or a concrete prior implication.
 

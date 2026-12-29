@@ -34,3 +34,4 @@
 - 2026-12-29 · [sharp-envelope-priority-trace](sharp-envelope-priority-trace/next.md) · [pass](../sharp-envelope-priority-trace-result.json) · [search](sharp-envelope-priority-trace/decision.json) → colt-shared-depth-regret
 - 2026-12-29 · [colt-shared-depth-regret](colt-shared-depth-regret/next.md) · [pass](../colt-shared-depth-regret-result.json) · [search](colt-shared-depth-regret/decision.json) → envelope-contribution-clause-audit
 - 2026-12-29 · [envelope-contribution-clause-audit](envelope-contribution-clause-audit/next.md) · [pass](../envelope-contribution-clause-audit-result.json) · [search](envelope-contribution-clause-audit/decision.json) → iterated-log-envelope-separation
+- 2026-12-29 · [iterated-log-envelope-separation](iterated-log-envelope-separation/next.md) · [pass](../iterated-log-envelope-separation-result.json) · [search](iterated-log-envelope-separation/decision.json) → colt-reduction-interface-audit

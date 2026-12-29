@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "8d76b9067e65728ba1f82e5c31dbb8d9c10a2222b9198991a631f474829ad6df",
+  "verdict": "pass",
+  "finding": "ICML D1: two admissible targets lie on the same strict side of every fixed finite product of iterated log powers times n^(-1/4), yet only the larger is attainable. On one fixed square instance the displayed schedule gives almost-sure little-o at the larger scale and infinite normalized limsup at the smaller. Retain an illustration, not priority: the divergent density and continuous primitive are explicit antecedents. Next assess COLT isolation before its evidence freeze.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "There exist two positive finite nondecreasing profiles L minus and L plus with each L_n/n eventually nonincreasing to zero. For every fixed positive depth and fixed real power vector the two profiles divided by that log monomial tend both to zero or both to infinity. At B=(L_n/n)^(1/4), one deterministic schedule achieves little-o almost surely on each instance for plus; for minus every schedule admits one fixed instance with infinite normalized limsup almost surely.",
+  "assumptions": "Theorem 1: actual last objective gap for Euclidean projected SGD on the unit square from (1,0), globally convex 1-Lipschitz objective. Conditional global subgradient mean and raw second moment at most two given pre-response history including step and iterate. Next history contains the response. Deterministic horizon-free finite nonnegative steps. The instance including protocol is fixed before draws, not necessarily IID.",
+  "prior_result": "Malyshev, Math Stack Exchange answer 1931288 (2016), unit block integrals and final g recursion: the minus density and depth primitive up to translation. Reweight by its shifted inverse square. Abramov 1901.05843v7 (3), p. 3 uses fixed depth. Ou, Paudice and Wang 2611.24151v1 Theorems 4.1–4.2, p. 10 bracket different powers with broader lower policy scope; their statements do not distinguish the pair.",
+  "argument": "research/proofs/iterated-log-pair.md §§1–5. Glue the first k log product P_k and P_k times (k plus log number k+1) squared between successive towers. Uniform slope bound gives admissibility. Integrate before sampling: block masses one versus 1/k minus 1/(k+1). Differentiate the log suffix in the first unequal coordinate. All-ones ratios exceed the next log factor or equal it. Apply manuscript Theorem 1 target by target.",
+  "independent_check": "Same integrator, second analytic route: sum remaining iterated logs geometrically including the reset, control depth by the number of nonterminal summands, and bound weighted masses by consecutive inverse squares. Both checks agree. On the plus schedule intersect two full-probability events on the same minus witness. Not outside review.",
+  "evidence": "research/proofs/iterated-log-pair.md; research/experiments/iterated-log-envelope-separation-sources.json; research/paper/last-iterate-sgd/README.md, log corollary and worked example.",
+  "limitation": "Agreement of strict comparison limits, not equivalence of the profiles or uniformity in depth. No new feedback or stationary oracle result, formally checked proof, priority determination or independent sign-off.",
+  "reversal": "Reopen for a failed seam, slope, mass comparison, separating fixed monomial or quantifier error. An earlier matching application changes credit, not the proof.",
+  "cost": "10.15 min registration through verified evidence push; local CPU, 972291 scratch bytes at checkpoint. Parent session deltas: 37 calls, 90153 uncached input, 20214 output (includes 6814 reasoning), 4985056 cache read, 0 cache write. Dec 29 standard API equivalents USD 3.52 short / 6.64 long (price card in source record). Billing, CPU seconds and search fees unknown. Setup, grading and planning excluded. No execution workers.",
+  "ai_use": "gpt-6.3-astra tested the frozen pair, derived both checks, reviewed primary passages and drafted the example. PDF layout and raw checks and API body checks are transcription checks only. Human verification and AI disclosure pending.",
+  "paper_delta": "The ICML manuscript now shows what the series test decides beyond every fixed log-power benchmark. Credit the primitive in the matrix and keep the theorem unchanged. COLT has the next significance audit; no second study launched.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "colt": "Does a published black-box reduction for delayed full-information experts actually impose the deterministic routing and local prediction restrictions of our isolated-copy regret lower bound, rather than merely permitting them?"
+  }
+}
