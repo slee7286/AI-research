@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "1d2452f7cdb7255339782139bb2f7a86a0bd6add2efd977919841841b4ade42a",
+  "verdict": "pass",
+  "finding": "Pass D1 at written level. The revised Theorem 1 and Corollary 3 follow from the paper alone. One undefined abbreviation was removed: the enlarged ratio tends to infinity, it need not increase. Private-law selection uses the original target. No new assumption, priority claim or external sign-off. Retain both statements and test whether the upper guarantee needs bounded diameter.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D4: Does the same finite-mass schedule give almost-sure little-o on every finite-dimensional closed convex domain with attained minimum, arbitrary fixed feasible start and finite Lipschitz and conditional raw second-moment bounds, without a diameter assumption?"
+  },
+  "statement": "For each eligible L, B_n the fourth root of L_n/n, finite sum 1/(n L_n) iff some deterministic horizon-free steps achieve almost-sure little-o of B_n for the last gap on every instance iff some achieve almost-sure big-O. The equivalence holds also for private pre-play schedule laws. Divergence gives one fixed instance per schedule or law before draws with infinite normalized limsup almost surely, jointly over all draws for that law. Attainable logarithmic powers are exactly those above one quarter.",
+  "assumptions": "Positive finite nondecreasing L, ratio to n eventually nonincreasing to zero. Euclidean projection on unit square from (1,0), globally convex 1-Lipschitz objective. Conditional mean a global subgradient and conditional raw second moment at most two. Fixed protocol may read the current step. Finite nonnegative deterministic steps or Borel law chosen exogenously before play, independent of oracle innovations. Probability one per instance, random eventual constants allowed.",
+  "prior_result": "Pinned 29 Dec manuscript, lines 21–47 and 153–155, with shortened envelope lines 63–84 and inclusive enlargement lines 88–98. Prior stepwise checks were not used as premises. Unlike the undefined symbol at line 124, the explicit quotient follows from lines 35, 98 and 102 without a stronger multiplier hypothesis.",
+  "argument": "research/proofs/revised-chain-referee.md sections 1–5. Stop normalized conditional drift after a low-expectation subsequence to rule out late excursions. The unit correction enforces decreasing enlarged scale even at ties. Strict prefixes or recurrent clipped shocks give a fixed deterministic-schedule obstruction. For laws use the prefix bound at the original scale on weighted steps, fix one kernel and objective, then integrate the finite-energy clock and infinite-energy mark sections.",
+  "independent_check": "Same integrator reconstructed from the pinned text and traced each conclusion backward in section 6. Checked integrability, prefix and shock indices, zero steps, raw moments, mixed energies without finite mean, random restart and countable intersections. The missing symbol eliminates algebraically. No human or formal sign-off.",
+  "evidence": "research/proofs/revised-chain-referee.md sections 1–6 pins the revision and line ranges. research/paper/last-iterate-sgd/README.md lines 124 and 185 contain the notation correction and review link.",
+  "limitation": "Internal proof audit only. No novelty, external review, formal verification, simultaneous event over laws, predictable feedback, stationary sample losses or unrestricted domain result.",
+  "reversal": "Reopen on a concrete failed dependency, a change to the proof or assumptions, or an admissible contrary example. A notation defect alone does not refute the theorem.",
+  "ai_use": "AI integrator gpt-6.3-astra reconstructed and challenged the printed arguments, cross-checked constants with exact fractions, corrected notation and wrote the audit. Human verification is pending.",
+  "paper_delta": "Keep Theorem 1 and Corollary 3 and their stated scope. Use the explicit quotient at the final deterministic scale transfer. No change to attribution or proof maturity.",
+  "cost": "Local CPU only, 4.46 min just before registration through verified evidence push. Study scratch 130 bytes by du. Parent gpt-6.3-astra deltas: 13 calls, 30,670 input, 9,589 output, 1,660,143 cache read, 0 cache write; 531 reasoning not added again. Standard API equivalents USD 1.29 short or 2.39 long using the Dec 29 pricing snapshot in constrained-divergence-credit-audit-sources.json, not a bill. Billed cost and CPU seconds unknown. No study workers, external searches or runs. Excludes setup, closeout and separate planning."
+}
