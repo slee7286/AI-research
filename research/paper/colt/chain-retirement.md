@@ -4,7 +4,7 @@ Suppose a learner assigns each round to a copy of an immediate-feedback algorith
 
 $$ F(P)=\sum_{D\in P}\sqrt{|D|}, $$
 
-where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing.
+where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. If each copy uses only its own feedback, this can also cost regret against a single expert, even when the predictions are randomized.
 
 ## Setup
 
@@ -27,7 +27,31 @@ The construction depends on the rule, not on any observation made during actual 
 
 A marked round prevents any further use of its chain. Thus $|D|\le m$ for all parts, and $F(P)\ge\sum_D |D|/\sqrt m=m^{3/2}$. The $r$ marks belong to disjoint chains of size $m$, so $r\le m$. Offline, all unmarked rounds form a single chain. Putting each mark in a singleton gives $I(S)\le\sqrt{T-r}+r\le2m$. A mark at $T$ still counts even though its delay is zero. Dividing proves the claim. $\square$
 
-The loss is in committing without knowing which reports will be late: even an **integral** offline partition suffices. This rules out a constant-factor comparison based solely on summing these square-root bounds. It does not show any learner suffers large regret. On the witness, regret is zero for every learner. Nor does the replay argument give one schedule independent of a randomized rule's private coins.
+An **integral** offline partition already suffices. This proves a statement about sums of guarantees. It cannot by itself imply large regret: on these zero losses every learner has regret zero. A different loss sequence on the same table changes that conclusion for copies that cannot exchange observations.
+
+## Regret of isolated copies
+
+Consider immediate-feedback copies that update only on their own rounds. One example is the black-box reduction of Joulani, György and Szepesvári with deterministic, arrival-only selection among free copies and no side information (Algorithm 1, p. 4).[8]
+Their Theorem 1, p. 5, bounds regret against one comparator **above** by summing the regrets on the individual lists.[8]
+Lower bounds on those lists need not add: different experts could win on different lists.
+
+**Proposition.** Keep the deterministic router above. Let each prediction depend only on the public timing and assignments, the previous vectors in that chain and a private random tape independent of the input, possibly shared by the copies. For every such learner and every $T=m^2$, $m\ge2$ integer, there is a fixed delay table and a fixed sequence of binary loss pairs such that
+
+$$
+ \mathbb E R_T\ge T^{3/4}/(2\sqrt3),\qquad \sqrt T\le UB(S)\le2\sqrt T.
+$$
+
+Here $R_T$ is cumulative loss minus the smaller of the two cumulative expert losses. Only private randomness is averaged. Loss information relayed through another copy's state or actions is not public timing.
+
+**Proof.** Use the preceding schedule. Assign independent fair signs $\epsilon_1,\ldots,\epsilon_m$ to **positions**, not chains. Every $j$-th use of any copy gets $((1+\epsilon_j)/2,(1-\epsilon_j)/2)$. The entire routing table is independent of these signs. Holding the tape and all other signs fixed, flipping $\epsilon_j$ leaves that action unchanged: every previous local observation has smaller depth. The two losses for this action sum to one, so expected learner loss is $T/2$.
+
+If $w_j$ rounds have depth $j$, the better fixed expert loses $(T-|Z|)/2$ for $Z=\sum_j w_j\epsilon_j$. Write $Q=\sum_j w_j^2\ge T^2/m$. Pairing indices gives $\mathbb E Z^2=Q$ and $\mathbb E Z^4=3Q^2-2\sum_j w_j^4$. Hölder yields $Q^3\le(\mathbb E|Z|)^2\mathbb E Z^4$, so the joint expected regret is at least $\sqrt{Q/12}$. Some fixed sign vector therefore gives at least that much expected regret over the tape alone. Neither the graph nor the offline partition has changed. $\square$
+
+**Which graph?** Let $H$ expose only earlier rounds of the same copy. Its maximal orders are precisely the chains, so $UB(H)=F(P)$, whereas $S$ exposes all returned vectors. Once the table is fixed, averaging over the tape defines a distribution on experts for each local view. The regret order then follows directly from Gatmiry and Schneider's transitive-graph lower bound applied to $H$, not $S$ (Theorem 15, p. 17).[2]
+Even the sign construction specializes Li and Li's Lemma 10 (pp. 23–24): give each position its own coordinate vector; their Gaussian projections then share exactly the proposed signs and yield $\sqrt Q/\pi$ as a lower bound.[9]
+They also share signs across copies explicitly on p. 7.[9]
+
+The point is that deterministic allocation can force the copies to discard useful observations. We do not establish a penalty for all learners lacking advance notice, or for randomized routing. See the [information audit, known-graph comparison and prior implications](../../proofs/shared-depth-regret.md).
 
 ## What is inherited from packing and coloring?
 
@@ -59,3 +83,5 @@ For example, deliver only the multiples of $m$ at $T$, all other labels immediat
 [5] http://library.usc.edu.ph/ACM/SPAA%202017/pdfs/p77.pdf
 [6] https://gjoret.be/papers/entropy-coloring.pdf
 [7] https://arxiv.org/pdf/2408.13178v1
+[8] https://arxiv.org/pdf/1306.0686v2
+[9] https://arxiv.org/pdf/2612.33697v1

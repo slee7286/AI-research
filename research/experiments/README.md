@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [colt-shared-depth-regret](colt-shared-depth-regret.md) — registered: COLT shared-depth regret against one fixed expert.
+- [colt-shared-depth-regret](colt-shared-depth-regret.md) — [Written proof](../proofs/shared-depth-regret.md) of expected regret against one expert for isolated copies. Existing graph lower bounds give the order after replay. [Source checks](colt-shared-depth-regret-sources.json) · [Manuscript](../paper/colt/chain-retirement.md#regret-of-isolated-copies).
 - [sharp-envelope-priority-trace](sharp-envelope-priority-trace.md) — D1 [statement matrix](../proofs/sharp-envelope-priority.md): credit anytime projected expectations, not all-index almost-sure guarantees. [Queries and editions](sharp-envelope-priority-trace-sources.json). [Pass](sharp-envelope-priority-trace-result.json).
 - [diameter-free-envelope-transfer](diameter-free-envelope-transfer.md) — D4 [proof](../proofs/diameter-free-envelope.md): same steps suffice on finite-dimensional closed convex sets with attainment. The exit jump is integrable, not bounded by the radius. [Pass](diameter-free-envelope-transfer-result.json).
 - [revised-chain-referee-audit](revised-chain-referee-audit.md) — D1 [reconstruction](../proofs/revised-chain-referee.md): both proofs close. Wrote the ratio explicitly. The private-law argument uses the original target. [Pass](revised-chain-referee-audit-result.json).
