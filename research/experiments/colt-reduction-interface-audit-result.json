@@ -1,0 +1,21 @@
+{
+  "plan_sha256": "ebd042522e3348a4084ef942f1fffac08ae22cb88b5a08b25f360d879d485f1c",
+  "verdict": "blocked",
+  "evidence_level": "comparative",
+  "maturity": 0,
+  "blocked_on": "bold-list-invariant-scope",
+  "reopen": "A primary specification stating whether the delay-only list condition binds across tapes and what state each Base may access, or a documented exception on the same experts and delay class.",
+  "finding": "COLT: Keep one explicit BOLD implementation with first-free deterministic selection and private copies. A final independent coin meets prediction independence but violates the proof footnote’s delay-only lists. We cannot certify it as an allowed exception or the list invariant as a requirement on all implementations. The hard block table has no tie. The other specifications change delay, feedback or reuse. No universal corollary. Return to ICML D1 before the Jan 5 freeze.",
+  "evidence": "research/proofs/reduction-interfaces.md sections 2–4 and research/experiments/colt-reduction-interface-audit-sources.json. Joulani et al., ICML 2013 Fig. 1, Algorithm 1, Theorem 1 proof footnote 2, PDF pp. 2, 4–5. Bernasconi et al. Section 2.1; Shibukawa et al. Algorithms 3–4; Nomula et al. Remark 8 and Algorithms 1–2.",
+  "limitation": "One implementation matches, and a uniform list invariant would suffice with ordinary local calls. The two readings do not settle what the complete specification licenses. Four works, no absence or originality inference. No regret escape, no unrestricted or randomized-routing lower bound.",
+  "reversal": "A primary specification stating whether the delay-only list condition binds across tapes and what state each Base may access, or a documented exception on the same experts and delay class.",
+  "ai_use": "gpt-6.3-astra integrator: search, two PDF extractions and page checks, conditional inductions, contrary tie and manuscript edits. Rechecked via prose and theorem premises, not an independent referee. No study workers. Human review and disclosure pending. Planning advice separate.",
+  "paper_delta": "COLT chain-retirement section on isolated copies now states the precise implementation, time of choice and issuer-only dispatch. It separates the proof invariant from prediction independence and explains why ties do not arise on this construction. No theorem change.",
+  "cost": "From registration work through verified evidence push: 13.79 min, local CPU, 11893721 scratch bytes. Parent gpt-6.3-astra session delta: 58 calls, 131293 uncached input, 25793 output (includes 7927 reasoning), 8819914 cache reads, 0 writes. Standard API equivalents USD 5.610 short or 10.704 long per Dec 29 card in the source log; not a bill. No study workers. CPU seconds, search fees and actual charges unknown. Excludes setup, grading and planning; planner usage recorded separately.",
+  "stalled_turns": {
+    "colt": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does the stopped-gap argument of Hudiani, Theorem 2.7(2)(b), already give the all-index finite-mass upper bound after normalization, or which proof step still requires new input in the projected conditional model?"
+  }
+}
