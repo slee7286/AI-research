@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [proximal-proof-attribution-audit](proximal-proof-attribution-audit.md) — registered: D1 proof-level comparison, finite-mass upper guarantee only.
 - [plateau-majorant-obstruction](plateau-majorant-obstruction.md) — D3 [counterexample](../proofs/plateau-majorant.md): no regular eventual majorant preserves divergence for this staircase. No conclusion about SGD outside Theorem 1. [Pass](plateau-majorant-obstruction-result.json).
 - [anytime-witness-quantifier-audit](anytime-witness-quantifier-audit.md) — D1 pass, comparison only: [one schedule escapes both families](../proofs/anytime-witness-quantifiers.md#4-one-schedule-separates-both-families). JNN already has fixed recurrence on one branch. [Edition checks](anytime-witness-quantifier-audit-sources.json). No priority claim. [Grade](anytime-witness-quantifier-audit-result.json).
 
