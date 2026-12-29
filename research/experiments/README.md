@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [revised-chain-referee-audit](revised-chain-referee-audit.md) — registered: ICML D1, reconstruct the revised proof chain from the manuscript alone.
+- [revised-chain-referee-audit](revised-chain-referee-audit.md) — D1 [reconstruction](../proofs/revised-chain-referee.md): both proofs close. Wrote the ratio explicitly. The private-law argument uses the original target.
 - [constrained-divergence-credit-audit](constrained-divergence-credit-audit.md) — D1 [proof](../proofs/constrained-divergence-credit.md) · [sources](constrained-divergence-credit-audit-sources.json): Dini gives inclusive division. A unit added to the product keeps the ratio decreasing at ties. [Pass](constrained-divergence-credit-audit-result.json).
 - [proximal-proof-attribution-audit](proximal-proof-attribution-audit.md) — D1 [proof](../proofs/proximal-attribution.md) · [sources](proximal-proof-attribution-audit-sources.json): VFA supplies the pathwise input, not the almost-sure rate by statement. [Pass](proximal-proof-attribution-audit-result.json).
 - [plateau-majorant-obstruction](plateau-majorant-obstruction.md) — D3 [counterexample](../proofs/plateau-majorant.md): no regular eventual majorant preserves divergence for this staircase. No conclusion about SGD outside Theorem 1. [Pass](plateau-majorant-obstruction-result.json).
