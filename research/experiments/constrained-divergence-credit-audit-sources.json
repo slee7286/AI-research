@@ -1,0 +1,300 @@
+{
+  "study": "constrained-divergence-credit-audit",
+  "plan_sha256": "6d41d943ab7591bdde64a956a573ea4432e4ba7e51b21a36452aa51245ae9edf",
+  "registration": "a4de635ba73ff782dcb111dd9e4181b26c79dad1",
+  "accessed_utc": "2026-12-29",
+  "paper": "last-iterate-sgd",
+  "scope": "D1 deterministic scale comparison only; not a priority search for SGD. Citation numbers here match the audit, not the manuscript.",
+  "primary": [
+    {
+      "ref": 1,
+      "title": "Some open problems concerning the convergence of positive series",
+      "authors": "Constantin P. Niculescu, Gabriel T. Prăjitură",
+      "history": "https://arxiv.org/abs/1201.5156",
+      "pdf": "https://arxiv.org/pdf/1201.5156v1",
+      "sha256": "b1bc8e6ac0a7c0dff35f17aef66fe566daf407e16e654e22882335123e7f8900",
+      "edition": "v1 2012-01-24. One revision listed, no withdrawal shown. Fetched PDF matched the earlier digest.",
+      "check": "§2 Lemma 2, p. 2, inclusive partial sums; (A) illustrates their iteration. Ref. 1 p. 10 points to Abel. Reviewed rendered p. 2, text and references."
+    },
+    {
+      "ref": 2,
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "edition": "v1 2026-11-18 per earlier audit. Cached PDF rehashed. Supplied HTML: https://arxiv.org/html/2611.24151v1",
+      "check": "Reference trace only. HTML bibliography shell empty; PDF pp. 14–16 checked in raw and layout, no Abel, Dini, Pringsheim, Niculescu, interpolation or divergent series hit. Existing control E.2 (E.8) p. 36, positive mass after truncation and square-root division. No new SGD reading claimed."
+    },
+    {
+      "ref": 3,
+      "title": "N. H. Abel, Note sur le mémoire de Mr. L. Olivier, J. reine angew. Math. 3 (1828), DOI 10.1515/crll.1828.3.79",
+      "url": "https://zenodo.org/records/1616294/files/article.pdf",
+      "sha256": "8a19f6849d88a9008f218c8d9bcd46c07228103925c4a992406488e66ee5efdf",
+      "check": "PDF pp. 2–3, printed pp. 80–81, unnumbered theorem, lagged sum and logarithmic proof. Abel pp. 79–81; Olivier begins p. 82. EUDML and record metadata checked."
+    },
+    {
+      "ref": 4,
+      "title": "Ulisse Dini, Sulle serie a termini positivi (1867). Opere 1, Cremonese scan per Commons, not the pagination of the first printing.",
+      "url": "https://it.wikisource.org/wiki/Sulle_serie_a_termini_positivi",
+      "sha256": "f9198a4fd87e93c36666fcf491d35d9f401f4fc2bdb9e4b83611c7a14ec41288",
+      "check": "Transcription revision 3763261 plus facsimiles, no. 6 pp. 34–35, inclusive power and endpoint; no. 7 p. 35 iteration. Use scanned formulas over text extraction. Not equating this with the secondary lead citing 1868.",
+      "scan": "https://commons.wikimedia.org/wiki/File:Sulle_serie_a_termini_positivi.djvu",
+      "pages": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Sulle_serie_a_termini_positivi.djvu/page6-960px-Sulle_serie_a_termini_positivi.djvu.jpg",
+          "sha256": "1a39937ebabf73e92b4a4741971b36c535dc35fcb4df0fb2568c0e2087ba1457"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Sulle_serie_a_termini_positivi.djvu/page7-960px-Sulle_serie_a_termini_positivi.djvu.jpg",
+          "sha256": "ef6b5f02a0b53dfe90f2e3f574117fb6653f812d1b3b5f5d14580016fa20bbe6"
+        }
+      ]
+    },
+    {
+      "ref": 5,
+      "title": "Alfred Pringsheim, Allgemeine Theorie der Divergenz und Convergenz von Reihen mit positiven Gliedern, Math. Ann. 35, DOI 10.1007/BF01443860",
+      "url": "https://zenodo.org/records/1742562/files/article.pdf",
+      "sha256": "ed5d6ae9c25be318abd629cc3a24dadc70c5417c0a7e18ecbacfe1892aa49d56",
+      "check": "Facsimile pp. 297, 322–325. (8), consequences, p. 323 pair and first footnote, power and log increments before (9). Use printed author, not repository typo. Zenodo date 1889 vs secondary 1890: cite volume and pages, not year priority. DOI redirected to HTTP; HTTPS landing 503. No reliance on that landing."
+    },
+    {
+      "ref": 6,
+      "title": "Melvyn B. Nathanson, Landau’s converse to Hölder’s inequality",
+      "url": "https://arxiv.org/pdf/2404.00843v1",
+      "sha256": "52e8b5ebfaa869f17571373baac0281b4874608d55ed8d68684baa6c42e5e395",
+      "history": "https://arxiv.org/abs/2404.00843",
+      "check": "Only v1 listed, 2024-04-01; unversioned PDF identical. Theorem 4 (2) p. 3 and Appendix A Theorem 7 (5) pp. 5–6, doubling proof of divergence. Credits Knopp, ref. 6 p. 9; book not independently verified. No reliance on convergence proof."
+    },
+    {
+      "ref": 7,
+      "title": "E. Cesàro, Nouvelles remarques sur divers articles concernant la théorie des séries, Nouvelles annales de mathématiques, 3e série 9 (1890), 353–367",
+      "url": "https://www.numdam.org/item/NAM_1890_3_9__353_0.pdf",
+      "sha256": "79ced2b747911fcc1c18d18d0d71a794ceb38cad045d6ac5000334eb72bb7475",
+      "check": "Scans pp. 357–359, nos. 8–9, (2)–(4), and no. 11 (5); decreasing reciprocal input here. TLS EOF on first transfer, HTTPS retry succeeded."
+    },
+    {
+      "ref": 8,
+      "title": "Errata, Nouvelles annales de mathématiques, 3e série 9 (1890), p. 528",
+      "url": "https://www.numdam.org/item/NAM_1890_3_9__528_1.pdf",
+      "sha256": "7adb65078ef6f39ae9db054eaf7d26d9df808f8b39fa92d8578bb1960d3a6090",
+      "check": "Linked correction, scan p. 528: no entries for 357–359. Timeout at 35 s, retry succeeded."
+    }
+  ],
+  "local_fts_limit_8": {
+    "\"divergent series\" OR Pringsheim": "No local matches; check live literature before inferring a gap.",
+    "Niculescu OR \"quasi-concave majorant\"": "No local matches; check live literature before inferring a gap."
+  },
+  "web_search_limit_6": [
+    {
+      "query": "N H Abel Note sur le mémoire de Mr Olivier 1828 séries infinies original pdf Göttingen 79",
+      "hits": [
+        {
+          "url": "https://zenodo.org/records/1616294",
+          "screen": "Abel scan host"
+        },
+        {
+          "url": "https://eudml.org/doc/183130",
+          "screen": "index for pagination"
+        },
+        {
+          "url": "https://www.cambridge.org/core/books/oeuvres-completes-de-niels-henrik-abel/E5A56683A1D7BF28A74BF8056F38C3C9",
+          "screen": "collection, prefer note"
+        },
+        {
+          "url": "https://arxiv.org/html/1706.08079v2",
+          "screen": "other formula"
+        },
+        {
+          "url": "http://users.uoa.gr/~apgiannop/Sources/Abel-Cauchy.pdf",
+          "screen": "other question"
+        },
+        {
+          "url": "https://arxiv.org/html/1201.5156.pdf",
+          "screen": "duplicate NP, use v1 PDF"
+        }
+      ]
+    },
+    {
+      "query": "\"Neither a Worst Convergent Series\" Ash pdf divergent series",
+      "hits": [
+        {
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/07468342.1997.11973879",
+          "screen": "Ash ref. 5; publisher 403, unresolved"
+        },
+        {
+          "url": "https://math.stackexchange.com/questions/452053/is-there-a-slowest-rate-of-divergence-of-a-series",
+          "screen": "secondary discussion"
+        },
+        {
+          "url": "https://www.researchgate.net/profile/J-Ash",
+          "screen": "author profile"
+        },
+        {
+          "url": "articles.sk (not opened)",
+          "screen": "unverified mirror excluded"
+        },
+        {
+          "url": "https://www.researchgate.net/publication/353755853_A_special_form_of_slower_divergent_series",
+          "screen": "publisher route in query 6; 403, unresolved"
+        },
+        {
+          "url": "https://www.mathorama.com/calc/harmonic%20proofs.pdf",
+          "screen": "harmonic examples only at screening"
+        }
+      ]
+    },
+    {
+      "query": "\"Abel\" \"Dini\" \"Pringsheim\" divergent series partial sums theorem pdf",
+      "hits": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Abel%E2%80%93Dini%E2%80%93Pringsheim_theorem",
+          "screen": "bibliography navigation only: Pringsheim, Cesàro, Hildebrandt (DOI led to 403)"
+        },
+        {
+          "url": "thevidyarthi.data.blog (not opened)",
+          "screen": "unverified book mirror excluded"
+        },
+        {
+          "url": "vdoc.pub (not opened)",
+          "screen": "unverified book mirror excluded"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Summability_methods",
+          "screen": "secondary overview"
+        },
+        {
+          "url": "https://handwiki.org/wiki/Divergent_series",
+          "screen": "secondary overview"
+        },
+        {
+          "url": "https://hsm.stackexchange.com/questions/344/conditionally-convergent-series",
+          "screen": "history discussion"
+        }
+      ]
+    },
+    {
+      "query": "\"quasiconcave minorant\" increasing function interpolation space greatest minorant formula",
+      "hits": []
+    },
+    {
+      "query": "slowly varying minorant unbounded increasing concave function tending to infinity lemma pdf",
+      "hits": [
+        {
+          "url": "http://www.maths.lse.ac.uk/Personal/adam/BOst2.pdf",
+          "screen": "varying functions; no clear constrained theorem at screening"
+        },
+        {
+          "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/87275",
+          "screen": "no applicable indication at screening"
+        },
+        {
+          "url": "https://www.renyi.hu/~p_erdos/1974-37.pdf",
+          "screen": "slow variation, 403, unresolved"
+        },
+        {
+          "url": "https://projecteuclid.org/journals/kodai-mathematical-journal/volume-14/issue-2/On-slowly-increasing-unbounded-harmonic-functions/10.2996/kmj/1138039396.pdf",
+          "screen": "harmonic functions, returned HTML not PDF"
+        },
+        {
+          "url": "https://projecteuclid.org/journals/annals-of-probability/volume-40/issue-4/The-convex-minorant-of-a-L%C3%A9vy-process/10.1214/11-AOP658.pdf",
+          "screen": "stochastic process minorants"
+        },
+        {
+          "url": "https://ahl.centre-mersenne.org/item/10.5802/ahl.136.pdf",
+          "screen": "stochastic process topic at screening"
+        }
+      ]
+    },
+    {
+      "query": "\"A special form of slower divergent series\" pdf monotone",
+      "hits": [
+        {
+          "url": "https://www.researchgate.net/publication/353755853_A_special_form_of_slower_divergent_series",
+          "screen": "duplicate lead"
+        },
+        {
+          "url": "https://doi.org/10.1080/00029890.2022.2141551",
+          "screen": "publisher 403, unresolved"
+        },
+        {
+          "url": "https://web.archive.org/web/20241119210734/https://citeseerx.ist.psu.edu/search_result?query=A+Special+Form+of+Slower+Divergent+Series.",
+          "screen": "search index"
+        },
+        {
+          "url": "https://www.researchgate.net/publication/339283009_Investigating_Student_Use_of_Electronic_Support_Tools_and_Mathematical_Reasoning",
+          "screen": "education topic"
+        }
+      ]
+    },
+    {
+      "query": "\"Sulle serie a termini positivi\" Dini 1868 pdf 166 Giornale",
+      "hits": [
+        {
+          "url": "https://it.wikisource.org/wiki/Sulle_serie_a_termini_positivi",
+          "screen": "Dini text"
+        },
+        {
+          "url": "https://it.wikisource.org/wiki/Autore:Ulisse_Dini",
+          "screen": "author page"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Sulle_serie_a_termini_positivi.djvu",
+          "screen": "scan host"
+        },
+        {
+          "url": "https://it.wikisource.org/wiki/Pagina:Sulle_serie_a_termini_positivi.djvu/17",
+          "screen": "same volume; inspected relevant leaves 6–7"
+        },
+        {
+          "url": "https://it.wikisource.org/wiki/Pagina:Sulle_serie_a_termini_positivi.djvu/2",
+          "screen": "same volume"
+        },
+        {
+          "url": "https://it.wikisource.org/wiki/Pagina:Sulle_serie_a_termini_positivi.djvu/3",
+          "screen": "same volume"
+        }
+      ]
+    },
+    {
+      "query": "\"Abel-Dini\" divergent series generalizations partial sums theorem filetype:pdf",
+      "hits": [
+        {
+          "url": "https://arxiv.org/pdf/2404.00843",
+          "screen": "Nathanson; check v1"
+        },
+        {
+          "url": "thevidyarthi.data.blog (not opened)",
+          "screen": "book mirror duplicate"
+        }
+      ]
+    }
+  ],
+  "coverage": "Eight queries, at most two reference hops. Edition and page links are checks of the same work. Screening only unless listed under primary. Deduplicated by work before comparison. No inference from an empty search or a snippet. Unread leads include Ash, A Special Form of Slower Divergent Series, Hildebrandt, Du Bois-Reymond (NP ref. 6) and general interpolation theory.",
+  "other_attempts": {
+    "Ash": "https://www.tandfonline.com/doi/abs/10.1080/07468342.1997.11973879",
+    "Hildebrandt": "https://doi.org/10.2307%2F2303268",
+    "reason": "Publisher access denied (403); no restricted text used. Alternate public routes did establish the required primary comparison.",
+    "extraction": "pypdf and bs4 absent; Poppler metadata, text, page images and standard-library HTML extraction. Checked rendered formulas, not historical OCR indices. No local access failures affect the inspected formulas."
+  },
+  "checks": "Informal proofs control. Fraction transcription check: L1 in {1/17,1,23}, L2=7 L1, n=3..8 all growth factors 1+a/(n-1), a in {0,1/2,1}. With full inclusive sums, verified exact difference, monotonicities, factor two and mass inequality on 13,122 transitions; 4,374 ties reject raw product and half-unit shift. Also checked tail sums initialized at one and squared old recursion vs running minimum when t2 >= 1. Finite checks do not prove limits.",
+  "api_estimate_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-29",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

@@ -85,15 +85,17 @@ Let $N\to\infty$ and then take the chosen subsequence of $n$. Infinitely many hi
 
 ### 2. Enlarge the scale without losing divergence
 
-Suppose (1) fails. We need a larger admissible sequence $M$ whose mass still diverges. On a tail $n\ge N$ let $t_n=n/L_n\ge1$ be nondecreasing. Set $w_n=1/(nL_n)$, $S_n=1+\sum_{i=N}^n w_i$, $h_n=1$ through $N$, and
+Suppose (1) fails. Write $q_n=L_n/n$, $w_n=1/(nL_n)$ and $P_n=\sum_{i=1}^n w_i$. Then $\sum w_n/P_n=\infty$ by Dini's inclusive comparison (no. 6, pp. 34–35; $w_n$ decreases to zero).[33][16] Indeed, on each successive doubling from $i$ to $j$, the sum over $i<n\le j$ is at least $(P_j-P_i)/P_j\ge1/2$ (Nathanson, Appendix A, pp. 5–6).[35]
+
+At a tie $q_n=q_{n-1}$, the ratio $L_nP_n/n$ increases by $1/n^2$. Instead take $M_n=1+L_nP_n$. This sequence is positive, finite and increasing. For $n\ge2$,
 
 $$
- h_n=\min\{S_n,\sqrt{t_n},h_{n-1}t_n/t_{n-1}\}\quad(n>N),\qquad M_n=L_n h_n.
+ \frac{M_n}{n}-\frac{M_{n-1}}{n-1}
+ =(q_n-q_{n-1})P_{n-1}+\frac1{n^2}-\frac1{n(n-1)}<0
+ \quad\text{whenever }q_n\le q_{n-1}.
 $$
 
-At $N$ both external caps are at least one. For $n>N$ each candidate is at least $h_{n-1}$ by induction. Thus $M$ is positive, finite and nondecreasing while $M_n/n=h_n/t_n$ is nonincreasing on the tail and at most $1/\sqrt{t_n}\to0$. For any $C>0$, choose $m\ge N$ with both external caps at least $C$. Induction gives $h_n\ge\min(C,h_m t_n/t_m)$ for $n\ge m$, hence $h_n\to\infty$ even through arbitrarily long plateaus.
-
-The mass comparison $\sum w_n/S_n=\infty$ is classical (Niculescu and Prăjitură, §2, Lemma 2, p. 2).[16] Indeed, each successive doubling of $S$ from index $i$ to $j$ contributes at least $(S_j-S_i)/S_j\ge1/2$. Thus $\sum1/(nM_n)=\sum w_n/h_n=\infty$. The extra cap on relative growth matters: using $S_n$ alone would increase $M_n/n$ at every tie of $t_n$.
+Since $1/L_n\le P_1$, we have $P_n\le M_n/L_n\le 2P_n$. Thus $M_n/L_n\to\infty$ and $\sum 1/(nM_n)\ge\tfrac12\sum w_n/P_n=\infty$. The eventual limit of $M_n/n$ must be zero: a positive limit would make the series on the left converge by comparison with $1/n^2$.
 
 ### 3. One fixed instance at the enlarged scale
 
@@ -180,7 +182,7 @@ by comparison at the last index **before** the drop. Each block has $2k+1$ dyadi
 
 Corollary 3 does not fix one instance before all laws. With feedback the distribution used to choose the slow times could depend on the very instance being constructed. We do not settle adaptive steps, fixed IID losses or arbitrary targets outside the monotone class. IID uniforms do not make the time-varying shock laws stationary. The upper proof and the hard examples use the same oracle constraints. A stronger restriction may change the answer.
 
-The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [enlargement and the running-minimum check](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [joined necessity audit](../../proofs/divergent-necessity-audit.md), [retained descent and alternative localization](upper-bound.md), [a second check of conditional drift and all-index convergence](../../proofs/moving-envelope-audit.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). The [earlier proof chain](../../proofs/pre-opw-envelope-chain.md) checks the two residual conventions and the single-scale transfer. These derivations are not substitutes for external review.
+The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [the unit correction and its sources](../../proofs/constrained-divergence-credit.md), [the alternative capped enlargement](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [joined necessity audit](../../proofs/divergent-necessity-audit.md), [retained descent and alternative localization](upper-bound.md), [a second check of conditional drift and all-index convergence](../../proofs/moving-envelope-audit.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). The [earlier proof chain](../../proofs/pre-opw-envelope-chain.md) checks the two residual conventions and the single-scale transfer. These derivations are not substitutes for external review.
 
 ## Sources
 
@@ -200,3 +202,5 @@ The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.
 [29] https://arxiv.org/pdf/1904.12443v2
 [30] https://arxiv.org/pdf/2604.13870v3
 [31] https://raw.githubusercontent.com/mlresearch/v306/main/assets/vaidyan26a/vaidyan26a.pdf
+[33] https://it.wikisource.org/wiki/Sulle_serie_a_termini_positivi
+[35] https://arxiv.org/pdf/2404.00843v1
