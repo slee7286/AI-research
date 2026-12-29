@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [sharp-envelope-priority-trace](sharp-envelope-priority-trace.md) — D1 [statement matrix](../proofs/sharp-envelope-priority.md): credit anytime projected expectations, not all-index almost-sure guarantees. [Queries and editions](sharp-envelope-priority-trace-sources.json).
+- [sharp-envelope-priority-trace](sharp-envelope-priority-trace.md) — D1 [statement matrix](../proofs/sharp-envelope-priority.md): credit anytime projected expectations, not all-index almost-sure guarantees. [Queries and editions](sharp-envelope-priority-trace-sources.json). [Pass](sharp-envelope-priority-trace-result.json).
 - [diameter-free-envelope-transfer](diameter-free-envelope-transfer.md) — D4 [proof](../proofs/diameter-free-envelope.md): same steps suffice on finite-dimensional closed convex sets with attainment. The exit jump is integrable, not bounded by the radius. [Pass](diameter-free-envelope-transfer-result.json).
 - [revised-chain-referee-audit](revised-chain-referee-audit.md) — D1 [reconstruction](../proofs/revised-chain-referee.md): both proofs close. Wrote the ratio explicitly. The private-law argument uses the original target. [Pass](revised-chain-referee-audit-result.json).
 - [constrained-divergence-credit-audit](constrained-divergence-credit-audit.md) — D1 [proof](../proofs/constrained-divergence-credit.md) · [sources](constrained-divergence-credit-audit-sources.json): Dini gives inclusive division. A unit added to the product keeps the ratio decreasing at ties. [Pass](constrained-divergence-credit-audit-result.json).
@@ -39,6 +39,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- ICML D1: [four primary comparisons](../proofs/sharp-envelope-priority.md). An anytime step plus a last-gap expectation is not an all-times a.s. event. Neither tuning constant steps per horizon nor a sharp fixed-horizon extremizer gives a single recurrent witness. Reopen for an explicit transfer, revised statement or incorrect comparison, not another identical citation sweep.
 
 - ICML D4: [exit split](../proofs/diameter-free-envelope.md#4-independent-checks-including-localization). Stopping at a radius does not cap the exit value. Keep the crossing increment, or use finite-time moments and stop only at a normalized hit. A large first exit does not refute convergence. Reopen on a precise defect or changed hypothesis.
 

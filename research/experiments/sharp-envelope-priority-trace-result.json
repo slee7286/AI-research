@@ -1,0 +1,19 @@
+{
+  "plan_sha256": "263b91bece9b8519c4175c61f5362418c5e5563ce70dea07052855f6fbd7ac77",
+  "verdict": "pass",
+  "finding": "D1 distinguished four new primary statements. Vaidyan et al. already give anytime nonsmooth projection without bounded diameter, but their stochastic conclusion is in expectation. Beretta et al. optimize constant steps and allow an instance per horizon. The other comparisons concern mixing or fixed-horizon extremizers. Narrow the framing, not the theorem. No priority clearance. COLT still lacks a learning consequence before Jan 12.",
+  "evidence_level": "comparative",
+  "maturity": 0,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "colt": "For two experts and deterministic loss-blind arrival-only chain assignments, does each learner using only within-chain feedback admit a fixed schedule and oblivious losses forcing expected regret at least a constant times T^(3/4) against the best fixed expert while known-graph UB is of order sqrt(T)?"
+  },
+  "evidence": "research/proofs/sharp-envelope-priority.md §§1–5 and research/experiments/sharp-envelope-priority-trace-sources.json. VAF v1 §2 pp. 6–7, Theorem 3.5(ii) and Remarks 3.6–3.7 p. 10. Beretta et al. v1 (1)–(6), pp. 1–2. Checked raw, layout and rendered displays; reconstructed VAF order from definitions.",
+  "limitation": "Statement comparison only, by one integrator. Both anchors still listed v1. Citation index gaps, unassessed leads and short joint deductions leave significance and priority open.",
+  "reversal": "Reopen on a changed edition, wrong event or hypothesis translation, new explicit aligned criterion or sharp direction, or a concrete proof-level implication.",
+  "ai_use": "AI integrator gpt-6.3-astra retrieved and compared sources, verified locators twice and revised the introduction, matrix and backlog. No specialist sign-off. Human math and attribution checks pending.",
+  "paper_delta": "Credit anytime projected expected last gaps and sharp constant-step comparisons. Preserve the per-instance almost-sure event and single witness per schedule or pre-play law. No new mathematical claim.",
+  "cost": "10.49 min, local CPU, 4,466,279 B study scratch. From just before registration through verified evidence push: gpt-6.3-astra 42 calls, 82,079 input, 18,026 output, 6,390,102 cache read, 0 cache write, 1,091 reasoning not counted again. Standard API equivalents USD 3.93 short or 7.51 long per Dec 29 rates in source log. OpenAlex filters reported USD 0.0001 each. Billing, search cost and CPU seconds unknown. No study workers. Setup, closeout and planning excluded."
+}

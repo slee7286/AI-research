@@ -31,3 +31,4 @@
 - 2026-12-29 · [constrained-divergence-credit-audit](constrained-divergence-credit-audit/next.md) · [pass](../constrained-divergence-credit-audit-result.json) · [search](constrained-divergence-credit-audit/decision.json) → revised-chain-referee-audit
 - 2026-12-29 · [revised-chain-referee-audit](revised-chain-referee-audit/next.md) · [pass](../revised-chain-referee-audit-result.json) · [search](revised-chain-referee-audit/decision.json) → diameter-free-envelope-transfer
 - 2026-12-29 · [diameter-free-envelope-transfer](diameter-free-envelope-transfer/next.md) · [pass](../diameter-free-envelope-transfer-result.json) · [search](diameter-free-envelope-transfer/decision.json) → sharp-envelope-priority-trace
+- 2026-12-29 · [sharp-envelope-priority-trace](sharp-envelope-priority-trace/next.md) · [pass](../sharp-envelope-priority-trace-result.json) · [search](sharp-envelope-priority-trace/decision.json) → colt-shared-depth-regret
