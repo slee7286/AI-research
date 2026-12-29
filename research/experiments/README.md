@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [proximal-proof-attribution-audit](proximal-proof-attribution-audit.md) — D1 [proof](../proofs/proximal-attribution.md) · [sources](proximal-proof-attribution-audit-sources.json): VFA supplies the pathwise input, not the almost-sure rate by statement.
+- [proximal-proof-attribution-audit](proximal-proof-attribution-audit.md) — D1 [proof](../proofs/proximal-attribution.md) · [sources](proximal-proof-attribution-audit-sources.json): VFA supplies the pathwise input, not the almost-sure rate by statement. [Pass](proximal-proof-attribution-audit-result.json).
 - [plateau-majorant-obstruction](plateau-majorant-obstruction.md) — D3 [counterexample](../proofs/plateau-majorant.md): no regular eventual majorant preserves divergence for this staircase. No conclusion about SGD outside Theorem 1. [Pass](plateau-majorant-obstruction-result.json).
 - [anytime-witness-quantifier-audit](anytime-witness-quantifier-audit.md) — D1 pass, comparison only: [one schedule escapes both families](../proofs/anytime-witness-quantifiers.md#4-one-schedule-separates-both-families). JNN already has fixed recurrence on one branch. [Edition checks](anytime-witness-quantifier-audit-sources.json). No priority claim. [Grade](anytime-witness-quantifier-audit-result.json).
 
@@ -35,6 +35,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- ICML D1: [VFA §3.3](../proofs/proximal-attribution.md) does cover projection, not the pathwise rate by statement. Do not replace a conditional response inside a product with its own displacement or move the kink to the prox. The valid input precedes (A.7). Reopen for a changed text, explicit prior or proof defect.
 
 - ICML D3: [no whole-tail regular majorant](../proofs/plateau-majorant.md) preserves divergence for the registered staircase. Changing the smoother or its constant cannot help. Require a different transfer or a proof defect; no SGD counterexample follows.
 

@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "b5bad1ca80486343dc1f51fc8c5d764c4eba8e4e50d431d3ace8da58aecace96",
+  "verdict": "pass",
+  "finding": "Pass D1 by short deduction only. VFA Corollary 3.4 gives a horizon-dependent expected gap for smooth IID components. The earlier projection inequality does transfer: complete the square before conditioning, then reuse the old envelope comparator and stop the normalized process. Credit the standard input, not a published almost-sure rate or separate upper innovation. Theorem 1 unchanged. Check attribution for the constrained divergent-series step before freeze.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does an earlier divergent-series comparison explicitly give, or immediately imply, a larger scale preserving both monotonicities, decay, whole-tail separation and divergent mass in Theorem 1?"
+  },
+  "statement": "For every regular finite-mass target, fix the deterministic schedule a_k = 1/(k B_k) before the instance. On each admissible instance separately the actual last objective gap divided by B_k tends to zero almost surely. A short reconstruction from the proximal inequalities suffices; the expected rate by itself does not.",
+  "assumptions": "Positive finite nondecreasing L, L_k/k eventually nonincreasing to zero, B_k its fourth root, finite sum 1/(k L_k). Unit square from (1,0); globally convex 1-Lipschitz objective, Euclidean projected step. Iterate and step known before response; next-measurable response with conditional mean global subgradient and conditional raw second moment at most two.",
+  "prior_result": "Vaidyan, Friedlander and Alacaoglu, ICML 2026 PMLR 306, Assumption 2.1 p. 3, (3.3) p. 5, Corollary 3.4 p. 6, Lemma A.3 and proof of Lemma A.4 (A.4)-(A.8) p. 13. The indicator gives projection. Only the proximal geometry before individual sample convexity is needed.",
+  "argument": "In (A.6) complete the square before conditioning for a known comparator. Projection at a minimizer gives summable expected step-weighted gaps. Apply (A.4) to the old feasible prox comparator. Its squared distance absorbs the change of normalized penalty. The remaining drift errors have summable expectations; stop from a subsequence with vanishing expected normalized envelopes to exclude infinitely many excursions. The retained penalty and Lipschitzness recover the last gap. See research/proofs/proximal-attribution.md section 2.",
+  "independent_check": "Same integrator reconstructed via projection residual and unnormalized minimality, obtaining the same drift. Boundary product mean one half rules out early conditioning; a kink separates an implicit step. Compared PDF formulas and checked identities with exact fractions. No independent reviewer or formal proof.",
+  "evidence": "research/proofs/proximal-attribution.md sections 1-3; research/experiments/proximal-proof-attribution-audit-sources.json; research/paper/last-iterate-sgd/attribution.md, Parallel projection input.",
+  "limitation": "The per-instance conclusion requires the added moving-scale and all-time argument, not VFA last-iterate reduction. One comparison, no global priority conclusion. The published appendix suffices; optional forum metadata inaccessible. No change to necessity or the oracle model.",
+  "reversal": "Reopen on a changed primary text, an explicit aligned theorem or a defect in applying the projection inequality, conditional support, scale absorption or stopping step.",
+  "ai_use": "AI integrator (gpt-6.3-astra) searched public sources, read primary PDFs with Poppler, checked signs, conditional steps and separating examples, drafted the comparison and revised the manuscript and attribution. Human verification pending.",
+  "paper_delta": "Credit VFA alongside the older projected-square argument in the proof and contribution matrix. Keep the shorter old-minimizer proof, no separate upper-bound novelty claim and no change to theorem maturity.",
+  "cost": "Local CPU only, 10.17 minutes from just before registration through verified evidence checkpoint. Scratch 5.29 MiB by du. Parent gpt-6.3-astra session deltas: 34 calls, 113,993 input, 21,285 output, 5,086,378 cache read, 0 cache write; 7,022 reasoning not added again. Standard API equivalents USD 3.80 short or 7.17 long at Dec 29 prices in source record, not a bill. CPU seconds, search cost and actual billing unknown. No study workers. Setup, closeout and separate planning excluded."
+}
