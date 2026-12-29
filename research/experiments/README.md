@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [envelope-contribution-clause-audit](envelope-contribution-clause-audit.md) — registered: D1 proof and attribution test of one contribution sentence.
 - [colt-shared-depth-regret](colt-shared-depth-regret.md) — [Written proof](../proofs/shared-depth-regret.md) of expected regret against one expert for isolated copies. Existing graph lower bounds give the order after replay. [Source checks](colt-shared-depth-regret-sources.json) · [Manuscript](../paper/colt/chain-retirement.md#regret-of-isolated-copies). [Pass](colt-shared-depth-regret-result.json).
 - [sharp-envelope-priority-trace](sharp-envelope-priority-trace.md) — D1 [statement matrix](../proofs/sharp-envelope-priority.md): credit anytime projected expectations, not all-index almost-sure guarantees. [Queries and editions](sharp-envelope-priority-trace-sources.json). [Pass](sharp-envelope-priority-trace-result.json).
 - [diameter-free-envelope-transfer](diameter-free-envelope-transfer.md) — D4 [proof](../proofs/diameter-free-envelope.md): same steps suffice on finite-dimensional closed convex sets with attainment. The exit jump is integrable, not bounded by the radius. [Pass](diameter-free-envelope-transfer-result.json).
