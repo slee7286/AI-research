@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [constrained-divergence-credit-audit](constrained-divergence-credit-audit.md) — registered: ICML D1 attribution of constrained scale enlargement.
 - [proximal-proof-attribution-audit](proximal-proof-attribution-audit.md) — D1 [proof](../proofs/proximal-attribution.md) · [sources](proximal-proof-attribution-audit-sources.json): VFA supplies the pathwise input, not the almost-sure rate by statement. [Pass](proximal-proof-attribution-audit-result.json).
 - [plateau-majorant-obstruction](plateau-majorant-obstruction.md) — D3 [counterexample](../proofs/plateau-majorant.md): no regular eventual majorant preserves divergence for this staircase. No conclusion about SGD outside Theorem 1. [Pass](plateau-majorant-obstruction-result.json).
 - [anytime-witness-quantifier-audit](anytime-witness-quantifier-audit.md) — D1 pass, comparison only: [one schedule escapes both families](../proofs/anytime-witness-quantifiers.md#4-one-schedule-separates-both-families). JNN already has fixed recurrence on one branch. [Edition checks](anytime-witness-quantifier-audit-sources.json). No priority claim. [Grade](anytime-witness-quantifier-audit-result.json).
