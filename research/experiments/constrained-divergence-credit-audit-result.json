@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "6d41d943ab7591bdde64a956a573ea4432e4ba7e51b21a36452aa51245ae9edf",
+  "verdict": "pass",
+  "finding": "Pass D1 by short deduction. Abel uses preceding sums; Dini gives inclusive division. Multiplying L by inclusive mass P breaks ratio monotonicity at ties. Adding one to the product instead of the sum fixes every tie and keeps at least half the divided mass. Replace the recursive proof in Theorem 1, not its statement. No separate novelty. Audit the revised manuscript as one proof before freeze.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Can a referee derive Theorem 1 and Corollary 3 from the revised manuscript alone, including every use of enlargement versus the original scale, with no hidden assumption from earlier proofs?"
+  },
+  "statement": "For every L as below, let P_n be the sum through n of 1/(i L_i). The single sequence M_n = 1 + L_n P_n is positive, finite and increasing, M_n/n eventually decreases to zero, M_n/L_n tends to infinity on the whole tail and the sum of 1/(n M_n) diverges.",
+  "assumptions": "Positive integers, finite positive nondecreasing L_n with L_n/n eventually nonincreasing to zero and divergent sum of 1/(n L_n). No strict clock growth. Deterministic dependency only, target fixed before the schedule and no change in oracle or probability quantifiers.",
+  "prior_result": "Abel note pp. 80–81 uses lagged sums. Dini, Sulle serie a termini positivi, Opere 1, no. 6 pp. 34–35, inclusive exponent one for our bounded terms. Pringsheim p. 323 states both. Niculescu and Prajitura v1 section 2 Lemma 2 p. 2 gives inclusive division; Nathanson v1 Theorem 7 (5) pp. 5–6 gives the doubling proof. None of these direct products controls the ratio at ties.",
+  "argument": "The new partial-sum term raises the ratio by 1/n^2 on a tie. Adding one to the scale contributes a decrease of 1/(n(n-1)), strictly larger. Since 1/L_n is bounded by P_1, M_n/L_n lies between P_n and twice P_n, giving separation and divergent mass by Dini. A positive ratio limit contradicts divergence. See research/proofs/constrained-divergence-credit.md section 1.",
+  "independent_check": "Same integrator: split the normalized sum into a finite prefix and an inverse-square tail to check decay without mass comparison. Reconstructed the old recursion directly in M with its true seed, checked infinite ties analytically, inspected primary images and used exact fractions for transcription. No independent specialist or Lean sign-off.",
+  "evidence": "research/proofs/constrained-divergence-credit.md sections 1–3; research/experiments/constrained-divergence-credit-audit-sources.json; research/paper/last-iterate-sgd/attribution.md, Divergence and constraints.",
+  "limitation": "Elementary implication, not an explicit earlier constrained statement in the inspected formulas. Inaccessible leads and interpolation literature remain open. The new multiplier can decrease; the theorem is not for unrestricted targets. This check does not establish overall originality or certify the SGD chain.",
+  "reversal": "Reopen credit for a closer primary result or a changed source. Reopen the proof for a defect in normalization, the ratio identity or a downstream appeal to stronger multiplier properties.",
+  "ai_use": "AI integrator (gpt-6.3-astra) searched public literature, compared primary scans and text, derived and checked the correction and updated the proof, manuscript and credit matrix. Human review pending.",
+  "paper_delta": "Use the corrected inclusive product in Theorem 1 proof section 2. Keep the running minimum as a backup and credit the classical comparison. No separate claim to a new method or promotion in theorem maturity.",
+  "cost": "Local CPU only, 15.32 min from just before registration through verified evidence push; scratch 11.22 MiB by du. Parent gpt-6.3-astra deltas: 56 calls, 134,163 input, 27,594 output, 8,821,899 cache read, 0 cache write; 8,528 reasoning not added again. Standard API equivalents USD 5.71 short or 10.86 long at Dec 29 prices in source log, not a bill. Actual billing, CPU seconds and search cost unknown. No study workers. Excludes setup, closeout and separate planning."
+}

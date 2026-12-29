@@ -28,3 +28,4 @@
 - 2026-12-28 · [anytime-witness-quantifier-audit](anytime-witness-quantifier-audit/next.md) · [pass](../anytime-witness-quantifier-audit-result.json) · [search](anytime-witness-quantifier-audit/decision.json) → plateau-majorant-obstruction
 - 2026-12-28 · [plateau-majorant-obstruction](plateau-majorant-obstruction/next.md) · [pass](../plateau-majorant-obstruction-result.json) · [search](plateau-majorant-obstruction/decision.json) → proximal-proof-attribution-audit
 - 2026-12-29 · [proximal-proof-attribution-audit](proximal-proof-attribution-audit/next.md) · [pass](../proximal-proof-attribution-audit-result.json) · [search](proximal-proof-attribution-audit/decision.json) → constrained-divergence-credit-audit
+- 2026-12-29 · [constrained-divergence-credit-audit](constrained-divergence-credit-audit/next.md) · [pass](../constrained-divergence-credit-audit-result.json) · [search](constrained-divergence-credit-audit/decision.json) → revised-chain-referee-audit
