@@ -1,0 +1,291 @@
+{
+  "study": "iterated-log-envelope-separation",
+  "plan_sha256": "8d76b9067e65728ba1f82e5c31dbb8d9c10a2222b9198991a631f474829ad6df",
+  "as_of": "2026-12-29",
+  "registration": "e18d65d15214647489a0f0ed0c6863f6426fcf54",
+  "paths_relative_to": "research",
+  "registered_input_sha256": {
+    "paper/last-iterate-sgd/README.md": "31a734b45b1dc8c255d5ea22ac491da931f0d1e14feb4c9bf4f9cc9302edded8",
+    "paper/last-iterate-sgd/attribution.md": "b38316858e04a082457a4942cd1ed493e16ad1703c88f73c3f9e8f73464d66e3",
+    "proofs/envelope-contribution.md": "07504d7b0ab9f63c5b22c7c0bd2920066fd00f4f24079067699de3fb3e1cc801"
+  },
+  "scope": "D1 illustration only. Two local lookups, five web searches and two targeted follow-ups (up to six hits each). Five works read: OPW, Abramov and three forum threads, not five peer-reviewed articles. No general priority inference.",
+  "local": [
+    {
+      "command": "python3 -m research.tools.literature search '\"iterated logarithms\" AND \"series\"' --limit 6",
+      "output": "No local matches; check live literature before inferring a gap.",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "command": "python3 -m research.tools.literature search '\"last iterate\" AND \"almost sure\" AND \"convex\"' --limit 6",
+      "output": "No local matches; check live literature before inferring a gap.",
+      "exit_code": 0,
+      "error": null
+    }
+  ],
+  "web_search": [
+    {
+      "query": "iterated logarithms convergence series beyond all logarithmic tests variable number of logarithms divergent series product",
+      "hits": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "query": "\"iterated logarithms\" product divergent series beyond all orders Knopp Hardy logarithmico exponential series test",
+      "hits": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "query": "\"log star\" product of iterated logarithms divergent series universal prior Rissanen normalization",
+      "hits": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "query": "generalized Bertrand test convergence series iterated logarithm paper integral test De Morgan logarithmic scale",
+      "hits": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "query": "almost sure last iterate SGD sharp logarithmic rates convex projected convergence Ou Paudice Wang",
+      "hits": [
+        28,
+        3,
+        29,
+        2,
+        30,
+        31
+      ]
+    },
+    {
+      "query": "\"Convergence of series based on iteratively applying the logarithm function\" log sum Malyshev squared",
+      "hits": [
+        5,
+        8,
+        6,
+        36
+      ]
+    },
+    {
+      "query": "\"log star\" smoothed iterated logarithm product inverse tetration derivative divided by square series convergence Rissanen",
+      "hits": [
+        17,
+        16,
+        19,
+        37,
+        18,
+        38
+      ]
+    }
+  ],
+  "urls": {
+    "1": "https://arxiv.org/pdf/2611.24151",
+    "2": "https://arxiv.org/pdf/2611.24151v1",
+    "3": "https://arxiv.org/abs/2611.24151",
+    "4": "https://math.stackexchange.com/questions/4781658/when-does-this-iterated-logarithm-series-converge-diverge",
+    "5": "https://math.stackexchange.com/questions/1931193/convergence-of-series-based-on-iteratively-applying-the-logarithm-function",
+    "6": "https://math.stackexchange.com/questions/1931193/convergence-of-series-based-on-iteratively-applying-the-logarithm-function?noredirect=1&lq=1",
+    "7": "https://math.stackexchange.com/questions/574503/infinite-series-sum-n-2-infty-frac1n-log-n",
+    "8": "https://math.stackexchange.com/questions/1931193/convergence-of-series-based-on-iteratively-applying-the-logarithm-function/1931288",
+    "9": "https://math.stackexchange.com/questions/655240/convergence-of-series-involving-in-iterated-logarithms-sum-frac1n-log-n",
+    "10": "https://thevidyarthi.data.blog/wp-content/uploads/2022/10/konrad-knopp-theory-and-application-of-infinite-series.pdf",
+    "11": "https://arxiv.org/pdf/2407.17820v3",
+    "12": "https://www.math.ucla.edu/~matthias/pdf/icm4.pdf",
+    "13": "https://www.researchgate.net/publication/382559708_Analytic_Number_Theory_and_Algebraic_Asymptotic_Analysis/fulltext/66a31b4d75fcd863e5dae9c6/Analytic-Number-Theory-and-Algebraic-Asymptotic-Analysis.pdf",
+    "14": "https://www.math.ucla.edu/~matthias/pdf/hf-survey.pdf",
+    "15": "https://matheducators.stackexchange.com/questions/27133/how-can-we-explain-intuitively-the-convergence-and-divergence-of-these-two-serie",
+    "16": "https://oeis.org/wiki/Tetra-logarithms",
+    "17": "https://en.wikipedia.org/wiki/Iterated_logarithm",
+    "18": "https://grokipedia.com/page/Iterated_logarithm",
+    "19": "https://oeis.org/wiki/Iterated_logarithm",
+    "20": "https://www.johndcook.com/blog/2025/06/04/iterated-logarithm/",
+    "21": "https://arxiv.org/html/2609.30680v2",
+    "22": "https://arxiv.org/html/1901.05843v7",
+    "23": "https://www.researchgate.net/publication/340866727_Extension_of_the_Bertrand-De_Morgan_Test_and_Its_Application",
+    "24": "https://arxiv.org/pdf/1901.05843",
+    "25": "http://www.vabramov.altervista.org/KummersTest6.pdf",
+    "26": "https://math.stackexchange.com/questions/4526311/generalized-p-series-and-a-related-series",
+    "27": "https://ar5iv.labs.arxiv.org/html/1901.05843",
+    "28": "https://arxiv.org/html/2611.24151v1",
+    "29": "https://arxiv.org/abs/2611.24151v1",
+    "30": "https://research.draconitic.com/paper/ay2nj1czsghys",
+    "31": "https://arxivsignals.io/papers/2611.24151",
+    "32": "https://arxiv.org/pdf/1901.05843v7",
+    "33": "https://arxiv.org/abs/1901.05843",
+    "34": "https://api.stackexchange.com/2.3/questions/4781658;1931193;655240?site=math&filter=withbody",
+    "35": "https://api.stackexchange.com/2.3/questions/4781658;1931193;655240/answers?site=math&filter=withbody&pagesize=30",
+    "36": "https://math.stackexchange.com/users/118891/ash-malyshev",
+    "37": "https://tetrationforum.org/showthread.php?tid=3&pid=3890",
+    "38": "https://codegolf.stackexchange.com/questions/85847/calculate-the-super-logarithm",
+    "39": "https://math.stackexchange.com/a/655241",
+    "40": "https://math.stackexchange.com/a/5072686"
+  },
+  "numbering": "Source IDs here follow the proof note. Its 8 is manuscript and matrix 40. Proof 2 is manuscript 1. Only the note cites 4, 32, 39 and 40. IDs are not global across documents.",
+  "retrieval": [
+    {
+      "id": 1,
+      "exit": 0,
+      "response": "200 425955 application/pdf"
+    },
+    {
+      "id": 3,
+      "exit": 0,
+      "response": "200 38936 text/html; charset=utf-8"
+    },
+    {
+      "id": 4,
+      "exit": 0,
+      "response": "403 5393 text/html; charset=UTF-8"
+    },
+    {
+      "id": 5,
+      "exit": 0,
+      "response": "403 5466 text/html; charset=UTF-8"
+    },
+    {
+      "id": 9,
+      "exit": 0,
+      "response": "403 5449 text/html; charset=UTF-8"
+    },
+    {
+      "id": 32,
+      "exit": 0,
+      "response": "200 99254 application/pdf"
+    },
+    {
+      "id": 33,
+      "exit": 0,
+      "response": "200 40227 text/html; charset=utf-8"
+    },
+    {
+      "id": 34,
+      "exit": 0,
+      "response": "200 9356 application/json; charset=utf-8"
+    },
+    {
+      "id": 35,
+      "exit": 0,
+      "response": "200 7376 application/json; charset=utf-8"
+    }
+  ],
+  "primary": [
+    {
+      "id": 2,
+      "edition": "Ou, Paudice and Wang, arXiv:2611.24151v1",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "access": "Live lead 1 byte-identical by SHA-256 to v1 in experiments/envelope-contribution-clause-audit-sources.json. History 3 lists v1.",
+      "locators": [
+        "pp. 3–4, (2.1), Definition 2.1; p. 10 Assumption 6, Theorems 4.1 and 4.2 including deterministic steps after the theorem. Projected, conditional raw second moments. Negative powers for a fixed other box before finite predictable policies; shifted upper log powers above one half.",
+        "p. 22 (B.19); p. 35 (E.4); p. 37 (E.10). Fixed log power, weighted energy and movement comparison, not the two variable-depth profiles. No exclusion of a prior implication by combining proofs."
+      ]
+    },
+    {
+      "id": 32,
+      "edition": "Vyacheslav M. Abramov, Extension of the Bertrand–De Morgan Test and Its Application, arXiv:1901.05843v7",
+      "sha256": "d71fe079867a0d600254301f53b8f9d86a733755e278ac648cbe56062eb7b6cc",
+      "access": "Live pinned PDF. History 33 through v7.",
+      "locators": [
+        "p. 2 Theorem 2 and (2): ratio with fixed integer K. p. 3 (3) and following integral: derivative identity and fixed-depth divergence. Do not take K to vary inside the theorem."
+      ]
+    },
+    {
+      "id": 8,
+      "edition": "Ash Malyshev, Mathematics Stack Exchange answer 1931288 to E. Joseph, 2016-09-18",
+      "locators": [
+        "Question 1931193: product through the last log at least one. Answer: first recursion, integral recurrence and unit mass, final recursion. Its a_(k+1) is E_k, f=1/(x P_k), g=t+1 here. Direct antecedent, not just analogy. The convergent density is elementary by the chain rule."
+      ]
+    },
+    {
+      "id": 39,
+      "edition": "Lost1, Mathematics Stack Exchange answer 655241 to 655240, 2014-01-28",
+      "locators": [
+        "Opening condition for fixed powers. We use a positive tail and give both implications, allowing negative powers; no reliance on the comparison shortcut in the post."
+      ]
+    },
+    {
+      "id": 4,
+      "edition": "Qiaochu Yuan, Mathematics Stack Exchange question 4781658, and mick, answer 5072686 (40), 2025-06-04 for the answer",
+      "locators": [
+        "Opening question floors each iterate. In the answer, base-e discussion just before changing base: bounded terminal log is not a global primitive for our unfloored density. Not evidence against the construction. No inference for the rounded problem."
+      ]
+    }
+  ],
+  "verification": "Read PDF passages in pdftotext layout and raw order. Not independent sources. No withdrawal flag observed in the arXiv histories. Question-page HTTP 403: used official Stack Exchange API 34 and 35, matched question and answer IDs and compared source bodies with tag-stripped, HTML-decoded text. Reparsed original JSON after a truncated file preview; no second API request. Forum examples credited, not imported as proof. Quote validator rejected a short formula; attached its full case line instead.",
+  "posts": [
+    {
+      "question": 4781658,
+      "body_sha256_utf8": "733fefe099f0c4166171cdf05f58657cfa368818fcddee78c2689b401187c927"
+    },
+    {
+      "question": 1931193,
+      "body_sha256_utf8": "820520cfcdfa5d9876b3a6b1d133b5dbab348d2645a284cae00bec50e965b587"
+    },
+    {
+      "question": 655240,
+      "body_sha256_utf8": "deac0ef91f6d50402220ba692008b7c166850f44fa1e7c9708be0d5e0200eb17"
+    },
+    {
+      "question": 4781658,
+      "answer": 5072686,
+      "body_sha256_utf8": "c3c569c038f79e6b4c24b2e8f189c8ae586dfee5a93f61738e5b5c60cde0cce4"
+    },
+    {
+      "question": 1931193,
+      "answer": 1931288,
+      "body_sha256_utf8": "2e4fd21d8b099bc75cb2fbba268bde0e0ed65c4066a4d110b179b5c39cf809e9"
+    },
+    {
+      "question": 655240,
+      "answer": 655241,
+      "body_sha256_utf8": "8fabc2892b5b1b7a7bb81dc15f05568727adb6c68c2390195260d891111a74dd"
+    }
+  ],
+  "screen": [
+    "5, 6, 8 same thread; 9 question for 39. 7 elementary fixed log. 10 unofficial book copy not used. 11–14 asymptotic analysis and transseries leads, not read at proof level.",
+    "15–21 pedagogy, general log-star definitions and a different threshold question. 22–25 and 27 same Abramov work as 32 or mirrors. 26 additional fixed-series lead not checked.",
+    "28–31 OPW representations or secondary records; 36 author page, 37–38 tetration and computation leads only. No coding theorem relied upon. Leads outside the five works remain unscreened at proof level."
+  ],
+  "pricing_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-29",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

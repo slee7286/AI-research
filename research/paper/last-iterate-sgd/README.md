@@ -135,6 +135,18 @@ the probabilities have divergent sum. The events $U_k<p_k$ are independent becau
 
 For $p\ge0$ set $L_n=(\log(e+n))^{4p}$. Then $L_n/n$ decreases eventually to zero, since $4pn/((e+n)\log(e+n))\to0$. The integral test gives finite mass exactly for $4p>1$. Negative powers are smaller still and are excluded by comparison with the endpoint, not by assuming their $L$ is nondecreasing. Thus the attainable powers in $n^{-1/4}(\log n)^p$ for either guarantee are exactly $p>1/4$. Each target may use its own schedule. The infimum is not attained.
 
+### Example. What no fixed log benchmark detects
+
+Two rates can lie strictly on the same side of **every** fixed log-power benchmark and still have opposite answers. Set $E_0=1$, $E_{k+1}=\exp E_k$, $\ell_j=\log^{\circ j}x$ and $P_k=\prod_{j=1}^k\ell_j$. For $E_k\le x\le E_{k+1}$, $k\ge3$, put
+
+$$
+ t=k+\ell_{k+1},\qquad L^-=P_k,\quad L^+=P_k t^2,\qquad B_n^\pm=(L^\pm(n)/n)^{1/4}.
+$$
+
+Extend each profile constantly to the left. At each tower change the new factor is one and $t$ agrees from both sides. Malyshev (2016, answer 1931288, block integrals and final recursion) gives the first density and its primitive $t+1$ on this tail.[40] Since $dt=dx/(xP_k)$, the two block masses are $1$ and $\int_k^{k+1}s^{-2}ds$. Both profiles increase on the tail with logarithmic slopes at most $4/\log x$ (all but the last log factor are at least $e$), so they are admissible and the integral test applies.
+
+Against any fixed $n^{-1/4}\prod_{j=1}^d\ell_j(n)^{\beta_j}$, both ratios tend to infinity if the first power differing from $1/4$ is smaller, and to zero if larger. If all equal $1/4$, even the next factor diverges. The [tail estimate](../../proofs/iterated-log-pair.md#4-why-no-fixed-monomial-separates-them) controls **all** remaining factors despite increasing depth. Yet by Theorem 1, $1/(nB^+_n)$ guarantees little-o at $B^+$, whereas every schedule fails even big-O at $B^-$ on some fixed instance. For that schedule on its hard instance, $\Delta_n/B^+_n\to0$ yet $\limsup_n\Delta_n/B^-_n=\infty$ almost surely. The rates themselves differ by a factor $\sqrt{t(n)}$ on the tail.
+
 ## Proposition 2. Why the fixed example cannot just be reused
 
 On the specific OPW instance (E.3)–(E.5), p. 35, there is a deterministic schedule with $\sum_k\sqrt k\,a_k^2<\infty$ and $\Delta_n=o(n^{-1/4})$ almost surely.[1] This does not contradict their lower bound at smaller, negative-log targets.
@@ -214,3 +226,4 @@ The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.
 [35] https://arxiv.org/pdf/2404.00843v1
 [36] https://arxiv.org/pdf/2611.07334v1
 [37] https://arxiv.org/pdf/2611.27922v1
+[40] https://math.stackexchange.com/questions/1931193/convergence-of-series-based-on-iteratively-applying-the-logarithm-function/1931288
