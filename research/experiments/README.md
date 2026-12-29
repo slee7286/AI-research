@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [uai-audit-coverage-implication](uai-audit-coverage-implication.md) — UAI: registered first comparison of finite-population coverage and conditional endpoint ordering.
+- [uai-audit-coverage-implication](uai-audit-coverage-implication.md) — UAI: [audit inversion](../proofs/audit-coverage.md), written 2. Coverage inherited. At fixed sample size, sharp for monotone count functions with separate budgets; audit identities can help. [Sources](uai-audit-coverage-implication-sources.json).
 - [hudiani-stopped-gap-transfer](hudiani-stopped-gap-transfer.md) — ICML D1: [never-hit counterexample](../proofs/stopped-gap-transfer.md), written 2. Direct raw-gap transfer fails, not the rate. [Sources](hudiani-stopped-gap-transfer-sources.json). [Grade](hudiani-stopped-gap-transfer-result.json).
 - [colt-reduction-interface-audit](colt-reduction-interface-audit.md) — COLT: [published interfaces](../proofs/reduction-interfaces.md) support a specific first-free implementation, not universal attribution. [Editions and queries](colt-reduction-interface-audit-sources.json). [Blocked](colt-reduction-interface-audit-result.json) on the scope of the list invariant.
 - [iterated-log-envelope-separation](iterated-log-envelope-separation.md) — D1: [two rates](../proofs/iterated-log-pair.md), same strict comparisons to all fixed log monomials, opposite attainability. [Sources](iterated-log-envelope-separation-sources.json). [Pass](iterated-log-envelope-separation-result.json).
@@ -45,6 +45,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- UAI: [do not condition on all group counts](../proofs/audit-coverage.md#5-one-design-separates-four-issues). A weak tail tie loses endpoint dominance. Reopen the baseline for a precise design, ordering or credit defect; require an explicit width criterion and matched information for any overlap claim.
 
 - ICML D1: [Hudiani v4](../proofs/stopped-gap-transfer.md) needs raw-gap drift even without a hit. Removing stopping, adding squared velocity or changing the multiplier alone does not repair it. Reopen for a specific error, revised proof or different excursion estimate.
 
