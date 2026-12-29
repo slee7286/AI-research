@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [iterated-log-envelope-separation](iterated-log-envelope-separation.md) — registered: D1 variable-depth profiles versus every fixed finite log monomial.
 - [envelope-contribution-clause-audit](envelope-contribution-clause-audit.md) — D1 [clause audit](../proofs/envelope-contribution.md): keep [one synthesis claim](../paper/last-iterate-sgd/README.md#theorem-1-exact-criterion) per target, not priority. [Source checks](envelope-contribution-clause-audit-sources.json). [Pass](envelope-contribution-clause-audit-result.json).
 - [colt-shared-depth-regret](colt-shared-depth-regret.md) — [Written proof](../proofs/shared-depth-regret.md) of expected regret against one expert for isolated copies. Existing graph lower bounds give the order after replay. [Source checks](colt-shared-depth-regret-sources.json) · [Manuscript](../paper/colt/chain-retirement.md#regret-of-isolated-copies). [Pass](colt-shared-depth-regret-result.json).
 - [sharp-envelope-priority-trace](sharp-envelope-priority-trace.md) — D1 [statement matrix](../proofs/sharp-envelope-priority.md): credit anytime projected expectations, not all-index almost-sure guarantees. [Queries and editions](sharp-envelope-priority-trace-sources.json). [Pass](sharp-envelope-priority-trace-result.json).
