@@ -1,0 +1,866 @@
+{
+  "study": "sharp-envelope-priority-trace",
+  "date_utc": "2026-12-29",
+  "plan_sha256": "263b91bece9b8519c4175c61f5362418c5e5563ce70dea07052855f6fbd7ac77",
+  "control": {
+    "url": "https://github.com/slee7286/AI-research/blob/06bd84dfb8b717d17d8c4391cb7e290728715702/research/paper/last-iterate-sgd/README.md",
+    "sha256": "032fb5f2c92fdfcbd2e0f7504eee20a2435fbc8ba310fec79c07df8de4fc3313",
+    "locator": "21–47, 53–84 with lines 49 and 86 for the broader scope and final conversion; Corollary 3 for private laws."
+  },
+  "search_scope": "One forward hop. OpenAlex citing edges plus public web_search (6 maximum per query, results in returned order). IDs resolve in urls. Snippets and metadata only unless listed in primary. Group by work, then edition; listings are not independent. Screening is a triage judgment, not exclusion by proof.",
+  "local_first": [
+    {
+      "index": "PMLR FTS, research.tools.literature search --limit 6",
+      "query": "\"almost sure\" AND (\"last iterate\" OR subgradient)",
+      "exit": 0,
+      "hits": [
+        1
+      ]
+    },
+    {
+      "index": "PMLR FTS, research.tools.literature search --limit 6",
+      "query": "(summability OR \"necessary and sufficient\") AND (SGD OR stepsizes)",
+      "exit": 0,
+      "hits": [
+        2
+      ]
+    },
+    {
+      "index": "PMLR FTS, research.tools.literature search --limit 6",
+      "query": "\"last iterate\" AND (convex OR \"second moment\")",
+      "exit": 0,
+      "hits": [
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "anchors": {
+    "OPW": {
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": [
+        "Ou, Weiming",
+        "Paudice, Andrea",
+        "Wang, Xiao"
+      ],
+      "versions": {
+        "1": "Wed, 18 Nov 2026 09:55:52 UTC"
+      },
+      "id": [
+        "2611.24151"
+      ],
+      "record": "https://arxiv.org/abs/2611.24151",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104"
+    },
+    "LCW": {
+      "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives",
+      "authors": [
+        "Li, Ruijie",
+        "Chen, Kang",
+        "Wang, Tianyu"
+      ],
+      "versions": {
+        "1": "Tue, 8 Sep 2026 10:24:19 UTC"
+      },
+      "id": [
+        "2609.08537"
+      ],
+      "record": "https://arxiv.org/abs/2609.08537",
+      "pdf": "https://arxiv.org/pdf/2609.08537v1",
+      "sha256": "c64ccb34bc25ab6475f42f9f3bdb7f1a184cd00ec9d654c5a7bf6d46dc837ea9"
+    }
+  },
+  "control_checks": [
+    "Live histories v1 only. Matched PDF first pages to the cached bytes in the earlier attainable-envelope-priority-crosswalk receipt. LCW typeset Sep 9 vs Sep 8 UTC submission, not a newer version.",
+    "Not new: both anchors plus 2612.41420v1, 2610.23570v1/v2, 2610.33381v1/v4 and Zenodo 25608491. See attainable-envelope-priority-crosswalk-sources.json. See deterministic-staircase-implication-audit-sources.json for earlier abstract-only coverage of 2611.27922."
+  ],
+  "openalex": {
+    "OPW": {
+      "id": "https://openalex.org/W7236809731",
+      "doi": "https://doi.org/10.48550/arxiv.2611.24151",
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "cited_by_count": 0,
+      "updated_date": "2026-12-11T08:11:17.765722"
+    },
+    "LCW": {
+      "id": "https://openalex.org/W7212025562",
+      "doi": "https://doi.org/10.48550/arxiv.2609.08537",
+      "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives",
+      "cited_by_count": 5,
+      "updated_date": "2026-12-26T06:59:12.361373"
+    }
+  },
+  "filters": {
+    "OPW": {
+      "count": 0,
+      "per_page": 25,
+      "cost_usd": 0.0001,
+      "records": []
+    },
+    "LCW": {
+      "count": 6,
+      "per_page": 25,
+      "cost_usd": 0.0001,
+      "records": [
+        {
+          "id": "https://openalex.org/W7222951928",
+          "doi": "https://doi.org/10.48550/arxiv.2610.23570",
+          "title": "A general recipe for data-adaptive anytime-valid envelopes for iterative algorithms"
+        },
+        {
+          "id": "https://openalex.org/W7223863761",
+          "doi": "https://doi.org/10.48550/arxiv.2610.33381",
+          "title": "The Cost of an Unknown Horizon for the Last Iterate of Clipped SGD under Heavy-Tailed Noise"
+        },
+        {
+          "id": "https://openalex.org/W7254320954",
+          "doi": "https://doi.org/10.5281/zenodo.25608490",
+          "title": "The confidence cost of an unknown horizon for the last iterate of SGD"
+        },
+        {
+          "id": "https://openalex.org/W7216068455",
+          "doi": "https://doi.org/10.48550/arxiv.2610.00446",
+          "title": "Exact information accounting for SGD methods"
+        },
+        {
+          "id": "https://openalex.org/W7236809731",
+          "doi": "https://doi.org/10.48550/arxiv.2611.24151",
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD"
+        },
+        {
+          "id": "https://openalex.org/W7254837590",
+          "doi": "https://doi.org/10.5281/zenodo.25687450",
+          "title": "Minimum Dimension of Sharp SGD Extremizers (Convex, Momentum, and Nonconvex PL)"
+        }
+      ]
+    }
+  },
+  "discrepancies": [
+    "OpenAlex LCW record showed 5, citing filter returned 6 including W7254837590. Checked edge at PDF p. 23. OPW returned 0. Index lag or missing links possible; no inference from counts.",
+    "Both Semantic Scholar requests returned HTTP 429, not a null finding. Used OpenAlex and title/ID searches. All HTTP outcomes below.",
+    "Wu snippet suggested Remark 20; PDF v1 uses Remark 4.4. Poppler font warnings for arXiv PDFs. Raw and layout reads; inspected rendered pages for the decisive displays. No second reviewer.",
+    "The local URL tool trims the slash on item 37. Exact search URL below. Query 7 gave five items, not six."
+  ],
+  "web": [
+    {
+      "query": "\"Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD\" 2026 citations",
+      "hits": [
+        22,
+        6,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "query": "\"The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent\" 2026 citations",
+      "hits": [
+        7,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "query": "\"2611.24151\" stochastic optimization last iterate -site:arxiv.org",
+      "hits": [
+        23,
+        32,
+        33,
+        34,
+        31,
+        35
+      ]
+    },
+    {
+      "query": "\"2609.08537\" SGD last iterate 2026 -site:arxiv.org",
+      "hits": [
+        29,
+        31,
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    {
+      "query": "2026 \"almost sure\" \"last iterate\" SGD convex sharp rates projected",
+      "hits": [
+        25,
+        8,
+        6,
+        22,
+        23,
+        32
+      ]
+    },
+    {
+      "query": "2026 \"almost surely\" projected stochastic subgradient \"last iterate\" finite second moment",
+      "hits": [
+        40,
+        25,
+        41,
+        42,
+        24,
+        43
+      ]
+    },
+    {
+      "query": "\"necessary and sufficient\" stepsizes convergence rate stochastic gradient nonsmooth last iterate 2026",
+      "hits": [
+        44,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "query": "\"summability\" almost sure last iterate projected SGD optimal rate 2026",
+      "hits": [
+        49,
+        28,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "query": "site:arxiv.org December 2026 last iterate SGD nonsmooth lower bounds finite variance stepsize",
+      "hits": [
+        54,
+        24,
+        55,
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "query": "2026 \"time-uniform\" SGD last iterate confidence heavy tails frontier convex",
+      "hits": [
+        28,
+        59,
+        39,
+        60,
+        36,
+        61
+      ]
+    },
+    {
+      "query": "2026 optimal last iterate stochastic subgradient \"second moment\" horizon-free convergence",
+      "hits": [
+        62,
+        63,
+        43,
+        64,
+        42,
+        65
+      ]
+    },
+    {
+      "query": "site:openreview.net 2027 \"last iterate\" SGD almost sure convergence convex",
+      "hits": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ]
+    }
+  ],
+  "rank": "No new exact target match advertised. Prioritize projected anytime nonsmooth sufficiency, sharp projected conditional lower and upper, projected weighted summability, then new citing edge for sharp extremizers. Others unassessed. No general priority inference.",
+  "primary": [
+    {
+      "title": "Last-Iterate Convergence of Stochastic Gradient Methods for Unbounded Problems",
+      "authors": [
+        "Vaidyan, Kevin Kurian Thomas",
+        "Alacaoglu, Ahmet",
+        "Friedlander, Michael P."
+      ],
+      "versions": {
+        "1": "Thu, 5 Nov 2026 02:17:49 UTC"
+      },
+      "id": [
+        "2611.07334"
+      ],
+      "pdf": 77,
+      "sha256": "42d448b21379449a15165810f145540fce887ce445017db715d5dc52913c89d4",
+      "pages": 31,
+      "locator": "§2 pp. 6–7 (proxSGD) and Assumptions 1, 2(a); p. 10 Lemma 3.4, Theorem 3.5, Remarks 3.6–3.7. Anytime expected gap, not pathwise.",
+      "rendered_page": 10
+    },
+    {
+      "title": "Sharp Last-Iterate Bounds for the Stochastic subGradient Method",
+      "authors": [
+        "Beretta, Guglielmo",
+        "Cesari, Tommaso",
+        "Colomboni, Roberto",
+        "Paudice, Andrea"
+      ],
+      "versions": {
+        "1": "Fri, 20 Nov 2026 17:58:21 UTC"
+      },
+      "id": [
+        "2611.27922"
+      ],
+      "pdf": 78,
+      "sha256": "d67029212b2dc9eea838d061616816f5ecf5671d641c7b9cb6390d0d3f6fe582",
+      "pages": 37,
+      "locator": "pp. 1–2 (1)–(6), Theorem 1: conditional centered noise, constant step, expectation supremum for each n.",
+      "rendered_page": 2
+    },
+    {
+      "title": "Optimal last-iterate rates for the projected decentralized stochastic subgradient method",
+      "authors": [
+        "Wu, Hao",
+        "Yin, Chao",
+        "Dai, Yuhong",
+        "Wang, Liping"
+      ],
+      "versions": {
+        "1": "Mon, 9 Nov 2026 07:21:40 UTC"
+      },
+      "id": [
+        "2611.11992"
+      ],
+      "pdf": 79,
+      "sha256": "f622c691fd90aa2edb0108c111bde25272911f3a3748c4196f56b296f16cb782",
+      "pages": 25,
+      "locator": "pp. 1–2 (1.1)–(1.2), p. 5 Assumption 2.3, p. 9 Theorem 3.6, pp. 14–15 Remark 4.4 and (4.1), p. 17 Theorem 4.10. Expected local gap; mixing condition.",
+      "rendered_page": 14
+    },
+    {
+      "title": "Minimum Dimension of Sharp SGD Extremizers (Convex, Momentum, and Nonconvex PL)",
+      "authors": [
+        "Reznikov, Ivan"
+      ],
+      "created_utc": "2026-12-27T13:00:03.039103+00:00",
+      "concept_doi": "10.5281/zenodo.25687450",
+      "deposit_doi": "10.5281/zenodo.25687451",
+      "version": "v1",
+      "verified_md5": "61553f26efa00917ea96f1b83fda3b65",
+      "pdf": 80,
+      "sha256": "b2f85b77e80d162ff977bfa55e23ef8fa91e7ce31216859f45ff51bfc215e5a6",
+      "pages": 23,
+      "locator": "§1.1 pp. 1–2 (1)–(3), Theorems A and B pp. 4, 7 (8)–(9), (13)–(14); ref. 35 p. 23. Fixed horizon, tail budget, expected extremal value.",
+      "rendered_page": 2
+    }
+  ],
+  "retrievals": [
+    {
+      "url": "https://arxiv.org/abs/2611.24151",
+      "exit": 0,
+      "response": "200 38936 text/html; charset=utf-8"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.08537",
+      "exit": 0,
+      "response": "200 40309 text/html; charset=utf-8"
+    },
+    {
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2611.24151",
+      "exit": 0,
+      "response": "200 16053 application/json"
+    },
+    {
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2609.08537",
+      "exit": 0,
+      "response": "200 15279 application/json"
+    },
+    {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2611.24151/citations?fields=title,externalIds,year&limit=25",
+      "exit": 0,
+      "response": "429 174 application/json"
+    },
+    {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2609.08537/citations?fields=title,externalIds,year&limit=25",
+      "exit": 0,
+      "response": "429 174 application/json"
+    },
+    {
+      "url": "https://api.openalex.org/works?filter=cites:W7236809731&per_page=25&select=id,doi,title",
+      "exit": 0,
+      "response": "200 969 application/json"
+    },
+    {
+      "url": "https://api.openalex.org/works?filter=cites:W7212025562&per_page=25&select=id,doi,title",
+      "exit": 0,
+      "response": "200 2053 application/json"
+    },
+    {
+      "url": "https://zenodo.org/api/records/25687450",
+      "exit": 0,
+      "response": "200 5845 application/json"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.27922",
+      "exit": 0,
+      "response": "200 38435 text/html; charset=utf-8"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.07334",
+      "exit": 0,
+      "response": "200 39880 text/html; charset=utf-8"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.11992",
+      "exit": 0,
+      "response": "200 41808 text/html; charset=utf-8"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.11644",
+      "exit": 0,
+      "response": "200 43220 text/html; charset=utf-8"
+    },
+    {
+      "url": "https://zenodo.org/api/records/25687451/files/paper_preprint.pdf/content",
+      "exit": 0,
+      "response": "200 573858 application/octet-stream"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.07334v1",
+      "exit": 0,
+      "response": "200 463048 application/pdf"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.27922v1",
+      "exit": 0,
+      "response": "200 580553 application/pdf"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.11992v1",
+      "exit": 0,
+      "response": "200 708915 application/pdf"
+    }
+  ],
+  "urls": [
+    {
+      "id": 1,
+      "url": "https://proceedings.mlr.press/v306/wang26au.html",
+      "screen": "Triage: inference, mean-square stability, ADMM or variational inequalities, not priority picks for this objective-gap comparison."
+    },
+    {
+      "id": 2,
+      "url": "https://proceedings.mlr.press/v247/mulayoff24a.html",
+      "screen": "Triage: inference, mean-square stability, ADMM or variational inequalities, not priority picks for this objective-gap comparison."
+    },
+    {
+      "id": 3,
+      "url": "https://proceedings.mlr.press/v306/chao26a.html",
+      "screen": "Triage: inference, mean-square stability, ADMM or variational inequalities, not priority picks for this objective-gap comparison."
+    },
+    {
+      "id": 4,
+      "url": "https://proceedings.mlr.press/v306/vaidyan26a.html",
+      "screen": "Earlier PMLR proximal proof checked separately. Not the new VAF paper."
+    },
+    {
+      "id": 5,
+      "url": "https://proceedings.mlr.press/v306/ito26a.html",
+      "screen": "Triage: inference, mean-square stability, ADMM or variational inequalities, not priority picks for this objective-gap comparison."
+    },
+    {
+      "id": 6,
+      "url": "https://arxiv.org/abs/2611.24151",
+      "screen": "OPW v1 control or listing."
+    },
+    {
+      "id": 7,
+      "url": "https://arxiv.org/abs/2609.08537",
+      "screen": "LCW v1 or related listings, author page and formalization. Not separate evidence."
+    },
+    {
+      "id": 8,
+      "url": "https://arxiv.org/pdf/2611.24151v1",
+      "screen": "OPW v1 control or listing."
+    },
+    {
+      "id": 9,
+      "url": "https://arxiv.org/pdf/2609.08537v1",
+      "screen": "LCW v1 or related listings, author page and formalization. Not separate evidence."
+    },
+    {
+      "id": 10,
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2611.24151",
+      "screen": "Citation index route. See retrievals and filters."
+    },
+    {
+      "id": 11,
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2609.08537",
+      "screen": "Citation index route. See retrievals and filters."
+    },
+    {
+      "id": 12,
+      "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2611.24151/citations?fields=title,externalIds,year&limit=25",
+      "screen": "Citation index route. See retrievals and filters."
+    },
+    {
+      "id": 13,
+      "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2609.08537/citations?fields=title,externalIds,year&limit=25",
+      "screen": "Citation index route. See retrievals and filters."
+    },
+    {
+      "id": 14,
+      "url": "https://api.openalex.org/works?filter=cites:W7236809731&per_page=25&select=id,doi,title",
+      "screen": "Citation index route. See retrievals and filters."
+    },
+    {
+      "id": 15,
+      "url": "https://api.openalex.org/works?filter=cites:W7212025562&per_page=25&select=id,doi,title",
+      "screen": "Citation index route. See retrievals and filters."
+    },
+    {
+      "id": 16,
+      "url": "https://doi.org/10.48550/arxiv.2610.23570",
+      "screen": "Previously compared anytime envelopes, clipping, confidence or strongly convex rates; no new statement counted."
+    },
+    {
+      "id": 17,
+      "url": "https://doi.org/10.48550/arxiv.2610.33381",
+      "screen": "Previously compared anytime envelopes, clipping, confidence or strongly convex rates; no new statement counted."
+    },
+    {
+      "id": 18,
+      "url": "https://doi.org/10.5281/zenodo.25608490",
+      "screen": "Previously compared anytime envelopes, clipping, confidence or strongly convex rates; no new statement counted."
+    },
+    {
+      "id": 19,
+      "url": "https://doi.org/10.48550/arxiv.2610.00446",
+      "screen": "Exact information accounting, 2610.00446: prior abstract-only lead, not selected."
+    },
+    {
+      "id": 20,
+      "url": "https://doi.org/10.48550/arxiv.2611.24151",
+      "screen": "OPW v1 control or listing."
+    },
+    {
+      "id": 21,
+      "url": "https://doi.org/10.5281/zenodo.25687450",
+      "screen": "New LCW citing record. Concept resolves to deposit 25687451. One paper; no code. §4."
+    },
+    {
+      "id": 22,
+      "url": "https://arxiv.org/abs/2611.24151v1",
+      "screen": "OPW v1 control or listing."
+    },
+    {
+      "id": 23,
+      "url": "https://research.draconitic.com/paper/ay2nj1czsghys",
+      "screen": "OPW v1 control or listing."
+    },
+    {
+      "id": 24,
+      "url": "https://arxiv.org/pdf/2611.24151",
+      "screen": "OPW v1 control or listing."
+    },
+    {
+      "id": 25,
+      "url": "https://arxiv.org/html/2611.24151v1",
+      "screen": "OPW v1 control or listing."
+    },
+    {
+      "id": 26,
+      "url": "https://awesomepapers.io/machine-learning/papers/2611.24151",
+      "screen": "OPW v1 control or listing."
+    },
+    {
+      "id": 27,
+      "url": "https://arxiv.org/html/2609.08537",
+      "screen": "LCW v1 or related listings, author page and formalization. Not separate evidence."
+    },
+    {
+      "id": 28,
+      "url": "https://arxiv.org/pdf/2609.08537",
+      "screen": "LCW v1 or related listings, author page and formalization. Not separate evidence."
+    },
+    {
+      "id": 29,
+      "url": "https://research.draconitic.com/paper/1fkgpq5k1mxnb",
+      "screen": "LCW v1 or related listings, author page and formalization. Not separate evidence."
+    },
+    {
+      "id": 30,
+      "url": "https://www.scholarbro.com/p/86807-the-exact-time-uniform-rate-frontier-for-stochastic-gradient-descent-o",
+      "screen": "LCW v1 or related listings, author page and formalization. Not separate evidence."
+    },
+    {
+      "id": 31,
+      "url": "https://arxivsignals.io/papers/2609.08537",
+      "screen": "LCW v1 or related listings, author page and formalization. Not separate evidence."
+    },
+    {
+      "id": 32,
+      "url": "https://arxivsignals.io/papers/2611.24151",
+      "screen": "OPW v1 control or listing."
+    },
+    {
+      "id": 33,
+      "url": "https://arxivsignals.io/papers/2606.24879",
+      "screen": "Earlier fixed-horizon abstract lead 2606.24879, prioritize newer sharp comparison instead."
+    },
+    {
+      "id": 34,
+      "url": "https://arxivsignals.io/papers/2604.13870",
+      "screen": "2604.13870: witness already checked; listing not new."
+    },
+    {
+      "id": 35,
+      "url": "https://arxivsignals.io/papers/2611.24562",
+      "screen": "Interpolation regime; lower fit."
+    },
+    {
+      "id": 36,
+      "url": "https://pith.science/paper/2609.08537",
+      "screen": "LCW v1 or related listings, author page and formalization. Not separate evidence."
+    },
+    {
+      "id": 37,
+      "url": "https://su-zi-zhan.github.io/Su-Zi-Zhan/",
+      "screen": "LCW v1 or related listings, author page and formalization. Not separate evidence."
+    },
+    {
+      "id": 38,
+      "url": "https://github.com/Su-Zi-Zhan/Time-Uniform-SGD-Formalization",
+      "screen": "LCW v1 or related listings, author page and formalization. Not separate evidence."
+    },
+    {
+      "id": 39,
+      "url": "https://arxivsignals.io/papers/2610.33381",
+      "screen": "Previously compared anytime envelopes, clipping, confidence or strongly convex rates; no new statement counted."
+    },
+    {
+      "id": 40,
+      "url": "https://arxiv.org/html/2611.27922",
+      "screen": "Beretta et al.: prior abstract only, now check p=2 sharp bounds, §3."
+    },
+    {
+      "id": 41,
+      "url": "https://arxiv.org/pdf/2611.27922",
+      "screen": "Beretta et al.: prior abstract only, now check p=2 sharp bounds, §3."
+    },
+    {
+      "id": 42,
+      "url": "https://arxiv.org/pdf/2612.11644",
+      "screen": "Cesari and Colomboni v2: metadata/abstract only. IID constant steps, not ranked above projected conditional comparisons."
+    },
+    {
+      "id": 43,
+      "url": "https://arxiv.org/html/2612.11644",
+      "screen": "Cesari and Colomboni v2: metadata/abstract only. IID constant steps, not ranked above projected conditional comparisons."
+    },
+    {
+      "id": 44,
+      "url": "https://arxiv.org/pdf/2610.42048",
+      "screen": "Smooth exact theory, stability or descent-ascent leads; not selected by title/snippet."
+    },
+    {
+      "id": 45,
+      "url": "https://arxiv.org/html/2610.42048",
+      "screen": "Smooth exact theory, stability or descent-ascent leads; not selected by title/snippet."
+    },
+    {
+      "id": 46,
+      "url": "https://arxiv.org/html/2602.09842",
+      "screen": "Smooth exact theory, stability or descent-ascent leads; not selected by title/snippet."
+    },
+    {
+      "id": 47,
+      "url": "https://arxiv.org/pdf/2602.09842",
+      "screen": "Smooth exact theory, stability or descent-ascent leads; not selected by title/snippet."
+    },
+    {
+      "id": 48,
+      "url": "https://www.researchgate.net/publication/391443691_Negative_Stepsizes_Make_Gradient-Descent-Ascent_Converge",
+      "screen": "Smooth exact theory, stability or descent-ascent leads; not selected by title/snippet."
+    },
+    {
+      "id": 49,
+      "url": "https://arxiv.org/html/2611.11992",
+      "screen": "Wu et al.: test the projected summability lead in §4."
+    },
+    {
+      "id": 50,
+      "url": "https://arxiv.org/pdf/2612.30234v1",
+      "screen": "Reproducibility or gradient summability rather than objective-rate frontier in screen."
+    },
+    {
+      "id": 51,
+      "url": "https://arxiv.org/html/2612.30234v1",
+      "screen": "Reproducibility or gradient summability rather than objective-rate frontier in screen."
+    },
+    {
+      "id": 52,
+      "url": "https://github.com/TauCetiProject/TauCeti/pull/65353",
+      "screen": "Reproducibility or gradient summability rather than objective-rate frontier in screen."
+    },
+    {
+      "id": 53,
+      "url": "https://pith.science/paper/2604.13870",
+      "screen": "2604.13870: witness already checked; listing not new."
+    },
+    {
+      "id": 54,
+      "url": "https://arxiv.org/html/2611.24151",
+      "screen": "OPW v1 control or listing."
+    },
+    {
+      "id": 55,
+      "url": "https://arxiv.org/html/2611.32428",
+      "screen": "Proximal smooth stochastic part, see earlier upper attribution; not new evidence."
+    },
+    {
+      "id": 56,
+      "url": "https://arxiv.org/pdf/2611.32428",
+      "screen": "Proximal smooth stochastic part, see earlier upper attribution; not new evidence."
+    },
+    {
+      "id": 57,
+      "url": "https://arxiv.org/pdf/2612.41420v1",
+      "screen": "Previously compared anytime envelopes, clipping, confidence or strongly convex rates; no new statement counted."
+    },
+    {
+      "id": 58,
+      "url": "https://arxiv.org/html/2612.41420v1",
+      "screen": "Previously compared anytime envelopes, clipping, confidence or strongly convex rates; no new statement counted."
+    },
+    {
+      "id": 59,
+      "url": "https://arxiv.org/abs/2610.33381",
+      "screen": "Previously compared anytime envelopes, clipping, confidence or strongly convex rates; no new statement counted."
+    },
+    {
+      "id": 60,
+      "url": "https://mail.scholarbro.com/p/431959-the-cost-of-an-unknown-horizon-for-the-last-iterate-of-clipped-sgd-und",
+      "screen": "Previously compared anytime envelopes, clipping, confidence or strongly convex rates; no new statement counted."
+    },
+    {
+      "id": 61,
+      "url": "https://arxiv.org/pdf/2610.33381",
+      "screen": "Previously compared anytime envelopes, clipping, confidence or strongly convex rates; no new statement counted."
+    },
+    {
+      "id": 62,
+      "url": "https://arxiv.org/pdf/2611.07334",
+      "screen": "VAF unbounded-domain anytime comparison, §2. One paper."
+    },
+    {
+      "id": 63,
+      "url": "https://bytez.com/docs/arxiv/2611.07334/paper",
+      "screen": "VAF unbounded-domain anytime comparison, §2. One paper."
+    },
+    {
+      "id": 64,
+      "url": "https://arxiv.org/html/2611.07334v1",
+      "screen": "VAF unbounded-domain anytime comparison, §2. One paper."
+    },
+    {
+      "id": 65,
+      "url": "https://hypepaper.app/papers/a6ddc815-6fb5-451b-87bb-427c72b19ae5",
+      "screen": "Previously compared anytime envelopes, clipping, confidence or strongly convex rates; no new statement counted."
+    },
+    {
+      "id": 66,
+      "url": "https://openreview.net/pdf/0fc83b1da4b3bab88ae3639461c7e8af013f9344.pdf",
+      "screen": "OpenReview leads only, respectively clipping, high probability, regularization, gradient domination, asymptotic convergence and momentum per snippets. Some titles unresolved. Not theorem evidence."
+    },
+    {
+      "id": 67,
+      "url": "https://openreview.net/pdf?id=xxaEhwC1I4",
+      "screen": "OpenReview leads only, respectively clipping, high probability, regularization, gradient domination, asymptotic convergence and momentum per snippets. Some titles unresolved. Not theorem evidence."
+    },
+    {
+      "id": 68,
+      "url": "https://openreview.net/pdf/f67d8f924ff3408dde1d6113545657657cfe6063.pdf",
+      "screen": "OpenReview leads only, respectively clipping, high probability, regularization, gradient domination, asymptotic convergence and momentum per snippets. Some titles unresolved. Not theorem evidence."
+    },
+    {
+      "id": 69,
+      "url": "https://openreview.net/forum?id=EGLZgZ8Gme",
+      "screen": "OpenReview leads only, respectively clipping, high probability, regularization, gradient domination, asymptotic convergence and momentum per snippets. Some titles unresolved. Not theorem evidence."
+    },
+    {
+      "id": 70,
+      "url": "https://openreview.net/pdf/8c0f9b12aebfc2d9a708f02c1951e7450dd736b2.pdf",
+      "screen": "OpenReview leads only, respectively clipping, high probability, regularization, gradient domination, asymptotic convergence and momentum per snippets. Some titles unresolved. Not theorem evidence."
+    },
+    {
+      "id": 71,
+      "url": "https://openreview.net/pdf/431a9251faf856ee4b3cb9fa1a784b9c542ab113.pdf",
+      "screen": "OpenReview leads only, respectively clipping, high probability, regularization, gradient domination, asymptotic convergence and momentum per snippets. Some titles unresolved. Not theorem evidence."
+    },
+    {
+      "id": 72,
+      "url": "https://zenodo.org/api/records/25687450",
+      "screen": "New LCW citing record. Concept resolves to deposit 25687451. One paper; no code. §4."
+    },
+    {
+      "id": 73,
+      "url": "https://arxiv.org/abs/2611.27922",
+      "screen": "Beretta et al.: prior abstract only, now check p=2 sharp bounds, §3."
+    },
+    {
+      "id": 74,
+      "url": "https://arxiv.org/abs/2611.07334",
+      "screen": "VAF unbounded-domain anytime comparison, §2. One paper."
+    },
+    {
+      "id": 75,
+      "url": "https://arxiv.org/abs/2611.11992",
+      "screen": "Wu et al.: test the projected summability lead in §4."
+    },
+    {
+      "id": 76,
+      "url": "https://arxiv.org/abs/2612.11644",
+      "screen": "Cesari and Colomboni v2: metadata/abstract only. IID constant steps, not ranked above projected conditional comparisons."
+    },
+    {
+      "id": 77,
+      "url": "https://arxiv.org/pdf/2611.07334v1",
+      "screen": "VAF unbounded-domain anytime comparison, §2. One paper."
+    },
+    {
+      "id": 78,
+      "url": "https://arxiv.org/pdf/2611.27922v1",
+      "screen": "Beretta et al.: prior abstract only, now check p=2 sharp bounds, §3."
+    },
+    {
+      "id": 79,
+      "url": "https://arxiv.org/pdf/2611.11992v1",
+      "screen": "Wu et al.: test the projected summability lead in §4."
+    },
+    {
+      "id": 80,
+      "url": "https://zenodo.org/api/records/25687451/files/paper_preprint.pdf/content",
+      "screen": "New LCW citing record. Concept resolves to deposit 25687451. One paper; no code. §4."
+    }
+  ],
+  "api_estimate_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-29",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

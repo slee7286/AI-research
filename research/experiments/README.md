@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [sharp-envelope-priority-trace](sharp-envelope-priority-trace.md) — registered: ICML D1 explicit coverage beyond the checked editions.
+- [sharp-envelope-priority-trace](sharp-envelope-priority-trace.md) — D1 [statement matrix](../proofs/sharp-envelope-priority.md): credit anytime projected expectations, not all-index almost-sure guarantees. [Queries and editions](sharp-envelope-priority-trace-sources.json).
 - [diameter-free-envelope-transfer](diameter-free-envelope-transfer.md) — D4 [proof](../proofs/diameter-free-envelope.md): same steps suffice on finite-dimensional closed convex sets with attainment. The exit jump is integrable, not bounded by the radius. [Pass](diameter-free-envelope-transfer-result.json).
 - [revised-chain-referee-audit](revised-chain-referee-audit.md) — D1 [reconstruction](../proofs/revised-chain-referee.md): both proofs close. Wrote the ratio explicitly. The private-law argument uses the original target. [Pass](revised-chain-referee-audit-result.json).
 - [constrained-divergence-credit-audit](constrained-divergence-credit-audit.md) — D1 [proof](../proofs/constrained-divergence-credit.md) · [sources](constrained-divergence-credit-audit-sources.json): Dini gives inclusive division. A unit added to the product keeps the ratio decreasing at ties. [Pass](constrained-divergence-credit-audit-result.json).
