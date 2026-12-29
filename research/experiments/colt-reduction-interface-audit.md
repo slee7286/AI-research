@@ -1,0 +1,28 @@
+# Does a published delay reduction require isolated copies?
+
+Original key: `colt-reduction-interface-audit:ebd042522e3348a4084ef942f1fffac08ae22cb88b5a08b25f360d879d485f1c`
+
+## Before looking at outcomes · 29 December 2026
+
+**COLT only. Review literature.** [Regret of isolated copies](../paper/colt/chain-retirement.md#regret-of-isolated-copies) and [shared-depth proof](../proofs/shared-depth-regret.md) are written (2), not novelty claims. The [earlier comparison](colt-shared-depth-regret.md) used Joulani et al. arXiv:1306.0686v2, Fig. 1 and pp. 4–5, Algorithm 1 and Theorem 1. That upper bound does not establish that the interface forces isolation. Do not rederive the graph lower bound, add per-copy lower bounds or simulate. Applicability starts unresolved (0); no Lean change. Zero carried stagnant turns.
+
+1. **Unblock (30 minutes, selected).** Does a published specification force the hypotheses? A match supports a named corollary for later proof audit. A legal departure narrows attribution to particular implementations. Pin the rules before testing side channels.
+2. **Challenge (20 minutes).** Two local histories that permit different decisions would defeat necessity only if the interface licenses the difference. Failure to find one would not prove anything.
+3. **Advance (15 minutes).** A deterministic first-free private wrapper may give an immediate instantiation; failure flags an alignment issue. Neither result alone answers necessity. No second study.
+
+**Control and falsifier.** For every eligible learner at each integer square horizon T=m², m at least two, there is one table and binary loss-pair sequence fixed before its random tape giving expected regret at least T^(3/4)/(2 sqrt(3)) against the best single fixed expert, with full graph UB at most 2 sqrt(T). The router is deterministic, irreversible and uses only time, past assignments and labeled report times, not values or advance signals. Label s returns at the end of b_s between s and T inclusive, usable strictly later. Predictions use only timing, assignments, earlier own-copy vectors and input-independent coins. No relayed values via actions. The hard table holds each m-th use to T, other reports return immediately. The last mark may have zero delay.
+
+**Test in order; advance early when settled.** By minute 5 locate BOLD in the published text, the supplied arXiv:2510.02820v1 lead and relevant successor specifications. By 13 trace creation, selection, randomness, predictions, update, dispatch, batch order and reuse. By 20 check a nonempty two-expert specialization, global comparator, horizon, loss and delay domains, including legality of all hard tables. By 25 attempt induction on identical public histories for routing, then identical local inputs and tapes for predictions. No schedule fitted to a realized seed. By 28 reconstruct independently from definitions, prose and theorem premises; try to break the induction with a licensed tie choice, advance notice or shared state. Verify decisive passages twice (layout and raw, image if disputed). By 30 record the strongest justified paper wording and stop.
+
+**Decision.** Require at least one published, nonvacuous match for every compliant implementation at the aligned specialization, with exact locators, successful induction and consistent independent reading. A single compliant departure or exclusion of the hard inputs defeats that candidate. Separate a permitted implementation from a requirement. Classify unresolved individually and stop on inaccessible essential text, unverified publication or unresolved permission after both readings. Do not infer permission from silence, improvement in regret from a mismatch, or absence of prior work from a bounded search. No new exponent. Local CPU, 5 GB scratch, 30 minutes including failed attempts; no purchase. Reserve one blind review at three stagnant turns only for an eligible proof obstacle; none for missing sources. One materially different attempt at most, stop on deadlock or by six turns. After two blocks on the same fact require new evidence or instrument.
+
+**Search order.** Two local index queries then four web queries, limit six per query. Allow up to three extra title, citation or venue searches, one citation hop, up to four distinct full works including BOLD and the lead. Prefer the published editions and explicit full-information copy interfaces; collapse mirrors and versions by work, compare locators before substituting editions. Record indirect or ineligible leads, returned URLs, access failures and edition checks. No downloaded texts in Git.
+
+- `"delayed feedback" AND "black box"`
+- `"delayed feedback" AND ("experts" OR "reduction")`
+- `site:proceedings.mlr.press Joulani Online Learning under Delayed Feedback BOLD Algorithm 1`
+- `"delayed feedback" black box reduction BOLD learning with expert advice free copies online prediction algorithm`
+- `"2510.02820" online learning delayed feedback proceedings`
+- `online learning delay reduction black box multiple copies full information delayed experts Joulani Weinberger algorithms`
+
+**Calendar.** The COLT comparison checkpoint is met but significance is open. Protect Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff and Jan 29 paper. [ICML](../icml-backlog.md) has its proof and example. Defer its stopped-gap comparison for this decision only; preserve Dec 31 profile and contribution checks, Jan 5 freeze, Jan 10 proof chain, Jan 12 draft, Jan 14 abstract, Jan 17 audit, Jan 20 handoff and Jan 22 paper. ICALP has its initial comparison, needs evidence Jan 21 before Feb 10. UAI needs a first comparison Jan 12, evidence Feb 4 before Feb 26. No other paper tested.

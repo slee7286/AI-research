@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [colt-reduction-interface-audit](colt-reduction-interface-audit.md) — registered: COLT, do published reductions require the routing and isolation hypotheses?
 - [iterated-log-envelope-separation](iterated-log-envelope-separation.md) — D1: [two rates](../proofs/iterated-log-pair.md), same strict comparisons to all fixed log monomials, opposite attainability. [Sources](iterated-log-envelope-separation-sources.json). [Pass](iterated-log-envelope-separation-result.json).
 - [envelope-contribution-clause-audit](envelope-contribution-clause-audit.md) — D1 [clause audit](../proofs/envelope-contribution.md): keep [one synthesis claim](../paper/last-iterate-sgd/README.md#theorem-1-exact-criterion) per target, not priority. [Source checks](envelope-contribution-clause-audit-sources.json). [Pass](envelope-contribution-clause-audit-result.json).
 - [colt-shared-depth-regret](colt-shared-depth-regret.md) — [Written proof](../proofs/shared-depth-regret.md) of expected regret against one expert for isolated copies. Existing graph lower bounds give the order after replay. [Source checks](colt-shared-depth-regret-sources.json) · [Manuscript](../paper/colt/chain-retirement.md#regret-of-isolated-copies). [Pass](colt-shared-depth-regret-result.json).
