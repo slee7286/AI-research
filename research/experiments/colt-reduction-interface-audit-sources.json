@@ -1,0 +1,280 @@
+{
+  "study": "colt-reduction-interface-audit",
+  "registration": "b968ce0f57733056a428b43f624405b91499373e",
+  "plan_sha256": "ebd042522e3348a4084ef942f1fffac08ae22cb88b5a08b25f360d879d485f1c",
+  "accessed_utc": "2026-12-29",
+  "control_sha256": {
+    "paper/colt/chain-retirement.md": "4085ea3bf1e088d6e4c02bf6dc4450d41c33f2508399741b08b189e21b44cb5e",
+    "proofs/shared-depth-regret.md": "58dac011a9f60ad919bbdfe55f44b0e7568dbb10c57c6542d0cb3ffd2495b943",
+    "experiments/colt-shared-depth-regret-result.json": "1ca33332345f6f8fea84635266f53ed973dcd76f613c930fc1ea67e721e7359a"
+  },
+  "scope": "One COLT comparison, four works. Prefer primary full specifications and explicit free-copy uses over reference matches. One citation hop to BOLD. Passage locations use PDF page numbers, not volume offsets. No priority inference.",
+  "local_command": "python3 -m research.tools.literature search QUERY --limit 6",
+  "local_fts": [
+    {
+      "query": "\"delayed feedback\" AND \"black box\"",
+      "hits": [
+        21
+      ]
+    },
+    {
+      "query": "\"delayed feedback\" AND (\"experts\" OR \"reduction\")",
+      "hits": [
+        22,
+        23,
+        21
+      ]
+    }
+  ],
+  "web_command": "web_search(query=QUERY, limit=6); four registered queries followed by three follow-ups. Hits are retrieval IDs in returned order, not evidence by themselves.",
+  "web_queries": [
+    {
+      "query": "site:proceedings.mlr.press Joulani Online Learning under Delayed Feedback BOLD Algorithm 1",
+      "hits": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "query": "\"delayed feedback\" black box reduction BOLD learning with expert advice free copies online prediction algorithm",
+      "hits": [
+        11,
+        12,
+        13,
+        5,
+        14,
+        15
+      ]
+    },
+    {
+      "query": "\"2510.02820\" online learning delayed feedback proceedings",
+      "hits": [
+        16,
+        3
+      ]
+    },
+    {
+      "query": "online learning delay reduction black box multiple copies full information delayed experts Joulani Weinberger algorithms",
+      "hits": [
+        17,
+        5,
+        12,
+        11,
+        18,
+        19
+      ]
+    },
+    {
+      "query": "\"Online Learning in the Random Order Model\" Bernasconi Celli Russo proceedings accepted 2026",
+      "hits": [
+        16,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "query": "\"BOLD\" \"Bandit and Delayed Feedback in Online Structured Prediction\" proceedings 2025",
+      "hits": [
+        15,
+        29,
+        30
+      ]
+    },
+    {
+      "query": "\"BOLD\" \"free instance\" delayed online learning experts delay algorithm parallel copies delayed feedback full information partition",
+      "hits": [
+        13,
+        17,
+        5,
+        11,
+        31,
+        32
+      ]
+    }
+  ],
+  "urls": {
+    "1": "https://arxiv.org/html/2510.02820v1",
+    "2": "https://arxiv.org/pdf/2510.02820v1",
+    "3": "https://arxiv.org/abs/2510.02820",
+    "4": "https://arxiv.org/pdf/1306.0686v2",
+    "5": "https://proceedings.mlr.press/v28/joulani13.pdf",
+    "6": "http://proceedings.mlr.press/v139/flaspohler21a/flaspohler21a.pdf",
+    "7": "https://proceedings.mlr.press/v119/heliou20a/heliou20a.pdf",
+    "8": "https://proceedings.mlr.press/v237/kash24a/kash24a.pdf",
+    "9": "https://proceedings.mlr.press/v195/hoeven23a/hoeven23a.pdf",
+    "10": "http://proceedings.mlr.press/v76/joulani17a/joulani17a.pdf",
+    "11": "https://arxiv.org/html/1306.0686v2",
+    "12": "https://sites.ualberta.ca/~szepesva/papers/DelayedOnlineLearning.pdf",
+    "13": "https://scispace.com/pdf/online-learning-under-delayed-feedback-11n55ie53m.pdf",
+    "14": "https://www.researchgate.net/publication/320582396_Aggregating_Algorithm_for_Prediction_of_Packs",
+    "15": "https://arxiv.org/pdf/2502.18709",
+    "16": "https://www.arxiv.org/pdf/2510.02820",
+    "17": "https://arxiv.org/pdf/1306.0686",
+    "18": "https://cdn.aaai.org/ojs/10320/10320-13-13848-1-2-20201228.pdf",
+    "19": "https://hypepaper.app/analyses/bc394b1c-6525-45d8-af39-9c3835271cd1",
+    "20": "https://proceedings.mlr.press/v28/joulani13.html",
+    "21": "https://proceedings.mlr.press/v336/qiu26a.html",
+    "22": "https://proceedings.mlr.press/v306/qiu26k.html",
+    "23": "https://proceedings.mlr.press/v272/abeles25a.html",
+    "24": "https://openreview.net/pdf?id=WHqSAEmvai",
+    "25": "https://proceedings.mlr.press/v267/bernasconi25b.html",
+    "26": "https://openreview.net/forum?id=WHqSAEmvai",
+    "27": "https://mlanthology.org/icml/2025/bernasconi2025icml-online/",
+    "28": "https://icml.cc/virtual/2025/poster/45025",
+    "29": "https://lacuna.tiptreesystems.com/work/bandit-and-delayed-feedback-in-online-structured-prediction/wrk_da69ba0879c151135fb415aa7e88bc9f",
+    "30": "https://www.arxiv.org/list/stat/2025-02?skip=1150&show=2000",
+    "31": "https://www.researchgate.net/publication/237012737_Online_Learning_under_Delayed_Feedback",
+    "32": "https://parimal.ece.iisc.ac.in/papers/2026/infocom.pdf",
+    "33": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/bernasconi25b/bernasconi25b.pdf",
+    "34": "https://arxiv.org/abs/2502.18709",
+    "35": "https://proceedings.neurips.cc/paper_files/paper/2025",
+    "36": "https://arxiv.org/pdf/2502.18709v3",
+    "37": "https://proceedings.neurips.cc/paper_files/paper/2025/vol38-main-conference",
+    "38": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/2567c95fd41459a98a73ba893775d22a-Abstract-Conference.html",
+    "39": "https://proceedings.neurips.cc/paper_files/paper/2025/file/2567c95fd41459a98a73ba893775d22a-Paper-Conference.pdf"
+  },
+  "screen": {
+    "1–5, 20, 25, 32–34, 36, 38–39": "Primary texts, version records and venue metadata. Proof citation numbers use these IDs. Manuscript 8 = 4; 10 = 5.",
+    "6–10": "Indirect references or prediction drift in search results. Not full interface checks.",
+    "11–13, 16–17, 19, 31": "Alternate, index or secondary hits for works already covered.",
+    "14, 18": "Packs and delay-tolerant OCO: unexamined leads beyond the four-work limit. No inference about their contents.",
+    "15, 29–30, 35, 37": "Unversioned structured-prediction PDF matched 36; other discovery pages. Followed proceedings main volume from 35 through 37 to 38–39.",
+    "21–23": "Local title screen only: distributed bandits, dynamic regret and online-to-PAC.",
+    "24, 26–28": "OpenReview PDF 403 HTML, not evidence. Alternate records set aside for 25 and its linked PDF 33."
+  },
+  "transport": {
+    "1": {
+      "curl_exit": 0,
+      "response": "200 649608 text/html; charset=utf-8"
+    },
+    "2": {
+      "curl_exit": 0,
+      "response": "200 674255 application/pdf"
+    },
+    "3": {
+      "curl_exit": 0,
+      "response": "200 41485 text/html; charset=utf-8"
+    },
+    "4": {
+      "curl_exit": 0,
+      "response": "200 278128 application/pdf"
+    },
+    "5": {
+      "curl_exit": 0,
+      "response": "200 378885 application/pdf"
+    },
+    "15": {
+      "curl_exit": 0,
+      "response": "200 605307 application/pdf"
+    },
+    "20": {
+      "curl_exit": 0,
+      "response": "200 16109 text/html; charset=utf-8"
+    },
+    "24": {
+      "curl_exit": 0,
+      "response": "403 12692 text/html"
+    },
+    "25": {
+      "curl_exit": 0,
+      "response": "200 16109 text/html; charset=utf-8"
+    },
+    "32": {
+      "curl_exit": 0,
+      "response": "200 1105090 application/pdf"
+    },
+    "33": {
+      "curl_exit": 0,
+      "response": "200 395268 application/octet-stream"
+    },
+    "34": {
+      "curl_exit": 0,
+      "response": "200 42675 text/html; charset=utf-8"
+    },
+    "35": {
+      "curl_exit": 0,
+      "response": "200 54397 text/html; charset=utf-8"
+    },
+    "36": {
+      "curl_exit": 0,
+      "response": "200 605307 application/pdf"
+    },
+    "37": {
+      "curl_exit": 0,
+      "response": "200 4104786 text/html; charset=utf-8"
+    },
+    "38": {
+      "curl_exit": 0,
+      "response": "200 10370 text/html; charset=utf-8"
+    },
+    "39": {
+      "curl_exit": 0,
+      "response": "200 693580 application/pdf"
+    }
+  },
+  "checks": "Compared pdftotext -raw and -layout. Inspected rendered primary pages 5:5, 32:7, 39:25 for footnote, wait indentation and update subscript. Version matches concern only indicated content. One integrator; not referee or independent corroboration. No downloaded papers in Git.",
+  "editions": [
+    {
+      "id": 5,
+      "sha256": "0f2317fdd858aaa2d9c7f7a34f8420882593693bc353f9a2caf9c1078f94b284",
+      "checked": "Joulani et al., ICML 2013, PMLR 28(3):1453–1461 (20). PDF pp. 2, 4, 5. Fig. 1 time stamps and no advance signal; Section 3.1 free rule, selection and dispatch; (1) count; Theorem 1 proof footnote 2 lists, not just count."
+    },
+    {
+      "id": 4,
+      "sha256": "7eb4c4cddd3e0c7d6ec1798e91ded4cb7d6a2bc1f8c26fbef2f10f0a3a3f6d0e",
+      "checked": "Joulani et al., Online Learning under Delayed Feedback, arXiv:1306.0686v2. Same bytes as study colt-shared-depth-regret source 2. Fig. 1 p. 2, Algorithm 1 p. 4, Theorem 1 and footnote 2 p. 5 agree on the predicates used here."
+    },
+    {
+      "id": 33,
+      "sha256": "9c890bb64f072ae4b1beda7f52650a23013cf3fc77ddf96eca5af93738b5097a",
+      "checked": "Bernasconi et al., Online Learning in the Random-Order Model, ICML 2025, PMLR 267:3899–3919, conference PDF linked as citation_pdf_url by ID 25. Section 2.1 (1) p. 3, Section 4.1 Algorithm 2 p. 5, Cor. 4.4 p. 6. Same model, pool and buffers as v1; direct BOLD paper citation pp. 2, 11."
+    },
+    {
+      "id": 2,
+      "sha256": "f14a2bda8f6203d23ffe55f72d0f125b48e3a2daa45dc4608139932a2dfa26eb",
+      "checked": "Bernasconi et al., Online Learning in the Random Order Model, arXiv:2510.02820v1. Sections 2.1 and 4.1, pp. 4–5, 8–9, Cor. 4.4 p. 11. Known fixed lag, pooled training, cite Joulani et al. pp. 2, 27. Abstract history ID 3 showed v1 only; supplied HTML ID 1."
+    },
+    {
+      "id": 39,
+      "sha256": "0eee70e7a78ff621ecde46a0a6467af5fa3b3edc2aed5d719bafd139fcd0df3c",
+      "checked": "Shibukawa et al., NeurIPS 2025 main proceedings vol. 38 (38), Section 2.1 p. 4, Sections 4–4.2 pp. 9–10, ref. 27 p. 12, Algorithm 3 and Theorem E.4 p. 25 (fixed), Algorithm 4 and Theorem G.2 p. 30 (variable). Distinguish label time from residue updated."
+    },
+    {
+      "id": 36,
+      "sha256": "c8c90bd08d7d6d50c47ef8f703c2d57888ce2b8004bd3e7c3fe8bc3de45b7fa5",
+      "checked": "Shibukawa et al., Bandit and Delayed Feedback in Online Structured Prediction, arXiv:2502.18709v3 (ID 15 identical; abstract ID 34). Section 4.2 p. 10, Algorithm 3 p. 25 and Algorithm 4 p. 30. Use publisher numbering: G.2 on p. 30 refers to Assumption 4.1 there, not v3’s Theorem 4.1 cross-reference."
+    },
+    {
+      "id": 32,
+      "sha256": "1ed5453862cf34c31c1b3ea86091ee77096d85e4d174c8412a03d00528124c4c",
+      "checked": "Nomula et al., Hierarchical Inference with an Offload Queue. Author-hosted IEEE proceedings copy: INFOCOM 2026 imprint and DOI 10.1109/INFOCOM59046.2026.11571740 on PDF p. 1. Queue p. 3; (10)–(12), Remarks 6–8 p. 5; Section IV.B and Algorithms 1–2 pp. 6–7; Definition 17, Lemma 3 and Theorem 2 p. 8; reference 27 p. 10. Do not flatten the wait-state discrepancy."
+    }
+  ],
+  "cost_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-29",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

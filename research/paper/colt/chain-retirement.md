@@ -31,8 +31,11 @@ An **integral** offline partition already suffices. This proves a statement abou
 
 ## Regret of isolated copies
 
-Consider immediate-feedback copies that update only on their own rounds. One example is the black-box reduction of Joulani, György and Szepesvári with deterministic, arrival-only selection among free copies and no side information (Algorithm 1, p. 4).[8]
-Their Theorem 1, p. 5, bounds regret against one comparator **above** by summing the regrets on the individual lists.[8]
+Consider immediate-feedback copies that update only on their own rounds. For example, implement BOLD (Joulani, György and Szepesvári, Algorithm 1, p. 4) with no side information, separate Base states and a private stream of input-independent coins per copy. Choose the earliest-created free copy, creating one only if all are busy, and send each report just to its issuer.[8][10]
+The arrival labels then determine every assignment. We specify this tie rule because choosing independently of past predictions does not by itself fix the assignment. Footnote 2 in the proof of Theorem 1, p. 5, uses the stronger premise that each copy's list is a function of the delays.[10]
+The [interface audit](../../proofs/reduction-interfaces.md) distinguishes these statements. We claim applicability to this implementation, not to every algorithm called BOLD.
+
+The proof of Theorem 1 in that paper (p. 5) gives an **upper** bound on regret against one comparator by summing the regrets on the individual lists.[8][10]
 Lower bounds on those lists need not add: different experts could win on different lists.
 
 **Proposition.** Keep the deterministic router above. Let each prediction depend only on the public timing and assignments, the previous vectors in that chain and a private random tape independent of the input, possibly shared by the copies. For every such learner and every $T=m^2$, $m\ge2$ integer, there is a fixed delay table and a fixed sequence of binary loss pairs such that
@@ -50,6 +53,8 @@ If $w_j$ rounds have depth $j$, the better fixed expert loses $(T-|Z|)/2$ for $Z
 **Which graph?** Let $H$ expose only earlier rounds of the same copy. Its maximal orders are precisely the chains, so $UB(H)=F(P)$, whereas $S$ exposes all returned vectors. Once the table is fixed, averaging over the tape defines a distribution on experts for each local view. The regret order then follows directly from Gatmiry and Schneider's transitive-graph lower bound applied to $H$, not $S$ (Theorem 15, p. 17).[2]
 Even the sign construction specializes Li and Li's Lemma 10 (pp. 23–24): give each position its own coordinate vector; their Gaussian projections then share exactly the proposed signs and yield $\sqrt Q/\pi$ as a lower bound.[9]
 They also share signs across copies explicitly on p. 7.[9]
+
+For the implementation above, the retirement rule holds exactly the multiples of $m$ until $T$. At the start of each block all earlier copies are busy. Until the block ends only the newest one can be reused. Thus there is no tie on this particular input; ambiguity about ties elsewhere is not a way to evade the example.
 
 The point is that deterministic allocation can force the copies to discard useful observations. We do not establish a penalty for all learners lacking advance notice, or for randomized routing. See the [information audit, known-graph comparison and prior implications](../../proofs/shared-depth-regret.md).
 
@@ -85,3 +90,4 @@ For example, deliver only the multiples of $m$ at $T$, all other labels immediat
 [7] https://arxiv.org/pdf/2408.13178v1
 [8] https://arxiv.org/pdf/1306.0686v2
 [9] https://arxiv.org/pdf/2612.33697v1
+[10] https://proceedings.mlr.press/v28/joulani13.pdf
