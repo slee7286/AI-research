@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [diameter-free-envelope-transfer](diameter-free-envelope-transfer.md) — registered: D4, test the normalized upper proof without a diameter bound.
+- [diameter-free-envelope-transfer](diameter-free-envelope-transfer.md) — D4 [proof](../proofs/diameter-free-envelope.md): same steps suffice on finite-dimensional closed convex sets with attainment. The exit jump is integrable, not bounded by the radius.
 - [revised-chain-referee-audit](revised-chain-referee-audit.md) — D1 [reconstruction](../proofs/revised-chain-referee.md): both proofs close. Wrote the ratio explicitly. The private-law argument uses the original target. [Pass](revised-chain-referee-audit-result.json).
 - [constrained-divergence-credit-audit](constrained-divergence-credit-audit.md) — D1 [proof](../proofs/constrained-divergence-credit.md) · [sources](constrained-divergence-credit-audit-sources.json): Dini gives inclusive division. A unit added to the product keeps the ratio decreasing at ties. [Pass](constrained-divergence-credit-audit-result.json).
 - [proximal-proof-attribution-audit](proximal-proof-attribution-audit.md) — D1 [proof](../proofs/proximal-attribution.md) · [sources](proximal-proof-attribution-audit-sources.json): VFA supplies the pathwise input, not the almost-sure rate by statement. [Pass](proximal-proof-attribution-audit-result.json).

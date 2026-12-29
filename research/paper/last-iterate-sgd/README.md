@@ -46,42 +46,44 @@ $$
 
 In terms of the target itself, the same series is $\sum_n1/(n^2 B_n^4)$ because $L_n=n B_n^4$. This is a reparametrization: $n B_n^4$ must still be nondecreasing and $B_n$ eventually nonincreasing to zero. No slow variation is assumed.
 
+**Scope of sufficiency.** In fact (1) implies (2) with the very same steps in every finite-dimensional Euclidean space, on any nonempty closed convex $D$ with an attained constrained minimum. Allow any fixed feasible start, any globally convex $H$-Lipschitz objective and any uniform conditional raw second-moment bound $V$ in place of 2, with $H,V$ finite and nonnegative. The steps use neither constant. The converse over this larger class still uses one instance on the square; it does not assert hardness on each domain.
+
 ## Proof
 
 ### 1. A schedule for finite mass
 
-Write $\mathbb E_k$ for conditional expectation, $r_k=1/B_k$ and $a_k=r_k/k$. For any $\mathcal F_k$-measurable $z\in D$, expand the projected step against $z$ and use the supporting plane at $x_k$:
+We prove the broader upper statement. Fix a minimizer $x_*$ and write $\mathbb E_k$ for conditional expectation, $r_k=1/B_k$, $a_k=r_k/k$. The argument for integrability on unbounded sets is already in OPW (4.1)–(4.3), pp. 11–12.[1] Indeed $\|x_{k+1}-x_*\|\le\|x_k-x_*\|+a_k\|G_k\|$, so finite induction gives square integrability at every index and $\Delta_k\le H\|x_k-x_*\|$ is integrable. For any square-integrable $\mathcal F_k$-measurable $z\in D$ the cross term is integrable by Cauchy–Schwarz. Expand the projected step against $z$ and use support at $x_k$:
 
 $$
- \mathbb E_k\|x_{k+1}-z\|^2\le\|x_k-z\|^2-2a_k(f(x_k)-f(z))+2a_k^2.
+ \mathbb E_k\|x_{k+1}-z\|^2\le\|x_k-z\|^2-2a_k(f(x_k)-f(z))+V a_k^2.
 $$
 
 Taking $z$ to be a minimizer and telescoping expectations gives $\sum_k a_k\mathbb E\Delta_k<\infty$ since $a_k^2\le k^{-3/2}/\sqrt{L_1}$. To control excursions between small gaps, use the same calculation with a moving comparator. This is the projected square of Davis and Drusvyatskiy, proof of Theorem 3.1, (3.6)–(3.8), pp. 13–14, used conditionally rather than importing their IID theorem.[21] The same projected square follows from Vaidyan, Friedlander and Alacaoglu (3.3), p. 5: set the regularizer to the indicator and [complete the square](../../proofs/proximal-attribution.md#2-a-deduction-using-just-the-proximal-inequalities) **before** conditioning. Their Corollary 3.4, p. 6, instead gives an expected gap with smooth components and a horizon-dependent step.[31]
 
 For the change of parameter we test the old minimizer directly, as in Böhm and Wright, proof of Lemma 4.1, pp. 11–12.[23] See also Boţ and Böhm, Lemma 2.6 (5), p. 5, and OPW's proof of (B.9) and (B.10) on p. 20 for an [alternative signed argument](../../proofs/pre-opw-envelope-chain.md#3-combining-the-earlier-estimates).[24][1]
 
-Put $Y_\lambda(x)=\min_{z\in D}(f(z)-f_*+\|x-z\|^2/(2\lambda))$. Write $x=x_k$, $\lambda=B_k$, $\mu=B_{k+1}$. The unique minimizer $w$ at $(x,\lambda)$ depends continuously on $x$ by compactness and uniqueness, hence is known at step $k$. Comparing with $x$ gives $f(x)-f(w)\ge\|x-w\|^2/(2\lambda)$. Use $w$ as a competitor at $(x_{k+1},\mu)$ and apply the projected square:
+Put $Y_\lambda(x)=\min_{z\in D}(f(z)-f_*+\|x-z\|^2/(2\lambda))$. Write $x=x_k$, $\lambda=B_k$, $\mu=B_{k+1}$. The objective in $z$ is continuous, coercive and strictly convex, so it has a unique minimizer $w$ on $D$. Testing at $x_*$ gives $\|x-w\|\le\|x-x_*\|$. Thus at fixed $\lambda$ converging inputs have bounded minimizers; every cluster point minimizes at the limit by continuity. Uniqueness gives continuous dependence, so $w$ is known at step $k$, and the distance bound gives square integrability. Comparing with $x$ gives $f(x)-f(w)\ge\|x-w\|^2/(2\lambda)$. Use $w$ as a competitor at $(x_{k+1},\mu)$ and apply the projected square:
 
 $$
  \mathbb E_kY_\mu(x_{k+1})-Y_\lambda(x)
- \le \frac{\lambda-\mu-a_k}{2\lambda\mu}\|x-w\|^2+\frac{a_k^2}{\mu}.
+ \le \frac{\lambda-\mu-a_k}{2\lambda\mu}\|x-w\|^2+\frac{V a_k^2}{2\mu}.
 $$
 
 Eventually $1\le q=\lambda/\mu\le(1+1/k)^{1/4}\le1+1/(4k)$ by the two monotonicities and concavity. Thus $\lambda-\mu\le\lambda/(4k)\le a_k$ once $B_k^2\le4$. For $Z_k=r_kY_{B_k}(x_k)$ we get
 
 $$
- \mathbb E_kZ_{k+1}-Z_k\le (r_{k+1}-r_k)Y_\lambda(x)+a_k^2/\mu^2
- \le a_k\Delta_k/4+\sqrt2/(kL_k)=:C_k,
+ \mathbb E_kZ_{k+1}-Z_k\le (r_{k+1}-r_k)Y_\lambda(x)+V a_k^2/(2\mu^2)
+ \le a_k\Delta_k/4+V\sqrt2/(2kL_k)=:C_k,
 $$
 
-since $a_k^2/\mu^2=q^2/(kL_k)$. The errors have summable expectations by the distance sum and (1). Also $0\le Y_\lambda(x)\le\Delta_k\le\sqrt2$, so $Z_k$ is integrable at each index and $\sum_k\mathbb E Z_k/k<\infty$. Choose deterministic $n\to\infty$ along which $\mathbb E Z_n\to0$. For $\varepsilon>0$ let $\tau$ be the first $j\ge n$ with $Z_j\ge\varepsilon$, or infinity. Multiplying the conditional drift by $1_{\{\tau>k\}}$ and summing expectations yields
+since $a_k^2/\mu^2=q^2/(kL_k)$. The errors have summable expectations by the distance sum and (1). Also $0\le Y_\lambda(x)\le\Delta_k$, so $Z_k$ is integrable at each index and $\sum_k\mathbb E Z_k/k<\infty$. Choose deterministic $n\to\infty$ along which $\mathbb E Z_n\to0$. For $\varepsilon>0$ let $\tau$ be the first $j\ge n$ with $Z_j\ge\varepsilon$, or infinity. Multiplying the conditional drift by $1_{\{\tau>k\}}$ and summing expectations yields
 
 $$
  \varepsilon\,\mathbb P(\tau\le N)\le\mathbb E Z_{\tau\wedge N}
  \le\mathbb E Z_n+\sum_{k=n}^{N-1}\mathbb E C_k.
 $$
 
-Let $N\to\infty$ and then take the chosen subsequence of $n$. Infinitely many hits have probability zero. Intersecting for $\varepsilon=1/j$, $j\ge1$, gives $Z_k\to0$ almost surely. Finally $f(w)-f_*\le Y_\lambda(x)$ and $\|x-w\|^2\le2\lambda Y_\lambda(x)$. Lipschitzness gives $0\le\Delta_k/B_k\le Z_k+\sqrt{2Z_k}$, proving (2). Clearly (2) implies (3).
+Let $N\to\infty$ and then take the chosen subsequence of $n$. Infinitely many hits have probability zero. Intersecting for $\varepsilon=1/j$, $j\ge1$, gives $Z_k\to0$ almost surely. Finally $f(w)-f_*\le Y_\lambda(x)$ and $\|x-w\|^2\le2\lambda Y_\lambda(x)$. Lipschitzness gives $0\le\Delta_k/B_k\le Z_k+H\sqrt{2Z_k}$, proving (2). Clearly (2) implies (3). The [diameter-free proof and exit check](../../proofs/diameter-free-envelope.md) also justify stopping at deterministic radii and keeping the crossing increment.
 
 ### 2. Enlarge the scale without losing divergence
 
@@ -180,9 +182,9 @@ $$
 
 by comparison at the last index **before** the drop. Each block has $2k+1$ dyadic intervals, each with harmonic sum at most one, so its new contribution is at most $(2k+1)4^{1-k}$, summable in $k$. This [obstruction](../../proofs/plateau-majorant.md) rules out that reduction, not a direct lower bound for irregular targets.
 
-Corollary 3 does not fix one instance before all laws. With feedback the distribution used to choose the slow times could depend on the very instance being constructed. We do not settle adaptive steps, fixed IID losses or arbitrary targets outside the monotone class. IID uniforms do not make the time-varying shock laws stationary. The upper proof and the hard examples use the same oracle constraints. A stronger restriction may change the answer.
+Corollary 3 does not fix one instance before all laws. With feedback the distribution used to choose the slow times could depend on the very instance being constructed. We do not settle adaptive steps, fixed IID losses or arbitrary targets outside the monotone class. IID uniforms do not make the time-varying shock laws stationary. On the square the upper proof and the hard examples use the same oracle constraints. Only sufficiency was extended to arbitrary closed convex domains with an attained minimum. A stronger restriction may change the answer.
 
-The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [the unit correction and its sources](../../proofs/constrained-divergence-credit.md), [the alternative capped enlargement](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [joined necessity audit](../../proofs/divergent-necessity-audit.md), [retained descent and alternative localization](upper-bound.md), [a second check of conditional drift and all-index convergence](../../proofs/moving-envelope-audit.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). The [earlier proof chain](../../proofs/pre-opw-envelope-chain.md) checks the two residual conventions and the single-scale transfer. The [manuscript-only audit](../../proofs/revised-chain-referee.md) traces Theorem 1 and Corollary 3 back to their hypotheses. These derivations are not substitutes for external review.
+The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.md) uses a different dyadic schedule to check Proposition 2 on both boxes and gives a second route to necessity: build a growing factor into the selected plateau heights and use OPW (E.8) for the shocks.[1] This bypasses uniform enlargement, not weighted movement. See also [the unit correction and its sources](../../proofs/constrained-divergence-credit.md), [the alternative capped enlargement](../../proofs/tail-capped-enlargement.md), [movement and both instances](lower-bound.md), [joined necessity audit](../../proofs/divergent-necessity-audit.md), [retained descent and alternative localization](upper-bound.md), [a second check of conditional drift and all-index convergence](../../proofs/moving-envelope-audit.md), [independent comparison path](../../proofs/dyadic-shadow.md) and [upper attribution](../../proofs/upper-attribution.md). The [earlier proof chain](../../proofs/pre-opw-envelope-chain.md) checks the two residual conventions and the single-scale transfer. The [manuscript-only audit](../../proofs/revised-chain-referee.md) traces Theorem 1 and Corollary 3 for the square before the upper-domain extension. These derivations are not substitutes for external review.
 
 ## Sources
 
