@@ -1,0 +1,153 @@
+{
+  "study": "hudiani-stopped-gap-transfer",
+  "plan_sha256": "a9eacf35f4f3cfc1c811e75ba3aae318704490bbc8b16fb892d8a1c19aff0db3",
+  "accessed_utc": "2026-12-29",
+  "scope": "Transfer audit only. Two proof texts. Count editions once. No priority or publication-equivalence inference.",
+  "discovery": {
+    "local_command": "python3 -m research.tools.literature search QUERY --limit 5",
+    "queries": [
+      {
+        "query": "Hudiani",
+        "result": "No local matches; check live literature before inferring a gap."
+      },
+      {
+        "query": "\"heavy ball\" AND \"almost sure\"",
+        "result": "No local matches; check live literature before inferring a gap."
+      }
+    ],
+    "prior": "research/proofs/upper-attribution.md references 1 and 45 separate the planner hit and target.",
+    "web_query": "\"Convergence Rate for the Last Iterate of Stochastic Gradient Descent Schemes\" Hudiani version erratum",
+    "limit": 6,
+    "hits": [
+      {
+        "title": "[2507.07281] Convergence Rate for the Last Iterate of Stochastic Gradient Descent Schemes",
+        "url": "https://arxiv.org/abs/2507.07281",
+        "use": "version history"
+      },
+      {
+        "title": "Convergence Rate for the Last Iterate of Stochastic Gradient Descent Schemes",
+        "url": "https://arxiv.org/html/2507.07281",
+        "use": "duplicate HTML, use versioned PDF"
+      },
+      {
+        "title": "Convergence Rate for the Last Iterate of Stochastic Gradient Descent Schemes | Springer Nature Link",
+        "url": "https://link.springer.com/chapter/10.1007/978-3-032-24804-6_13",
+        "use": "check chapter metadata only"
+      },
+      {
+        "title": "Convergence Rate for the Last Iterate of Stochastic Gradient Descent Schemes",
+        "url": "https://arxiv.org/pdf/2507.07281",
+        "use": "duplicate unpinned PDF"
+      },
+      {
+        "title": "Convergence Rate for the Last Iterate of Stochastic Gradient Descent Schemes — Machine Learning",
+        "url": "https://awesomepapers.io/machine-learning/papers/2507.07281",
+        "use": "mirror excluded"
+      },
+      {
+        "title": "Singular Diffusion Limit of Tagged Particle Dynamics in a 1-dimensional Zero Range Process with Sinai-type Medium and the Convergence Rate for the Last Iterate of Stochastic Gradient Descent Schemes | The Department of Mathematics",
+        "url": "https://www.math.arizona.edu/events/singular-diffusion-limit-tagged-particle-dynamics-1-dimensional-zero-range-process-sinai",
+        "use": "talk, not proof"
+      }
+    ],
+    "hop": "Hudiani Appendix A.2 to Liu and Yuan (reference 9). No second hop. C.4 bound and the running minimum implication checked directly; no dependence on an unexamined proof."
+  },
+  "retrieval": [
+    {
+      "url": "https://arxiv.org/pdf/2507.07281v4",
+      "local": "h.pdf",
+      "http": 200,
+      "bytes": 590169,
+      "sha256": "77968968c1a63bce0ad583870aa1d74e6f1731ec99a33aef1ad36d3e0d112537",
+      "use": "29 pp., Marcel Hudiani v4, 9 Mar 2026; matches prior cached schemes.pdf byte digest. Main proof source."
+    },
+    {
+      "url": "https://arxiv.org/abs/2507.07281",
+      "local": "edition.html",
+      "http": 200,
+      "bytes": 40385,
+      "sha256": "38dac30863f2e78849a2a3114d8d141b4c964c8f5fe620171a96b0a258a65e49",
+      "use": "History v1 through v4; no version transfer."
+    },
+    {
+      "url": "https://arxiv.org/html/2611.24151",
+      "local": "lead.html",
+      "http": 200,
+      "bytes": 963884,
+      "sha256": "1c92610f022451d0c9808e95bbd13031c7b73a74c4d0e9e12fa4f0c715961560",
+      "use": "Planner lead resolves to Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD. Not Hudiani. Identity only."
+    },
+    {
+      "url": "https://link.springer.com/chapter/10.1007/978-3-032-24804-6_13",
+      "local": "chapter.html",
+      "http": 503,
+      "bytes": 8731,
+      "sha256": "a113ce0f207a84d7458d13ede8d17157d3826ec770affb06bcfc105ca798341a",
+      "use": "HTTP 503; no chapter text used. No negative scientific inference."
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1007/978-3-032-24804-6_13",
+      "local": "springer.json",
+      "http": 200,
+      "bytes": 7430,
+      "sha256": "a57f35b0339266c8cb618fb59de3c02f626465fd13a462caa2c37129a6273ef4",
+      "use": "Crossref title, author and pagination only: Hudiani, 2026, 220–247. Chapter content unresolved."
+    },
+    {
+      "url": "https://www.jmlr.org/papers/v25/",
+      "local": "jdir.html",
+      "http": 200,
+      "bytes": 179154,
+      "sha256": "14e15d49191a433461163b0044cdeb959c1c3864243c31eb816fde041790eaff",
+      "use": "Official JMLR index for the sole proof hop, item 271."
+    },
+    {
+      "url": "https://www.jmlr.org/papers/volume25/23-1436/23-1436.pdf",
+      "local": "ly.pdf",
+      "http": 200,
+      "bytes": 737382,
+      "sha256": "9a1af359b45ecc1d74b8cd686712e31ed83eb0c68160030f9712e30165033ea1",
+      "use": "40 pp., Jun Liu and Ye Yuan, JMLR 25(271), 2024. Hudiani v4 reference 9, Appendix A.2 p. 24."
+    }
+  ],
+  "checks": {
+    "build": "build/hudiani-stopped-gap-transfer/ (ignored). For each URL: curl -sSL --max-time 24 -o LOCAL URL; log status, size and final URL. No redirection to a different URL observed. Compare by sha256sum.",
+    "commands": [
+      "pdfinfo FILE.pdf",
+      "pdftotext -layout FILE.pdf FILE.layout",
+      "pdftotext -raw FILE.pdf FILE.raw",
+      "pdftoppm -png -singlefile -scale-to SIZE -f N -l N FILE.pdf OUT"
+    ],
+    "visual": "Hudiani pages 6, 8, 9, 24, 25 at 1370; 7 at 1250. Liu–Yuan pages 29, 30 at 1250. Resolved stacked exponents, small-step bound, velocity-free recurrence and signs. Extra p26 render not needed. Two text modes and page review are transcription checks, not independent referees.",
+    "hudiani_v4": [
+      "p. 1 (1.1)–(1.2), Table 2 p. 3, Assumptions 2.1–2.2 pp. 3–4, (2.1), (2.3)–(2.6): IID, full-history centering, unprojected displacement, Hölder remainder.",
+      "pp. 5–9 Proposition 2.4, Lemma 2.5, Remark 2.6, Theorem 2.7(2)(b), Proposition 3.1 (3.1)–(3.4) and minimizer square, Corollary 3.4(2)(b). Zero momentum allowed; O versus Theta step hypotheses; first exact optimum.",
+      "pp. 9–12 (3.5)–(3.6), (3.9)–(3.11), Corollary 3.7. Velocity alternative still uses smooth descent.",
+      "pp. 24–27 Appendix A.1–A.2 including (A.2)–(A.4), B.2, C.1–C.4. Upper signed drift alone cannot control absolute difference. Preserve constant cost and use finite-horizon stopping instead. Bibliography p. 29."
+    ],
+    "liu_yuan": [
+      "pp. 6–8 Assumptions 1, 3–4, Proposition 2; p. 18 Theorem 13; pp. 29–31 Lemma 19 and (37)–(39). Nonnegative process, power growth charged to weighted sum, conditional quadratic cost. No unstated extension to projected nonsmooth raw gaps."
+    ],
+    "independent": "Proof §§3–5. Variance versus direct two-atom moment; normalized deterministic positive variation versus raw recurrence; reverse dependency check from the last gap via finite hits to the moving square. No simulation."
+  },
+  "price_check": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-29",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [hudiani-stopped-gap-transfer](hudiani-stopped-gap-transfer.md) — ICML D1: registered proof-level transfer test.
+- [hudiani-stopped-gap-transfer](hudiani-stopped-gap-transfer.md) — ICML D1: [never-hit counterexample](../proofs/stopped-gap-transfer.md), written 2. Direct raw-gap transfer fails, not the rate. [Sources](hudiani-stopped-gap-transfer-sources.json).
 - [colt-reduction-interface-audit](colt-reduction-interface-audit.md) — COLT: [published interfaces](../proofs/reduction-interfaces.md) support a specific first-free implementation, not universal attribution. [Editions and queries](colt-reduction-interface-audit-sources.json). [Blocked](colt-reduction-interface-audit-result.json) on the scope of the list invariant.
 - [iterated-log-envelope-separation](iterated-log-envelope-separation.md) — D1: [two rates](../proofs/iterated-log-pair.md), same strict comparisons to all fixed log monomials, opposite attainability. [Sources](iterated-log-envelope-separation-sources.json). [Pass](iterated-log-envelope-separation-result.json).
 - [envelope-contribution-clause-audit](envelope-contribution-clause-audit.md) — D1 [clause audit](../proofs/envelope-contribution.md): keep [one synthesis claim](../paper/last-iterate-sgd/README.md#theorem-1-exact-criterion) per target, not priority. [Source checks](envelope-contribution-clause-audit-sources.json). [Pass](envelope-contribution-clause-audit-result.json).
@@ -44,6 +44,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- ICML D1: [Hudiani v4](../proofs/stopped-gap-transfer.md) needs raw-gap drift even without a hit. Removing stopping, adding squared velocity or changing the multiplier alone does not repair it. Reopen for a specific error, revised proof or different excursion estimate.
 
 - COLT: [BOLD ties](../proofs/reduction-interfaces.md) separate the selection predicate from the list invariant. No tie on the retirement table. Reopen universal attribution only with binding rules on selection and Base information, or an aligned explicit exception.
 
