@@ -1,0 +1,129 @@
+{
+  "study": "envelope-contribution-clause-audit",
+  "plan_sha256": "af0c49316d0202b2694fe4c82199fb89963f47369a2800951e0dd328337a7e58",
+  "as_of": "2026-12-29",
+  "registration": "be148a19cde4730f624eb7679cd6457ec35580f9",
+  "paths_relative_to": "research/",
+  "registered_input_sha256": {
+    "paper/last-iterate-sgd/README.md": "58113c619ab3f00754520da272516c90e082153140780cccd8abd361bc29a045",
+    "paper/last-iterate-sgd/attribution.md": "af4a41e8b8279de26863f3133fa9460a120e971154129e89ec138d360355ea91",
+    "proofs/fixed-law-frontier.md": "bc7cec2a223cb1b1945f591733879000fbcff7c0b8a6e031343cdde0a7da1f6f",
+    "proofs/sparse-clock-priority.md": "992148f7fdfda017ed5aec670223c0d36f6da45de25836f27671c0bc222c25a3",
+    "proofs/opw-escape-credit.md": "05100557bc92b223bedf8a4c8a21d5bf1cf16e1dc0b6f9886cb03463095ce8ba",
+    "proofs/revised-chain-referee.md": "b8a187f93caecba619f0379b05b2264dcc43d441065827936fefbb2fabf2e9d3",
+    "proofs/diameter-free-envelope.md": "ac74cdac2e362009da6f0877c87d2fb450bb3a60735066d06612a3b8028d2649",
+    "proofs/pre-opw-envelope-chain.md": "94b0653e188433fd6cc48675b5fd8368b1be664511b61c2cb746567d16a4e4b3",
+    "proofs/criterion-implication.md": "5f25cd84e28c0ce6f7e2fd9c70300abb433ad31ff18d23730e32697fc33b422e",
+    "proofs/constrained-divergence-credit.md": "c5bb67553525486652ecc335b286e2503fe5679efd118bd58f060b4414b82251"
+  },
+  "contribution_utf8_sha256_without_label_or_newline": "b94ae3324cbdabd1f608714ebd4b8047719524fe7ddbef267c8ec4db08d856d4",
+  "local": {
+    "command": "python3 -m research.tools.literature search '\"last iterate\" AND \"almost sure\" AND \"convex\"' --limit 6",
+    "exit": 0,
+    "observed": "No local matches; check live literature before inferring a gap."
+  },
+  "lead_check": {
+    "tool": "web_search",
+    "query": "\"2611.24151\" Ou Paudice Wang almost sure last iterate convergence",
+    "limit": 6,
+    "observed_urls": [
+      "https://arxiv.org/abs/2611.24151",
+      "https://arxiv.org/abs/2611.24151v1",
+      "https://research.draconitic.com/paper/ay2nj1czsghys",
+      "https://arxiv.org/html/2611.24151",
+      "https://arxivsignals.io/papers/2611.24151",
+      "https://arxiv.org/pdf/2611.24151"
+    ],
+    "exclusion": "Same OPW work in multiple formats or secondary discovery pages. No separate premise or negative novelty inference."
+  },
+  "retrieval": {
+    "lead.html": {
+      "url": "https://arxiv.org/html/2611.24151v1",
+      "exit": 0,
+      "response": "200 963884 text/html; charset=utf-8"
+    },
+    "hardy.pdf": {
+      "url": "https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+      "exit": 0,
+      "response": "403 146 text/html"
+    },
+    "opw.pdf": {
+      "url": "https://arxiv.org/pdf/2611.24151v1",
+      "exit": 0,
+      "response": "200 425955 application/pdf"
+    },
+    "sw.pdf": {
+      "url": "https://arxiv.org/pdf/2310.17610v1",
+      "exit": 0,
+      "response": "200 641621 application/pdf"
+    }
+  },
+  "primary": [
+    {
+      "id": 1,
+      "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "authors": "Weiming Ou, Andrea Paudice, Xiao Wang",
+      "edition": "arXiv:2611.24151v1",
+      "pdf": "https://arxiv.org/pdf/2611.24151v1",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "access": "HTTP 200, fixed PDF and HTML; same work.",
+      "locators": [
+        "pp. 3–4 Assumptions 1–2, (2.1), Definitions 2.1–2.2 and display after Definition 2.2; p. 10 Assumption 6, Theorems 4.1–4.2. Compare scope, events and rate powers.",
+        "pp. 11–12 (4.1)–(4.3); p. 20 proof of (B.9), Lemma B.7 (B.10) before (B.11): share the smaller parameter.",
+        "p. 18 Lemma B.1, p. 21 (B.13)–(B.15), pp. 35–38 (E.3)–(E.12): use the incremental clock and fresh shock design, not (E.10) at a new scale."
+      ]
+    },
+    {
+      "id": 3,
+      "title": "A qualitative difference between gradient flows of convex functions in finite- and infinite-dimensional Hilbert spaces",
+      "authors": "Jonathan W. Siegel, Stephan Wojtowytsch",
+      "edition": "arXiv:2310.17610v1",
+      "pdf": "https://arxiv.org/pdf/2310.17610v1",
+      "sha256": "da9fbb1322ba13f795a9af6a77f701618c350fb3b9b8d8c8a8f90d37e8209bbd",
+      "access": "HTTP 200, fixed PDF.",
+      "locators": [
+        "pp. 8–9 Lemma 2.7 and p. 11 Example 2.9: invert the length, smooth the sparse speeds before discretization.",
+        "p. 14 proof of Lemma 3.1 Step 2 before summation: comparison trajectory for the supporting escape claim."
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Scales of Weight Characterizations for Discrete Hardy and Carleman Type Inequalities",
+      "authors": "Christopher A. Okpoti, Lars-Erik Persson, Anna Wedestig",
+      "edition": "DiVA diva2:1004536 FULLTEXT01, printed pp. 236–258",
+      "pdf": "https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+      "sha256": "080c9c9e68fffc0a83ca6de97c8359bf7763c5d9107dab526cbd4eedfb1c0946",
+      "access": "HTTP 403, no live PDF. Used a hash-matched cached copy from fixed-law-frontier-implication-audit, not the error page. No freshness claim.",
+      "locators": [
+        "Printed pp. 237, 239, 240: (1.3), (2.1), Theorem 1(i), p=q=s=2, nonnegative inputs. Inclusive sum dominates strict prefix. No sharp norm needed."
+      ]
+    }
+  ],
+  "html": {
+    "id": 2,
+    "url": "https://arxiv.org/html/2611.24151v1",
+    "sha256": "1c92610f022451d0c9808e95bbd13031c7b73a74c4d0e9e12fa4f0c715961560",
+    "comparison": "S4.Thmtheorem1 and S4.Thmtheorem2 match the PDF p. 10 statements; do not count as another paper."
+  },
+  "edition_check": "All PDF hashes match experiments/fixed-law-frontier-implication-audit-sources.json. Compared pdftotext -layout and -raw at decisive locators. These are transcription checks. No update search beyond the registered lead, no new citation hops and no version or priority clearance.",
+  "pricing_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-29",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

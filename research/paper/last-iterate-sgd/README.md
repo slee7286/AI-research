@@ -6,7 +6,7 @@ Working manuscript · theorem and proof for review · 29 December 2026. Written 
 
 How small can the **actual last gap** be along almost every trajectory, if the steps must work at every horizon? A rate bound in expectation does not answer this question. Even a lower bound of a constant times the target infinitely often could rule out little-o while allowing big-O.
 
-For convex nonsmooth problems, Ou, Paudice and Wang (OPW), Theorems 4.1–4.2, p. 10, give a lower obstruction at negative logarithmic powers and an upper guarantee at powers above one half, both at polynomial exponent $-1/4$.[1] Their lower statement allows predictable policies and fixes the instance first.[1] We first ask about deterministic schedules, then allow a private draw of the schedule before play (Corollary 3). We obtain a single series test. Sufficiency follows by combining intermediate OPW estimates and can also be deduced from earlier projection and smoothing arguments.[21][24] For necessity we replace their pointwise movement bound (E.10) with a weighted liminf, then choose the flat regions **after** the schedule is fixed. This order matters: on their actual hard example a suitable schedule attains $o(n^{-1/4})$ almost surely (Proposition 2). For a private schedule, we apply the same movement argument to a weighted mean of its steps and fix the instance before the draw. We present the criterion as a synthesis of earlier proofs, not as a new lower-bound mechanism; see the [attribution matrix](attribution.md).
+For convex nonsmooth problems, Ou, Paudice and Wang (OPW), Theorems 4.1–4.2, p. 10, give a lower obstruction at negative logarithmic powers and an upper guarantee at powers above one half, both at polynomial exponent $-1/4$.[1] Their lower statement allows predictable policies and fixes the instance first.[1] We first ask about deterministic schedules, then allow a private draw of the schedule before play (Corollary 3). Sufficiency follows by combining intermediate OPW estimates and can also be deduced from earlier projection and smoothing arguments.[21][24] For necessity we replace their pointwise movement bound (E.10) with a weighted liminf, then choose the flat regions **after** the schedule is fixed. This order matters: on their actual hard example a suitable schedule attains $o(n^{-1/4})$ almost surely (Proposition 2). For a private schedule, we apply the same movement argument to a weighted mean of its steps and fix the instance before the draw. We present the criterion as a synthesis of earlier proofs, not as a new lower-bound mechanism; see the [attribution matrix](attribution.md).
 
 A test of step sizes answers a different question. At second moments, Nguyen et al., (2) and Theorems 2.1–2.3, pp. 2, 6–7, 12, study convergence of a prescribed fixed-point iteration.[17] Our steps $1/(kB_k)$ pass their two series conditions even when the target is impossible. Normalizing their (44) gives a rate under stronger drift, and rescaling their Appendix C.2 jumps gives another route to the infinite-energy example.[17] The [comparison](../../proofs/attainable-rate-comparison.md) explains why neither gives the general criterion.
 
@@ -34,7 +34,11 @@ The subgradient is global, the second moment is raw, and projection is Euclidean
 
 ## Theorem 1. Exact criterion
 
-Let $L_n$ be positive, finite and nondecreasing for positive integers $n$, with $L_n/n$ eventually nonincreasing to zero. Write $B_n=(L_n/n)^{1/4}$. The following are equivalent:
+Let $L_n$ be positive, finite and nondecreasing for positive integers $n$, with $L_n/n$ eventually nonincreasing to zero. Write $B_n=(L_n/n)^{1/4}$.
+
+**Contribution.** For each target $B_n$ defined above, we combine earlier arguments to show that $\sum_n 1/(nL_n)<\infty$ exactly when some admissible deterministic horizon-free schedule guarantees $\Delta_n=o(B_n)$ almost surely on every instance of the square model (equivalently, such a schedule exists for $O(B_n)$); if the series diverges, for every admissible deterministic schedule there is a fixed square instance, chosen before any draws, on which $\limsup_n\Delta_n/B_n=\infty$ almost surely.
+
+The three equivalent conditions are:
 
 1. $\displaystyle \sum_{n\ge1}\frac1{nL_n}<\infty$.
 2. There exists an admissible horizon-free schedule that gives $\Delta_n=o(B_n)$ almost surely on every admissible instance.
