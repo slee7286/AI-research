@@ -37,3 +37,4 @@
 - 2026-12-29 · [iterated-log-envelope-separation](iterated-log-envelope-separation/next.md) · [pass](../iterated-log-envelope-separation-result.json) · [search](iterated-log-envelope-separation/decision.json) → colt-reduction-interface-audit
 - 2026-12-29 · [colt-reduction-interface-audit](colt-reduction-interface-audit/next.md) · [blocked](../colt-reduction-interface-audit-result.json) · [search](colt-reduction-interface-audit/decision.json) → hudiani-stopped-gap-transfer
 - 2026-12-29 · [hudiani-stopped-gap-transfer](hudiani-stopped-gap-transfer/next.md) · [fail](../hudiani-stopped-gap-transfer-result.json) · [search](hudiani-stopped-gap-transfer/decision.json) → uai-audit-coverage-implication
+- 2026-12-29 · [uai-audit-coverage-implication](uai-audit-coverage-implication/next.md) · [pass](../uai-audit-coverage-implication-result.json) · [search](uai-audit-coverage-implication/decision.json) → projected-envelope-proof-credit

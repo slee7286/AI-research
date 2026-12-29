@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "c6957ab0ae73b8b836e9875bdd8aa2bcf0dc8aa1d11a649032a1565cbddf1714",
+  "verdict": "pass",
+  "finding": "UAI comparison: classical hypergeometric inversion after conditioning on each group’s own audit count gives simultaneous signed-gap coverage by a union bound. Reject at a tail tie. The monotone count-only limits are sharp with separate conditional budgets, but a deterministic rule using an outside audit identity can tighten a limit. Retire basic coverage and count-only ordering as contributions. No joint-width optimum established. Return to ICML D1 credit.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For every fixed cohort, binary completion, integer budget b from zero to M missing labels and delta strictly between zero and one, §3 covers all K signed gaps with probability at least one minus delta over a uniform b-subset. Given the group’s own feasible audit count, each bound is best pointwise among nondecreasing functions of its sampled positive count alone with conditional error on that side at most delta/(2K) for every completion.",
+  "assumptions": "Scores in the closed unit interval; known arbitrary initial selection, observed labels and K positive finite prespecified nonempty groups, overlap allowed. No distribution on labels. Hold pre-audit information, b, delta, group and r fixed for the endpoint order. No additional audit information in the count-only class.",
+  "prior_result": "Scholz (17 Nov 2019), §6 pp. 51–55, supplies the scalar strict inversion and noncrossing. Angelopoulos et al. v4, Appendix B, Corollary B.1 pp. 23–24 requires a rectifier interval. The van der Laan v2 Assumption 1 p. 6 and Theorem 1 p. 13 use independent samples and an asymptotic expansion. Lv and Krishnamoorthy §3.2 p. 4184 displays weak acceptance; ties matter. No reliance on an unread Wang theorem.",
+  "argument": "research/proofs/audit-coverage.md §§2–5. Factor out outsider choices, invert inclusive tails with strict acceptance, translate totals by adding known positives and subtracting the score sum before dividing by group size. Average conditional errors separately, then union bound. Any tighter count function excludes a retained truth on a tail exceeding budget. At m=4, r=1, b=2 and two outsiders, an identity-based increase at x=1 costs 1/8 against 1/6 allowed, refuting dominance for that larger class.",
+  "independent_check": "Same integrator: permutation derivation of the conditional sample law, label reflection, tie and identical-record examples, plus literal subsets using rational arithmetic (§7). All 4,096 completion-audit pairs and 1,920 own-count strata agreed; 251 monotone integer vectors tested in both roles. No external or formal certification.",
+  "evidence": "research/experiments/uai-audit-coverage-implication.md and research/experiments/uai-audit-coverage-implication-sources.json; research/proofs/audit-coverage.md §§1–7. Evidence commit f822db691be74ce1cdd881c630260270719c43e3.",
+  "limitation": "Simultaneous coverage is unconditional over the design. Conditioning on all counts can break the law. No optimal simultaneous width, adaptive group result, exhaustive priority audit or claimed new theorem. The Wang full text remains unverified.",
+  "reversal": "Reopen for a design or tie error, an admissible completion violating coverage, a tighter count-only monotone endpoint under identical budgets, or primary text changing attribution. A separate gain requires a specified width loss and matched information.",
+  "ai_use": "gpt-6.3-astra integrator: public literature review, proof, counterexamples, Python checks and writing. Verified primary equations from two extractions and selected page images. Human verification, originality and disclosure review outstanding.",
+  "paper_delta": "research/paper/uai/README.md now states an inherited finite-cohort baseline and distinguishes count-only from identity-aware rules. Jan 12 comparison met; a contribution beyond the baseline remains at risk before Feb 4.",
+  "cost": "15.05 min wall, local CPU, 16,423,752 bytes of study scratch (15.66 MiB). Parent gpt-6.3-astra measured session deltas: 47 calls, 120,474 uncached input, 32,163 output including 10,288 reasoning, 7,053,734 cache reads, 0 cache writes. Standard USD equivalents 5.0718 short or 9.5004 long context. No study workers. Window: registration preparation through verified evidence push, including failed efforts and context recovery. Excludes intake, grading, planning and closeout. Search fees, exact CPU time, service tier and billing unknown.",
+  "stalled_turns": {
+    "uai": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Do Condat and Richtárik, Lemma 3.5, equations (32) and (33), supply the normalized moving-envelope drift for projected conditional SGD without changing the update, or is a new comparison needed?"
+  }
+}
