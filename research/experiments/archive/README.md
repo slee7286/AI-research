@@ -52,3 +52,4 @@
 - 2026-12-30 · [square-criterion-primary-coverage](square-criterion-primary-coverage/next.md) · [fail](../square-criterion-primary-coverage-result.json) · [search](square-criterion-primary-coverage/decision.json) → stopped-sublevel-full-class
 - 2026-12-30 · [stopped-sublevel-full-class](stopped-sublevel-full-class/next.md) · [pass](../stopped-sublevel-full-class-result.json) · [search](stopped-sublevel-full-class/decision.json) → d1-sublevel-credit-boundary
 - 2026-12-30 · [d1-sublevel-credit-boundary](d1-sublevel-credit-boundary/next.md) · [pass](../d1-sublevel-credit-boundary-result.json) · [search](d1-sublevel-credit-boundary/decision.json) → discrete-slow-descent-attribution
+- 2026-12-30 · [discrete-slow-descent-attribution](discrete-slow-descent-attribution/next.md) · [pass](../discrete-slow-descent-attribution-result.json) · [search](discrete-slow-descent-attribution/decision.json) → square-proof-dependency-cut

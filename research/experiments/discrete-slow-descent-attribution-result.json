@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "76c311588c1922b9f5fef6c4a3f66a05749e34aebb52aec81d39774f8e1a195c",
+  "verdict": "pass",
+  "finding": "ICML D1: pass for a complete transfer with an added inference, not direct coverage. Condat and Richtárik v1 give a smooth discrete terminal example per list. On the unit profile with inverse seven-eighths power steps every fixed centered Huber in scope is too fast. For finite target energy and infinite total steps, taking the supremum of translated slopes preserves the scaled terminal lower bounds on one trajectory. Credit the input and a short deduction; keep the characterization as synthesis without priority clearance.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For every profile and schedule below, after fixing both and before play, one convex globally 1-Lipschitz loss on the plane with a fixed gradient of norm at most one forces actual objective gap at least j times B at strictly increasing indices n_j for every positive integer j. Hence for every positive multiple and every starting index the gap exceeds that multiple of B at some later index on the same run.",
+  "assumptions": "Positive finite nondecreasing L_n for n starting at 1, L_n/n eventually nonincreasing to zero, divergent sum 1/(n L_n), B_n=(L_n/n)^(1/4). Infinite deterministic sequence of finite nonnegative steps a_n with finite sum (a_n/B_n)^2 but divergent total steps. Start (1,0), subtract a_n times the deterministic gradient and project onto the Euclidean unit square. Gap at the pre-update iterate above the square minimum.",
+  "prior_result": "Condat and Richtárik, arXiv:2611.32428v1 (1), (4)–(5), (29), (34) pp. 3–4, 12, 14 and smooth initial coordinate after (45) p. 19. For prescribed list of sum s and smoothness 1/H, threshold HD/(H+2s) gives D²/(4s+2H) at the end. Not the composite prox on p. 18. No single threshold for all prefixes in this display.",
+  "argument": "research/proofs/discrete-slow-descent.md §§2–3. Bound all steps by H at least one. A weighted prefix sum gives arbitrarily late small products of target and strict step sum. Pair these prefixes with dyadic radii so the terminal value exceeds or equals j times target. Translate each positive Huber slope by its radius and integrate the supremum. The update preserves order and each comparison path lies on a constant slope through its endpoint. Integrating just that ramp gives (C).",
+  "independent_check": "Same integrator, §4: charge only displacement below twice each radius, including the largest step and a crossing from above. Integrate widths at each positive slope height up to the cap to recover half the radius times the cap. Reverse-read the PDF against both text extractions and checked (1), (4)–(5), (29), (34) and the unnumbered threshold after (45) on rendered pages. Zero steps preserve indices. No external or formal audit.",
+  "evidence": "research/proofs/discrete-slow-descent.md (A)–(C), research/experiments/discrete-slow-descent-attribution-sources.json, research/experiments/discrete-slow-descent-attribution.md.",
+  "limitation": "One proof and one deterministic branch only. The fixed-threshold failure is not a refutation of the theorem. No claim about a universal objective, stochastic lower branch, private schedules, specialist review or priority.",
+  "reversal": "A primary proof supplying the simultaneous bound under these quantifiers changes credit; a legal failed crossing, incorrect terminal coefficient or source correction reopens the comparison.",
+  "ai_use": "One gpt-6.3-astra integrator screened public papers, verified the edition and locators against page images, derived the construction and the separate area check, and edited the manuscript and attribution matrix. No execution workers. Human verification of proof, sources, contribution and disclosure pending.",
+  "paper_delta": "Added the scalar terminal example and the extra simultaneous-slope argument to ICML related work and the credit matrix. Keep the abstract and main proof as control. Test a shorter proof matching the revised upper route next.",
+  "cost": "Registration through verified evidence push including documentation: 9.57 min, local CPU, 5,851,072 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 33 calls, 85,374 uncached input, 15,463 output including 2,140 reasoning, 4,692,433 cache read, 0 cache write. Dec 30 standard price scenarios USD 3.1785 short or 6.0477 long. Actual tier, billing and CPU seconds unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Can one shorter self-contained square proof support both abstract claims using stopped sublevels and a split at the original target, without smoothing or enlargement, including the no-common-schedule corollary?"
+  }
+}
