@@ -1,0 +1,196 @@
+{
+  "study": "d1-sublevel-credit-boundary",
+  "plan_sha256": "ec7633105a7e6d2e4fdd3c97c4c8dea92fa26f73786aa07ebd39fa9d50f579ad",
+  "control": "284e620cbfecbe44a4d6b77692d455ab33262b99",
+  "registration": "760c7b00829ea4005c38020c07e77410ea76858a",
+  "control_sha256": {
+    "proofs/stopped-sublevel.md": "773956071244feb8b3ba4f5643955416ed4d8b516dd88af5e73e6b0ad91cd7bb",
+    "paper/last-iterate-sgd/README.md": "ecfef73dcf36f165cfdf173cdb4186d651251f9c6631bb9f1392a8ff24acb37b",
+    "paper/last-iterate-sgd/attribution.md": "fb7ee3997f63369ef4cd2db1d87fe94570bf5960edf3db426d64ed76fe538f77",
+    "experiments/stopped-sublevel-full-class-result.json": "dd30e5bcf5f008a757b750b4dbd23ef3d7931b6f7bcdd54ecd768639e749ad9a"
+  },
+  "checked_utc": "2026-12-30",
+  "lead": "https://polaris.imag.fr/panayotis.mertikopoulos/files/NonConvexMD.pdf",
+  "local_queries": [
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 '\"quasi Fejer\" AND stochastic'",
+      "output": "No local matches; check live literature before inferring a gap.",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 'sublevel AND stochastic AND convergence'",
+      "output": "No local matches; check live literature before inferring a gap.",
+      "exit_code": 0,
+      "error": null
+    }
+  ],
+  "edition_search": {
+    "query": "\"On the Convergence of Mirror Descent Beyond Stochastic Convex Programming\" Zhou published SIAM",
+    "limit": 4,
+    "leads_only": [
+      "https://epubs.siam.org/doi/10.1137/17M1134925",
+      "https://arxiv.org/abs/1706.05681",
+      "https://stanford.edu/~boyd/papers/pdf/mirror_descent_stoch.pdf",
+      "https://hal.science/hal-01643346v1"
+    ],
+    "choice": "Compare the second author-hosted PDF by content; no metadata snippet used as proof. Other search results not opened."
+  },
+  "work": "Zhou, Mertikopoulos, Bambos, Boyd and Glynn, On the Convergence of Mirror Descent Beyond Stochastic Convex Programming. One work. Use PDF pages. Dates below from build metadata only.",
+  "copies": [
+    {
+      "fetch": {
+        "command": "curl -fsSL --proto '=https' --proto-redir '=https' --max-time 24 --max-filesize 25000000 -o build/d1-sublevel-credit-boundary/mirror.pdf -w '%{http_code} %{content_type} %{size_download} %{url_effective}' https://polaris.imag.fr/panayotis.mertikopoulos/files/NonConvexMD.pdf",
+        "output": "200 application/pdf 6509541 https://polaris.imag.fr/panayotis.mertikopoulos/files/NonConvexMD.pdf",
+        "exit_code": 0,
+        "error": null
+      },
+      "transcription": [
+        {
+          "command": "pdfinfo build/d1-sublevel-credit-boundary/mirror.pdf",
+          "output": "Title:           \nSubject:         \nKeywords:        \nAuthor:          \nCreator:         pdfLaTeX\nProducer:        LaTeX with hyperref\nCreationDate:    Mon Jul 16 12:28:56 2018 BST\nModDate:         Mon Jul 16 12:28:56 2018 BST\nCustom Metadata: yes\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           30\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       6509541 bytes\nOptimized:       no\nPDF version:     1.5",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "sha256sum build/d1-sublevel-credit-boundary/mirror.pdf",
+          "output": "4e897bea26b94e19371dd081b42466b27512a33464be9676308cef0965bc4acf  build/d1-sublevel-credit-boundary/mirror.pdf",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "pdftotext -raw build/d1-sublevel-credit-boundary/mirror.pdf build/d1-sublevel-credit-boundary/mirror.raw",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "pdftotext -layout build/d1-sublevel-credit-boundary/mirror.pdf build/d1-sublevel-credit-boundary/mirror.layout",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        }
+      ],
+      "rendered": [
+        {
+          "command": "pdftoppm -f 14 -l 14 -scale-to 1080 -singlefile -png build/d1-sublevel-credit-boundary/mirror.pdf build/d1-sublevel-credit-boundary/m14",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "pdftoppm -f 15 -l 15 -scale-to 1080 -singlefile -png build/d1-sublevel-credit-boundary/mirror.pdf build/d1-sublevel-credit-boundary/m15",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "pdftoppm -f 20 -l 20 -scale-to 1080 -singlefile -png build/d1-sublevel-credit-boundary/mirror.pdf build/d1-sublevel-credit-boundary/m20",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "pdftoppm -f 25 -l 25 -scale-to 1080 -singlefile -png build/d1-sublevel-credit-boundary/mirror.pdf build/d1-sublevel-credit-boundary/m25",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "pdftoppm -f 9 -l 9 -scale-to 1080 -singlefile -png build/d1-sublevel-credit-boundary/mirror.pdf build/d1-sublevel-credit-boundary/m9",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        }
+      ],
+      "notes": "Mertikopoulos copy. See pp.3–4, 6–16, 20, 24–27. Lemma 3.2, (4.4), (5.5), (5.8), (6.13), (B.7)."
+    },
+    {
+      "fetch": {
+        "command": "curl -fsSL --proto '=https' --proto-redir '=https' --max-time 24 --max-filesize 25000000 -o build/d1-sublevel-credit-boundary/boyd.pdf -w '%{http_code} %{content_type} %{size_download} %{url_effective}' 'https://stanford.edu/~boyd/papers/pdf/mirror_descent_stoch.pdf'",
+        "output": "200 application/pdf 3357241 https://stanford.edu/~boyd/papers/pdf/mirror_descent_stoch.pdf",
+        "exit_code": 0,
+        "error": null
+      },
+      "transcription": [
+        {
+          "command": "pdfinfo build/d1-sublevel-credit-boundary/boyd.pdf",
+          "output": "Title:           \nSubject:         \nKeywords:        \nAuthor:          \nCreator:         LaTeX with hyperref package\nProducer:        pdfTeX-1.40.18\nCreationDate:    Tue Feb 25 16:52:54 2020 GMT\nModDate:         Tue Feb 25 16:52:54 2020 GMT\nCustom Metadata: yes\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           30\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       3357241 bytes\nOptimized:       no\nPDF version:     1.5",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "sha256sum build/d1-sublevel-credit-boundary/boyd.pdf",
+          "output": "a02d5818e774f8997faf4ded758d4c54eae70102114a0fe311b0902d6ba10fd3  build/d1-sublevel-credit-boundary/boyd.pdf",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "pdftotext -raw build/d1-sublevel-credit-boundary/boyd.pdf build/d1-sublevel-credit-boundary/boyd.raw",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "pdftotext -layout build/d1-sublevel-credit-boundary/boyd.pdf build/d1-sublevel-credit-boundary/boyd.layout",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        }
+      ],
+      "rendered": [
+        {
+          "command": "pdftoppm -f 14 -l 14 -scale-to 1160 -singlefile -png build/d1-sublevel-credit-boundary/boyd.pdf build/d1-sublevel-credit-boundary/b14",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "pdftoppm -f 15 -l 15 -scale-to 1160 -singlefile -png build/d1-sublevel-credit-boundary/boyd.pdf build/d1-sublevel-credit-boundary/b15",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "pdftoppm -f 16 -l 16 -scale-to 1160 -singlefile -png build/d1-sublevel-credit-boundary/boyd.pdf build/d1-sublevel-credit-boundary/b16",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        },
+        {
+          "command": "pdftoppm -f 21 -l 21 -scale-to 1160 -singlefile -png build/d1-sublevel-credit-boundary/boyd.pdf build/d1-sublevel-credit-boundary/b21",
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        }
+      ],
+      "notes": "Boyd copy, DOI on p.1: 10.1137/17M1134925. Placeholder pagination on front page. Same estimators, changed labels and expanded tail argument: compare pp.9, 11, 13–16, 21, 25–27. In particular (5.15) on p.16 is NOT (5.15) of the first PDF."
+    }
+  ],
+  "screen": {
+    "layout_regex": "Theorem |Proposition |Lemma |Fej|Doob|Robbins|sublevel|not leave|remain|supermartingale|maximal|stopp|excurs|recurre|level set|stability",
+    "method": "Screen both full texts. Inspect relevant proof lines in raw and layout text and check symbols against page images. Large combined text read truncated in transit; read existing extracts in smaller page groups, no refetch.",
+    "exclusions": "No new topical sweep or reference hop. Section 4 points to qualitative quasi-Fejer convergence; Appendix A gives the required maximal inequality, proved directly in the comparison. No sharpness assumption, numerical evidence, OPW/PPS or blocked journal retry. Coverage elsewhere unknown."
+  },
+  "comparison": "proofs/sublevel-credit.md",
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
