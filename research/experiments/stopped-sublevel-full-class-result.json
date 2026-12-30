@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "91dba223a2e6c58a25c1f5e5e3e28a9c203df55f9f0789a3a8cbafe62c2f43d8",
+  "verdict": "pass",
+  "finding": "Adopt the stopped sublevel proof for the full finite-dimensional sufficiency statement. A fixed sublevel per dyadic block gives pathwise entry and summable exit probabilities, including the crossing update. The moving envelope remains a valid check but its change-of-parameter and normalization estimates are unnecessary. This simplifies review, not the rate, converse or priority claim.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For every positive finite nondecreasing L_n with L_n/n eventually nonincreasing to zero and finite sum of 1/(n L_n), let B_n=(L_n/n)^(1/4). Choose deterministic horizon-free a_n=1/(n B_n) before the instance. For every instance under these assumptions, the actual projected last objective gap is little-o of B_n almost surely, with a separate event per instance.",
+  "assumptions": "Any finite-dimensional Euclidean space, nonempty closed convex domain, fixed feasible start, globally convex Lipschitz objective attaining its minimum on the domain. Raw response measurable by the next round, conditional mean a global subgradient at the current iterate given pre-response history, uniform finite conditional raw second moment. Euclidean projection; no independence or diameter bound.",
+  "prior_result": "Ou, Paudice and Wang 2611.24151v1, Theorem 4.2 p.10 and (4.1)–(4.4) pp.11–12: retain the minimizer sum but not the moving Moreau recursion. Parletta, Paudice and Salzo 2410.00573v2 Lemma 3 (3.2) p.7 supplies the projected square before expectations, not a clipped rate transfer. The earlier local envelope already proves this scope; the local sublevel calculation used a bounded square.",
+  "argument": "research/proofs/stopped-sublevel.md §§1–4: minimizer comparison controls finite moments and the weighted gap sum. Missing the fixed low sublevel costs at least half the tolerance. Its projection is adapted and square integrable. Stop squared distance with the pre-response indicator from entry through crossing. Each noise charge after scaling is bounded by a constant times 1/(n L_n), counted at most twice. First Borel–Cantelli and Lipschitz transfer on abutting output windows give every late iterate for countably many tolerances.",
+  "independent_check": "Same integrator rederived the bound with a process zero before entry and frozen at the true crossing. A last-entry terminal shock on an unbounded strip gives exit square 49 times threshold square but expected cost 49/7200 below 2/49. Checked the missing window, zero constants and irregular profile seams. Exact finite diagnostics support the indexing only.",
+  "evidence": "research/proofs/stopped-sublevel.md; research/experiments/stopped-sublevel-full-class.md and stopped-sublevel-full-class-sources.json. Pinned OPW v1, two text extractions and rendered proof pages.",
+  "limitation": "Written proof only. Neither an independent referee nor formal verification. No necessity or originality upgrade; precise earlier coverage of the sublevel excursion step is open.",
+  "reversal": "Restore the envelope pending repair on a failed drift, moment, stopping or coverage implication. A legal failure of the conclusion would require auditing both proofs. A matching prior proof changes attribution.",
+  "ai_use": "Hermes gpt-6.3-astra developed the proof, inspected the PDF with Poppler, checked a second derivation and rational examples with Python and updated the draft and credit. Human verification and disclosure review remain pending. No execution workers; planning separate.",
+  "paper_delta": "ICML Theorem 1 proof §1 and working abstract now use stopped sublevel distances. Retain the envelope as an alternative, preserve the square extract, and record credit as a short deduction. No scope change.",
+  "cost": "Registration through verified evidence push including documentation: 12.26 min, local CPU, 664,018 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 35 calls, 109,928 uncached input, 23,457 output including 7,383 reasoning, 4,902,255 cache read, 0 cache write. Dec 30 standard price scenarios USD 3.7786 short or 7.0881 long. Actual tier, billing and CPU seconds unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does an earlier stochastic quasi-Fejér or sublevel argument already give the all-index finite-mass upper bound for projected SGD, or only the distance estimate?"
+  }
+}

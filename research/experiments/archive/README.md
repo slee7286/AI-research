@@ -50,3 +50,4 @@
 - 2026-12-30 · [d1-short-core-dependency-trace](d1-short-core-dependency-trace/next.md) · [pass](../d1-short-core-dependency-trace-result.json) · [search](d1-short-core-dependency-trace/decision.json) → colt-serial-implication-audit
 - 2026-12-30 · [colt-serial-implication-audit](colt-serial-implication-audit/next.md) · [pass](../colt-serial-implication-audit-result.json) · [search](colt-serial-implication-audit/decision.json) → square-criterion-primary-coverage
 - 2026-12-30 · [square-criterion-primary-coverage](square-criterion-primary-coverage/next.md) · [fail](../square-criterion-primary-coverage-result.json) · [search](square-criterion-primary-coverage/decision.json) → stopped-sublevel-full-class
+- 2026-12-30 · [stopped-sublevel-full-class](stopped-sublevel-full-class/next.md) · [pass](../stopped-sublevel-full-class-result.json) · [search](stopped-sublevel-full-class/decision.json) → d1-sublevel-credit-boundary
