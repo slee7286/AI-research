@@ -65,6 +65,28 @@ The expected gain is just $3/2240$ with seven of eight members shared. This does
 
 [Proof, tie example, identical records and exact reproduction](../../proofs/audit-coverage.md) · [comparison and limitations](../../experiments/uai-audit-coverage-implication.md).
 
+## Half overlap: a finite exclusion at 95 percent
+
+The savings above are sensitive to the design. Take two groups of even size $h\in\{8,10,\ldots,24\}$ sharing $h/2$ members, population $2h$, all labels missing, scores zero, and audit size $3\le b\le h$. Use the same labeled uniform subset for both procedures and require each inclusive tail to be strictly above $1/80$ (equality fails). Write $R_S,R_J$ for the separate and joint maxima, over fixed truths, of expected summed width. Then throughout this grid,
+
+$$
+ 0\le (R_S-R_J)/R_S\le 115924/16859561301 < 7\cdot10^{-6}.
+$$
+
+Projection never enlarges a coordinate, even on fallback. The upper bound already rules out a one-percent reduction, even before requiring conditional tail protection or strict savings on successful audits. It does not rule out a smaller improvement, different intervals or other designs.
+
+**Proof by exact finite sums.** Let $[l(r,x),u(r,x)]$ be the accepted range for the number of **remaining** positives, subtracting $x$ from each accepted total. Define $w=u-l$. For a single group with $t$ positives the unnormalized width sum is
+
+$$
+ S(t)=\sum_{r=0}^b\sum_{x=0}^r {t\choose x}{h-t\choose r-x}{h\choose b-r}w(r,x).
+$$
+
+Choose the smallest maximizing $t$. Put $\lfloor t/2\rfloor$ positives in the shared cell, $\lceil t/2\rceil$ in each exclusive cell, none outside. Both totals equal $t$, so this one truth attains $R_S=2S(t)/(h{2h\choose b})$. Its joint risk is a **lower** bound on $R_J$; no claim about the joint maximizer is needed.
+
+Count draws by positives and negatives sampled in each of the three cells, multiplying their binomial multiplicities and choosing the remaining draws outside. For each record let $a,d,s$ be the numbers left unaudited in the two exclusive cells and the shared cell respectively. Given $j$ remaining shared positives, the feasible ranges are $[l_A,u_A]\cap[j,j+a]$ and $[l_B,u_B]\cap[j,j+d]$. Every integer pair in their product is attainable by independent fills of the exclusive cells. For integer $0\le j\le s$ retain only nonempty products. Take coordinate extremes over their union, or return the separate ranges if none survive. Summing count widths gives $J$. The [integer certificate](../../experiments/square-manuscript-source-concordance-width.py) checks the draw totals, $2S(t)$ and $100J>99\cdot2S(t)$ for all 126 designs. The largest certified fraction $1-J/(2S(t))$ occurs at $(h,b)=(22,12)$ and equals the displayed bound. $\square$
+
+[Independent calculation and scope](../../experiments/square-manuscript-source-concordance.md#review-uai). The strict tests retain the usual simultaneous guarantee; that fact alone does not bound each projected side error conditionally.
+
 ## Sources
 
 [3] https://userweb.ucs.louisiana.edu/~kxk4695/2022-LV-CS-2.pdf

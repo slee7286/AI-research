@@ -4,7 +4,7 @@ Suppose a learner assigns each round to a copy of an immediate-feedback algorith
 
 $$ F(P)=\sum_{D\in P}\sqrt{|D|}, $$
 
-where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. With two experts, binary losses, loss-blind routing and no feedback sharing, minimax expected regret is of order $T^{3/4}$ on square horizons under $UB(S)\le2\sqrt T$. Randomizing assignments does not lower this order. Yet with the same timing and no advance knowledge of delays, a learner that pools all returned losses can guarantee $O(\sqrt{T\log T})$ expected regret. This separates the isolated model from unrestricted use of the reports.
+where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. With two experts, binary losses, loss-blind routing and no feedback sharing, minimax expected regret is of order $T^{3/4}$ on square horizons under $UB(S)\le2\sqrt T$. Randomizing assignments does not lower this order. Yet with the same timing and no advance knowledge of delays, a learner that pools all returned losses can guarantee $O(\sqrt{T\log T})$ expected regret. This separates the isolated model from unrestricted use of the reports. Between these extremes, if the timing and choice of public reports are loss-blind, the budget threshold is sharp: little-o improvement over isolation is possible exactly when the number of distinct labels allowed over the run grows faster than $\sqrt T$.
 
 ## Setup
 
@@ -225,7 +225,28 @@ Publish just the first $B$ marked returns in delivery order, breaking ties by la
 
 Finally fix this randomized publisher and integrate over its tape in the finite game of pure public response maps versus tables. For every law we exhibited a mixture of such maps independent of the tape, using only its public effects. Finite minimax produces a single mixture for all tables. $\square$
 
-This is an existence result. It neither identifies the optimal rate at this budget nor gives an efficient implementation. Sampling a uniform fixed-size subset and retaining the constant conditional propensity argument would be invalid. [Proof audit and failed control](../../experiments/square-theorem-standalone-audit.md#review-colt).
+This is an existence result. It gives no efficient implementation; the converse below settles the order at this budget. Sampling a uniform fixed-size subset and retaining the constant conditional propensity argument would be invalid. [Proof audit and failed control](../../experiments/square-theorem-standalone-audit.md#review-colt).
+
+## How many reports buy a better rate?
+
+Write $v_B$ for the minimax expected regret in the same two-expert model with a hard cap of $B$ distinct public labels. In particular, the publisher is loss-blind: even its timing and silence cannot encode the values of private pairs. For integer $m\ge16$, $T=m^2$ and $0\le B\le T$ integer,
+
+$$
+ \frac{T}{80\sqrt{16m+B}}\ \le\ v_B\ \le\
+ O\!\left(\min\left\{T^{3/4},\sqrt{T\log T}+\frac{T}{\sqrt{\max(1,B)}}\right\}\right).
+$$
+
+Thus at $B=\lfloor m^{3/2}\rfloor$ the rate is exactly $\Theta(T^{5/8})$. More generally, uniformly up to $B\le T/\log_2 T$ the order is $T/\sqrt{m+B}$. A budget sequence gives $o(T^{3/4})$ if and only if $B/m\to\infty$. The bounds need not match near full sharing.
+
+**Proof.** Retain the uniform set of $m$ delayed labels in the randomized-routing lower bound. Change the hidden-sign bias to $\delta=1/(4\sqrt{16m+B})$. The losses and held set are independent, with the same conditional sign laws and binary encoding as before except for this bias. The choice is made before any learner coins. One order of unheld labels and $m$ singletons certify the physical cap on every table by (3) of Gatmiry and Schneider.[2] Publication changes information, not that graph.
+
+The short-history calculation counts only assignments, so it still gives at least $T/5$ short decisions in expectation. Fix the table of deliveries and the entire exogenous tape **after** this count. They fix the route and the list of public labels, even with repeated publications or simultaneous arrivals. Replay the selected copy from the union of its own past labels and those public so far. The union has size $k\le16m+B$ when short. Old decisions, duplicate observations and the absence of publication supply no additional independent signs. This does not expose the current sign, even on an immediate delivery.
+
+Conditional on the fixed metadata and tape, the hidden sign is still fair and these $k$ signs are independent given it. The second moment under fair signs of either likelihood ratio is $(1+\delta^2)^k\le e^{1/16}$. The two-way test (19) of Li and Li[9] thus bounds the chance of guessing correctly by $\sqrt{e^{1/16}/2}<3/4$. Compare throughout to the one expert favored by the hidden sign. Each short decision costs at least $\delta/4$ in conditional expectation, and every other decision costs at least zero. Averaging yields $T\delta/20$, also a lower bound against hindsight. Some fixed joint input attains at least this expectation over the learner's tape.
+
+For the upper bound ignore the channel or, for $B\ge1$, use the preceding marked policy at $p=B/(2T)$. The same proof works since it uses only $0<p\le 1/2$, $Tp=B/2$ and the pathwise cutoff. Its variance and overflow terms are $O(T/\sqrt B)$, since $2T/B\le 2T/\sqrt B$. Below $m$ use isolation, and from $m$ to $T/\log_2 T$ the variation term is absorbed. At larger budgets the displayed upper bound still gives the little-o implication. If $B/m$ fails to diverge, a subsequence with bounded ratio prevents little-o by the lower bound. $\square$
+
+This is a recalibration of the selected-view test, not a new testing inequality or a guarantee for arbitrary encoders. The upper policy is existential. [Proof audit](../../experiments/square-manuscript-source-concordance.md#review-colt).
 
 ## What is inherited from packing and coloring?
 
