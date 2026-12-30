@@ -53,3 +53,13 @@ Minutes 28 to 30: Record proof status and prior-work uncertainty for the COLT ev
 ## Game and first step
 
 [Search and edition log](colt-pooled-posterior-variation-sources.json) · [Game and conditioning](../proofs/pooled-variation.md). The lead's proof still uses random ordering; the fractional algorithm takes the graph as input. Neither comparison licenses an aligned transfer. Charge the signed comparator term at each label's own return, not when an offline chain finishes. For any joint prior the posterior response now costs at most the expected sum of absolute changes over the report intervals. This does not yet remove the prior. Last change: delivery-time identity, zero stagnant turns.
+
+## Result · pass at written level 2
+
+For every registered horizon there exists **one** mixture of causal pooled policies with expected regret at most $2\sqrt{T(1+4\lceil(\log_2 T)/2\rceil)}$ on **each** allowed table. The expectation is over policy coins. This is uniformly little-o of the isolated order. See the [manuscript proof](../paper/colt/chain-retirement.md#pooling-the-reports) and [full argument](../proofs/pooled-variation.md#the-full-certificate-on-a-realized-path).
+
+- Progress: each fractional row tests disjoint half-open intervals. Unit columns then turn the pointwise cap into a multiplier of one pathwise variation maximum. Optional sampling on a maximizing chain is not justified; neither is multiplying separate expected bounds.
+- Progress: at each dyadic scale, distinct greedy exits pay for disjoint large increments. This works for a partition selected after seeing the path. The final incomplete displacement enters energy, not exit counts. The bounded path and the horizon close the two tails.
+- Progress: pre-sample every response on the finite history tree; finite minimax removes the prior. [Reverse audit](../proofs/pooled-variation.md#reverse-audit): deterministic-date expansion, anchor energy recursion and convex-hull separation independently recover the key steps. A legal two-date example has mean $3/16$ in both formulations but conditional regret $1/2$ versus signed charge $-1/4$ on one column. Checked all four atoms with exact rational arithmetic. This rejects pathwise substitution, not the identity in expectation.
+
+Last change: uniform mixture and reverse checks. Zero stagnant turns. No blind review triggered; no alternate arm, experimental proxy, deadlock or override. The integrator's second derivation is not an independent referee report.

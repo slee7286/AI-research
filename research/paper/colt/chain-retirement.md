@@ -4,7 +4,7 @@ Suppose a learner assigns each round to a copy of an immediate-feedback algorith
 
 $$ F(P)=\sum_{D\in P}\sqrt{|D|}, $$
 
-where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. Regret has a sharp worst-case rate. With two experts, binary losses, loss-blind routing and no feedback sharing, minimax expected regret is of order $T^{3/4}$ on square horizons under $UB(S)\le2\sqrt T$. Randomizing assignments does not lower this order. The upper bound comes from an existing free-copy rule; the question is why no isolated learner can do better.
+where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. With two experts, binary losses, loss-blind routing and no feedback sharing, minimax expected regret is of order $T^{3/4}$ on square horizons under $UB(S)\le2\sqrt T$. Randomizing assignments does not lower this order. Yet with the same timing and no advance knowledge of delays, a learner that pools all returned losses can guarantee $O(\sqrt{T\log T})$ expected regret. This separates the isolated model from unrestricted use of the reports.
 
 ## Setup
 
@@ -147,6 +147,45 @@ since $F_n\ge|D_n|$ and $F_0=1$. Each list depends only on the fixed delivery ta
 This upper rate follows directly from BOLD Theorem 1 with a square-root base bound and the pending-set substitution in the graph dual.[10][2]
 The comparison is about the cost of restricting information, not a new router. Neither competitiveness with the best partition nor a lower bound for every graph follows. See the [direct fractional check, timing cases and attribution](../../proofs/pending-width.md).
 
+## Pooling the reports
+
+What if we remove the routing restriction, but still withhold the delay schedule? At each decision the learner may now use **all** previously delivered loss pairs with their labels and arrival times. This does not make the graph or its fractional optimizer available at the outset.[2]
+
+**Theorem.** For each integer $m\ge16$, $T=m^2$, there is a single randomized pooled policy with expected regret at most $2\sqrt{T(1+4K)}$, $K=\lceil (\log_2 T)/2\rceil$, on every oblivious table of binary loss pairs and deliveries satisfying $UB(S)\le2\sqrt T$. The expectation on each table is over the policy alone.
+
+**Proof.** Start with an arbitrary joint law on such tables. Put $I=1$ if expert one wins or ties in hindsight, zero otherwise. Let $M_t$ be its conditional expectation given all report batches through $t-1$, including empty batches. This martingale ends at $M_{T+1}=I$. Respond to the law by choosing expert one with probability $M_t$. Write $d_s=\ell_{s1}-\ell_{s2}$ and $\tau_s=b_s+1$. Then
+
+$$
+ \mathbb E R_T=\mathbb E\sum_s d_s(M_s-I)
+ =\mathbb E\sum_s d_s(M_s-M_{\tau_s})
+ \le\mathbb E\sum_s |M_s-M_{\tau_s}|.
+$$
+
+Indeed the reports do not depend on our actions. For each $k$, $d_s1_{\{b_s=k\}}$ is known after batch $k$, so multiplying it by $M_{k+1}$ in place of $I$ preserves expectation. Sum over delivery dates. No independence of losses and delays was assumed.
+
+The best fractional allocation can depend on the future. To avoid sampling the martingale along such a choice, let $V^2$ be the maximum of $\sum_i(M_{v_i}-M_{u_i})^2$ over disjoint integer intervals $(u_i,v_i]$ in the index range from 1 to $T+1$. In a chain, $s<t$ implies $\tau_s\le t$; touching intervals are disjoint in this convention. For $a_s=|M_s-M_{\tau_s}|$ each chain thus has $\|a_C\|_2\le V$. Unit column sums and Cauchy–Schwarz give, on every path,
+
+$$
+ \sum_s a_s=\sum_C\langle\lambda_C,a_C\rangle
+ \le V\sum_C\|\lambda_C\|_2,
+ \qquad \sum_s a_s\le V\,UB(S)\le 2\sqrt T V,
+$$
+
+where the inner product restricts both vectors to $C$ and the second inequality uses an optimal allocation.
+
+For the variation estimate we use the greedy stopping idea in the proof of Lépingle's inequality (Zorin-Kranich, Theorem 2.1, p. 13), not an endpoint invocation of the theorem.[14]
+Starting at 1, reset whenever the distance from the last reset value first reaches or exceeds $r>0$. If $N_r$ counts resets after the start, then $r^2\mathbb E N_r\le\mathbb E(I-M_1)^2\le1/4$. Indeed the increments between these stopping times, finished and padded at $T+1$, are orthogonal: membership of step $k$ to $k+1$ in a segment is known at $k$, so cross terms vanish by conditioning. Include the unfinished segment in the sum of squares, but not in the count.
+
+Any $(u,v]$ of displacement greater than $2r$ contains a reset, or both values would be within $r$ of the same anchor. Disjoint intervals cannot use the same reset. Group displacements in $(2^{-j-1},2^{-j}]$ for $0\le j<K$ and bound the remaining at most $T$ displacements by $2^{-K}$. Simultaneously for all partitions,
+
+$$
+ V^2\le T4^{-K}+\sum_{j=0}^{K-1}4^{-j}N_{2^{-j-2}},\qquad \mathbb E V^2\le 1+4K.
+$$
+
+As $\mathbb E V\le\sqrt{\mathbb E V^2}$, the stated bound holds against each law with a response tailored to it. Pure policies are complete maps from timed records to experts. Pre-sampling the response at each record realizes a mixture of these maps. Both the policy set of pure maps and the table set are finite, so finite minimax gives one mixture against every table. $\square$
+
+The bound is $o(T^{3/4})$ and thus separates the two minimax problems. It does not give a computationally efficient policy, the sharp pooled rate or constant-factor adaptation to every graph. The random-order guarantee of Bernasconi et al. (Corollary 4.4) uses a random permutation not imposed by the cap.[12][13] See the [quantifier and timing checks](../../proofs/pooled-variation.md#reverse-audit).
+
 ## What is inherited from packing and coloring?
 
 There is a close precedent for the adversary. In Figure 2 of Mellou, Molinaro and Zhou, $k^2$ jobs of size $1/k$ arrive together, filling $k$ bins in the illustration. One job per bin stays for a long time, whereas the offline packing groups those jobs together.[7]
@@ -181,3 +220,6 @@ For example, deliver only the multiples of $m$ at $T$, all other labels immediat
 [9] https://arxiv.org/pdf/2612.33697v1
 [10] https://proceedings.mlr.press/v28/joulani13.pdf
 [11] https://www.kentquanrud.com/papers/delayed_learning.pdf
+[12] https://arxiv.org/pdf/2510.02820v1
+[13] https://raw.githubusercontent.com/mlresearch/v267/main/assets/bernasconi25b/bernasconi25b.pdf
+[14] https://arxiv.org/pdf/2404.17197
