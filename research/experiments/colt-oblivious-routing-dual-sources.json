@@ -1,0 +1,229 @@
+{
+  "study": "colt-oblivious-routing-dual",
+  "registration": "fdf9e3a7ae230454dbba7e58c045ea48e377f2b0",
+  "baseline": "4ee884c711bbe088a9382562dd388a9953b2700e",
+  "plan_sha256": "3655d9cdb9e337a90c50f0b3ffc5883c680fd6e993b78b5f5175d3e91199e06a",
+  "manuscript_sha256_before": "4b8142aba38c35a7a67880c73f1bc04fff9be9a3b7ef3f295172aa3a30666379",
+  "accessed_utc": "2026-12-30",
+  "local": [
+    {
+      "command": "python3 -m research.tools.literature search '\"delayed feedback\" AND \"regret\"' --limit 5",
+      "exit": 0,
+      "output": "ICML 2026 | Parameter-free Dynamic Regret: Time-varying Movement Costs, Delayed Feedback, and Memory | https://proceedings.mlr.press/v306/qiu26k.html\nCOLT 2025 | Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs | https://proceedings.mlr.press/v291/ryabchenko25a.html\nALT 2025 | Generalization bounds for mixing processes via delayed {online-to-PAC} conversions | https://proceedings.mlr.press/v272/abeles25a.html\nCOLT 2026 | Near-Optimal Regret for Distributed Adversarial Bandits: A Black-Box Approach | https://proceedings.mlr.press/v336/qiu26a.html\nICML 2026 | Robust Linear Dueling Bandits with Post-serving Context under Unknown Delays and Adversarial Corruptions | https://proceedings.mlr.press/v306/oh26a.html"
+    },
+    {
+      "command": "python3 -m research.tools.literature search '\"minimax\" AND \"expert advice\"' --limit 5",
+      "exit": 0,
+      "output": "COLT 2026 | A Tight Lower Bound for Non-stochastic Multi-armed Bandits with Expert Advice | https://proceedings.mlr.press/v336/chase26a.html"
+    }
+  ],
+  "searches": [
+    {
+      "tool": "web_search",
+      "query": "online learning delayed feedback experts temporal feedback graphs minimax regret conditional expectation",
+      "limit": 5,
+      "hits": [
+        {
+          "id": 13,
+          "title": "The Direction of Feedback Can Determine Online Learnability",
+          "url": "https://arxiv.org/html/2612.33697"
+        },
+        {
+          "id": 14,
+          "title": "The Direction of Feedback Can Determine Online Learnability",
+          "url": "https://arxiv.org/pdf/2612.33697"
+        },
+        {
+          "id": 15,
+          "title": "[2305.15383] On the Minimax Regret for Online Learning with Feedback Graphs",
+          "url": "https://arxiv.org/abs/2305.15383"
+        },
+        {
+          "id": 16,
+          "title": "NeurIPS Poster On the Minimax Regret for Online Learning with Feedback Graphs",
+          "url": "https://neurips.cc/virtual/2023/poster/71342"
+        },
+        {
+          "id": 17,
+          "title": "On the Minimax Regret for Online Learning with Feedback Graphs Khaled Eldowa∗",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/908f03779b5b063413fbf0247a46a403-Paper-Conference.pdf"
+        }
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "prediction expert advice minimax regret conditional expectations Bayes optimal strategies two experts",
+      "limit": 5,
+      "hits": [
+        {
+          "id": 18,
+          "title": "Math. Stat. Learn. 6 (2023), 87–142 DOI 10.4171/MSL/38",
+          "url": "https://ems.press/content/serial-article-files/28946"
+        },
+        {
+          "id": 19,
+          "title": "Optimal anytime regret for two experts",
+          "url": "https://www.cs.ubc.ca/~nickhar/papers/Anytime/2ExpertsFOCS.pdf"
+        },
+        {
+          "id": 20,
+          "title": "(PDF) Towards Optimal Algorithms for Prediction with Expert Advice",
+          "url": "https://www.researchgate.net/publication/265554399_Towards_Optimal_Algorithms_for_Prediction_with_Expert_Advice"
+        },
+        {
+          "id": 21,
+          "title": "Optimal anytime regret with two experts",
+          "url": "https://arxiv.org/html/2002.08994v2"
+        },
+        {
+          "id": 22,
+          "title": "[2002.08994] Optimal anytime regret with two experts",
+          "url": "https://arxiv.org/abs/2002.08994"
+        }
+      ]
+    }
+  ],
+  "screen": [
+    "Local hits were a screen only: movement costs, capacity, online-to-PAC, bandits and dueling feedback. Not used as proof.",
+    "13 and 14: Li and Li, one work with 9. Latest PDF matches v1. 15–17: action feedback graphs, not pursued as temporal routing. 18–22: classical prediction and anytime comparisons, not relied on for this constraint. Metadata is not absence evidence.",
+    "11 and 12: same interval-coloring paper. 2 and 10: proceedings editions. Four works inspected. Direct priority for delayed routing remains unresolved."
+  ],
+  "retrieval": {
+    "gs.pdf": {
+      "id": 2,
+      "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "status": "200 application/pdf 346514 https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "exit": 0
+    },
+    "bold.pdf": {
+      "id": 10,
+      "url": "https://proceedings.mlr.press/v28/joulani13.pdf",
+      "status": "200 application/pdf 378885 https://proceedings.mlr.press/v28/joulani13.pdf",
+      "exit": 0
+    },
+    "lead.html": {
+      "id": 11,
+      "url": "https://arxiv.org/html/2412.17193v1",
+      "status": "200 text/html; charset=utf-8 311304 https://arxiv.org/html/2412.17193v1",
+      "exit": 0
+    },
+    "lead.pdf": {
+      "id": 12,
+      "url": "https://arxiv.org/pdf/2412.17193v1",
+      "status": "200 application/pdf 180372 https://arxiv.org/pdf/2412.17193v1",
+      "exit": 0
+    },
+    "ll.pdf": {
+      "id": 9,
+      "url": "https://arxiv.org/pdf/2612.33697v1",
+      "status": "200 application/pdf 532683 https://arxiv.org/pdf/2612.33697v1",
+      "exit": 0
+    },
+    "latest.pdf": {
+      "id": 14,
+      "url": "https://arxiv.org/pdf/2612.33697",
+      "status": "200 application/pdf 532683 https://arxiv.org/pdf/2612.33697",
+      "exit": 0
+    }
+  },
+  "sha256": {
+    "build/colt-oblivious-routing-dual/bold.pdf": "0f2317fdd858aaa2d9c7f7a34f8420882593693bc353f9a2caf9c1078f94b284",
+    "build/colt-oblivious-routing-dual/gs.pdf": "6f71b09648b26db31f06c7781661eadba7ba40e7add64ebbe3a38ea39978f232",
+    "build/colt-oblivious-routing-dual/latest.pdf": "afcf9dbb6a34cdef2abf72d9d8a3045830c366ef6a9eb0b8f65086d8d23ee9b1",
+    "build/colt-oblivious-routing-dual/lead.pdf": "022d29b007ee1b2684664476b336680acd4d58322b675609d96b585b2aaf28ef",
+    "build/colt-oblivious-routing-dual/ll.pdf": "afcf9dbb6a34cdef2abf72d9d8a3045830c366ef6a9eb0b8f65086d8d23ee9b1",
+    "build/colt-oblivious-routing-dual/lead.html": "a4ef2388a6f54d82d23abc8be8594929953219ce686fd76d74dc3afe1da6432e"
+  },
+  "checks": {
+    "tools": "pdfinfo, Poppler 26.01.0 pdftotext -raw and -layout. Four unencrypted PDF editions. All eight extractions exited 0; font warnings on Li and Li only. Read decisive definitions and equations twice; a render is not another source.",
+    "pdf_pages": {
+      "gs": 25,
+      "bold": 9,
+      "lead": 11,
+      "ll": 32
+    },
+    "image_crosschecks": [
+      "gs p.6 orders and objective (3), p.10 Corollary 8",
+      "bold p.4 Algorithm 1 and surrounding text",
+      "ll p.6 (5) and p.15 (10)"
+    ],
+    "editions": [
+      {
+        "ids": [
+          2
+        ],
+        "version": "Gatmiry and Schneider, PMLR 247, COLT 2024",
+        "pages": "1, 5–7, 10, 17: §2.2, §3.2 (3), Algorithm 1, Corollary 8, Theorem 15",
+        "finding": "Full known graph, sum of row norms, transitive worst-case control; not a learner choosing its own local views."
+      },
+      {
+        "ids": [
+          10
+        ],
+        "version": "Joulani, György and Szepesvári, PMLR 28, ICML 2013",
+        "pages": "4–5: Algorithm 1, (1) and Theorem 1 proof n. 2",
+        "finding": "Opens only when none are free. Not our enlarged routing class."
+      },
+      {
+        "ids": [
+          11,
+          12
+        ],
+        "version": "Curbelo, arXiv:2412.17193v1",
+        "pages": "1–2, §1. HTML title and v1 PDF.",
+        "finding": "Color count versus chromatic number. Discard as evidence for expert regret."
+      },
+      {
+        "ids": [
+          9,
+          14
+        ],
+        "version": "Li and Li, arXiv:2612.33697v1 and identical latest PDF",
+        "pages": "1–2 (1), 5–6 Proposition 4 and (3)–(5), 15 Appendix A (10)",
+        "finding": "One prior and conditional-mean formula explicit for fixed graph. Enlarge pure decision tables to include whole causal routes and include the delivery table in the state. Short adaptation, not priority clearance."
+      }
+    ]
+  },
+  "exact_control": {
+    "runtime": "Python 3.14.9, standard library only",
+    "source": "research/proofs/oblivious-routing-dual.md §5, python fenced block, UTF-8 with final LF",
+    "sha256": "d8360eb077b2661874b8f14d93e10ec41cac91ec2a46fd843c276aaeecc27458",
+    "invocation": "python3 -c with the literal block as the argument",
+    "exit": 0,
+    "stdout_lines": [
+      "reuse 3 8 0 2 1 1/2",
+      "fresh 2 4 0 2 0 1"
+    ],
+    "columns": [
+      "policy",
+      "positive_mass_cells",
+      "prediction_tables",
+      "expected_best_fixed_loss",
+      "comparator_advantage_doubled",
+      "prediction_advantage_doubled",
+      "minimum_expected_regret"
+    ],
+    "boundary": "Full first pair (0,0) or (1,1) revealing the next winner at immediate reuse: optimum 0 vs 1/2 for observing differences only. A model distinction, not a counterexample.",
+    "scope": "Exact prescribed control and separate tie check. No simulation or extrapolation."
+  },
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
