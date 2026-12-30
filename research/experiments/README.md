@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [square-italic-embedding-invariance](square-italic-embedding-invariance.md) — map-only export, joint communication, Track A proof and frequency of shortening.
 - [square-integrated-export-equivalence](square-integrated-export-equivalence.md) — [ICML combined PDF](../paper/last-iterate-sgd/export-audit.md) fails font embedding, not content; [COLT main proof](../paper/colt/main-proof.md), [ICALP contribution plus P](../paper/icalp/contribution.md) and [UAI first-shortening limit](../paper/uai/README.md#the-first-possible-shortening-on-success) pass.
 - [square-edition-attribution-crosswalk](square-edition-attribution-crosswalk.md) — [ICML years and locators](../paper/last-iterate-sgd/edition-ledger.md) supported; [COLT cap theorem](../paper/colt/chain-retirement.md#varying-the-physical-cap) and base sign fix; [ICALP packed root](../proofs/packed-root.md); [UAI no shortening on success](../paper/uai/README.md#moving-positives-into-the-overlap) with shared positives. All four pass.
 - [square-abstract-bidirectional-equivalence](square-abstract-bidirectional-equivalence.md) — ICML abstract passes both ways; COLT [one clock](../proofs/public-clock-cut.md) suffices; ICALP paper comparison blocked by failed receipt; UAI [shortening on success](../proofs/half-overlap-success.md) fails at a maximizer.
