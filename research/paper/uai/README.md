@@ -246,11 +246,18 @@ This separates possibility from frequency on the specified worst separate truths
 
 ### The subexponential count at half share
 
-**Refinement.** At $k_*$ let $M_h=|S\cap H|$. Along even $h$,
+**First lower bound.** At $k_*$ let $M_h=|S\cap H|$. Along even $h$,
 $$
  \liminf\frac{\log M_h}{\sqrt h\log h}\ge\frac34\sqrt{\frac{10^{-6}}{1-10^{-6}}}>\frac3{4000},\qquad \log M_h=\Theta(\sqrt h\log h).
 $$
 The upper order is the three-center count above. For the lower bound, omit $i=\lfloor(3/4)\sqrt{hq/(1-q)}\rfloor$ positives from one exclusive cell of $A\triangle B$ and insert $i$ outsiders, where $q=t/h$. Both truths pass eventually. The untouched group requires all its remaining positives in the shared cell. The changed group separately accepts one fewer remaining positive than that minimum. The [proof](../../proofs/shortening-shell.md) pays for this full lattice step by summing exact changes in an inclusive tail; moving a normal quantile alone would not suffice. Thus at least $2\binom{\lceil t/2\rceil}{i}\binom{h/2}{i}$ labeled draws work. This does not give the limiting coefficient, an effective onset at $10^{44}$, a result for all shares or a practical width gain.
+
+**Exact coefficient at the fixed half share.** Write $z=\Phi^{-1}(79/80)$ for the standard normal quantile. Along all even sizes in the same design,
+$$
+ \log M_h=(z+o(1))\sqrt h\log h,\qquad
+ \log p_h(k_*)=-h\log4+(z+o(1))\sqrt h\log h.
+$$
+The [proof](../../proofs/half-share-coefficient.md) first shows $t/h\to1/2$ by comparing unconditional expected widths, not by assuming exact centrality. Near either complement only boundedly many exchanges can matter. Around $A\triangle B$, retention and a cut of a same-side endpoint permit at most $(z+o(1))\sqrt h$ exchanges. For any fixed $1<\lambda<z$ omit $2\lfloor\lambda\sqrt h/2\rfloor$ positives of one exclusive and replace them equally by shared positives and outsiders. This moves the two observations in opposite directions within the passing region. A discrete tail comparison then excludes a full integer from one projection while the truth still extends. The earlier outsider-only construction cannot reach this radius. These are labeled counts, not a useful frequency of improvement; neither a finite onset nor a coefficient for other shares follows.
 
 ## Sources
 

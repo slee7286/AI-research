@@ -4,6 +4,8 @@ Working manuscript · theorem and proof for review · 30 December 2026. Written 
 
 ## Proposed addition to the upper-bound credit · not in the frozen PDF
 
+The [separate anonymous addendum](retention-addendum.md) retains the deduction in 275 whitespace tokens. It uses two deterministic window tilings: each process resets at known times, but its last-gap bound is read on the second halves, which together cover every late query. [Dependency and citation audit](../../experiments/square-compact-retention-audit.md#review-last-iterate-sgd). Retain for human review only; the map-only PDF remains the sole specialist referral artifact.
+
 Sufficiency also follows by specializing proof ingredients in Asi and Duchi, [arXiv:1810.05633v2](https://arxiv.org/pdf/1810.05633v2), Proposition 1. Use the pointwise linear comparison before relaxing to sampled losses. Conditional descent then holds at the **current** projection onto a fixed block sublevel. Apply their Lemma 3.1 to a normalized distance process: charge a new scale at a predictable switch, or turn on its capped square gradually using the weighted gap sum. The [full deduction and proposed wording](../../proofs/proposition-one-retention.md) distinguish this substitution from our first-exit telescope. Neither Proposition 1 nor the average in Corollary 3.3 states the last-gap rate. Keep OPW and Zhou credit, I5 and both pre-draw converse orders. The comparison changes neither theorem nor the cleared referral bytes.
 
 ## Abstract for specialist review

@@ -1,6 +1,8 @@
 # Completed event-time ranks · ICALP Track A
 
-**Track A draft; one export checked.** The [anonymous source](track-a.tex) is unchanged. A [distinct scalable-font export](layout-audit.md) puts the title and abstract alone on p. 1, merits and both cumulative-count transfers on pp. 2–3, references on p. 4 and the full peak-space proof on pp. 5–9. The [first build](../../experiments/square-italic-embedding-invariance.md#review-icalp) remains a failed control. The new PDF is for review, not release. Check mixed full and partial batches against the printed handoff order before sign-off.
+**Track A draft; one export checked.** The [anonymous source](track-a.tex) is unchanged. A [distinct scalable-font export](layout-audit.md) puts the title and abstract alone on p. 1, merits and both cumulative-count transfers on pp. 2–3, references on p. 4 and the full peak-space proof on pp. 5–9. The [first build](../../experiments/square-italic-embedding-invariance.md#review-icalp) remains a failed control. The new PDF is for review, not release.
+
+**Nested bank reuse.** The [printed-proof trace](../../proofs/nested-flush.md) separates a full 65-scale tail batch from a one-item batch in the preceding full-width group. Finish the recursive insertion, read every old-coordinate difference and only then retire the owner. A waiting sibling outside that subtree must survive. This checks the peak charge, not update time or a larger delay range.
 
 ## When a delay costs no extra order of space
 
