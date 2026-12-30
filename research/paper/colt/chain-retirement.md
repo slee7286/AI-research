@@ -198,6 +198,35 @@ The bound is $o(T^{3/4})$ and thus separates the two minimax problems. It does n
 
 A sharper analysis of the same fixed update need not suffice. On one admissible delivery schedule for each $T=n^6$ with $n$ a positive multiple of eight, four fixed loss tables force mean regret at least $T^{2/3}/256$ for every stationary nonincreasing response to the cumulative **reported** loss difference. Alternating runs punish a steep response; constant signs punish a flat one. This covers fixed exponential weights and the exact-loss leader with a fixed regularizer and consistent ties, not arbitrary pooled policies.[11][15] The [proof and scope](../../proofs/causal-proof-credit.md#one-clock-that-separates-the-proofs) also distinguish projected updates from cumulative scores. The step requiring separate justification above is a uniform estimate for every prior before minimax, not minimax itself.
 
+### Sampling more than a square root of the reports
+
+Keep the hard publication budget of the sparse-sharing model, but raise it to $B=\lfloor m^{3/2}\rfloor$ distinct labels. There is now a policy with worst-case expected regret at most
+$$
+ 2\sqrt{T(1+4K)}+\tfrac12\sqrt{T(1-p)/p}+2T/B,\qquad p=B/(2T),
+$$
+which is $O(T^{5/8})=o(T^{3/4})$. The cap on the **full** graph is unchanged. A fresh copy at each decision suffices: no private losses are needed. The key is to charge the delays on the full graph and the cost of sampling to the innovations of a single posterior.
+
+**Proof.** First ignore the hard budget. Mark each label $s$ by an independent Bernoulli $X_s$ of parameter $p$, independent of the table and of prediction coins. Publish marked pairs at the end of their delivery round for use at the next decision. Predict without looking at marks of unreturned labels, even if the entire tape is available. Keep the arrival metadata, so on delivery the presence or absence of a publication reveals the mark. Extend the record through batch $T$ just for analysis.
+
+Under any joint law on allowed tables let $M_t$ now be the conditional mean of the same hindsight indicator given this smaller public history through $t-1$. Respond as before. Given the table and previously revealed marks, $X_s$ is fresh at prediction $s$. Moreover $X_s d_s1_{\{b_s=k\}}$ is observable after batch $k$ even if $X_s=0$. Conditioning first before prediction and then, separately, on the public record after each possible delivery gives
+$$
+ p\,\mathbb E R_T=\mathbb E\sum_s X_s d_s(M_s-I)
+ =\mathbb E\sum_s X_s d_s(M_s-M_{\tau_s}).
+$$
+It would be wrong to require $M_{T+1}=I$ now. Write $D_k=M_{k+1}-M_k$. Orthogonality and conditional Jensen give $\mathbb E\sum_k D_k^2=\mathbb E(M_{T+1}-M_1)^2\le\mathbb E(I-M_1)^2\le 1/4$. Thus the same reset proof gives $\mathbb E V^2\le1+4K$.
+
+Put $Z_k=\sum_{s:b_s=k}(p-X_s)d_s$. Center the marks in the last display. The terms against $M_s$ cancel in expectation by freshness. Against $M_{k+1}$ only $D_k$ remains: given the table and the flags from strictly earlier batches, $M_k$ is fixed and $Z_k$ has mean zero. Consequently
+$$
+ \mathbb E R_T=\mathbb E\sum_s d_s(M_s-M_{\tau_s})+p^{-1}\mathbb E\sum_k Z_k D_k.
+$$
+On each path the first sum is bounded by $V\,UB(S)$, using the physical intervals exactly as above. For the second sum, condition only on the table: even if deliveries concentrate in one batch, distinct centered marks have zero cross moments. Hence $\mathbb E\sum_k Z_k^2\le p(1-p)T$. Cauchy–Schwarz over times and outcomes gives the second term in the bound. We did not assume independence of the batch and the **new** posterior.
+
+Publish just the first $B$ marked returns in delivery order, breaking ties by label. Switch permanently to expert two once the budget is filled. With the same coins and prediction randomness, actions agree with the ideal policy if $\sum_s X_s<B$. The sum has mean $B/2$ and variance at most $B/2$, so the exceptional probability is at most $2/B$ by Chebyshev. There the comparator cancels and the extra cost is at most $T$. This enforces the cap on every run without conditioning the sampling law. Selection, stopping and routing are loss-blind.
+
+Finally fix this randomized publisher and integrate over its tape in the finite game of pure public response maps versus tables. For every law we exhibited a mixture of such maps independent of the tape, using only its public effects. Finite minimax produces a single mixture for all tables. $\square$
+
+This is an existence result. It neither identifies the optimal rate at this budget nor gives an efficient implementation. Sampling a uniform fixed-size subset and retaining the constant conditional propensity argument would be invalid. [Proof audit and failed control](../../experiments/square-theorem-standalone-audit.md#review-colt).
+
 ## What is inherited from packing and coloring?
 
 There is a close precedent for the adversary. In Figure 2 of Mellou, Molinaro and Zhou, $k^2$ jobs of size $1/k$ arrive together, filling $k$ bins in the illustration. One job per bin stays for a long time, whereas the offline packing groups those jobs together.[7]
