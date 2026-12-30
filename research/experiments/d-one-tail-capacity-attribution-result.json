@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "008b38239de67f6776317bf58d87182e9356aec0fefe91f41ef138c8808f0631",
+  "verdict": "pass",
+  "finding": "ICML D1: the two-way scalar prefix test is a short application of Sinnamon’s level-function theorem, not a new criterion or a printed SGD result. Unequal atoms fail the hypotheses; interval interpolation and integration work in both directions for one infinite sequence. Keep the discrete Hardy proof, update credit only. The stochastic synthesis still needs priority and significance review.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For each admissible profile, there exists one infinite deterministic nonnegative sequence of finite steps with sum (a_k/B_k)^2 finite and liminf B_n A_n strictly positive if and only if sum 1/(n L_n) is finite. The same sequence must meet all late constraints. This scalar equivalence follows by a short application of the cited level-function results.",
+  "assumptions": "Indices start at one. L_n positive, finite and nondecreasing with L_n/n eventually nonincreasing to zero. B_n=(L_n/n)^(1/4); A_1=0, A_{k+1}=A_k+a_k. The steps can depend on L. No oracle or probability. Use Lebesgue measure on the positive half-line and p=2.",
+  "prior_result": "G. Sinnamon, Publ. Mat. 45 (2001), (2.1), Proposition 2.1(b,c), Definition 2.3 and extension, Corollary 2.4, Theorem 3.1 indicator test, Lemma 3.2 and Proposition 4.6, pp. 177–183, 190. One global majorant and equivalent norm, not the step clock. Okpoti, Persson and Wedestig pp. 237–241 give the inclusive norm test, not the witness.",
+  "argument": "research/proofs/tail-capacity-attribution.md §§1–4. Normalize the floor and repair finitely many prefixes. Give cell k length B_k squared, late right barrier 1/B_(k+1). The squared running average of the barrier derivative integrates to order 1/(k L_k) per late cell. Feasible steps give an L2 density dominating the barrier in integrated order. Conversely return cell integrals of the single L2 level function. The down norm squared is the minimum for the fixed normalized barrier.",
+  "independent_check": "Same integrator reversed the indices, checked averaging and energy, and obtained a second majorant from the adjoint Hardy operator. Checked the inclusive constant 16, constant and squared-log profiles, author and journal text, raw/layout and renders. Not external review or formal verification.",
+  "evidence": "research/proofs/tail-capacity-attribution.md, research/experiments/d-one-tail-capacity-attribution-sources.json, research/experiments/d-one-tail-capacity-attribution.md, research/paper/last-iterate-sgd/attribution.md movement and simultaneous prefix rows.",
+  "limitation": "Scalar credit only. No stochastic guarantee, fixed hard loss or claim of first publication follows. DiVA live access failed; the cached control matched its earlier digest. No exhaustive citation search.",
+  "reversal": "Reopen if the simultaneous indicator limit, cell estimates or return to strict prefixes fails, or a corrected text or explicit earlier theorem changes the attribution. The separate discrete control is unaffected by a source mismatch.",
+  "ai_use": "Integrator selected and read primary texts, derived and cross-checked the application, documented evidence and edited manuscript attribution. Search for discovery only. No execution worker. Committee advice separate.",
+  "paper_delta": "Credit the scalar characterization as a short application in the ICML manuscript and matrix. Retain the discrete proof and abstract. Prioritize direct discrete slow-convergence coverage beyond the two completed controls before page fit and independent audit.",
+  "cost": "Registration through verified evidence push including documentation: 13.06 min, local CPU, 6,376,732 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 41 calls, 148,790 uncached input, 23,226 output including 7,329 reasoning, 6,730,579 cache read, 0 cache write. Dec 30 standard price scenarios USD 4.8116 short or 9.1587 long. Actual tier, billing and CPU seconds unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Beyond the checked flow and one-horizon bounds, does a prior discrete slow-convergence proof give one fixed convex loss with infinite last-gap limsup relative to B_n for every bounded nonnegative schedule of infinite sum with liminf B_n A_n zero, choosing the loss after the schedule?"
+  }
+}
