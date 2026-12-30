@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [square-stochastic-predecessor-audit](square-stochastic-predecessor-audit.md) — four registered decisions: stochastic predecessor credit, sparse report sharing, asynchronous counting and joint audit widths.
 - [d1-discrete-slow-convergence-credit](d1-discrete-slow-convergence-credit.md) — ICML D1: [nested objectives and finite products](../proofs/discrete-slow-predecessor.md) give one slow exact gradient trajectory by a short joint deduction, written 2. [Sources](d1-discrete-slow-convergence-credit-sources.json). [Grade](d1-discrete-slow-convergence-credit-result.json).
 - [d-one-tail-capacity-attribution](d-one-tail-capacity-attribution.md) — ICML D1 pass, written 2. [Simultaneous prefix feasibility](../proofs/tail-capacity-attribution.md) is a short application of [Sinnamon](d-one-tail-capacity-attribution-sources.json), not a new stochastic inference. [Credit](../paper/last-iterate-sgd/attribution.md). [Grade](d-one-tail-capacity-attribution-result.json).
 - [colt-causal-proof-credit](colt-causal-proof-credit.md) — COLT: fail direct coverage. [Fixed-update obstruction](../proofs/causal-proof-credit.md) under the cap, written 2. Pooled bound retained; priority open. [Sources](colt-causal-proof-credit-sources.json). [Grade](colt-causal-proof-credit-result.json).
