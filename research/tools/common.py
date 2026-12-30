@@ -33,3 +33,8 @@ def trial_matches(text: str, key: str) -> bool:
     if declared:
         return len(declared) == 1 and declared[0] in forms
     return any(word in forms for word in text.split())
+
+
+def local(path: Path) -> Path:
+    need(path.resolve() == path, f"unexpected symlink: {path}")
+    return path

@@ -1,0 +1,126 @@
+"""Reconstruct the indexed chain and verify exact study and successor identities."""
+
+from pathlib import Path
+import re
+
+from . import publication
+from .common import ROOT, local, need, sha
+from .evidence import check_trial
+from .models import Record, SLUG, decode, decode_object, study
+from .portfolio import active_papers, check_manuscripts, check_reopening, update_turns
+from .render import decision_context, entry, grade_label, render
+from .validation import validate_decision, validate_result
+
+LAB = ROOT / 'research'
+
+
+def read_archive(folder: Path, *, root: Path = ROOT) -> tuple[Record, Record]:
+    name = folder.name
+    original = local(folder / "next.md").read_bytes()
+    need(study(original) == name, "wrong archived proposal")
+    decision = decode_object(local(folder / "decision.json").read_bytes())
+    raw = local(folder.parent.parent / f"{name}-result.json").read_bytes()
+    need(sha(raw) == decision["result_sha256"], "changed graded result")
+    result = decode_object(raw)
+    validate_decision(decision, result)
+    production = folder.parent.parent.parent == root / "research"
+    tracked = production and isinstance(result, dict) and "next_papers" in result
+    validate_result(result, original, require_portfolio=tracked)
+    if 'four' in result:
+        check_trial(folder.parent.parent.parent, original, result, live=False)
+    if production:
+        publication.audit(result)
+        need(decision["plan_sha256"] == sha(original), "changed archived plan")
+    return result, decision
+
+
+def indexed_names(index: str) -> list[str]:
+    return re.findall(rf"\]\(({SLUG})/next.md\)", index)
+
+
+def history(lab: Path, current: str, *, resuming: bool = False, root: Path = ROOT) -> tuple[list[str], set[str], dict[str, int]]:
+    """Return grades, deadlocks and stalled counts, excluding any replayed grade."""
+    archive = local(lab / "experiments/archive")
+    index = local(archive / "README.md").read_text()
+    names = indexed_names(index)
+    folders = {p.name for p in archive.iterdir() if p.is_dir()}
+    if resuming and current in folders and current not in names:
+        folders.remove(current)
+    need(len(names) == len(folders) and set(names) == folders, "unindexed history")
+    for path in archive.parent.glob("*-result.json"):
+        if path.name.removesuffix("-result.json") in folders | {current}:
+            continue
+        record = decode(local(path).read_bytes())
+        need(
+            not isinstance(record, dict) or "plan_sha256" not in record,
+            f"unarchived grade: {path.name}",
+        )
+    grades: list[str] = []
+    parked: set[str] = set()
+    turns: dict[str, int] = {}
+    expected = None
+    for name in names:
+        need(expected in (None, name), "broken plan sequence")
+        result, decision = read_archive(archive / name, root=root)
+        need(entry(name, result, decision) in index, "inconsistent archive index")
+        expected = decision["proposal"]["study"]
+        if resuming and name == current == names[-1]:
+            continue
+        check_reopening(parked, result)
+        parked.difference_update(result.get("reopened", {}))
+        parked.update(result.get("deadlocks", {}))
+        update_turns(turns, result)
+        grades.append(f"{name}: {grade_label(result)} — {result['finding']}")
+    if not (resuming and names and names[-1] == current):
+        need(expected in (None, current) and current not in folders, "detached plan")
+    return grades, parked, turns
+
+
+def check(lab: Path = LAB, *, root: Path = ROOT) -> str:
+    check_manuscripts(lab, root=root)
+    card = decision_context(local(lab / "README.md").read_text())
+    if lab == root / "research":
+        need(card, "missing decision context")
+    plan = local(lab / "next.md").read_bytes()
+    name = study(plan)
+    active_papers(lab, plan, root=root)
+    result = local(lab / "experiments" / f"{name}-result.json")
+    need(not result.exists(), f"{name}: unclosed result; review make plan before make finish")
+    history(lab, name, root=root)
+    return name
+
+
+def active(expected: str | None=None, *, lab: Path = LAB, root: Path = ROOT) -> str:
+    path = local(lab / "next.md")
+    plan = path.read_bytes()
+    name = check(lab, root=root)
+    need(
+        not (lab / ".handoff-pending.json").exists(),
+        "pending decision; reconcile first",
+    )
+    need(path.read_bytes() == plan, "plan changed during check")
+    token = f"{name}:{sha(plan)}"
+    need(expected is None or expected == token, "not the frozen plan; stop")
+    return token
+
+
+def verify(token: str, *, lab: Path = LAB, root: Path = ROOT) -> str:
+    need(re.fullmatch(rf"{SLUG}:[0-9a-f]{{64}}", token), "invalid plan key")
+    name, digest = token.split(":")
+    successor = active(lab=lab, root=root)
+    folder = local(lab / "experiments/archive" / name)
+    need(folder.is_dir(), f"{name} not closed")
+    result, decision = read_archive(folder, root=root)
+    need(
+        result["plan_sha256"] == digest == decision["plan_sha256"],
+        "different archived plan",
+    )
+    proposal = decision["proposal"]
+    need(
+        successor == f"{proposal['study']}:{sha(render(result, proposal))}",
+        "active plan is not the exact successor; stop",
+    )
+    outcome = result['verdict']
+    if 'four' in result:
+        outcome = '; '.join(f"{paper}: {arm['grade']['verdict']}" for paper, arm in result['four']['arms'].items())
+    return f"Closed {name}: {outcome}. Successor: {proposal['study']}. Stop."

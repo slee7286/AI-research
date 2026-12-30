@@ -40,13 +40,13 @@ FRESH = (
     "If neither works, state the precise obstruction, not a verdict of impossibility. "
     "At most 250 words.\n"
 )
-# Order and wording belong to the v1 assignment. Keep a neutral control.
-LENSES = {
-    "coupling": "an independent copy or a coupling; look for a pairwise identity",
-    "extremal": "an extremal case; look for a tight boundary or minimal witness",
-    "duality": "a variational or dual formulation; look for a certificate",
-    "symmetry": "a symmetry or change of coordinates; look for an invariant",
-}
+if __package__ or TYPE_CHECKING:
+    from .models import LENSES as LENSES
+else:
+    # Support dry runs via the historical direct script entry point.
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from research.tools.models import LENSES
 
 
 def usage(event: Record) -> Record | None:

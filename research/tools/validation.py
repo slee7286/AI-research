@@ -1,0 +1,111 @@
+"""Scientific grade, four-arm composition and successor validation."""
+
+import re
+
+from . import committee, next_search, publication
+from .common import need, sha
+from .models import DESIGN, FIELDS, SLUG, Record, routing, study, text
+from .portfolio import paper_ids, validate_portfolio as check_maps
+
+PAPERS = publication.TRACKS
+VERDICTS = ("keep", "pass", "reject", "fail", "park", "blocked")
+LEVELS = ("none", "mechanism", "comparative", "replication-ready", "measured", *publication.THEORY)
+
+
+def validate_portfolio(result: Record, before: bytes, *, required: bool = False) -> None:
+    if 'four' in result:
+        need(compose(before, result['four']) == result, 'four-paper grade or routing changed')
+    check_maps(result, before, required=required)
+
+
+def validate_result(result: Record, before: bytes, *, require_level: bool=False, require_portfolio: bool=False) -> None:
+    need(isinstance(result, dict) and result.get("verdict") in VERDICTS, "not final")
+    need(result.get("plan_sha256") == sha(before), "result for a different plan")
+    validate_portfolio(result, before, required=require_portfolio)
+    validate_finding(result, require_level=require_level)
+
+
+def validate_finding(result: Record, *, require_level: bool=True) -> None:
+    need(result.get('verdict') in VERDICTS, 'not final')
+    finding = text(result.get("finding"))
+    need(len(finding.encode()) <= 4000, "summarize the finding in 4000 UTF-8 bytes")
+    if require_level or "evidence_level" in result:
+        need(result.get("evidence_level") in LEVELS, "missing or invalid evidence_level")
+        if result["evidence_level"] in publication.THEORY:
+            publication.audit(result)
+        if result["verdict"] == "blocked" or "blocked_on" in result:
+            need(re.fullmatch(SLUG, text(result.get("blocked_on"))), "use a stable missing-fact slug")
+            need(len(text(result.get("reopen")).encode()) <= 320, "limit reopen to 320 bytes")
+
+
+def validate_decision(decision: Record, result: Record | None=None) -> str:
+    if routing(decision) == 2:
+        if result is None or not isinstance(result.get("next_papers"), dict):
+            raise ValueError("missing committee paper IDs")
+        committee.validate(decision, list(result["next_papers"]))
+    else:
+        need("committee" not in decision, "missing committee routing version")
+    proposal = decision["proposal"]
+    need(re.fullmatch(SLUG, text(proposal["study"])), "unsafe successor name")
+    minutes = proposal.get("budget")
+    need(type(minutes) is int and 1 <= minutes <= 30, "budget must be 1–30 minutes")
+    for field in (*FIELDS, "relevance"):
+        if field != "budget":
+            text(proposal[field])
+    ranked = proposal["ranked"]
+    need(isinstance(ranked, list) and len(ranked) == 3, "rank three alternatives")
+    titles = {text(c["title"]).strip().casefold() for c in ranked}
+    need(len(titles) == 3, "duplicate alternatives")
+    for choice in ranked:
+        text(choice["why"])
+    lead = text(proposal["lead"])
+    need(re.fullmatch(r"https://[^\s<>]+", lead), "expected an HTTPS lead")
+    hits = {u for q in decision["queries"] if text(q["query"]) for u in q["urls"]}
+    need(lead in hits, "lead was not returned by search")
+    if "routing_version" in decision:
+        need(decision["routing_version"] in (1, 2), "unknown routing version")
+        next_search.validate_queries(decision["queries"])
+        next_search.validate_routes(proposal)
+    return text(proposal["study"])
+
+
+def compose(before: bytes, record: Record) -> Record:
+    """Derive the normal routing fields, never pool proof strength across papers."""
+    proof = record['evidence']
+    need(proof['key'] == f'{study(before)}:{sha(before)}', 'four-paper key mismatch')
+    arms, focus = record['arms'], record['focus']
+    need(isinstance(arms, dict) and isinstance(proof['receipts'], dict) and
+         arms.keys() == proof['receipts'].keys() == PAPERS.keys(), 'expected four reviewed grades')
+    need(focus in arms, 'choose one focus from the four papers')
+    turns, deadlocks, questions = {}, {}, {}
+    for paper, arm in arms.items():
+        need(set(arm) <= {'grade', 'next', 'stalled_turns', 'deadlock', 'no_change'}, 'unexpected arm field')
+        row = arm['grade']
+        need(not set(row).intersection(('four', 'stalled_turns', 'deadlocks', 'reopened', 'next_papers',
+                                        'plan_sha256')), 'routing belongs to the integrator')
+        validate_finding(row)
+        publication.audit(row)
+        need(isinstance(row.get('independent_check'), str) and row['independent_check'].strip(),
+             f'{paper}: missing independent_check')
+        if row['evidence_level'] in publication.THEORY:
+            need('maturity' in row, f'{paper}: record proof maturity')
+        if proof['receipts'][paper]['state'] != 'candidate':
+            need(row['verdict'] in ('blocked', 'park') and row['evidence_level'] == 'none',
+                 f'{paper}: failed worker cannot support a finding')
+        turns[paper] = arm['stalled_turns']
+        if 'deadlock' in arm:
+            need('next' not in arm, 'never assign work to a deadlocked paper')
+            deadlocks[paper] = arm['deadlock']
+            continue
+        proposal = arm['next']
+        need(set(proposal) == set(DESIGN), f'{paper}: incomplete next proposal')
+        for name in DESIGN:
+            text(proposal[name])
+        question = proposal['question']
+        need(question.endswith('?') and len(question.encode()) <= 320 and proposal['pass'] != proposal['fail'],
+             f'{paper}: invalid next question or identical outcomes')
+        questions[paper] = question
+    need(focus in questions and len(set(questions.values())) == len(questions), 'choose distinct viable successors')
+    primary = paper_ids(before, fixed=True)[0]
+    return dict(arms[primary]['grade'], plan_sha256=sha(before), four=record, stalled_turns=turns,
+                deadlocks=deadlocks, next_papers={focus: questions[focus]})

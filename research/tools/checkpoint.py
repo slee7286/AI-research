@@ -18,21 +18,13 @@ from .common import ROOT, need, sha, trial_matches
 MAIN = "refs/heads/main"
 LAB = ROOT / "research"
 PLAN = "research/next.md"
-LEDGER = "research/experiments/README.md"
+from .gitops import LEDGER as LEDGER, git as git
+from . import history
+from .common import local
+from .models import encode
+from .portfolio import BACKLOG
+from .render import entry
 INDEX = "research/experiments/archive/README.md"
-
-
-def git(root: Path, *args: str, index: Path | None=None, stdin: bytes | None=None) -> str:
-    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
-    if index is not None:
-        env["GIT_INDEX_FILE"] = str(index)
-    result = subprocess.run(
-        ["git", "--literal-pathspecs", *args], cwd=root, env=env,
-        capture_output=True, input=stdin, timeout=60, check=False,
-    )
-    # Git's diagnostics may repeat credentials embedded in a remote URL.
-    need(result.returncode == 0, f"git {args[0]} failed; check the repository and origin")
-    return result.stdout.decode().rstrip("\n")
 
 
 @contextmanager
@@ -178,9 +170,7 @@ def head_matches(root: Path, path: str, content: bytes) -> bool:
 
 
 def save(token: str, subject: str, paths: list[str], *, lab: Path=LAB) -> str:
-    from . import study
-
-    study.active(token, lab=lab)
+    history.active(token, lab=lab)
     need(head_matches(lab.parent, PLAN, (lab / "next.md").read_bytes()),
          "commit the frozen plan baseline before checkpointing")
     need(all(p != PLAN and not p.startswith("research/experiments/archive/") for p in paths),
@@ -189,9 +179,7 @@ def save(token: str, subject: str, paths: list[str], *, lab: Path=LAB) -> str:
 
 
 def register(token: str, *, lab: Path=LAB) -> str:
-    from . import study
-
-    name = study.active(token, lab=lab).split(":")[0]
+    name = history.active(token, lab=lab).split(":")[0]
     trial = f"research/experiments/{name}.md"
     need(trial_matches((lab.parent / trial).read_text(), token), "record the frozen key in the trial")
     need(f"]({name}.md)" in (lab.parent / LEDGER).read_text(), "link the trial in the ledger")
@@ -202,18 +190,16 @@ def register(token: str, *, lab: Path=LAB) -> str:
 
 def close(token: str, *, lab: Path=LAB) -> str:
     """Publish an already validated rollover. Never measure, grade or search here."""
-    from . import handoff, study
-
-    study.verify(token, lab=lab)
+    history.verify(token, lab=lab)
     root = lab.parent
     name = token.split(":")[0]
     trial = f"research/experiments/{name}.md"
     folder = f"research/experiments/archive/{name}"
-    result, decision = handoff.read_archive(root / folder)
+    result, decision = history.read_archive(root / folder)
     files = [PLAN, INDEX, f"{folder}/next.md", f"{folder}/decision.json",
              f"research/experiments/{name}-result.json", LEDGER, "research/README.md"]
     if "backlog_sha256" in decision:
-        backlog = handoff.local(lab / handoff.BACKLOG)
+        backlog = local(lab / BACKLOG)
         need(sha(backlog.read_bytes()) == decision["backlog_sha256"], "backlog changed after grading")
         files.append(str(backlog.relative_to(root)))
     if (root / trial).exists():
@@ -221,16 +207,16 @@ def close(token: str, *, lab: Path=LAB) -> str:
     if not head_matches(root, PLAN, (root / PLAN).read_bytes()):
         need(head_matches(root, PLAN, (root / folder / "next.md").read_bytes()),
              "the archived plan is not the committed baseline")
-        line = handoff.entry(name, result, decision).encode()
+        line = entry(name, result, decision).encode()
         index = (root / INDEX).read_bytes()
         need(index.endswith(line) and head_matches(root, INDEX, index[:-len(line)]),
              "unexpected archive index edits")
         if not git(root, "ls-files", "--", trial):
             need(not git(root, "status", "--porcelain", "--", trial, LEDGER, "research/README.md"),
                  "unregistered study has additional edits; review them separately")
-        grades, _, _ = handoff.history(lab, decision["proposal"]["study"])
+        grades, _, _ = history.history(lab, decision["proposal"]["study"])
         sources = [(lab / "README.md").read_text(), (root / LEDGER).read_text(), grades[:-1]]
-        need(sha(handoff.encode(sources)) == decision["sources_sha256"], "handoff changed after grading")
+        need(sha(encode(sources)) == decision["sources_sha256"], "handoff changed after grading")
     else:
         need(not git(root, "status", "--porcelain", "--", *files), "already committed; unexpected edits")
     return publish(root, f"Record {name}: {result['verdict']} and advance the plan", files)

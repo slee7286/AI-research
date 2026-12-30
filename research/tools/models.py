@@ -183,3 +183,12 @@ def decode_object(raw: bytes | str) -> Record:
     if not isinstance(value, dict):
         raise SchemaError('expected a JSON object')
     return value
+
+
+# Order and wording belong to the v1 assignment. Keep a neutral control.
+LENSES = {
+    "coupling": "an independent copy or a coupling; look for a pairwise identity",
+    "extremal": "an extremal case; look for a tight boundary or minimal witness",
+    "duality": "a variational or dual formulation; look for a certificate",
+    "symmetry": "a symmetry or change of coordinates; look for an invariant",
+}

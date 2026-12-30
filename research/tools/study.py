@@ -10,7 +10,7 @@ import json
 import re
 import subprocess
 
-from . import handoff, publication
+from . import handoff, history, publication
 from .common import need, sha, trial_matches
 
 PORTFOLIO = (publication.GOAL + " Check all four milestones in research/publication.md; prioritize the least slack. "
@@ -22,18 +22,12 @@ PORTFOLIO = (publication.GOAL + " Check all four milestones in research/publicat
              "park it and switch within the four at handoff. Interleave or parallelize as warranted.")
 
 
-def active(expected: str | None=None, *, lab: Path=handoff.LAB) -> str:
-    path = handoff.local(lab / "next.md")
-    plan = path.read_bytes()
-    name = handoff.check(lab)
-    need(
-        not (lab / ".handoff-pending.json").exists(),
-        "pending decision; reconcile first",
-    )
-    need(path.read_bytes() == plan, "plan changed during check")
-    token = f"{name}:{sha(plan)}"
-    need(expected is None or expected == token, "not the frozen plan; stop")
-    return token
+def active(expected: str | None = None, *, lab: Path = handoff.LAB) -> str:
+    return history.active(expected, lab=lab, root=handoff.ROOT)
+
+
+def verify(token: str, *, lab: Path = handoff.LAB) -> str:
+    return history.verify(token, lab=lab, root=handoff.ROOT)
 
 
 def preflight(expected: str | None=None, *, lab: Path=handoff.LAB) -> Identity:
@@ -112,7 +106,7 @@ def cycle(lab: Path=handoff.LAB) -> str:
         trial = handoff.local(studies / f"{name}.md")
         if trial.exists():
             need(trial_matches(trial.read_text(), token), "existing trial has a different or missing key")
-            from .four import MARKER, reservation
+            from .evidence import MARKER, reservation
 
             if MARKER in trial.read_text().splitlines():
                 path = str(trial.relative_to(root))
@@ -149,28 +143,6 @@ Verify: Report decisive evidence, verified origin/main checkpoints, passing `mak
 Constraints: First run make cycle. Recover unfinished work without confirmation. Otherwise run make check and python3 -m research.tools.study preflight {token}. Before measuring, preregister with python3 -m research.tools.checkpoint register {token}. Use checkpoint save for every coherent tested change as it lands. Never rerun a graded study or a validated decision.
 Scope: Follow research/agent-lab.md and research/next.md within their caps. Choose tools and scoped workers autonomously. No conference submission, background monitoring or successor execution.
 Stop when: The study closes, the frozen plan changes unexpectedly, the budget is exhausted or recovery is unsafe. Preserve evidence and report unresolved blockers."""
-
-
-def verify(token: str, *, lab: Path=handoff.LAB) -> str:
-    need(re.fullmatch(rf"{handoff.SLUG}:[0-9a-f]{{64}}", token), "invalid plan key")
-    name, digest = token.split(":")
-    successor = active(lab=lab)
-    folder = handoff.local(lab / "experiments/archive" / name)
-    need(folder.is_dir(), f"{name} not closed")
-    result, decision = handoff.read_archive(folder)
-    need(
-        result["plan_sha256"] == digest == decision["plan_sha256"],
-        "different archived plan",
-    )
-    proposal = decision["proposal"]
-    need(
-        successor == f"{proposal['study']}:{sha(handoff.render(result, proposal))}",
-        "active plan is not the exact successor; stop",
-    )
-    outcome = result['verdict']
-    if 'four' in result:
-        outcome = '; '.join(f"{paper}: {arm['grade']['verdict']}" for paper, arm in result['four']['arms'].items())
-    return f"Closed {name}: {outcome}. Successor: {proposal['study']}. Stop."
 
 
 if __name__ == "__main__":
