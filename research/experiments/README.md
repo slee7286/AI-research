@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [sparse-public-stopped-innovations](sparse-public-stopped-innovations.md) — Four decisions registered; outcomes pending.
 - [square-confidence-transfer-audit](square-confidence-transfer-audit.md) — Written 2: [ICML transfer fails](../proofs/confidence-transfer.md); [COLT full pooling](../paper/colt/chain-retirement.md#pooling-the-reports) sharp at root T; [ICALP prior estimate](../proofs/biased-rank-accounting.md) insufficient in bits; [UAI half overlap](../paper/uai/README.md#half-overlap-with-a-growing-audit) at most exponentially small saving for large even groups.
 - [square-manuscript-source-concordance](square-manuscript-source-concordance.md) — Written 2: [ICML](../paper/last-iterate-sgd/manuscript.md) both promises and credit traced; COLT matching publication rate; ICALP all fixed polylog delays; UAI 1% saving excluded at half overlap on 126 designs. No priority clearance.
 - [square-theorem-standalone-audit](square-theorem-standalone-audit.md) — ICML D1 blocked before assembly on missing primary editions. Written passes: COLT [larger hard budget](../paper/colt/chain-retirement.md#sampling-more-than-a-square-root-of-the-reports), ICALP [lossy batching](../proofs/batched-prefix.md), UAI [strict savings on success](square-theorem-standalone-audit-width.py). Keep the failed fixed-mask control, exact-state obstruction and size-six limitation.
