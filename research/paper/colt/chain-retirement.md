@@ -58,6 +58,28 @@ For the implementation above, the retirement rule holds exactly the multiples of
 
 The point is that deterministic allocation can force the copies to discard useful observations. We do not establish a penalty for all learners lacking advance notice, or for randomized routing. See the [information audit, known-graph comparison and prior implications](../../proofs/shared-depth-regret.md).
 
+## A test for randomized routing
+
+What if a router can toss coins and create a copy even when another is free? Unlike Algorithm 1 of BOLD, this rule does not force reuse.[10]
+A separate retirement table for each random seed will not do. The following criterion specifies what a single distribution must achieve.
+
+Keep the setup, binary loss pairs and one hindsight expert. The input fixes the whole delivery table and loss sequence before play. At time $t$ the router sees only time, past assignments and labeled arrival batches through $t-1$, including empty batches. A selected copy sees this record, the assignment and **both losses** on each of its earlier rounds. The components may share a private input-independent seed, but no actions or other information about another copy's losses. Predictions do not affect reports.
+
+**Criterion.** For $C\ge1$, let $v$ be the smallest worst-case expected regret on inputs with $UB(S)\le C\sqrt T$. This cap concerns the full physical graph, not the route.[2]
+Let $\nu$ range over laws supported on those inputs and $r$ over deterministic legal routers. Write $V_t^r$ for the selected copy's view before prediction, and $d_t=\ell_{t1}-\ell_{t2}$. Then
+
+$$
+ 2v=\max_\nu\left\{\mathbb E_\nu\Big|\sum_t d_t\Big|
+ -\max_r\sum_t\mathbb E_\nu\big|\mathbb E_\nu[d_t\mid V_t^r]\big|\right\}.
+$$
+
+**Proof.** Li and Li already optimize over fixed observation sets (Proposition 4 and (3)–(5), pp. 5–6; Appendix A (10), p. 15).[9]
+Here the delivery table is part of the input and a complete causal router is part of a pure policy. Name copies by creation order. Fixing the seed fixes a route function on public histories and a prediction table on local views: each copy can replay all its earlier decisions from the same view and seed. Replace fractional predictions by presampling an expert per table entry. This preserves expected loss on every input since no prediction alters any view. Conversely a seed can select the entire policy before play. Finite minimax therefore gives the largest, over input laws, of the minimum expected regret of a pure policy.
+
+For a given router, twice the regret is $|\sum_t d_t|+\sum_t u_t d_t$, with $u_t=1$ for expert one and $-1$ for two. In each positive-mass cell choose the opposite sign to the conditional mean, breaking ties arbitrarily. This minimizes all prediction terms simultaneously. Optimizing the router subtracts the **largest** such advantage. One router must act consistently on identical public histories, even across different tables. $\square$
+
+Fix constants $c>0,C\ge1$. At $T=m^2$, every randomized learner has a capped input forcing expected regret at least $cT^{3/4}$ if and only if one law makes the difference in braces at least $2cT^{3/4}$. We ask whether some such constants work for every sufficiently large integer $m$. The law can correlate delays with losses, but must respect the cap on every input. We have not found such a law. See the [full proof and direct regret checks](../../proofs/oblivious-routing-dual.md).
+
 ## What is inherited from packing and coloring?
 
 There is a close precedent for the adversary. In Figure 2 of Mellou, Molinaro and Zhou, $k^2$ jobs of size $1/k$ arrive together, filling $k$ bins in the illustration. One job per bin stays for a long time, whereas the offline packing groups those jobs together.[7]
