@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [d1-short-core-dependency-trace](d1-short-core-dependency-trace.md) — ICML D1: [short proof](../paper/last-iterate-sgd/main-proof.md) · [backward trace](../proofs/short-core-dependency-trace.md).
+- [d1-short-core-dependency-trace](d1-short-core-dependency-trace.md) — ICML D1: [short proof](../paper/last-iterate-sgd/main-proof.md) · [two derivations](../proofs/short-core-dependency-trace.md) · [source checks](d1-short-core-dependency-trace-sources.json). Both abstract claims retained, written 2.
 - [siam-fixed-witness-attribution](siam-fixed-witness-attribution.md) — ICML D1: journal comparison blocked · [edition checks](siam-fixed-witness-attribution-sources.json): the open PDF is a conference abstract, not the journal proof. [Blocked](siam-fixed-witness-attribution-result.json).
 - [colt-pending-width-certificate](colt-pending-width-certificate.md) — COLT: [matching minimax order](../proofs/pending-width.md) for isolated copies on capped square horizons. [Upper rate inherited](colt-pending-width-certificate-sources.json). [Pass, written 2](colt-pending-width-certificate-result.json).
 - [hudiani-published-excursion-credit](hudiani-published-excursion-credit.md) — ICML D1: [published pages authenticated](hudiani-published-excursion-credit-sources.json). [Direct transfer fails, including the selected interval](../proofs/published-excursion.md). [Manuscript credit](../paper/last-iterate-sgd/README.md#question). [Fail for transfer, written 2](hudiani-published-excursion-credit-result.json).
@@ -56,6 +56,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML D1: [standalone proof](d1-short-core-dependency-trace.md) passed internally. Do not repeat unchanged; reopen on a dependency defect or new cut. Not a specialist review, priority finding or page check.
 - ICML D1: [JNN journal access](siam-fixed-witness-attribution.md) is blocked. The open PMLR PDF points back to v2. No repeated access or v2 proof audit without a new authenticated edition; no inference about the journal witness.
 - COLT: [pending width](../proofs/pending-width.md) uses the peak **including** the decision, not final backlog. No rounding needed. BOLD plus the dual already gives the upper rate. Reopen for a legal timing, fractional or regret defect; audit the lower comparison rather than trying more tie rules.
 - ICML D1: [published Hudiani proof](../proofs/published-excursion.md) authenticated. The raw-gap inequality fails before stopping and even the unstopped proof uses a Taylor budget that can fail for all eligible starts at once. Reopen for another argument, correction or control defect, not a relaxed constant or a restart.
