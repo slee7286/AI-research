@@ -4,7 +4,7 @@ Suppose a learner assigns each round to a copy of an immediate-feedback algorith
 
 $$ F(P)=\sum_{D\in P}\sqrt{|D|}, $$
 
-where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. If copies cannot share their feedback and the router sees no losses, even randomizing both the routing and predictions can cost $\Omega(T^{3/4})$ regret against a single expert on tables with full graph bound $O(\sqrt T)$.
+where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. Regret has a sharp worst-case rate. With two experts, binary losses, loss-blind routing and no feedback sharing, minimax expected regret is of order $T^{3/4}$ on square horizons under $UB(S)\le2\sqrt T$. Randomizing assignments does not lower this order. The upper bound comes from an existing free-copy rule; the question is why no isolated learner can do better.
 
 ## Setup
 
@@ -106,8 +106,44 @@ $$
 
 where the first expression integrates the better likelihood under the equal prior. Use expert two as the guess $+1$ and expert one as $-1$, sampling from a mixture if needed. The current sign is fresh given $H$, so a wrong guess costs $\delta$ in expectation relative to the fixed expert for $H$. A correct guess costs zero. Even long histories have nonnegative expected excess. Hindsight can only improve on this **one** comparator. Averaging also over the tape gives at least $(T/5)\delta/4=T^{3/4}/320$. The input law does not depend on the tape or the learner, so averaging over its finite support proves the fixed-input assertion. $\square$
 
-The testing argument is inherited. The step here is forcing enough short histories under one delay law without knowing the route. This does not establish optimality or a lower bound for learners that pool returned losses. For instance, Quanrud and Khashabi's delayed gradient update, Theorem 2.1, p. 3, uses a single projected point and all delivered gradients.[11]
+The testing argument is inherited. The step here is forcing enough short histories under one delay law without knowing the route. This argument does not cover learners that pool returned losses. For instance, Quanrud and Khashabi's delayed gradient update, Theorem 2.1, p. 3, uses a single projected point and all delivered gradients.[11]
 See the [posterior calculation, controls and source comparison](../../proofs/selected-view-hazard.md).
+
+## Matching the lower bound
+
+**Corollary.** For integer $m\ge16$ and $T=m^2$, let $v$ be the worst-case expected regret minimized over randomized isolated learners, with $UB(S)\le2\sqrt T$ on every input. Then
+
+$$
+ T^{3/4}/320\le v\le\sqrt 2\,T^{3/4}.
+$$
+
+**Proof.** The preceding theorem gives the lower bound. For the upper bound, add the new label to those still missing just before each decision:
+
+$$
+ A_t=\{t\}\cup\{s<t:b_s\ge t\},\qquad W=\max_t |A_t|.
+$$
+
+For $r<s$ in $A_t$, $b_r\ge t\ge s$, so $r$ cannot precede $s$ on a chain. Thus the indicator of $A_t$ puts squared mass at most one on every maximal chain. This is a feasible point of Gatmiry and Schneider's dual (7), Theorem 4, p. 8, so $W\le UB(S)$.[2]
+
+Use the specified BOLD implementation. Immediately before assignment each earlier missing report occupies a distinct busy copy, and every busy copy accounts for one such report. Creating a copy only when all are busy therefore brings the count to $|A_t|$ at each creation. Releases follow the decision, even for immediate feedback. The number ever created equals $W$, one plus the running peak of missing earlier reports in BOLD (1), pp. 4–5, not one plus their final count.[10]
+
+On local use $j$ let $D_{j-1}$ sum the copy's previous loss differences, starting at zero, and put $F_j=\sqrt{D_j^2+j+1}$. Predict expert one with probability $(1-D_{j-1}/F_{j-1})/2$. With $d_j$ the current local difference, concavity of the square root and $|d_j|\le1$ give
+
+$$
+ F_j-F_{j-1}\le D_{j-1}d_j/F_{j-1}+1/\sqrt j.
+$$
+
+All earlier pairs have returned. Include the last pair only in the terminal calculation if necessary. Subtracting the better expert total on a list of length $n$ from expected loss gives
+
+$$
+ \tfrac12\left(|D_n|-\sum_{j=1}^n D_{j-1}d_j/F_{j-1}\right)
+ \le\tfrac12\left(\sum_{j=1}^n j^{-1/2}-1\right)\le\sqrt n,
+$$
+
+since $F_n\ge|D_n|$ and $F_0=1$. Each list depends only on the fixed delivery table. Against the same global best expert the bound can only improve. Summing over lists and applying Cauchy–Schwarz gives $\sqrt{TW}\le\sqrt{T\,UB(S)}\le\sqrt 2\,T^{3/4}$. $\square$
+
+This upper rate follows directly from BOLD Theorem 1 with a square-root base bound and the pending-set substitution in the graph dual.[10][2]
+The comparison is about the cost of restricting information, not a new router. Neither competitiveness with the best partition nor a lower bound for every graph follows. See the [direct fractional check, timing cases and attribution](../../proofs/pending-width.md).
 
 ## What is inherited from packing and coloring?
 

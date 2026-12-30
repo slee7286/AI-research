@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [colt-pending-width-certificate](colt-pending-width-certificate.md) — COLT: [BOLD and graph controls](colt-pending-width-certificate-sources.json) give a [matching isolated upper bound](../proofs/pending-width.md), written level 2; not a new router.
+- [colt-pending-width-certificate](colt-pending-width-certificate.md) — COLT: [matching minimax order](../proofs/pending-width.md) for isolated copies on capped square horizons. [Upper rate inherited](colt-pending-width-certificate-sources.json).
 - [hudiani-published-excursion-credit](hudiani-published-excursion-credit.md) — ICML D1: [published pages authenticated](hudiani-published-excursion-credit-sources.json). [Direct transfer fails, including the selected interval](../proofs/published-excursion.md). [Manuscript credit](../paper/last-iterate-sgd/README.md#question). [Fail for transfer, written 2](hudiani-published-excursion-credit-result.json).
 - [colt-selected-view-hazard](colt-selected-view-hazard.md) — COLT: [one bias for every randomized route](../proofs/selected-view-hazard.md) · [sources](colt-selected-view-hazard-sources.json) · [theorem](../paper/colt/chain-retirement.md#a-lower-bound-for-randomized-routing). [Pass, written 2](colt-selected-view-hazard-result.json).
 - [published-discrete-clock-credit](published-discrete-clock-credit.md) — ICML D1: [published comparison](../proofs/published-discrete-clock.md) · [sources](published-discrete-clock-credit-sources.json). Credit the flow, not a prescribed-step lower bound. [Pass, written 2](published-discrete-clock-credit-result.json).
@@ -54,6 +54,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- COLT: [pending width](../proofs/pending-width.md) uses the peak **including** the decision, not final backlog. No rounding needed. BOLD plus the dual already gives the upper rate. Reopen for a legal timing, fractional or regret defect; audit the lower comparison rather than trying more tie rules.
 - ICML D1: [published Hudiani proof](../proofs/published-excursion.md) authenticated. The raw-gap inequality fails before stopping and even the unstopped proof uses a Taylor budget that can fail for all eligible starts at once. Reopen for another argument, correction or control defect, not a relaxed constant or a restart.
 - COLT: [biased signs on short histories](../proofs/selected-view-hazard.md) give one law, not one fixed input for every learner. The remaining hazard may vanish and some copies see many signs. Use only timing-selected short decisions and one comparator. Reopen for a legal side channel, charge or testing defect, or aligned prior proof.
 - ICML D1: [published slow flow](../proofs/published-discrete-clock.md#4-reverse-check-and-a-failed-shortcut) is not automatic discrete transfer. One large step can hit zero despite slow sampled gaps. Reopen for a matching discrete predecessor, correction or broken implication, not a preprint reread.
