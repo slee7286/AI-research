@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [square-confidence-transfer-audit](square-confidence-transfer-audit.md) — Four decisions registered; outcomes pending.
 - [square-manuscript-source-concordance](square-manuscript-source-concordance.md) — Written 2: [ICML](../paper/last-iterate-sgd/manuscript.md) both promises and credit traced; COLT matching publication rate; ICALP all fixed polylog delays; UAI 1% saving excluded at half overlap on 126 designs. No priority clearance.
 - [square-theorem-standalone-audit](square-theorem-standalone-audit.md) — ICML D1 blocked before assembly on missing primary editions. Written passes: COLT [larger hard budget](../paper/colt/chain-retirement.md#sampling-more-than-a-square-root-of-the-reports), ICALP [lossy batching](../proofs/batched-prefix.md), UAI [strict savings on success](square-theorem-standalone-audit-width.py). Keep the failed fixed-mask control, exact-state obstruction and size-six limitation.
 - [square-stochastic-predecessor-audit](square-stochastic-predecessor-audit.md) — ICML D1 blocked on distinct proof text; COLT [sparse sharing](../paper/colt/chain-retirement.md#sharing-a-small-set-of-reports) passes; ICALP [exact-tree transfer](../proofs/reflected-counts.md) fails on bits, not accuracy; UAI [unconditional width](square-stochastic-predecessor-audit-width.py) passes with savings on failures at worst truths. [Four grades](square-stochastic-predecessor-audit-result.json).
