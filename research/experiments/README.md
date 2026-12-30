@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [universal-schedule-profile-diagonal](universal-schedule-profile-diagonal.md) — ICML D3: registered a test of one schedule across finite-mass targets.
+- [universal-schedule-profile-diagonal](universal-schedule-profile-diagonal.md) — ICML D3: [no common deterministic schedule](../proofs/universal-schedule.md), written 2. One attainable profile and one fixed instance per schedule. [Sources and exact checks](universal-schedule-profile-diagonal-sources.json).
 - [projected-envelope-proof-credit](projected-envelope-proof-credit.md) — ICML D1: [decreasing smoothing](../proofs/projected-envelope-credit.md), written 2. Short reduction for the projected step, not the same noise coefficient. [Sources and exact checks](projected-envelope-proof-credit-sources.json). [Grade](projected-envelope-proof-credit-result.json).
 - [uai-audit-coverage-implication](uai-audit-coverage-implication.md) — UAI: [audit inversion](../proofs/audit-coverage.md), written 2. Coverage inherited. At fixed sample size, sharp for monotone count functions with separate budgets; audit identities can help. [Sources](uai-audit-coverage-implication-sources.json). [Grade](uai-audit-coverage-implication-result.json).
 - [hudiani-stopped-gap-transfer](hudiani-stopped-gap-transfer.md) — ICML D1: [never-hit counterexample](../proofs/stopped-gap-transfer.md), written 2. Direct raw-gap transfer fails, not the rate. [Sources](hudiani-stopped-gap-transfer-sources.json). [Grade](hudiani-stopped-gap-transfer-result.json).
@@ -47,6 +47,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 - [select-icml-question](select-icml-question.md) — pass for topic selection only: [last-iterate logarithmic penalty](select-icml-question-review.md), maturity 0. [Sources](select-icml-question-sources.json) · [Result](select-icml-question-result.json).
 
 ## What not to repeat without new evidence
+
+- ICML D3: [small dyadic prefixes](../proofs/universal-schedule.md#4-at-small-prefixes-build-a-single-finite-mass-target) do not bound individual steps. Use shocks at infinite energy or a verified global bound before protecting the flat intervals. The unattained endpoint alone says nothing about a common schedule. Reopen for a defect or a matching prior implication.
 
 - ICML D1: [an arbitrarily late sign at the optimum](../proofs/projected-envelope-credit.md#4-why-the-output-charge-cannot-just-be-dropped) defeats copying the short-step noise coefficient. The affine support needs a return to the actual loss; no argument against the rate. Reopen for a defect, changed proof or direct earlier transfer.
 

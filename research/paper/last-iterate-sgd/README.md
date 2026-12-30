@@ -137,6 +137,29 @@ the probabilities have divergent sum. The events $U_k<p_k$ are independent becau
 
 **Conclusion.** In either case on one probability-one event there are arbitrarily late iterate indices $n$ ($n_j$ or $k+1$, respectively) with $\Delta_n/B_n\ge T_n/(2B_n)=(M_n/L_n)^{1/4}/2$. For any integer $q\ge1$, the whole tail eventually satisfies $M_n/L_n\ge [2(q+1)]^4$. Thus the same instance and event witness every threshold $q$ arbitrarily late, excluding even random eventual constants. This proves (3) implies (1).
 
+## Corollary. The schedule must depend on the target
+
+For **every** admissible deterministic schedule there are a profile $L$ satisfying the hypotheses of Theorem 1 with **finite** mass and one fixed square instance, both chosen before any draws, such that $\limsup_n\Delta_n/B_n=\infty$ almost surely. Thus even big-O with a separate event for each pair cannot hold for all attainable targets with one schedule. Nonattainment of an endpoint alone would not show this.
+
+**Proof.** First test $L^0_n=\log n\,(\log\log n)^2$ from 16 on, constant before then, and $B^0_n=(L^0_n/n)^{1/4}$. This profile has finite mass by the integral test and $L_n^0/n$ eventually decreases to zero. If $\sum(a_n/B_n^0)^2=\infty$, partition the steps into successive finite blocks, ending block $r\ge1$ when its sum of $\min(1,a_n^2/(B_n^0)^2)$ first reaches $r^2$. In the infinite-energy construction above use $T_n=\min(1,rB_n^0)$ within the block. The same raw moment and probability bounds give a sum of success probabilities at least $1/5$ in every block. Independent successes recur almost surely, with $\Delta_{n+1}/B^0_{n+1}\ge\min(1/B_n^0,r)$ eventually on them.
+
+Otherwise $H=\max(1,\sup_n a_n)<\infty$. Put $c_k=2^{-k/4}A_{2^k}$ with the strict prefix $A_n$ from §3. The [dyadic prefix estimate](../../proofs/weighted-movement.md#3-independent-forward-checks) gives
+
+$$
+ \sum_{k\ge4}\frac{c_k^2}{\sqrt{k}\log k}<\infty,
+ \qquad\text{so}\qquad \liminf_k k^{1/4}c_k=0
+$$
+
+by divergence of $\sum 1/(k\log k)$ on that tail. Indeed $c_k/(L^0_{2^k})^{1/4}$ is bounded by the convolution of $2^{-h/4}$, $h\ge1$, with the square roots of the dyadic block energies, by Cauchy–Schwarz. Squaring and summing costs at most the squared sum of the kernel times the energy. The inclusive Hardy test gives the same implication.[20]
+
+With $b_j=4^{-j}$ choose increasing integers $k_j\ge j$, $N_j=2^{k_j}$, $D_j=(j^2k_j/N_j)^{1/4}$ and $m_j=4jD_j/b_j$. Require $Hm_j\le b_j/8$, $m_j\le m_{j-1}/2$ (if $j>1$), and $m_j A_{N_j}\le b_j/16$. The first two hold sufficiently late for fixed $j$, the third at arbitrarily late choices since $D_j A_{N_j}=\sqrt j\, k_j^{1/4}c_{k_j}$. Set
+
+$$
+ 1/L_n=\sup_{j\ge1}\frac{\min(1,N_j/n)}{j^2 k_j}.
+$$
+
+This is positive, bounded and nonincreasing. Also $n/L_n$ is nondecreasing and at $N_j$ is at least $D_j^{-4}\to\infty$. Each term in the supremum contributes at most $(2+\log N_j)/(j^2 k_j)$ to the mass by splitting at $N_j$, so the mass is finite. The staircase argument in §3 uses only the three slope constraints above. With these slopes the same entry argument gives $\Delta_{N_j}\ge m_j b_j/2=2jD_j\ge 2jB_{N_j}$. No energy assumption at the new target is necessary. See the [full derivation and checks](../../proofs/universal-schedule.md).
+
 ## Corollary. No smallest attainable logarithmic exponent
 
 For $p\ge0$ set $L_n=(\log(e+n))^{4p}$. Then $L_n/n$ decreases eventually to zero, since $4pn/((e+n)\log(e+n))\to0$. The integral test gives finite mass exactly for $4p>1$. Negative powers are smaller still and are excluded by comparison with the endpoint, not by assuming their $L$ is nondecreasing. Thus the attainable powers in $n^{-1/4}(\log n)^p$ for either guarantee are exactly $p>1/4$. Each target may use its own schedule. The infimum is not attained.

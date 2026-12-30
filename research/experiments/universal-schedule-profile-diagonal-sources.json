@@ -1,0 +1,236 @@
+{
+  "study": "universal-schedule-profile-diagonal",
+  "date_utc": "2026-12-30",
+  "baseline": "dbc764f5e407b698ca391b476428e9a7f658e8c5",
+  "registered": "39d89c24ad0142bd5978a1c3535f09fdd48dd114",
+  "method": "Local index first, then 2 live searches (5 per query). Discovery only. One direct control and one prior operator estimate, no chains beyond those, no broad novelty clearance. Count each paper once.",
+  "local": [
+    {
+      "command": "python3 -m research.tools.literature search '\"last iterate\" AND subgradient' --limit 5",
+      "exit": 0,
+      "output": "No local matches; check live literature before inferring a gap."
+    },
+    {
+      "command": "python3 -m research.tools.literature search '\"almost sure\" AND \"step sizes\"' --limit 5",
+      "exit": 0,
+      "output": "No local matches; check live literature before inferring a gap."
+    }
+  ],
+  "searches": [
+    {
+      "query": "\"last iterate\" stochastic subgradient almost sure lower bound anytime step sizes 2026",
+      "hits": [
+        {
+          "id": 6,
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/pdf/2611.24151"
+        },
+        {
+          "id": 5,
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/html/2611.24151"
+        },
+        {
+          "id": 2,
+          "title": "[2611.24151] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/abs/2611.24151"
+        },
+        {
+          "id": 4,
+          "title": "[2611.24151v1] Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/abs/2611.24151v1"
+        },
+        {
+          "id": 53,
+          "title": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
+          "url": "https://arxiv.org/pdf/2612.41420"
+        }
+      ]
+    },
+    {
+      "query": "stochastic approximation universal stepsize sequences almost sure convergence rates convex optimization lower bounds",
+      "hits": [
+        {
+          "id": 54,
+          "title": "Asymptotic Optimality in Stochastic Optimization",
+          "url": "https://arxiv.org/pdf/1612.05612"
+        },
+        {
+          "id": 55,
+          "title": "Almost Sure Convergence of Stochastic Approximation: An",
+          "url": "https://arxiv.org/pdf/2602.10580"
+        },
+        {
+          "id": 56,
+          "title": "Convergence Rates for Stochastic Approximation: Biased Noise with Unbounded Variance, and Applications",
+          "url": "https://arxiv.org/html/2312.02828"
+        },
+        {
+          "id": 57,
+          "title": "Proceedings of Machine Learning Research vol 134:1–37, 2021 | 34th Annual",
+          "url": "https://proceedings.mlr.press/v134/sebbouh21a/sebbouh21a.pdf"
+        },
+        {
+          "id": 58,
+          "title": "Convergence Rates for Stochastic Approximation: Biased Noise with Unbounded Variance, and Applications | Journal of Optimization Theory and Applications | Springer Nature Link",
+          "url": "https://link.springer.com/article/10.1007/s10957-024-02547-7"
+        }
+      ]
+    }
+  ],
+  "screen": {
+    "2/4/5/6/52/1": "One OPW record. Checked versioned lead, version history and full PDF.",
+    "53": "Strong convexity lead; different class. Do not infer new pathwise coverage from ranking.",
+    "54/55": "Asymptotic optimality or convergence of stochastic approximation; no matched fixed-instance last-gap implication identified from metadata. 55 overlaps the prior Nguyen et al. comparison.",
+    "56/58": "Same title, biased noise and unbounded variance; no matching oracle premise verified.",
+    "57": "Weighted average lead, not evidence for the actual last gap.",
+    "limits": "These dispositions are screening only. No negative claim about uninspected full texts. No exhaustive citation search."
+  },
+  "download": {
+    "command": "curl -sSL --max-time 23 -o FILE -w HTTP_TYPE_BYTES_URL URL (format fields recorded in status); only 200 responses used",
+    "attempts": [
+      {
+        "id": 1,
+        "url": "https://arxiv.org/pdf/2611.24151v1",
+        "status": "200 application/pdf 425955 https://arxiv.org/pdf/2611.24151v1",
+        "exit": 0,
+        "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104"
+      },
+      {
+        "id": 2,
+        "url": "https://arxiv.org/abs/2611.24151",
+        "status": "200 text/html; charset=utf-8 38936 https://arxiv.org/abs/2611.24151",
+        "exit": 0,
+        "sha256": "146b97f86a6ba1d40ccd16f9f7f6768bc35099f32b973a907e2af7586b76e1ef"
+      },
+      {
+        "id": 52,
+        "url": "https://arxiv.org/html/2611.24151v1",
+        "status": "200 text/html; charset=utf-8 963884 https://arxiv.org/html/2611.24151v1",
+        "exit": 0,
+        "sha256": "1c92610f022451d0c9808e95bbd13031c7b73a74c4d0e9e12fa4f0c715961560"
+      },
+      {
+        "id": 20,
+        "url": "https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+        "status": "403 text/html 146 https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+        "exit": 0
+      }
+    ],
+    "hardy_fallback": {
+      "issue": "403; a file of the same name from the prior clause audit failed digest comparison too (146-byte error page). RESUME checked, registration unchanged, no remeasurement.",
+      "source": "Verified local DiVA copy build/envelope-contribution-clause-audit/cached.pdf",
+      "receipt": "research/experiments/weighted-movement-threshold-sources.json",
+      "sha256": "080c9c9e68fffc0a83ca6de97c8359bf7763c5d9107dab526cbd4eedfb1c0946",
+      "bytes": 191398,
+      "scope": "Re-extracted the recorded edition, not a live update."
+    }
+  },
+  "readback": {
+    "tools": [
+      "Python 3.14.9",
+      "pdftotext version 26.01.0"
+    ],
+    "method": "pdfinfo; pdftotext -layout and -raw separately; pdftoppm -singlefile -png on OPW 10, 36, 37 and Hardy PDF 2, 3. All exited 0. OPW font warnings; signs and radicals checked against renders and HTML. These are transcription checks, not independent sources.",
+    "OPW": "Ou, Paudice and Wang, Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD, arXiv:2611.24151v1. History v1 18 Nov 2026; 38 pp. Versioned HTML and PDF agree on title, theorem identities and Appendix E. Same PDF hash as prior control.",
+    "OPW_locators": [
+      "pp. 3–4 Assumptions 1–2, filtration, (2.1), Definition 2.1: finite nonnegative predictable steps in Sfin; projection, step before sample.",
+      "p. 10 Assumption 6 and Theorems 4.1–4.2: conditional raw moment; fixed instance before policies at negative logarithmic powers, positive eta before steps in upper.",
+      "pp. 11–12 chosen schedule, (4.3)–(4.4), normalized limit and p. 22 (B.19)–(B.22) depend on the log exponent.",
+      "pp. 21–22 (B.13)–(B.18), pp. 35–38 (E.1)–(E.13): fixed times, step-aware shock, 49/48 raw bound, no early hit, truncated divisor, strict prefix, post-step recurrence and log amplification. No reversed-order finite-mass conclusion without extra work."
+    ],
+    "Hardy": "Okpoti, Persson and Wedestig, Scales of Weight Characterizations for Discrete Hardy and Carleman Type Inequalities. Printed pp. 237–241 (1.3), (1.5), (1.9), (2.1), Theorem 1(i), Remark 1(i)*: nonnegative inclusive prefixes, tail times reciprocal weight prefix, norm at most twice A2 for p=q=s=2. Alternate check, not needed for proof."
+  },
+  "pricing_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  },
+  "diagnostic": {
+    "kind": "Finite exact sanity checks, not proof. No data samples or randomness.",
+    "command": "python3 build/universal-schedule-profile-diagonal/diagnostic.py",
+    "exit": 0,
+    "output": {
+      "entries": 42,
+      "profiles": 92,
+      "profiles_at_index": 47104,
+      "shocks": 216,
+      "unprotected_position": "0"
+    },
+    "code_lines": [
+      "from fractions import Fraction as F",
+      "from itertools import combinations, product",
+      "import json",
+      "rep=dict(profiles=0, profiles_at_index=0, shocks=0, entries=0)",
+      "# Finite maxima: no monotone order on j^2 k_j / N_j is assumed.",
+      "for size in (1,2,3):",
+      "    for ks in combinations(range(1,9),size):",
+      "        terms=[(2**k, j*j*k) for j,k in enumerate(ks,1)]",
+      "        R=lambda n:max(F(min(n,N),n*d) for N,d in terms)",
+      "        cap=sum(F(2+k,d) for k,(_,d) in zip(ks,terms))",
+      "        mass=F(0)",
+      "        for n in range(1,513):",
+      "            v=R(n)",
+      "            assert 0<v<=1",
+      "            if n>1: assert last>=v and (n-1)*last<=n*v",
+      "            last=v",
+      "            mass+=v/n",
+      "            rep['profiles_at_index']+=1",
+      "        assert mass+last<=cap  # residual <= 512 R(512) times integral from 512",
+      "        for N,d in terms: assert 1/(N*R(N))<=F(d,N)",
+      "        rep['profiles']+=1",
+      "for a,B,r,y in product(map(F,[0,'1/1024','1/2',1,3,2**40]),map(F,['1/1024','1/4',1,4]),[1,2,9],map(F,[0,'1/2',1])):",
+      "    h=min(F(1),r*B)",
+      "    p=a*a/(a*a+(a+h)**2)",
+      "    assert p>=min(1,(a/B)**2)*F(1,5*r*r)",
+      "    if a:",
+      "        bad=-h/a",
+      "        good=(1-p*bad)/(1-p)",
+      "        assert good==1+a/(a+h) and p*bad+(1-p)*good==1",
+      "        assert p*bad**2+(1-p)*good**2==2",
+      "        assert min(1,max(0,y-a*bad))>=h",
+      "    else: assert p==0",
+      "    rep['shocks']+=1",
+      "# Local worst-case entry test; outer band charges its own slope.",
+      "for j,H,z in product(range(2,9),[1,2**30],map(F,['1/1024','1/8','1/2'])):",
+      "    b=F(1,4**j)",
+      "    before=(2+z)*b",
+      "    outer=4*b/(8*H)",
+      "    inner=b/(32*H*j**7)",
+      "    enter=before-H*outer",
+      "    assert 3*b/2<enter<=2*b and enter>=3*before/4",
+      "    assert enter-H*inner>b and (2*H)*inner==b/(16*j**7)",
+      "    rep['entries']+=1",
+      "pos=str(max(0,1-4*F(1,4)))",
+      "assert pos=='0'",
+      "print(json.dumps(dict(rep,unprotected_position=pos),sort_keys=True))"
+    ],
+    "replay": "Join code_lines with newlines and add a final newline. Standard library only.",
+    "sha256": "7975fcf818e7fb03d8fd2acd30ca0923f00ace134fb9494860711f1d736e408f",
+    "run_sha256": "3a41dc8c3018395ddea820560c75258d32383d1c6f3a8adab39495f2f9619d61",
+    "serializer_note": "Original final three lines below produced the recorded output but mixed a string into an inferred dictionary of integers. Only the serializer was then isolated; checked byte-identical stdout using saved counts without repeating the grid.",
+    "run_final_three": [
+      "rep['unprotected_position']=str(max(0,1-4*F(1,4)))",
+      "assert rep['unprotected_position']=='0'",
+      "print(json.dumps(rep,sort_keys=True))"
+    ],
+    "scope": "Finite maxima up to three terms, first 512 indices plus tail cap; raw moment and jump tests incl. zeros, clipping and very large steps; local entry tests on the previous and protected bands. Entry tests check inequalities, not global trajectories."
+  },
+  "manuscript_input_sha256": "80331cd60e5b3745bdda1f050dedd901bffb819f482131b0ccd76e3c29c8e683",
+  "matrix_input_sha256": "4e89a4bccec76e11b6ca78c186628878a9750789ac96f29c357b7c821b2affea"
+}
