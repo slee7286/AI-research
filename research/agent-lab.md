@@ -10,6 +10,10 @@ Run `make cycle` first. It must report recovery, resume or triage without launch
 
 ## Entry and recovery
 
+Engineering maintenance uses an isolated worktree and the [offline development commands](architecture.md).
+It is not a cycle. The [advisory concurrency setting](planning.md#bounded-advisory-planning)
+changes only planning after grading, never study mode or worker allowances.
+
 Inspect `git status -sb -uall`, `git diff --cached`, `git remote -v`, `git ls-remote origin refs/heads/main` and `gh repo view slee7286/AI-research --json visibility`. Require the intended public origin before publishing any checkpoint; stop if verification fails. Review every outgoing diff for public disclosure, including receipts and search queries. Keep sensitive drafts and author details in ignored `private/`. Neither `LICENSE` nor `robots.txt` provides confidentiality or anonymity. No forced updates, bulk staging, paper downloads in Git, or unrelated work.
 
 - BOOTSTRAP: require an empty intended remote. Review the exact framework files from `git ls-files --others --exclude-standard`, check for private material, run `make preflight`, stage explicitly by file, inspect the staged diff and `git diff --cached --check`, commit the framework, `git push -u origin main` and compare local HEAD and live origin/main. Rerun `make cycle` for the study. If a baseline push was interrupted, reconcile that exact commit only. Never import an unknown backlog.

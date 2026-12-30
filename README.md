@@ -45,6 +45,15 @@ Each agent gets a separate copy of its manuscript, shared evidence and the local
 
 Find `work/out/plan.md` and `work/out/report.md` under `build/parallel/<plan digest>/<paper>/`. Keep raw `events.jsonl`, `diagnostic.log` and `receipt.json` local. Review before advancing the study. A failed or interrupted session does not discard the others; no receipt means completion is unknown. Inspect the saved evidence rather than relaunching. The launcher reserves one round per frozen plan and will not reroll it.
 
+## Engineering checks
+
+Run `make test-fast` for local unit and simulated planner tests, `make test` for
+all regressions, and `make check` for offline research integrity plus regressions.
+See [architecture and development](research/architecture.md) for `make typecheck`,
+`make quality`, benchmarks and opt-in diagnostics. These are not research runs.
+Planner concurrency is [separately configurable](research/planning.md#bounded-advisory-planning)
+and defaults to one; it does not enable four-paper execution.
+
 ## Lean 4 and Mathlib
 
 See [formal verification](research/proofs/README.md) for the pinned setup and maturity ladder. `make check` validates receipts offline; `make proofs` actually compiles the statements and proofs in fresh directories and checks their axioms. An elaborated statement alone is not a proof. Run live replay before relying on any formal result.

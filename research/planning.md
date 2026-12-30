@@ -12,7 +12,7 @@ turn an unverified conjecture into evidence.
 Run `make plan` only for a reviewed terminal grade. It spends real calls. Each
 new seat is a fresh foreground Hermes one-shot session in an empty temporary
 working directory (OpenAI Codex, gpt-6.3-astra, 180 seconds per call). Sessions
-run in sequence for recoverability, not as a conversation. They share a model,
+run sequentially by default, never as a conversation. They share a model,
 so agreement is not independent scientific verification.
 
 Only the selected IDs and neutral, public mathematical briefs in `tools/committee.py`
@@ -47,6 +47,23 @@ only its two papersearch calls; use public synonyms for the adjacent query
 while `semantic:` is unconfigured. No local tools, verification or fallback
 calls in that seat. Recovery reuses bound receipts as below, not a new sweep.
 
+## Bounded advisory planning
+
+Only for an eligible, already graded study, `AI_RESEARCH_PLANNER_JOBS=4 make plan`
+allows up to four independent advisory calls at once. This **spends real calls**.
+Values are exactly `1`, `2`, `3` or `4`; unset the variable or set `1` for the
+original sequential order. This is not `make four-run` or `make parallel-run`.
+Both single and four-paper closeouts use the same planner and the same rules.
+
+The integrator keeps the exclusive lab lock. Its coordinator binds the exact
+inputs, reserves each call durably, validates all returned reports and records
+receipts. Only the external invocations overlap. A wave has at most the specified
+number of seats. Drain outstanding calls before another wave; stop launching on
+fatal errors and retain accepted reports. A delay holds back **all** new calls.
+The Director runs alone after validation in the fixed role order above, not
+completion order. Partial output is not a decision. Changing concurrency between
+recovery attempts is safe: the setting is not scientific input or a sampling seed.
+
 ## Review before publishing
 
 `make plan` stages the validated decision in `research/.handoff-pending.json`
@@ -77,7 +94,8 @@ and review `build/dispatch/planning/DIGEST/` (digest after the colon in KEY).
   local. Missing outcomes under the exclusive lock mean interruption, not proof
   that the provider did no work. A pre-journal marker alone proves only consumption.
 - For timeout or transient infrastructure (e.g. HTTP 429 or 503), back off 3,
-  then 6 seconds. Respect numeric Retry-After; if above 60 seconds, stop the
+  then 6 seconds. Respect the longest provider Retry-After (seconds or HTTP
+  date), even across restarts and later successes. Above 60 seconds stop the
   automatic burst and honor the provider's time before reentry. Invalid JSON
   and invalid schema are distinct. Retry them after 1, then 2 seconds with the
   specific parse or validation fault. Ask for corrected output, never rewrite a
@@ -92,6 +110,17 @@ and review `build/dispatch/planning/DIGEST/` (digest after the colon in KEY).
   A sealed decision is not reopened. Restore exact bytes if anything drifted.
   Existing valid pending or archived decisions take precedence over new calls.
   After rollover or a push interruption follow `make cycle`, **not** `make plan`.
+
+If a reserved call has no terminal receipt at restart, the coordinator records
+`interrupted` without guessing its result. Reconcile the affected session and
+restore any missing accepted evidence first. If completion is uncertain, **stop**.
+Only after confirming that a new attempt is warranted and no accepted result
+exists, set `AI_RESEARCH_ACK_INTERRUPTED` for that invocation to the exact
+reservation SHA-256 reported locally (comma-separated if several). Never use a
+blanket acknowledgement. This does not remove a marker, override a changed
+input, reset a budget or reopen a validated decision. Missing evidence for a
+sealed decision must be restored, not resampled. An explicit transport timeout
+with a terminal failure receipt retains the bounded backoff policy above.
 
 ## Retrospective diagnosis of legacy retries
 
