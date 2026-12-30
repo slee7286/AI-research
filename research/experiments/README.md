@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [d1-discrete-slow-convergence-credit](d1-discrete-slow-convergence-credit.md) — ICML D1: registered review of discrete slow-convergence credit.
 - [d-one-tail-capacity-attribution](d-one-tail-capacity-attribution.md) — ICML D1 pass, written 2. [Simultaneous prefix feasibility](../proofs/tail-capacity-attribution.md) is a short application of [Sinnamon](d-one-tail-capacity-attribution-sources.json), not a new stochastic inference. [Credit](../paper/last-iterate-sgd/attribution.md). [Grade](d-one-tail-capacity-attribution-result.json).
 - [colt-causal-proof-credit](colt-causal-proof-credit.md) — COLT: fail direct coverage. [Fixed-update obstruction](../proofs/causal-proof-credit.md) under the cap, written 2. Pooled bound retained; priority open. [Sources](colt-causal-proof-credit-sources.json). [Grade](colt-causal-proof-credit-result.json).
 - [anytime-stopped-crossing-transfer](anytime-stopped-crossing-transfer.md) — ICML D1: [anytime proof transfer](../proofs/anytime-stopped-crossing.md), written 2. Credit the residual and weighted maximum; add the sublevel test after entry. [Sources](anytime-stopped-crossing-transfer-sources.json). [Grade](anytime-stopped-crossing-transfer-result.json).
