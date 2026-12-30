@@ -53,6 +53,7 @@ class Metric(StrEnum):
     LITERATURE = 'literature'
     DIRECTOR = 'director'
     PLANNER = 'planner'
+    PLANNING = 'planning'
 
 
 @dataclass(slots=True)

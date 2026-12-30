@@ -244,3 +244,10 @@ class Coordinator(unittest.TestCase):
         self.assertEqual(len(journal.history), 2)
         with self.assertRaisesRegex(ValueError, 'interrupted'):
             self.journal().run_all(self.tasks(Mock(side_effect=AssertionError)), 1)
+
+    def test_http_date_backoff_is_not_lost_to_clock_rounding(self) -> None:
+        instant = datetime(2026, 1, 1, 0, 0, 1, 200000, tzinfo=UTC)
+        with patch.object(planning, 'now', return_value=instant):
+            failure = planning.transport('HTTP 429\nRetry-After: Thu, 01 Jan 2026 00:01:02 GMT', 'planner')
+        self.assertEqual(failure.wait, 61)
+        self.assertEqual(failure.kind, 'transient_infrastructure')

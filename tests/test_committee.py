@@ -227,3 +227,11 @@ class Committee(unittest.TestCase):
             self.plan()
         self.assertFalse(self.calls)
         self.assertFalse(self.pending.exists())
+
+    def test_sealed_recovery_keeps_original_calendar_and_calls_nobody(self) -> None:
+        from research.tools import publication
+        decision = self.plan()
+        self.pending.unlink()
+        with patch.object(publication, 'stage', return_value='A later conference stage.'):
+            self.assertEqual(self.plan(), decision)
+        self.assertEqual(len(self.calls), 5)

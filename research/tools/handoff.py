@@ -253,6 +253,12 @@ def select(tx: Transition, search: Invocation | None) -> Record:
     if tx.seal.exists():
         need(search is None and set(journal.cache) == {*committee.ROLES, 'director'},
              'sealed decision lacks complete planner receipts; restore before recovery')
+        # Calendar reminders can change overnight. Reconstruct the original
+        # Director input; its exact prompt digest must still match the journal.
+        previous = decode_object(tx.seal.read_bytes()).get('conference_stage')
+        if not isinstance(previous, str):
+            raise ValueError('missing sealed calendar')
+        stage = previous
     if search is None:
         response = committee.select(journal, stage + "\n" + context, frozen, list(result["next_papers"]),
                                     lambda row: candidate(dict(row, **inputs)))

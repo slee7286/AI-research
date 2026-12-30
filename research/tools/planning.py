@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import subprocess
@@ -12,6 +13,7 @@ from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from contextlib import nullcontext
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import get_args
 
@@ -44,12 +46,27 @@ def now() -> datetime:
     return datetime.now(UTC)
 
 
+def retry_after(raw: str) -> int:
+    """Use the longest visible Retry-After. Never persist a provider header."""
+    delays = [0]
+    for token in re.findall(r'(?im)retry-after[: ]+([^\r\n]+)', raw):
+        if number := re.match(r'\d+', token):
+            delays.append(int(number[0]))
+            continue
+        try:
+            deadline = parsedate_to_datetime(token)
+        except (ValueError, OverflowError):
+            continue  # No recognized provider deadline; use normal category backoff.
+        if deadline.tzinfo is not None:
+            delays.append(math.ceil((deadline - now()).total_seconds()))
+    return max(delays)
+
+
 def transport(message: object, fallback: str) -> Failure:
     """Extract a code, never echo provider bodies, argv or untrusted search results."""
     raw = str(message)
     code = re.search(r"(?i)(?:HTTP(?:/\d(?:\.\d)?)?|status(?: code)?|error code)[: =]+([45]\d\d)\b", raw)
-    delay = re.search(r"(?i)retry-after[: ]+(\d+)", raw)
-    seconds = int(delay[1]) if delay else 0
+    seconds = retry_after(raw)
     if code:
         status = int(code[1])
         if status in (408, 504):
@@ -299,7 +316,7 @@ class Journal:
     def run(self, role: str, prompt: str, invoke: Invocation, validate: Callable[[Record], object]) -> Record:
         return self.run_all([Task(role, prompt, invoke, validate)], 1)[role]
 
-    @measured(Metric.COMMAND)
+    @measured(Metric.PLANNING)
     def run_all(self, tasks: list[Task], limit: int) -> dict[str, Record]:
         need(type(limit) is int and 1 <= limit <= 4, 'invalid planner concurrency')
         need(len({task.role for task in tasks}) == len(tasks), 'duplicate planner role')
