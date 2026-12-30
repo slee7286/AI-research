@@ -86,3 +86,5 @@ print(traces, pairs)
 ```
 
 Last change: full-scope projection, stopped exit and dyadic coverage checked. Zero consecutive stagnant turns. Blind review not triggered. No separate run for the two lower-ranked options, citation expansion or submission.
+
+**Manuscript decision.** Adopt the [fixed sublevel proof](../paper/last-iterate-sgd/README.md#1-a-schedule-for-finite-mass), writing H and V for K and M. Change the method description in the working abstract and [credit matrix](../paper/last-iterate-sgd/attribution.md), not the model, contribution sentence, necessity or supporting results. Keep the earlier envelope sources and the [square extract](../paper/last-iterate-sgd/main-proof.md) as controls. This choice changes what a reader must verify, not what rate the paper claims.
