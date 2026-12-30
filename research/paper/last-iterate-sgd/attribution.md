@@ -60,6 +60,8 @@ Fix positive finite nondecreasing $L_n$, $B_n=(L_n/n)^{1/4}$ eventually nonincre
 
 ## Credit in the square manuscript
 
+[Work years and edition locators](edition-ledger.md) · 20: use the identified 2005 print chapter for the Bennett-credited endpoint only; the strict-prefix application is ours to justify. 91 and 94: one 2020 work, not two independent precedents. Credit the minimizer maxima and the displayed late starts (94 only), not the stopped sublevel inference. The citation proposal leaves the credit classes below unchanged.
+
 The [abstract candidate](abstract-candidate.md) uses [1] for estimates, not the profile criterion, and [20] for the weighted inequality, not a stochastic result. Keep I2–I5 with it. [Comparison and edition pins](../../experiments/square-abstract-bidirectional-equivalence.md#review-last-iterate-sgd): Lacoste-Julien, Schmidt and Bach, [v2](https://arxiv.org/pdf/1212.2002v2), (1)–(4), pp. 1–3, use strong convexity and telescope a weighted sum in expectation. The averaged objective and last squared distance do not give either pathwise last-gap assertion by substitution. Nor do our assertions provide that expected averaged rate. No change of contribution category.
 
 [Sentence map](concordance.md) · [main text](manuscript.md) · [edition check](../../experiments/square-manuscript-source-concordance.md#review-last-iterate-sgd). The restored five files close the intake stop below, not the priority question. T1 is the proposed synthesis; T2 is a consequence requiring the change of weight, not a second independent mechanism.

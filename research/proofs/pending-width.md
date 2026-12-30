@@ -76,10 +76,10 @@ Indeed, multiplying the first gap (right minus left) by $2F_{j-1}$ gives $(F_j-F
 
 $$
  \tfrac12\left(|D_n|-\sum_{j=1}^n D_{j-1}d_j/F_{j-1}\right)
- \le\tfrac12\left(\sum_{j=1}^n j^{-1/2}-1\right)\le\sqrt n.
+ \le\tfrac12\left(1+\sum_{j=1}^n j^{-1/2}\right)\le\sqrt n.
 $$
 
-Here $F_n\ge |D_n|$, and the sum is at most $1+\int_1^n x^{-1/2}\,dx$. Equal losses contribute zero difference. The empty-list bound is zero.
+Here $F_n\ge |D_n|$. Moving $F_n-F_0$ to the other side leaves **plus** $F_0=1$, and the sum is at most $1+\int_1^n x^{-1/2}\,dx=2\sqrt n-1$. A minus sign would give zero at $n=1$ even though $(1,0)$ costs $1/2$. Equal losses contribute zero difference. The empty-list bound is zero.
 
 Choose one hindsight expert on the fixed table, breaking ties by index, **before** averaging over the tape. Sum the bound against that same expert across the $W$ lists of sizes $n_c$. Cauchy–Schwarz gives $\sum_c\sqrt{n_c}\le\sqrt{WT}$ since every decision is assigned once. As a sign check, expanding the global regret directly replaces the sum of the local absolute differences of totals by the absolute value of their sum, which can only decrease it. This is not a pathwise guarantee for sampled actions.
 

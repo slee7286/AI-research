@@ -6,6 +6,8 @@ $$ F(P)=\sum_{D\in P}\sqrt{|D|}, $$
 
 where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. Consider two experts, binary losses, an unknown fixed table, $T=m^2$ and physical chain cost $UB(S)\le2m$. Arrival labels are public; routing and publication are loss-blind. If at most $B$ distinct returned loss pairs can be made public per run, minimax expected regret is of order $T/\sqrt{m+B}$ uniformly from isolation to full sharing. Thus random routing alone cannot improve the $T^{3/4}$ order, pooling achieves order $\sqrt T$, and improving on isolation by a vanishing factor requires and suffices that $B/\sqrt T$ diverge. Our upper guarantee is existential.
 
+More generally, let $C$ be an absolute cap on the physical chain cost. The [uniform bound](#varying-the-physical-cap) separates two costs. Public reports reduce the price of short private histories but cannot help during a batch whose losses have not yet arrived.
+
 ## Setup
 
 There are two experts. The entire labeled vector from round $s$ arrives at the end of round $b_s\in\{s,\ldots,T\}$, with no earlier signal. At $t$ a deterministic rule, given the history of labels and delivery times through $t-1$ and its own past assignments, irrevocably appends $t$ to a chain or starts a new chain. A chain may contain $s<t$ only if $b_s<t$. Write $I(S)$ for the least partition cost with the whole visibility graph $S_t=\{s:b_s<t\}$ available.
@@ -149,10 +151,10 @@ All earlier pairs have returned. Include the last pair only in the terminal calc
 
 $$
  \tfrac12\left(|D_n|-\sum_{j=1}^n D_{j-1}d_j/F_{j-1}\right)
- \le\tfrac12\left(\sum_{j=1}^n j^{-1/2}-1\right)\le\sqrt n,
+ \le\tfrac12\left(1+\sum_{j=1}^n j^{-1/2}\right)\le\sqrt n,
 $$
 
-since $F_n\ge|D_n|$ and $F_0=1$. Each list depends only on the fixed delivery table. Against the same global best expert the bound can only improve. Summing over lists and applying Cauchy–Schwarz gives $\sqrt{TW}\le\sqrt{T\,UB(S)}\le\sqrt 2\,T^{3/4}$. $\square$
+since $F_n\ge|D_n|$, the initial potential contributes $+F_0=1$, and the sum is at most $1+\int_1^n x^{-1/2}dx=2\sqrt n-1$. Each list depends only on the fixed delivery table. Against the same global best expert the bound can only improve. Summing over lists and applying Cauchy–Schwarz gives $\sqrt{TW}\le\sqrt{T\,UB(S)}\le\sqrt 2\,T^{3/4}$. $\square$
 
 This upper rate follows directly from BOLD Theorem 1 with a square-root base bound and the pending-set substitution in the graph dual.[10][2]
 The comparison is about the cost of restricting information, not a new router. Neither competitiveness with the best partition nor a lower bound for every graph follows. See the [direct fractional check, timing cases and attribution](../../proofs/pending-width.md).
@@ -253,6 +255,33 @@ Thus $(3\sqrt2+2)R_B$ suffices throughout this range. At $B=T$ full pooling cost
 For comparison, with $L=\log_2 T$ we have $8\le L\le m$ and $1+4\lceil L/2\rceil\le3L$. On $m\le B\le T/L$ even the weaker numerical delay term is at most $2\sqrt{3TL}\le2\sqrt6 R_B$ since $m+B\le2T/L$. Both constants after adding the two sampling costs are below seven. Finally $16m+B\le16(m+B)$, and $R_B/T^{3/4}=(1+B/m)^{-1/2}$. This proves both directions of the threshold, including necessity along every subsequence with bounded $B/m$. At the stated floor $m+B$ is of order $m^{3/2}$, proving the matching $T^{5/8}$ order. $\square$
 
 This recalibrates the selected-view test; it supplies neither a new testing inequality nor a guarantee for arbitrary encoders. BOLD's Theorem 1 uses outstanding feedback, not this budget.[10] Hold multiples of $m$ to $T$, returning others immediately: one immediate chain and $m$ singletons certify the cap, yet forced reuse gives $m$ lists of length $m$. Even before Jensen, summing square-root guarantees costs $m\sqrt m$ in place of order $m$ at $B=T-1$. This separates certificates, not regrets. A publications-only clock, efficient computation and adaptation to each graph remain outside the result. [Lower control](../../experiments/square-manuscript-source-concordance.md#review-colt) · [atom and stopping audit](../../experiments/sparse-public-stopped-innovations.md#review-colt). · [common proof and negative controls](../../proofs/public-clock-cut.md).
+
+## Varying the physical cap
+
+**Theorem.** Let $T\ge256$ be any integer, $2\sqrt T\le C\le T$ real and $0\le B\le T$ integral. Here $C$ is an absolute budget, not a factor multiplying $\sqrt T$. For each known triple let $V$ denote the minimax expected regret in the preceding hard-report model over fixed joint tables with $UB(S)\le C$. Put $q=T/C$, $L=T/\sqrt{q+B}$ and $h=\lfloor C/2\rfloor$. Then
+$$
+ \frac{C+L}{500}\le\max\left\{\frac h2,\frac{T}{80\sqrt{16T/h+B}}\right\}\le V\le 2(C+L).
+$$
+This is one policy per triple, not a policy given the table. The sharper square bounds above still apply.
+
+**Two lower laws.** In each law hold $h$ labels to the end of round $T$, returning the rest immediately. One immediate chain and $h$ singletons cost at most $\sqrt{T-h}+h\le C$ on every realization. First hold the last $h$ labels. Use zeros elsewhere and the same fair choice of $(1,0)$ or $(0,1)$ throughout that suffix. No prediction sees this bit. The best expert pays zero, so even full sharing costs $h/2$ in expectation.
+
+Separately choose a uniform $h$-subset. Let $n=\lfloor T/2\rfloor$, $D=16T/h$, $X_t$ indicate a held label and $A_t$ indicate a choice of copy with at most $D$ previous assignments. Fix the independent tape. Before assignment $t\le n$ the chance of a mark given earlier marks is at most $h/(T-t+1)\le2h/T$. The routing rule makes $A_t$ measurable there. Each long marked choice retires a distinct copy; charge more than $D$ disjoint earlier uses to it. Thus
+$$
+ (2h/T)\,\mathbb E\sum_{t\le n} A_t\ge\mathbb E\sum_{t\le n}X_t A_t
+ \ge nh/T-n/D=15nh/(16T).
+$$
+The expected short count is at least $15n/32\ge T/5$. This count charges assignments, not copies of public reports.
+
+Draw the earlier independent fair hidden sign and conditionally independent loss signs with bias $\delta=1/(4\sqrt{D+B})$. Once the delivery table and tape are fixed, public indices, including any silences, are fixed independently of values. Replaying a short decision needs at most $k\le D+B$ distinct earlier signs, counting overlap once. The second moment under fair signs is $(1+\delta^2)^k\le e^{1/16}$ for each likelihood ratio. Hence [9, (19)] bounds guessing success by $\sqrt{e^{1/16}/2}<3/4$. The current sign is fresh given the hidden one. Excess against the single favored expert costs at least $\delta/4$ on short decisions in expectation and is nonnegative on the others. Hindsight can only increase regret. Averaging gives $T\delta/20$, and some fixed input attains at least that much in expectation over the learner. Take the **maximum**, not the sum, of the two guarantees. Since $h\ge4C/9$, we have $D\le36q$, so $C\le9V/2$ and $L\le480V$.
+
+**Upper bound.** If $B\le3q$, ignore reports and use the preceding free-copy bound $\sqrt{TC}=T/\sqrt q\le2L$. Otherwise use fresh copies and the public policy. The only physical input to its proof is the pathwise inequality $\sum_s Q_s\le UB(S)Q$, applied after stopping each fixed label. Thus $3m$ becomes $3C/2$ by $\mathbb E Q^2\le1/4$. This uses timed physical identities, not losses of unpublished pairs. At $B=T$ publish everything. For $3q<B<T$, use $p=B/(2T)$, so $B\ge4$. The other two costs satisfy
+$$
+ \tfrac12\sqrt{T(1-p)/p}+2T/B\le(1+1/\sqrt2)T/\sqrt B\le2L,
+$$
+since $(1+1/\sqrt2)\sqrt{4/3}<2$. Retain the hard cutoff even within the exhausting batch and the fixed publisher distribution inside each minimax payoff. No square padding, efficient implementation or guarantee for loss-dependent encoders is implied. $\square$
+
+The two terms coincide when $q+B=q^2$. For large physical budgets additional sharing therefore stops changing the order well before every report is public. This extends the parameter range of the selected-view argument, not the testing inequality, fractional program [1] or BOLD router [10].
 
 ## What is inherited from packing and coloring?
 

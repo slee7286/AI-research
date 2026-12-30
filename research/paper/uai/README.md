@@ -165,6 +165,30 @@ since $D<5\sqrt h$ and $\eta\beta\sqrt h>5(1+2/\beta)$.
 
 Success has probability at least $19/20$ by the four side bounds. The complement audits used above shorten on misses at this particular truth. We have neither located the joint maximizer nor attributed the difference of two maxima to misses under one common maximizer. [Counterexample and checks](../../experiments/square-abstract-bidirectional-equivalence.md#review-uai).
 
+### Moving positives into the overlap
+
+The obstruction above is not confined to an empty positive intersection. Keep exactly the same $t$, $q$, $\eta$, $\beta$, $D$, scalar test [7, §6] and even $h\ge10^{44}$. Put $\varepsilon=\eta\beta/2=1/(8\cdot10^{12})$. For **every** integer $0\le k\le\lfloor\varepsilon h\rfloor$, fix $k$ positives in the intersection, $t-k$ in each exclusive cell and none outside before drawing the audit. These counts are feasible since $\eta h<t\le h/2$. Each group still has total $t$, so the placement still maximizes the separate risk. On **every** simultaneous success the two projected intervals equal the two separate intervals.
+
+**Proof.** Apply the strict inclusive-tail tests at each group's own sample size before any compatibility check. The deviation bound above applies to every passing total, including each truth on success. With $G,H$ in either order and $r=r_G$, $u=h-r$, we now have
+$$
+ t-k-r\le x_H\le u+k,\qquad h/2-u\le r_H\le h/2+r.
+$$
+Indeed, $t-k$ positives of $H$ lie outside $G$, where the audit misses $r$ people, and at most $k$ sampled positives of $H$ can be inside $G$. Comparing both extremes with $|x_H-qr_H|<D$ gives $(1+q)\min(r,u)>t/2-k-D$. Since $k+D\le\eta h/8$ and $q\le1/2$, both $r$ and $u$ exceed $\beta h$.
+
+Write $M=2D/\beta$. As before, every passing total $T$ in $G$ has $|T-t|<M$. In both groups the true residual satisfies
+$$
+ y_G=t-x_G>\eta\beta h-D>k+M,
+$$
+because $(\eta\beta-\varepsilon)\sqrt h\ge1{,}250{,}000{,}000>5(1+2/\beta)$ and $D<5\sqrt h$.
+
+Let $j_0$ be the actual number of unsampled shared positives and $a,d,s$ the same remaining capacities as above. It need not be true that $y_H\le d$ now. For any retained $p=T-x_G$, keep $H$ at its truth and use
+$$
+ j=\max(j_0,p-a).
+$$
+Indeed $p>k\ge j_0$, $p\le a+s$ and $p-a\le j_0+T-t<k+M<y_H$. Thus $j\le\min(s,p,y_H)$ and $0\le y_H-j\le y_H-j_0\le d$. Put $p-j$ positives in the first exclusive cell and $y_H-j$ in the second. All counts are integral; even a cell of capacity zero is respected. Swapping groups proves the other projection, without needing one completion for both extremes. The truth ensures that the fallback never applies. $\square$
+
+This is a sufficient range, not a critical fraction. The placement describes the truth, not extra constraints on the completions. The argument neither conditions the scalar tests on success nor establishes a conditional risk comparison or a result for every maximizer.
+
 ## Sources
 
 [3] https://userweb.ucs.louisiana.edu/~kxk4695/2022-LV-CS-2.pdf

@@ -4,6 +4,8 @@ Working manuscript · theorem and proof for review · 30 December 2026. Written 
 
 ## Abstract for specialist review
 
+For a citation-only export use the [proposed edition ledger](edition-ledger.md): 2005 for the specified Milovy proceedings chapter, 2020 for the SIAM work. Keep the Bennett attribution and both Zhou copies; the late-start display is in 94, not 91. Neither year dates a hosted file. No changes have been applied to the abstract or anonymous control.
+
 Use the [six-sentence candidate](abstract-candidate.md) with the existing title, manuscript body and numbered references. The [two-way check](../../experiments/square-abstract-bidirectional-equivalence.md#review-last-iterate-sgd) covers the mathematical promises and credit, not readability, author consent or the final typesetting. The nine sentences below, the manuscript and its paired TeX layout remain the unchanged control.
 
 ## Working abstract
