@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [hudiani-published-excursion-credit](hudiani-published-excursion-credit.md) — ICML D1: published excursion proof, registered.
 - [colt-selected-view-hazard](colt-selected-view-hazard.md) — COLT: [one bias for every randomized route](../proofs/selected-view-hazard.md) · [sources](colt-selected-view-hazard-sources.json) · [theorem](../paper/colt/chain-retirement.md#a-lower-bound-for-randomized-routing). [Pass, written 2](colt-selected-view-hazard-result.json).
 - [published-discrete-clock-credit](published-discrete-clock-credit.md) — ICML D1: [published comparison](../proofs/published-discrete-clock.md) · [sources](published-discrete-clock-credit-sources.json). Credit the flow, not a prescribed-step lower bound. [Pass, written 2](published-discrete-clock-credit-result.json).
 - [colt-oblivious-routing-dual](colt-oblivious-routing-dual.md) — COLT: [one law against all causal routers](../proofs/oblivious-routing-dual.md) · [sources and controls](colt-oblivious-routing-dual-sources.json). Criterion only; randomized lower bound open. [Pass, written 2](colt-oblivious-routing-dual-result.json).
