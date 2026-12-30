@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [stopped-sublevel-full-class](stopped-sublevel-full-class.md) — ICML D1: adopt the [fixed sublevel proof](../proofs/stopped-sublevel.md) for all of §1. Envelope retained as control; no new rate or priority claim.
+- [stopped-sublevel-full-class](stopped-sublevel-full-class.md) — ICML D1: [sublevel proof](../proofs/stopped-sublevel.md) adopted on the wider upper class, written 2. Envelope retained; proof choice only.
 - [square-criterion-primary-coverage](square-criterion-primary-coverage.md) — ICML D1: [fixed IID spikes and sublevel proof](../proofs/square-criterion-coverage.md), written 2. Keep the synthesis; test the wider proof before replacement. [Fail direct coverage](square-criterion-primary-coverage-result.json).
 - [colt-serial-implication-audit](colt-serial-implication-audit.md) — COLT: [short synthesis](../proofs/serial-implication.md) at written level 2. Count marked short views, then apply the inherited test. No priority finding. [Pass](colt-serial-implication-audit-result.json).
 - [d1-short-core-dependency-trace](d1-short-core-dependency-trace.md) — ICML D1: [short proof](../paper/last-iterate-sgd/main-proof.md) · [two derivations](../proofs/short-core-dependency-trace.md) · [source checks](d1-short-core-dependency-trace-sources.json). Both abstract claims retained, written 2. [Pass](d1-short-core-dependency-trace-result.json).
@@ -59,6 +59,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML: [stopped sublevels](stopped-sublevel-full-class.md) retain the actual crossing, not a cap. A legal terminal shock defeats a cap but not the tail bound. Do not repeat the full proof choice without a failed step, a contradictory instance or a simpler control. Earlier set-distance credit remains open.
 - ICML: [PPS AT1](square-criterion-primary-coverage.md) already checked in both editions. Expected last bounds do not transfer to all-index almost-sure rates on those steps. Do not repeat without changed proof or witness defect. Not an all-schedule IID lower bound.
 - COLT: [joint implication](colt-serial-implication-audit.md) settled for the two pinned proofs. No repeat of simultaneous-bin conditioning or depletion estimates. Reopen for earlier aligned coverage, a legal leak or a proof defect. Isolation and significance still need review.
 - ICML D1: [standalone proof](d1-short-core-dependency-trace.md) passed internally. Do not repeat unchanged; reopen on a dependency defect or new cut. Not a specialist review, priority finding or page check.
