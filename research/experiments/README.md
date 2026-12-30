@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [siam-fixed-witness-attribution](siam-fixed-witness-attribution.md) — ICML D1: registered journal-edition check.
 - [colt-pending-width-certificate](colt-pending-width-certificate.md) — COLT: [matching minimax order](../proofs/pending-width.md) for isolated copies on capped square horizons. [Upper rate inherited](colt-pending-width-certificate-sources.json). [Pass, written 2](colt-pending-width-certificate-result.json).
 - [hudiani-published-excursion-credit](hudiani-published-excursion-credit.md) — ICML D1: [published pages authenticated](hudiani-published-excursion-credit-sources.json). [Direct transfer fails, including the selected interval](../proofs/published-excursion.md). [Manuscript credit](../paper/last-iterate-sgd/README.md#question). [Fail for transfer, written 2](hudiani-published-excursion-credit-result.json).
 - [colt-selected-view-hazard](colt-selected-view-hazard.md) — COLT: [one bias for every randomized route](../proofs/selected-view-hazard.md) · [sources](colt-selected-view-hazard-sources.json) · [theorem](../paper/colt/chain-retirement.md#a-lower-bound-for-randomized-routing). [Pass, written 2](colt-selected-view-hazard-result.json).
