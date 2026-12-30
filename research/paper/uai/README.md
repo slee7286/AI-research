@@ -259,6 +259,10 @@ $$
 $$
 The [proof](../../proofs/half-share-coefficient.md) first shows $t/h\to1/2$ by comparing unconditional expected widths, not by assuming exact centrality. Near either complement only boundedly many exchanges can matter. Around $A\triangle B$, retention and a cut of a same-side endpoint permit at most $(z+o(1))\sqrt h$ exchanges. For any fixed $1<\lambda<z$ omit $2\lfloor\lambda\sqrt h/2\rfloor$ positives of one exclusive and replace them equally by shared positives and outsiders. This moves the two observations in opposite directions within the passing region. A discrete tail comparison then excludes a full integer from one projection while the truth still extends. The earlier outsider-only construction cannot reach this radius. These are labeled counts, not a useful frequency of improvement; neither a finite onset nor a coefficient for other shares follows.
 
+**There is no second constant.** For this same truth write $R=\sqrt h$ and $D_h=(\log M_h-zR\log h)/R$. Through even sizes,
+$$-\infty<\liminf D_h<\limsup D_h=z[2-\log(2z^2)].$$
+The [lattice proof](../../proofs/half-share-lattice.md) shows why a continuous approximation alone misses the gap. Maximizing the number of labeled choices requires balancing the exclusive removals and splitting the insertions evenly between intersection and outside. When the fractional part of $zR/2$ tends to $1/4$, comparison of unconditional mean widths keeps $t$ within $O(R)$ of $h/2$. Near that balanced split the two integer offsets agree, precluding either cut. At even sizes with $zR/2$ approaching an integer from below at a suitable rate, a vanishing relative imbalance forces a whole integer cut while retaining both truths. This is a refinement of an exponentially rare count, not a practical gain or a formula for the exact lower limit.
+
 ## Sources
 
 [3] https://userweb.ucs.louisiana.edu/~kxk4695/2022-LV-CS-2.pdf

@@ -2,6 +2,8 @@
 
 Refer **only** the local PDF with SHA-256 `140033bd2201cf0f8069088c7e8e1a8ba86759a250dd9d24731e39affda64541` for specialist review. This is a comparative result on a rendering of a written level-2 argument. The [previous failure](export-audit.md) stands. Neither an independent human proof review nor a release, novelty, anonymity or AI-disclosure clearance follows.
 
+**T2 in print.** The [two-way reconstruction](../../proofs/referral-order.md) recovers the pre-draw order from these bytes alone. The pilot subsequence selects a target; the witness may thin that subsequence again. Refer the same PDF, not a composite with the separate I4 addendum. This audit of the second promise does not certify the upper proof in print.
+
 ## What was fixed before the build
 
 The [registered comparison](../../experiments/square-italic-embedding-invariance.md) permits a map change, not new TeX. The reader should be able to render the titles even without any fonts installed. The old PDF has 14 programs for 15 Type 1 faces: page 5 uses Times-Italic, object 64 0, with only reencoding in the map. A normal viewer could already draw these titles using a local substitute. We preserved that control without rescoring it.
