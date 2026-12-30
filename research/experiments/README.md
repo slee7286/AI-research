@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [siam-fixed-witness-attribution](siam-fixed-witness-attribution.md) — ICML D1: [Edition checks](siam-fixed-witness-attribution-sources.json): the open PDF is a conference abstract, not the journal proof.
+- [siam-fixed-witness-attribution](siam-fixed-witness-attribution.md) — ICML D1: journal comparison blocked · [edition checks](siam-fixed-witness-attribution-sources.json): the open PDF is a conference abstract, not the journal proof.
 - [colt-pending-width-certificate](colt-pending-width-certificate.md) — COLT: [matching minimax order](../proofs/pending-width.md) for isolated copies on capped square horizons. [Upper rate inherited](colt-pending-width-certificate-sources.json). [Pass, written 2](colt-pending-width-certificate-result.json).
 - [hudiani-published-excursion-credit](hudiani-published-excursion-credit.md) — ICML D1: [published pages authenticated](hudiani-published-excursion-credit-sources.json). [Direct transfer fails, including the selected interval](../proofs/published-excursion.md). [Manuscript credit](../paper/last-iterate-sgd/README.md#question). [Fail for transfer, written 2](hudiani-published-excursion-credit-result.json).
 - [colt-selected-view-hazard](colt-selected-view-hazard.md) — COLT: [one bias for every randomized route](../proofs/selected-view-hazard.md) · [sources](colt-selected-view-hazard-sources.json) · [theorem](../paper/colt/chain-retirement.md#a-lower-bound-for-randomized-routing). [Pass, written 2](colt-selected-view-hazard-result.json).
@@ -55,6 +55,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML D1: [JNN journal access](siam-fixed-witness-attribution.md) is blocked. The open PMLR PDF points back to v2. No repeated access or v2 proof audit without a new authenticated edition; no inference about the journal witness.
 - COLT: [pending width](../proofs/pending-width.md) uses the peak **including** the decision, not final backlog. No rounding needed. BOLD plus the dual already gives the upper rate. Reopen for a legal timing, fractional or regret defect; audit the lower comparison rather than trying more tie rules.
 - ICML D1: [published Hudiani proof](../proofs/published-excursion.md) authenticated. The raw-gap inequality fails before stopping and even the unstopped proof uses a Taylor budget that can fail for all eligible starts at once. Reopen for another argument, correction or control defect, not a relaxed constant or a restart.
 - COLT: [biased signs on short histories](../proofs/selected-view-hazard.md) give one law, not one fixed input for every learner. The remaining hazard may vanish and some copies see many signs. Use only timing-selected short decisions and one comparator. Reopen for a legal side channel, charge or testing defect, or aligned prior proof.
