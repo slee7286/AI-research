@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "4a36c47192547f85f9285762fdb2f514dcb963613375cd04943242ecc02fce4a",
+  "verdict": "fail",
+  "finding": "Direct coverage fails, not the prior expected rates or the square theorem. For either PPS second-moment anytime rule a fixed IID law gives infinite normalized limsup almost surely at the attainable target n^(-1/8), even after clipping. Their proof does not give necessity for every schedule. Raw projection plus stopped sublevel distances gives a different square upper proof. Keep the existing synthesis credit.",
+  "evidence_level": "counterexample",
+  "maturity": 2,
+  "statement": "For either PPS AT1 rule at p=2 and each fixed positive tuning and finite batch size, one fixed IID linear-loss distribution yields infinite limsup of the last gap divided by n^(-1/8) almost surely. The same holds without clipping at these steps. In contrast, for each admissible finite-mass profile B_n, raw steps 1/(n B_n) chosen before the instance give almost-sure little-o on each square instance.",
+  "assumptions": "Unit square, start (1,0), global convex 1-Lipschitz objective. Raw update uses the global subgradient conditional mean given pre-response history and conditional raw second moment at most two. Positive finite nondecreasing L_n with L_n/n eventually nonincreasing to zero, B_n=(L_n/n)^(1/4), finite sum of 1/(n L_n) for the upper. The PPS example uses fresh independent draws, unbounded sample gradients, batch-mean clipping before projection.",
+  "prior_result": "Parletta, Paudice and Salzo arXiv:2410.00573v1 Theorem 3 (5.4) pp.10–11 and v2 Theorem 4 (4.10) pp.19–20: expected last gap with differing AT1 steps. v2 Lemma 3 (3.2) p.7 gives projection algebra; (4.1) p.14 controls expected suffix differences, not a stopped exit. Theorem 2 (3.8) p.10 concerns averages. OPW unchanged.",
+  "argument": "research/proofs/square-criterion-coverage.md: f(t,y)=y, second-coordinate sample 1+SW/3 for independent fair sign and Pareto tail of exponent 9/4. Independent adverse batches force projected gap at least n^(-1/16) at n+1 with nonsummable probabilities of polynomial power 63/64. For raw target-tuned steps, charge missed sublevels to summable expected weighted gaps and stopped exits to normalized squared steps with bounded overlap.",
+  "independent_check": "Reconstructed the draw from a uniform variable, integrated its second moment and bounded empty dyadic blocks using all-negative batches. Expanded the projection bound directly; recovered the exit estimate via a nonnegative supermartingale starting at the variance budget. Both checks agree. Same integrator, no external review.",
+  "evidence": "research/experiments/square-criterion-primary-coverage.md; research/experiments/square-criterion-primary-coverage-sources.json; research/proofs/square-criterion-coverage.md (edition comparison, pre-expectation estimate, fixed law and reverse check).",
+  "limitation": "Two editions of one different work, not an exhaustive priority review. A counterexample to prescribed schedules at a convergent target is not an all-schedule IID converse. The alternative upper proof here is for the square only.",
+  "reversal": "Reopen on a defect in the moment, projection, stopping or recurrence check, or a distinct aligned prior implication including target-dependent steps and a pre-draw fixed witness per schedule at every divergent profile.",
+  "ai_use": "Hermes gpt-6.3-astra compared primary text and rendered equations, constructed and checked the example and proof, updated manuscript and matrix. Poppler transcription, Python rational arithmetic and citation checks; no execution worker. Independent human verification outstanding.",
+  "paper_delta": "ICML Question and attribution matrix now separate the clipped expected bounds, fixed IID obstruction and alternate square proof. Keep the abstract, OPW and Hardy synthesis credit, and existing full-scope proof pending audit.",
+  "cost": "Registration through verified evidence push including documentation: 12.72 min, local CPU, 3,788,103 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 38 calls, 123,639 uncached input, 25,403 output including 9,454 reasoning, 5,733,728 cache read, 0 cache write. Dec 30 standard price scenarios USD 4.2987 short or 8.0894 long. Actual tier, billing and CPU seconds unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Can a stopped sublevel-distance proof replace the moving-envelope sufficiency argument on the full finite-dimensional closed convex class, without a diameter bound or any loss in the all-index almost-sure conclusion?"
+  }
+}
