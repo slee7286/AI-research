@@ -1,17 +1,15 @@
 """Committee prompt isolation and two-phase acceptance in a disposable lab."""
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from research.tools import next_search
-from research.tools.models import Record
+from research.tools import common, next_search
+from research.tools.models import Record, decode_object
 
-if __package__:
-    from .handoff_fixture import HandoffFixture
-else:
-    from handoff_fixture import HandoffFixture
+from tests.handoff_fixture import HandoffFixture
 
 
 class Committee(unittest.TestCase):
@@ -27,8 +25,8 @@ class Committee(unittest.TestCase):
         self.fx.receipt.write_text(json.dumps(self.fx.result))
         self.raw = self.fx.receipt.read_bytes()
         self.pending = self.fx.lab / '.handoff-pending.json'
-        self.calls = []
-        self.change = lambda role, proposal: proposal
+        self.calls: list[tuple[str, str]] = []
+        self.change: Callable[[str, Record], Record] = lambda role, proposal: proposal
         for item in [patch.object(next_search, 'search', side_effect=self.answer),
                      patch('time.sleep'), patch('builtins.print')]:
             item.start()
@@ -62,7 +60,7 @@ class Committee(unittest.TestCase):
         self.assertEqual(self.fx.receipt.read_bytes(), self.raw)
         self.assertEqual(self.fx.plan.read_bytes(), self.fx.original)
         self.assertFalse((self.fx.archive / 'control').exists())
-        return json.loads(self.pending.read_bytes())
+        return decode_object(self.pending.read_bytes())
 
     def test_preview_retries_only_director_with_exact_control_correction(self) -> None:
         from research.tools import handoff
@@ -140,7 +138,7 @@ class Committee(unittest.TestCase):
 
     def test_real_checkout_needs_preview_before_publication(self) -> None:
         from research.tools import handoff
-        with patch.object(handoff.common, 'ROOT', self.fx.lab.parent):
+        with patch.object(common, 'ROOT', self.fx.lab.parent):
             with self.assertRaisesRegex(ValueError, 'fixture'):
                 handoff.complete(lab=self.fx.lab, search=self.fx.search)
             with self.assertRaisesRegex(ValueError, 'make plan'):

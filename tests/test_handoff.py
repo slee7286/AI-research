@@ -7,10 +7,7 @@ from unittest.mock import patch
 from research.tools import handoff
 from research.tools.models import Record
 
-if __package__:
-    from .handoff_fixture import HandoffFixture
-else:
-    from handoff_fixture import HandoffFixture
+from tests.handoff_fixture import HandoffFixture
 
 
 class Handoff(HandoffFixture):
@@ -112,7 +109,8 @@ class Handoff(HandoffFixture):
     def test_concurrent_edits_during_search_are_not_clobbered(self) -> None:
         def edit(_: str) -> Record:
             self.plan.write_text("Replacement by another editor.")
-            return self.search.return_value
+            value: Record = self.search.return_value
+            return value
 
         with self.assertRaises(ValueError):
             handoff.complete(self.result, lab=self.lab, search=edit)

@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 
 from research.tools import planning
 from research.tools.common import sha
-from research.tools.models import Record
+from research.tools.models import Invocation, Record
 
 
 class Coordinator(unittest.TestCase):
@@ -32,7 +32,7 @@ class Coordinator(unittest.TestCase):
     def journal(self) -> planning.Journal:
         return planning.Journal(self.folder, self.bound, self.guard)
 
-    def tasks(self, invoke: planning.Invocation) -> list[planning.Task]:
+    def tasks(self, invoke: Invocation) -> list[planning.Task]:
         return [planning.Task(role, role, invoke, self.coordinator_only) for role in self.roles]
 
     def test_outstanding_reservations_do_not_collide(self) -> None:

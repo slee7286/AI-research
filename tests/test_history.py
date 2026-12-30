@@ -9,12 +9,8 @@ from research.tools import handoff, planning, study
 from research.tools.common import sha
 
 
-if __package__:
-    from .handoff_fixture import HandoffFixture
-    from .test_checkpoint import git, repository
-else:
-    from handoff_fixture import HandoffFixture
-    from test_checkpoint import git, repository
+from tests.handoff_fixture import HandoffFixture
+from tests.test_checkpoint import git, repository
 
 
 class Compatibility(unittest.TestCase):

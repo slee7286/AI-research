@@ -10,10 +10,7 @@ from unittest.mock import Mock, patch
 from research.tools import handoff
 from research.tools.models import Record
 
-if __package__:
-    from .test_checkpoint import repository
-else:
-    from test_checkpoint import repository
+from tests.test_checkpoint import repository
 
 
 class HandoffFixture(unittest.TestCase):

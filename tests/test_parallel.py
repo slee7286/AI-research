@@ -11,10 +11,7 @@ from unittest.mock import Mock, patch
 from research.tools import parallel, publication
 from research.tools.common import sha
 
-if __package__:
-    from .test_checkpoint import git, repository
-else:
-    from test_checkpoint import git, repository
+from tests.test_checkpoint import git, repository
 
 
 # A real process barrier: serial execution cannot pass this fixture.
@@ -241,7 +238,7 @@ class Parallel(PaperLab):
             return -9
 
         job.wait.side_effect = wait
-        parallel.finish_lane(lane, job, dict(key=self.key), None, 0)
+        parallel.finish_lane(lane, job, dict(key=self.key), "unreachable", 0)
         row = json.loads((lane / 'receipt.json').read_bytes())
         self.assertEqual(row['state'], 'timeout')
         self.assertEqual(events.read_bytes(), b'last partial output\xff')

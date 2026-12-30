@@ -3,13 +3,10 @@
 from unittest.mock import patch
 
 from research.tools import handoff
+from research.tools.models import Record
 
-if __package__:
-    from .handoff_fixture import HandoffFixture
-    from .test_checkpoint import git
-else:
-    from handoff_fixture import HandoffFixture
-    from test_checkpoint import git
+from tests.handoff_fixture import HandoffFixture
+from tests.test_checkpoint import git
 
 
 class Portfolio(HandoffFixture):
@@ -160,6 +157,7 @@ class Portfolio(HandoffFixture):
                      next_papers={"noise": "Is variance necessary?"})
         with self.assertRaisesRegex(ValueError, "stalled_turns"):
             handoff.validate_result(self.result, self.original, require_portfolio=True)
+        change: Record
         for change in ({"deadlocks": {}}, {"deadlocks": {"rates": " "}},
                        {"deadlocks": {"unknown": "New source."}}, {"stalled_turns": {"rates": True}},
                        {"stalled_turns": {"rates": -1}}, {"stalled_turns": {}},

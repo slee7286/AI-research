@@ -1,17 +1,14 @@
 """Run the experiment lifecycle in a disposable research tree, never the lab."""
 
 import json
+import subprocess
 from unittest.mock import Mock, patch
 
 from research.tools import handoff
 from research.tools.models import Record
 
-if __package__:
-    from .handoff_fixture import HandoffFixture
-    from .test_checkpoint import git
-else:
-    from handoff_fixture import HandoffFixture
-    from test_checkpoint import git
+from tests.handoff_fixture import HandoffFixture
+from tests.test_checkpoint import git
 
 
 class PlannerTransport(HandoffFixture):
@@ -20,7 +17,7 @@ class PlannerTransport(HandoffFixture):
 
         choices = self.proposal["ranked"]
         verbose = choices[2]["why"].replace("Advance:", "Advance one lemma or result:")
-        bad = dict(self.proposal, ranked=[*choices[:2], dict(choices[2], why=verbose)])
+        bad: Record = dict(self.proposal, ranked=[*choices[:2], dict(choices[2], why=verbose)])
         self.receipt.write_text(json.dumps(self.result))
         grade = self.receipt.read_bytes()
         responses = iter([bad, self.proposal])
@@ -43,7 +40,7 @@ class PlannerTransport(HandoffFixture):
     def test_malformed_planner_output_pauses_burst_not_same_day_recovery(self) -> None:
         from research.tools import next_search
 
-        bad = dict(self.proposal, ranked=[])
+        bad: Record = dict(self.proposal, ranked=[])
         search = Mock(side_effect=lambda _: next_search.parse(self.planner_events(bad)))
         with patch("time.sleep"), patch("builtins.print"), self.assertRaisesRegex(ValueError, "role"):
             handoff.complete(self.result, lab=self.lab, search=search)
@@ -83,7 +80,7 @@ class PlannerTransport(HandoffFixture):
         self.assertEqual(self.plan.read_bytes(), self.original)
 
     def test_isolated_sessions_never_enable_delegation(self) -> None:
-        with patch.object(handoff.subprocess, "run", side_effect=OSError) as run:
+        with patch.object(subprocess, "run", side_effect=OSError) as run:
             for searching in (False, True, False, True):
                 with self.assertRaises(OSError):
                     handoff.next_search.search("packet", searching=searching)

@@ -4,10 +4,7 @@ import hashlib
 
 from research.tools import handoff
 
-if __package__:
-    from .handoff_fixture import HandoffFixture
-else:
-    from handoff_fixture import HandoffFixture
+from tests.handoff_fixture import HandoffFixture
 
 
 class Render(HandoffFixture):

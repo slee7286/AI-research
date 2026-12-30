@@ -5,11 +5,9 @@ import json
 from unittest.mock import patch
 
 from research.tools import handoff
+from research.tools.models import Record
 
-if __package__:
-    from .handoff_fixture import HandoffFixture
-else:
-    from handoff_fixture import HandoffFixture
+from tests.handoff_fixture import HandoffFixture
 
 
 class Validation(HandoffFixture):
@@ -118,7 +116,7 @@ class Validation(HandoffFixture):
     def test_worker_requires_observed_hits_not_just_a_model_claim(self) -> None:
         from research.tools import next_search
 
-        search = {"type": "tool_use", "name": "web_search", "tool_call_id": "q"}
+        search: Record = {"type": "tool_use", "name": "web_search", "tool_call_id": "q"}
         search["input"] = {"query": "encoder state drift", "limit": 2}
         body = {"success": True, "data": {"web": [{"url": self.proposal["lead"]}]}}
         response = dict(search, type="tool_result", output=json.dumps(body))
@@ -129,7 +127,7 @@ class Validation(HandoffFixture):
         parsed = next_search.parse([start, search, second, response, reply, end])
         self.assertEqual(parsed["queries"], self.search.return_value["queries"])
         self.assertEqual(parsed["proposal"], self.proposal)
-        for events in (
+        cases: tuple[list[Record], ...] = (
             [start, end],
             [start, search, response, end],
             [start, search, response, dict(search, tool_call_id="r"), reply, end],
@@ -139,7 +137,8 @@ class Validation(HandoffFixture):
             [start, search, dict(response, tool_call_id="wrong"), end],
             [start, search, dict(response, output="{}"), end],
             [start, search, response, dict(end, exit_code=1)],
-        ):
+        )
+        for events in cases:
             with self.subTest(events=events), self.assertRaises(ValueError):
                 next_search.parse(events)
 
@@ -174,12 +173,14 @@ class Validation(HandoffFixture):
         self.assertFalse(self.receipt.exists())
 
     def test_bad_nested_records_fail_as_schema_errors(self) -> None:
+        change: Record
         for change in ({'proposal': []}, {'proposal': {}}, {'queries': [1, 2]},
                        {'proposal': dict(self.proposal, ranked=[None] * 3)},
                        {'queries': [{'query': 'one', 'urls': [self.proposal['lead']], 'extra': 1}]},
                        {'routing_version': True}, {'routing_version': 3}):
             with self.subTest(keys=list(change)), self.assertRaises(ValueError):
                 handoff.validate_decision(self.search.return_value | change)
+        four: Record | None
         for four in (None, {}, {'arms': [], 'evidence': {}}):
             with self.subTest(four=four), self.assertRaises(ValueError):
                 handoff.validate_result(dict(self.result, four=four), self.original)

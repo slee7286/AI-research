@@ -20,6 +20,6 @@ class Contracts(unittest.TestCase):
         self.assertIsNone(models.routing({}))
         for version in (1, 2):
             self.assertEqual(models.routing({'routing_version': version}), version)
-        for version in (None, True, 1.0, 0, '2', 3):
+        for unsupported in (None, True, 1.0, 0, '2', 3):
             with self.assertRaisesRegex(ValueError, 'unknown routing'):
-                models.routing({'routing_version': version})
+                models.routing({'routing_version': unsupported})

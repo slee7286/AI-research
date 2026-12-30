@@ -1,4 +1,5 @@
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -200,11 +201,12 @@ class DispatchTests(unittest.TestCase):
 
     def test_worker_rejects_tool_events_even_on_success(self) -> None:
         model = d.ROUTES["challenge"][1]
+        assert model is not None
         events = [{"type": "system", "subtype": "init", "model": model},
                   {"type": "tool_use", "name": "todo"},
                   {"type": "result", "exit_code": 0, "text": "Untrusted reply"}]
-        result = d.subprocess.CompletedProcess([], 0, stdout="\n".join(map(json.dumps, events)))
-        with patch.object(d.subprocess, "run", return_value=result) as run, self.assertRaises(ValueError):
+        result = subprocess.CompletedProcess([], 0, stdout="\n".join(map(json.dumps, events)))
+        with patch.object(subprocess, "run", return_value=result) as run, self.assertRaises(ValueError):
             d.worker(model, "claim")
         argv = run.call_args.args[0]
         self.assertIn("--oneshot", argv)
@@ -213,10 +215,12 @@ class DispatchTests(unittest.TestCase):
 
     def test_one_turn_worker_uses_gateway_compatible_timeout(self) -> None:
         with (
-            patch.object(d.subprocess, "run", side_effect=OSError) as run,
+            patch.object(subprocess, "run", side_effect=OSError) as run,
             self.assertRaises(OSError),
         ):
-            d.worker(d.ROUTES["extract"][1], "excerpt")
+            model = d.ROUTES["extract"][1]
+            assert model is not None
+            d.worker(model, "excerpt")
         argv = run.call_args.args[0]
         self.assertNotIn("--run-budget", argv)
         self.assertEqual(run.call_args.kwargs["timeout"], 90)

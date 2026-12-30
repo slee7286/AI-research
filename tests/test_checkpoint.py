@@ -51,7 +51,7 @@ class Checkpoint(unittest.TestCase):
 
     def test_remote_check_requires_public_lab_origin(self) -> None:
         url = 'https://github.com/slee7286/AI-research.git'
-        with patch.object(checkpoint.subprocess, 'check_output', return_value='PUBLIC\n') as gh:
+        with patch.object(subprocess, 'check_output', return_value='PUBLIC\n') as gh:
             checkpoint.require_public_origin(url)
             with self.assertRaisesRegex(ValueError, 'origin'):
                 checkpoint.require_public_origin('https://github.com/slee7286/unrelated.git')

@@ -5,12 +5,8 @@ from unittest.mock import patch
 
 from research.tools import handoff
 
-if __package__:
-    from .handoff_fixture import HandoffFixture
-    from .test_checkpoint import git
-else:
-    from handoff_fixture import HandoffFixture
-    from test_checkpoint import git
+from tests.handoff_fixture import HandoffFixture
+from tests.test_checkpoint import git
 
 
 class Lifecycle(HandoffFixture):
