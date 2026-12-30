@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [colt-uniform-opening-crosswalk](colt-uniform-opening-crosswalk.md)
 - [square-compact-retention-audit](square-compact-retention-audit.md) — Written 2: [separate D1 deduction](../paper/last-iterate-sgd/retention-addendum.md), [last public slot](../proofs/last-slot.md) and [printed nested reuse](../proofs/nested-flush.md) pass. [Half-share coefficient](../proofs/half-share-coefficient.md) equals the standard normal 79/80 quantile.
 - [square-proposition-one-retention-audit](square-proposition-one-retention-audit.md) — [D1 proof deduction](../proofs/proposition-one-retention.md) passes; [subgraph transfer](../proofs/subgraph-aggregation.md) fails; [Track A export](../paper/icalp/layout-audit.md) passes for review; [successful shortening log count](../proofs/shortening-shell.md) has matching order.
 - [square-italic-embedding-invariance](square-italic-embedding-invariance.md) — [ICML map-only PDF](../paper/last-iterate-sgd/embedding-audit.md) passes for specialists; [COLT direct transfer](../proofs/joint-communication.md) fails; [Track A source](../paper/icalp/track-a.tex) preserved, PDF blocked; [UAI shortening exponent](../paper/uai/README.md#how-often-does-a-successful-audit-shorten-an-interval) passes.
