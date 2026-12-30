@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [projected-envelope-proof-credit](projected-envelope-proof-credit.md) — ICML D1: registered proof-level comparison of the moving envelope, oracle and projected update.
 - [uai-audit-coverage-implication](uai-audit-coverage-implication.md) — UAI: [audit inversion](../proofs/audit-coverage.md), written 2. Coverage inherited. At fixed sample size, sharp for monotone count functions with separate budgets; audit identities can help. [Sources](uai-audit-coverage-implication-sources.json). [Grade](uai-audit-coverage-implication-result.json).
 - [hudiani-stopped-gap-transfer](hudiani-stopped-gap-transfer.md) — ICML D1: [never-hit counterexample](../proofs/stopped-gap-transfer.md), written 2. Direct raw-gap transfer fails, not the rate. [Sources](hudiani-stopped-gap-transfer-sources.json). [Grade](hudiani-stopped-gap-transfer-result.json).
 - [colt-reduction-interface-audit](colt-reduction-interface-audit.md) — COLT: [published interfaces](../proofs/reduction-interfaces.md) support a specific first-free implementation, not universal attribution. [Editions and queries](colt-reduction-interface-audit-sources.json). [Blocked](colt-reduction-interface-audit-result.json) on the scope of the list invariant.
