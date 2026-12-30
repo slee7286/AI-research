@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "aacc11afcf9e2356f7362e3c5577f63c609f2a9fd722b0ed85512af3a33ea7fb",
+  "verdict": "fail",
+  "finding": "COLT: the checked causal updates do not yield the pooled rate by a sharper analysis alone. One capped schedule gives actual regret of order at least T^(2/3) on some fixed input for any stationary nonincreasing reported-score rule or fixed projected step. Keep the prior-by-prior proof of O(sqrt(T log T)); this does not refute pooling or settle priority. Return to ICML weighted converse credit.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For each positive multiple n of eight, T=n^6, one delivery clock with full UB at most 2 sqrt(T) supports a uniform four-table law giving expected regret at least T^(2/3)/256 for every stationary nonincreasing marginal response to the reported cumulative difference. On that clock for each fixed projected step there exists a fixed table with at least that regret. The sampled two-action Theorem 4 tuning suffers at least T/8 on a constant table.",
+  "assumptions": "Two binary experts. Oblivious joint table; independent private coins. Full labeled batches through the preceding date only, no scalar loss. Comparator is the better fixed expert on each realized table. Fixed parameters may use the clock. Projection on [0,1] after each batch uses the loss difference; a single nonnegative step, arbitrary initialization. For the sampled update use the stated gamma, positive eta and actual maximum delay.",
+  "prior_result": "Gatmiry and Schneider (3), pp.6–7 supply the program with known graph. Quanrud and Khashabi author PDF (2) p.4, Lemmas 3.3–3.4 pp.7–8 and (9) p.13 retain signed drift. Van der Hoeven et al. COLT 2023 (1)–(2) pp.4–5, (7) p.20 and Theorem 4 p.8: stability and missing loss costs, not a uniform bound under the chain cap.",
+  "argument": "research/proofs/causal-proof-credit.md: hold h=n^2 reports through L=n^4/64 immediate dates, repeat n^2 times. One chain per held position plus immediate chain. Constant inputs punish small response range, alternating runs punish large range. Shorten active runs for clipping. Barrier derivative checks the sampled variant. In the retained pooled proof first substitute in signed expectation at delivery, then bound variation pathwise and apply finite minimax.",
+  "independent_check": "Same integrator. Compared the full and delivery-ordered score walks, expanded the unprojected within-batch drift, and replayed n=8,16 with exact integers and rational steps. Verified conditional comparator by fixed-date indicators, best response by history cells and policy invariance by tape replay. Raw/layout and page render checks pin editions. Not external or formal verification.",
+  "evidence": "research/proofs/causal-proof-credit.md and research/experiments/colt-causal-proof-credit-sources.json; manuscript research/paper/colt/chain-retirement.md, Pooling the reports.",
+  "limitation": "Three works, fixed updates. Not a pooled lower bound, a result against arbitrary adaptive schedules or a priority search. The isolated comparison requires loss-blind assignment, reuse after delivery and no loss sharing.",
+  "reversal": "Reopen on an aligned causal guarantee for every capped table or every joint prior plus justified conversion, or on a legal counterexample to the timing, clock, regret or minimax calculations.",
+  "ai_use": "Integrator checked primary sources, derived and replayed the witnesses, audited the proof and edited the manuscript. No execution worker or three-turn stall. Planning is not a referee audit.",
+  "paper_delta": "COLT now records the fixed-update obstruction and retains the pooled separation as a candidate without priority clearance. ICML remains unchanged; review weighted strict-prefix credit before Jan 5.",
+  "cost": "Registration through verified evidence push including documentation: 13.29 min, local CPU, 3,660,174 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 34 calls, 108,453 uncached input, 26,511 output including 9,975 reasoning, 4,986,739 cache read, 0 cache write. Dec 30 standard price scenarios USD 3.9228 short or 7.3153 long. Actual tier, billing and CPU seconds unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "colt": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does a prior weighted sequence or interpolation criterion already characterize when finite normalized step energy can coexist with an eventual uniform positive lower bound on the target times the strict prefix, beyond the checked inclusive Hardy estimate?"
+  }
+}

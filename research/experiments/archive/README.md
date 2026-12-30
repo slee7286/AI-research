@@ -57,3 +57,4 @@
 - 2026-12-30 · [colt-pooled-posterior-variation](colt-pooled-posterior-variation/next.md) · [pass](../colt-pooled-posterior-variation-result.json) · [search](colt-pooled-posterior-variation/decision.json) → d1-common-schedule-implication-audit
 - 2026-12-30 · [d1-common-schedule-implication-audit](d1-common-schedule-implication-audit/next.md) · [pass](../d1-common-schedule-implication-audit-result.json) · [search](d1-common-schedule-implication-audit/decision.json) → anytime-stopped-crossing-transfer
 - 2026-12-30 · [anytime-stopped-crossing-transfer](anytime-stopped-crossing-transfer/next.md) · [pass](../anytime-stopped-crossing-transfer-result.json) · [search](anytime-stopped-crossing-transfer/decision.json) → colt-causal-proof-credit
+- 2026-12-30 · [colt-causal-proof-credit](colt-causal-proof-credit/next.md) · [fail](../colt-causal-proof-credit-result.json) · [search](colt-causal-proof-credit/decision.json) → d-one-tail-capacity-attribution
