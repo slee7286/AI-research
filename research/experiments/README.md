@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [colt-serial-implication-audit](colt-serial-implication-audit.md) — COLT: serial conditioning fails even at capacity; a short rank count plus the inherited sign test suffices.
+- [colt-serial-implication-audit](colt-serial-implication-audit.md) — COLT: [short synthesis](../proofs/serial-implication.md) at written level 2. Count marked short views, then apply the inherited test. No priority finding.
 - [d1-short-core-dependency-trace](d1-short-core-dependency-trace.md) — ICML D1: [short proof](../paper/last-iterate-sgd/main-proof.md) · [two derivations](../proofs/short-core-dependency-trace.md) · [source checks](d1-short-core-dependency-trace-sources.json). Both abstract claims retained, written 2. [Pass](d1-short-core-dependency-trace-result.json).
 - [siam-fixed-witness-attribution](siam-fixed-witness-attribution.md) — ICML D1: journal comparison blocked · [edition checks](siam-fixed-witness-attribution-sources.json): the open PDF is a conference abstract, not the journal proof. [Blocked](siam-fixed-witness-attribution-result.json).
 - [colt-pending-width-certificate](colt-pending-width-certificate.md) — COLT: [matching minimax order](../proofs/pending-width.md) for isolated copies on capped square horizons. [Upper rate inherited](colt-pending-width-certificate-sources.json). [Pass, written 2](colt-pending-width-certificate-result.json).
@@ -57,6 +57,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- COLT: [joint implication](colt-serial-implication-audit.md) settled for the two pinned proofs. No repeat of simultaneous-bin conditioning or depletion estimates. Reopen for earlier aligned coverage, a legal leak or a proof defect. Isolation and significance still need review.
 - ICML D1: [standalone proof](d1-short-core-dependency-trace.md) passed internally. Do not repeat unchanged; reopen on a dependency defect or new cut. Not a specialist review, priority finding or page check.
 - ICML D1: [JNN journal access](siam-fixed-witness-attribution.md) is blocked. The open PMLR PDF points back to v2. No repeated access or v2 proof audit without a new authenticated edition; no inference about the journal witness.
 - COLT: [pending width](../proofs/pending-width.md) uses the peak **including** the decision, not final backlog. No rounding needed. BOLD plus the dual already gives the upper rate. Reopen for a legal timing, fractional or regret defect; audit the lower comparison rather than trying more tie rules.
