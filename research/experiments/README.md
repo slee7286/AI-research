@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [published-discrete-clock-credit](published-discrete-clock-credit.md) — ICML D1: registered a comparison with the published slow-convergence chapter.
+- [published-discrete-clock-credit](published-discrete-clock-credit.md) — ICML D1: [published clock audit](../proofs/published-discrete-clock.md) · [sources](published-discrete-clock-credit-sources.json).
 - [colt-oblivious-routing-dual](colt-oblivious-routing-dual.md) — COLT: [one law against all causal routers](../proofs/oblivious-routing-dual.md) · [sources and controls](colt-oblivious-routing-dual-sources.json). Criterion only; randomized lower bound open. [Pass, written 2](colt-oblivious-routing-dual-result.json).
 - [icml-abstract-claim-reconstruction](icml-abstract-claim-reconstruction.md) — ICML D1: [working abstract](../paper/last-iterate-sgd/README.md#working-abstract) retains the criterion and target dependence as synthesis. [Sentence audit](../proofs/abstract-claim-audit.md) · [sources](icml-abstract-claim-reconstruction-sources.json) · [pass, written 2](icml-abstract-claim-reconstruction-result.json).
 - [universal-schedule-profile-diagonal](universal-schedule-profile-diagonal.md) — ICML D3: [no common deterministic schedule](../proofs/universal-schedule.md), written 2. One attainable profile and one fixed instance per schedule. [Sources and exact checks](universal-schedule-profile-diagonal-sources.json). [Grade](universal-schedule-profile-diagonal-result.json).

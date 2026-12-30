@@ -1,0 +1,296 @@
+{
+  "study": "published-discrete-clock-credit",
+  "plan_sha256": "4ad0af98a2166fdf701b0ecebc18fdee7bfe993a54229e2f1df182b5a890629e",
+  "baseline": "2303c543e38150a0b781d08c6c20bd60530b3742",
+  "registration": "6b26d440b04601e191c0f1eabef09d2734e25c69",
+  "date_utc": "2026-12-30",
+  "scope": "Credit for one deterministic finite-energy witness. Compare editions by construction, then check the missing implications in research/proofs/published-discrete-clock.md. No broad novelty claim.",
+  "local": [
+    {
+      "command": "python3 -m research.tools.literature search '\"Siegel\" AND \"Wojtowytsch\"' --limit 5",
+      "exit": 0,
+      "output": "No local matches; check live literature before inferring a gap."
+    },
+    {
+      "command": "python3 -m research.tools.literature search '\"gradient flows\" AND \"Hilbert spaces\"' --limit 5",
+      "exit": 0,
+      "output": "No local matches; check live literature before inferring a gap."
+    }
+  ],
+  "web_search": [
+    {
+      "query": "\"A Qualitative Difference Between Gradient Flows\" Siegel Wojtowytsch Springer PDF",
+      "limit": 6,
+      "urls": [
+        "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+        "https://arxiv.org/abs/2310.17610",
+        "https://www.semanticscholar.org/paper/A-qualitative-difference-between-gradient-flows-of-Siegel-Wojtowytsch/98c1a6f6f697ea40c8c731923581cebfc7cdbac3",
+        "https://arxiv.org/pdf/2310.17610",
+        "https://ar5iv.labs.arxiv.org/html/2310.17610",
+        "https://arxiv.org/html/2310.17610v1"
+      ]
+    },
+    {
+      "query": "\"10.1007/978-3-031-66497-7_10\" filetype:pdf",
+      "limit": 6,
+      "urls": []
+    },
+    {
+      "query": "\"A qualitative difference between gradient flows\" published version Siegel author publications repository",
+      "limit": 6,
+      "urls": [
+        "https://arxiv.org/abs/2310.17610",
+        "https://arxiv.org/html/2310.17610v1",
+        "https://ar5iv.labs.arxiv.org/html/2310.17610",
+        "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+        "https://www.semanticscholar.org/paper/A-qualitative-difference-between-gradient-flows-of-Siegel-Wojtowytsch/98c1a6f6f697ea40c8c731923581cebfc7cdbac3",
+        "https://arxiv.org/pdf/2310.17610"
+      ]
+    },
+    {
+      "query": "\"Wojtowytsch\" \"A Qualitative Difference\" site:par.nsf.gov OR site:edu OR site:de",
+      "limit": 6,
+      "urls": [
+        "https://www.mathematics.pitt.edu/seminar-colloquia/cmu-pitt-journal-club-fine-analysis-stochastic-homogenization/archives",
+        "https://www.math.tamu.edu/directory/formalpg.php?user=swoj",
+        "https://www.pacm.princeton.edu/people/stephan-wojtowytsch",
+        "https://www.mathematics.pitt.edu/seminar-colloquia-event/chapter-1-contd-1",
+        "https://aam.uni-freiburg.de/mitarb/wojtowytsch/index.html?l=en",
+        "https://web.math.princeton.edu/~weinan/"
+      ]
+    },
+    {
+      "query": "\"A qualitative difference between gradient flows\" Springer chapter gradient descent discrete version of record pdf -site:arxiv.org",
+      "limit": 6,
+      "urls": [
+        "https://link.springer.com/book/10.1007/978-3-031-66497-7",
+        "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+        "https://www.semanticscholar.org/paper/A-qualitative-difference-between-gradient-flows-of-Siegel-Wojtowytsch/98c1a6f6f697ea40c8c731923581cebfc7cdbac3",
+        "https://awesomepapers.io/machine-learning/papers/2310.17610",
+        "https://www.semanticscholar.org/paper/Path-Length-Bounds-for-Gradient-Descent-and-Flow-Gupta-Balakrishnan/206b67ab54571b4e6c7f4de77af0941184e1e101",
+        "https://www.researchgate.net/publication/323335314_Self-contracted_curves_are_gradient_flows_of_convex_functions"
+      ]
+    }
+  ],
+  "screen": [
+    "First and third: publisher and arXiv cluster, Semantic Scholar and mirrors. DOI filetype query returned no hits. No negative inference.",
+    "Fourth: institutional profiles and event pages; no reliance on them for content. Fifth: publisher book and chapter, index/mirror and other work on path length and curves. No further recovery necessary once the publisher PDF matched.",
+    "Crossref corroborates identity, not the theorem. OpenAlex points to green arXiv, not evidence of identical editions. No Wayback snapshot in response; Semantic Scholar DOI lookup 404. Count chapter and preprint as one work. OPW HTML and PDF are one work. Hardy is a third, previously pinned input."
+  ],
+  "access": {
+    "begin_utc": "2026-12-30T06:47:39.298763+00:00",
+    "edition_gate_by_seconds": 38.34,
+    "cap_seconds": 360,
+    "method": "curl -sS -L --max-redirs 5 --connect-timeout 5 --max-time 15 --max-filesize 30000000 --proto '=https' -w '%{http_code} %{content_type} %{size_download} %{url_effective}' -o build/published-discrete-clock-credit/TAG URL",
+    "results": {
+      "crossref": {
+        "id": 62,
+        "url": "https://api.crossref.org/works/10.1007/978-3-031-66497-7_10",
+        "curl_exit": 0,
+        "http": 200,
+        "media": "application/json",
+        "bytes": 16155,
+        "final_path": "https://api.crossref.org/works/10.1007/978-3-031-66497-7_10",
+        "sha256": "ef1b0b87e76afa81ebfd061b4472ec302778da0b6ead055940138bafa8abbbdb"
+      },
+      "openalex": {
+        "id": 63,
+        "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-3-031-66497-7_10",
+        "curl_exit": 0,
+        "http": 200,
+        "media": "application/json",
+        "bytes": 14020,
+        "final_path": "https://api.openalex.org/works/https://doi.org/10.1007/978-3-031-66497-7_10",
+        "sha256": "eb1bccfbb726c8e98e047de84705ed08d4377f1680004e682e210cbc891a3ad7"
+      },
+      "chapter": {
+        "id": 61,
+        "url": "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+        "curl_exit": 0,
+        "http": 200,
+        "media": "text/html; charset=utf-8",
+        "bytes": 493439,
+        "final_path": "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+        "sha256": "93cec6f061db650a0af480d8724e6b59480a8a29bc38d359f27e4759596dfbe1"
+      },
+      "publishedPDF": {
+        "id": 60,
+        "url": "https://link.springer.com/content/pdf/10.1007/978-3-031-66497-7_10.pdf",
+        "curl_exit": 0,
+        "http": 200,
+        "media": "application/pdf",
+        "bytes": 945326,
+        "final_path": "https://link.springer.com/content/pdf/10.1007/978-3-031-66497-7_10.pdf",
+        "sha256": "89cc0e21defa2ecf7efbd7916f4bfb8038be40773b60cd579002d8100b10fb03"
+      },
+      "wayback": {
+        "id": 64,
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Flink.springer.com%2Fchapter%2F10.1007%2F978-3-031-66497-7_10",
+        "curl_exit": 0,
+        "http": 200,
+        "media": "application/json",
+        "bytes": 99,
+        "final_path": "https://archive.org/wayback/available?url=https%3A%2F%2Flink.springer.com%2Fchapter%2F10.1007%2F978-3-031-66497-7_10",
+        "sha256": "d2941078f8801ae614e0e2bd029e226d156f396acbe805027a9e2e84bdb82ba2"
+      },
+      "semantics": {
+        "id": 65,
+        "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/978-3-031-66497-7_10?fields=title,openAccessPdf,url,externalIds",
+        "curl_exit": 0,
+        "http": 404,
+        "media": "application/json",
+        "bytes": 69,
+        "final_path": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/978-3-031-66497-7_10?fields=title,openAccessPdf,url,externalIds",
+        "sha256": "25aa9ae82b3eb96238d344b333477bdaf517cb887d34eb10f78644a528e834a6"
+      },
+      "doi": {
+        "id": 66,
+        "url": "https://doi.org/10.1007/978-3-031-66497-7_10",
+        "curl_exit": 0,
+        "http": 200,
+        "media": "text/html; charset=utf-8",
+        "bytes": 493511,
+        "final_path": "https://link.springer.com/chapter/10.1007/978-3-031-66497-7_10",
+        "sha256": "908cd6dcb59a5cf690e3683efe999a78e71cee623d8087e0f392e55789fe7ce9"
+      },
+      "sw": {
+        "id": 18,
+        "url": "https://arxiv.org/pdf/2310.17610v1",
+        "curl_exit": 0,
+        "http": 200,
+        "media": "application/pdf",
+        "bytes": 641621,
+        "final_path": "https://arxiv.org/pdf/2310.17610v1",
+        "sha256": "da9fbb1322ba13f795a9af6a77f701618c350fb3b9b8d8c8a8f90d37e8209bbd"
+      },
+      "opw": {
+        "id": 1,
+        "url": "https://arxiv.org/pdf/2611.24151v1",
+        "curl_exit": 0,
+        "http": 200,
+        "media": "application/pdf",
+        "bytes": 425955,
+        "final_path": "https://arxiv.org/pdf/2611.24151v1",
+        "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104"
+      },
+      "opw_html": {
+        "id": 52,
+        "url": "https://arxiv.org/html/2611.24151v1",
+        "curl_exit": 0,
+        "http": 200,
+        "media": "text/html; charset=utf-8",
+        "bytes": 963884,
+        "final_path": "https://arxiv.org/html/2611.24151v1",
+        "sha256": "1c92610f022451d0c9808e95bbd13031c7b73a74c4d0e9e12fa4f0c715961560"
+      },
+      "sw_abs": {
+        "id": 67,
+        "url": "https://arxiv.org/abs/2310.17610",
+        "curl_exit": 0,
+        "http": 200,
+        "media": "text/html; charset=utf-8",
+        "bytes": 43649,
+        "final_path": "https://arxiv.org/abs/2310.17610",
+        "sha256": "1f90b89ba161bfb0a58ab2eddeb4f624d343d5e082a5572e34c4dd411cf8f742"
+      },
+      "opw_abs": {
+        "id": 2,
+        "url": "https://arxiv.org/abs/2611.24151",
+        "curl_exit": 0,
+        "http": 200,
+        "media": "text/html; charset=utf-8",
+        "bytes": 38936,
+        "final_path": "https://arxiv.org/abs/2611.24151",
+        "sha256": "146b97f86a6ba1d40ccd16f9f7f6768bc35099f32b973a907e2af7586b76e1ef"
+      }
+    },
+    "note": "Official publisher citation PDF returned with an ordinary GET, no sign-in or alternate credentials. Transient publisher redirect query strings omitted. Landing record alone is not the text. No claim of open licensing or durable access. No files from the publisher are redistributed.",
+    "identity": "Siegel and Wojtowytsch, Explorations in the Mathematics of Data Science, 2024, pp. 233–279. Crossref registration, DOI landing and chapter citation tags agree on authors, title, identifier and span. Chapter PDF p. 233 prints the title, authors, volume and DOI. Last page 279, 47 PDF pages. Distinct from 29-page preprint. Both arXiv histories displayed v1 only; both v1 PDF hashes match sparse-clock-priority-audit-sources.json."
+  },
+  "extraction": {
+    "tools": "Poppler 26.01.0. Commands from repository root; pdfinfo and both text modes for each live PDF. All exited 0. OPW text extraction warned on font type. An auxiliary heading scan produced a Python escape warning; decisive formulas checked directly.",
+    "commands": [
+      "pdfinfo build/published-discrete-clock-credit/publishedPDF",
+      "pdftotext -raw build/published-discrete-clock-credit/publishedPDF build/published-discrete-clock-credit/publishedPDF.raw",
+      "pdftotext -layout build/published-discrete-clock-credit/publishedPDF build/published-discrete-clock-credit/publishedPDF.layout",
+      "pdfinfo build/published-discrete-clock-credit/sw",
+      "pdftotext -raw build/published-discrete-clock-credit/sw build/published-discrete-clock-credit/sw.raw",
+      "pdftotext -layout build/published-discrete-clock-credit/sw build/published-discrete-clock-credit/sw.layout",
+      "pdfinfo build/published-discrete-clock-credit/opw",
+      "pdftotext -raw build/published-discrete-clock-credit/opw build/published-discrete-clock-credit/opw.raw",
+      "pdftotext -layout build/published-discrete-clock-credit/opw build/published-discrete-clock-credit/opw.layout",
+      "pdftotext -raw -f 1 -l 7 build/deterministic-staircase-implication-audit/hardy.pdf build/published-discrete-clock-credit/hardy.raw",
+      "pdftotext -layout -f 1 -l 7 build/deterministic-staircase-implication-audit/hardy.pdf build/published-discrete-clock-credit/hardy.layout"
+    ],
+    "images": [
+      "pdftoppm -f 16 -l 16 -singlefile -scale-to 1300 -png build/published-discrete-clock-credit/publishedPDF build/published-discrete-clock-credit/publishedPDF16",
+      "pdftoppm -f 17 -l 17 -singlefile -scale-to 1300 -png build/published-discrete-clock-credit/publishedPDF build/published-discrete-clock-credit/publishedPDF17",
+      "pdftoppm -f 19 -l 19 -singlefile -scale-to 1300 -png build/published-discrete-clock-credit/publishedPDF build/published-discrete-clock-credit/publishedPDF19",
+      "pdftoppm -f 23 -l 23 -singlefile -scale-to 1300 -png build/published-discrete-clock-credit/publishedPDF build/published-discrete-clock-credit/publishedPDF23",
+      "pdftoppm -f 25 -l 25 -singlefile -scale-to 1300 -png build/published-discrete-clock-credit/publishedPDF build/published-discrete-clock-credit/publishedPDF25",
+      "pdftoppm -f 9 -l 9 -singlefile -scale-to 1300 -png build/published-discrete-clock-credit/sw build/published-discrete-clock-credit/sw9",
+      "pdftoppm -f 11 -l 11 -singlefile -scale-to 1300 -png build/published-discrete-clock-credit/sw build/published-discrete-clock-credit/sw11",
+      "pdftoppm -f 21 -l 21 -singlefile -scale-to 1300 -png build/published-discrete-clock-credit/opw build/published-discrete-clock-credit/opw21"
+    ],
+    "checks": "Raw and layout extraction with page image cross-checks. Published file physical p. 1 = printed 233. Reviewed the introduction, traced the discrete section, screened all pages for discrete transfers and both key constructions. The images verify transcription, not independent scientific review."
+  },
+  "locators": [
+    {
+      "ids": [
+        60,
+        18
+      ],
+      "lines": "Printed §2.4 Lemma 7 pp. 246–249 vs v1 §2.3 Lemma 2.7 pp. 8–9. Initial length, curvature argument, trajectory and derivative differ in the displays. Use the published path and independently differentiate. The quadratic negative extension is not globally Lipschitz."
+    },
+    {
+      "ids": [
+        60,
+        18
+      ],
+      "lines": "Printed Example 2 pp. 251–252 vs v1 Example 2.9 p. 11. Same interval cutoff and cube-root weights. Smoothability noted, no numerical curvature cap there."
+    },
+    {
+      "ids": [
+        60,
+        18
+      ],
+      "lines": "Published introduction p. 235 items 3–4; §3.1 Lemma 11 and Corollary 4 pp. 255–257 vs v1 Lemma 3.1 and Corollary 3.2 pp. 13–14. Fixed-step upper estimates; §3.2 Lemma 12 pp. 257–259 uses multiplicative noise."
+    },
+    {
+      "ids": [
+        1,
+        52
+      ],
+      "lines": "Ou, Paudice and Wang arXiv:2611.24151v1 Lemma B.9 p. 21 (B.13) and HTML. Clock upper bound, not directly a lower gap. Verified nonnegativity and step condition including zero."
+    },
+    {
+      "ids": [
+        20
+      ],
+      "url": "https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+      "cache": "build/deterministic-staircase-implication-audit/hardy.pdf",
+      "sha256": "080c9c9e68fffc0a83ca6de97c8359bf7763c5d9107dab526cbd4eedfb1c0946",
+      "lines": "Okpoti, Persson and Wedestig, (1.3), (1.5), (1.9) printed pp. 237–238, (2.1), Theorem 1(i) and Remark 1(i)* pp. 239–241. Re-extracted cached primary matching the earlier receipt, not a new live check. An earlier scratch path had a different hash; used only the exact pinned bytes."
+    }
+  ],
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
