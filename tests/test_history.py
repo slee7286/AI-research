@@ -194,3 +194,15 @@ class History(HandoffFixture):
         self.plan.write_bytes(self.original.replace(b"control", b"silent-skip"))
         with self.assertRaisesRegex(ValueError, "unarchived"):
             handoff.check(self.lab)
+
+    def test_replay_rejects_symlinked_archive_children(self) -> None:
+        handoff.complete(self.result, lab=self.lab, search=self.search)
+        folder = self.archive / 'control'
+        for path in (folder / 'decision.json', folder / 'next.md', self.receipt, folder):
+            saved = self.lab / 'outside'
+            path.rename(saved)
+            path.symlink_to(saved)
+            with self.subTest(path=path), self.assertRaises((ValueError, OSError)):
+                handoff.check(self.lab)
+            path.unlink()
+            saved.rename(path)

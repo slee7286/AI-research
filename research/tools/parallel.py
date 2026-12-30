@@ -77,9 +77,14 @@ def prepare(root: Path, lane: Path, paper: str, spec: Record) -> str:
               'research/__init__.py', 'research/tools/__init__.py', 'research/tools/common.py',
               'research/tools/literature.py', 'research/tools/metrics.py']
     entries = checkpoint.git(root, 'ls-files', '--stage', '-z', '--', *inputs).split('\0')
-    need(all(row.startswith('100644 ') for row in entries if row), 'expected regular research inputs')
+    names = []
+    for row in filter(None, entries):
+        metadata, _, name = row.partition('\t')
+        need(metadata.startswith('100644 ') and metadata.endswith(' 0') and name,
+             'expected regular research inputs')
+        names.append(name + '\0')
     checkpoint.git(root, 'checkout-index', f'--prefix={work}/', '-z', '--stdin',
-                   stdin=checkpoint.git(root, 'ls-files', '-z', '--', *inputs).encode())
+                   stdin=''.join(names).encode())
     cache = Path('data/literature/index.sqlite3')
     if handoff.local(root / cache).is_file():
         (work / cache).parent.mkdir(parents=True)

@@ -32,14 +32,17 @@ INDEX = "research/experiments/archive/README.md"
 def locked(root: Path) -> Iterator[Path]:
     need(not any(os.getenv(k) for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE")),
          "use the checkout's own Git directory and index")
-    need(git(root, "rev-parse", "--show-toplevel") == str(root), "not the lab checkout")
-    directory = Path(git(root, "rev-parse", "--absolute-git-dir"))
+    paths = git(root, "rev-parse", "--show-toplevel", "--absolute-git-dir").split("\n")
+    need(len(paths) == 2 and paths[0] == str(root), "not the lab checkout")
+    directory = Path(paths[1])
     fd = os.open(directory, os.O_DIRECTORY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        need(git(root, "branch", "--show-current") == "main", "expected main")
-        need(git(root, "rev-parse", "--abbrev-ref", "@{upstream}") == "origin/main",
-             "expected main tracking origin/main")
+        try:
+            refs = git(root, "rev-parse", "--symbolic-full-name", "HEAD", "@{upstream}")
+        except ValueError as exc:
+            raise ValueError("expected main tracking origin/main") from exc
+        need(refs == MAIN + "\nrefs/remotes/origin/main", "expected main tracking origin/main")
         url = git(root, "remote", "get-url", "--push", "--all", "origin")
         need("\n" not in url and url == git(root, "remote", "get-url", "origin"),
              "expected one matching fetch and push destination")
@@ -158,8 +161,8 @@ def publish(root: Path, subject: str, paths: list[str]) -> str:
         need(git(root, "rev-parse", "HEAD") == base and git(root, "branch", "--show-current") == "main",
              "checkout changed during check")
         git(root, "commit", "-qm", subject, index=index)
-        tip = git(root, "rev-parse", "HEAD")
-        need(git(root, "show", "-s", "--format=%P %T", tip) == f"{base} {tree}",
+        tip, _, identity = git(root, "show", "-s", "--format=%H %P %T", "HEAD").partition(" ")
+        need(identity == f"{base} {tree}",
              "commit does not match the checked tree; inspect locally")
         need(not git(root, "diff", "--cached", "--name-only", base, "--", *paths),
              "index changed during commit; inspect locally")
@@ -169,9 +172,11 @@ def publish(root: Path, subject: str, paths: list[str]) -> str:
 
 
 def head_matches(root: Path, path: str, content: bytes) -> bool:
-    need(git(root, "ls-tree", "--name-only", "HEAD", "--", path) == path,
+    row = git(root, "ls-tree", "-z", "HEAD", "--", path)
+    metadata, _, name = row.partition("\t")
+    need(name == path + "\0" and metadata.startswith(("100644 blob ", "100755 blob ")),
          f"{path} is missing from the committed baseline; review prior work separately")
-    return git(root, "rev-parse", f"HEAD:{path}") == git(root, "hash-object", "--stdin", stdin=content)
+    return metadata.split()[-1] == git(root, "hash-object", "--stdin", stdin=content)
 
 
 def save(token: str, subject: str, paths: list[str], *, lab: Path=LAB) -> str:

@@ -17,12 +17,13 @@ def git(root: Path, *args: str) -> str:
 def repository(case: unittest.TestCase, root: Path) -> Path:
     clean = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     clean.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_ALLOW_PROTOCOL="file")
+    for actor in ('AUTHOR', 'COMMITTER'):
+        clean[f'GIT_{actor}_NAME'] = 'Lab test'
+        clean[f'GIT_{actor}_EMAIL'] = 'lab@example.invalid'
     case.enterContext(patch.dict(os.environ, clean, clear=True))
     remote = root.parent / (root.name + ".git")
     git(root, "init", "-q", "-b", "main", "--template=")
     git(root, "init", "-q", "-b", "main", "--bare", "--template=", str(remote))
-    git(root, "config", "user.name", "Lab test")
-    git(root, "config", "user.email", "lab@example.invalid")
     git(root, "remote", "add", "origin", str(remote))
     (root / "Makefile").write_text("check:\n\t@test -f research/next.md\n")
     git(root, "add", "--", "Makefile", "research")
@@ -168,3 +169,12 @@ class Checkpoint(unittest.TestCase):
     def test_concurrent_checkpoint_is_excluded(self) -> None:
         with checkpoint.locked(self.root), self.assertRaises(BlockingIOError):
             checkpoint.retry(self.root)
+
+    def test_head_match_uses_one_tree_snapshot_and_exact_blob(self) -> None:
+        name = 'research/next.md'
+        with patch.object(checkpoint, 'git', wraps=checkpoint.git) as run:
+            self.assertTrue(checkpoint.head_matches(self.root, name, self.plan.read_bytes()))
+            self.assertEqual(run.call_count, 2)
+        self.assertFalse(checkpoint.head_matches(self.root, name, self.plan.read_bytes() + b' '))
+        with self.assertRaisesRegex(ValueError, 'missing'):
+            checkpoint.head_matches(self.root, 'research/absent.md', b'')

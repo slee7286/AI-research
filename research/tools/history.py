@@ -1,5 +1,6 @@
 """Reconstruct the indexed chain and verify exact study and successor identities."""
 
+import os
 from pathlib import Path
 import re
 
@@ -15,12 +16,19 @@ from .validation import validate_decision, validate_result
 LAB = ROOT / 'research'
 
 
+def _read_child(path: Path) -> bytes:
+    # Only literal direct children of the already resolved archive ancestors.
+    # Refuse final symlinks at open, not just in an earlier path check.
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), 'rb') as stream:
+        return stream.read()
+
+
 def read_archive(folder: Path, *, root: Path = ROOT) -> tuple[Record, Record]:
-    name = folder.name
-    original = local(folder / "next.md").read_bytes()
+    name = local(folder).name
+    original = _read_child(folder / "next.md")
     need(study(original) == name, "wrong archived proposal")
-    decision = decode_object(local(folder / "decision.json").read_bytes())
-    raw = local(folder.parent.parent / f"{name}-result.json").read_bytes()
+    decision = decode_object(_read_child(folder / "decision.json"))
+    raw = _read_child(folder.parent.parent / f"{name}-result.json")
     result = decode_object(raw)
     header = archived(decision)
     if sha(raw) != header["result_sha256"]:
@@ -54,8 +62,9 @@ def history(lab: Path, current: str, *, resuming: bool = False, root: Path = ROO
         folders.remove(current)
     if len(names) != len(folders) or set(names) != folders:
         raise HistoryError("unindexed history")
+    registered = folders | {current}
     for path in archive.parent.glob("*-result.json"):
-        if path.name.removesuffix("-result.json") in folders | {current}:
+        if path.name.removesuffix("-result.json") in registered:
             continue
         record = decode(local(path).read_bytes())
         need(
