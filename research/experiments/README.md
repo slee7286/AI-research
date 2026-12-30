@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [d1-discrete-slow-convergence-credit](d1-discrete-slow-convergence-credit.md) — ICML D1: registered review of discrete slow-convergence credit.
+- [d1-discrete-slow-convergence-credit](d1-discrete-slow-convergence-credit.md) — ICML D1: [nested objectives and finite products](../proofs/discrete-slow-predecessor.md) give one slow exact gradient trajectory by a short joint deduction, written 2. [Sources](d1-discrete-slow-convergence-credit-sources.json).
 - [d-one-tail-capacity-attribution](d-one-tail-capacity-attribution.md) — ICML D1 pass, written 2. [Simultaneous prefix feasibility](../proofs/tail-capacity-attribution.md) is a short application of [Sinnamon](d-one-tail-capacity-attribution-sources.json), not a new stochastic inference. [Credit](../paper/last-iterate-sgd/attribution.md). [Grade](d-one-tail-capacity-attribution-result.json).
 - [colt-causal-proof-credit](colt-causal-proof-credit.md) — COLT: fail direct coverage. [Fixed-update obstruction](../proofs/causal-proof-credit.md) under the cap, written 2. Pooled bound retained; priority open. [Sources](colt-causal-proof-credit-sources.json). [Grade](colt-causal-proof-credit-result.json).
 - [anytime-stopped-crossing-transfer](anytime-stopped-crossing-transfer.md) — ICML D1: [anytime proof transfer](../proofs/anytime-stopped-crossing.md), written 2. Credit the residual and weighted maximum; add the sublevel test after entry. [Sources](anytime-stopped-crossing-transfer-sources.json). [Grade](anytime-stopped-crossing-transfer-result.json).
@@ -68,6 +68,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML D1: [the nested sum](../proofs/discrete-slow-predecessor.md) has kinks. Fix signs from the formulas, not the figure caption. Smooth once; use list-dependent quadratics only as comparisons. Reopen on a direct predecessor, source correction or failed bound.
 - ICML D1: [unequal atoms](../proofs/tail-capacity-attribution.md) are not permitted in the checked level-function theorem. Use intervals and a one-index shift. Reopen for a corrected hypothesis, failed implication or closer predecessor, not an all-input Hardy bound.
 - COLT: [fixed updates](../proofs/causal-proof-credit.md#one-clock-that-separates-the-proofs) can incur excess regret even before bounding drift by pending counts. Do not infer a pooled lower bound. Reopen on a different causal implication valid on every capped table or every joint prior.
 - ICML D1: [a stopped average is not confinement](anytime-stopped-crossing-transfer.md). The full exponential bound can fail after projection, yet the grid can survive on a square. Neither fact settles last iterates by itself. Reopen on matched post-entry control, a changed source or a proof defect.
