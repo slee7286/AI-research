@@ -1,0 +1,84 @@
+{
+  "study": "stopped-sublevel-full-class",
+  "plan_sha256": "91dba223a2e6c58a25c1f5e5e3e28a9c203df55f9f0789a3a8cbafe62c2f43d8",
+  "control": "72fc4c5efd145843b60fdeffab902449176d0408",
+  "registration": "ccad8312e5dffc189561eedae8e3b3627f47e640",
+  "control_sha256": {
+    "proofs/square-criterion-coverage.md": "2a89327fd743eae1aea076ac42810ed6355a4893e504586db3b9099b98d850c9",
+    "proofs/diameter-free-envelope.md": "ac74cdac2e362009da6f0877c87d2fb450bb3a60735066d06612a3b8028d2649",
+    "paper/last-iterate-sgd/main-proof.md": "abe018495fb22cf0556a2b2205dc359b503693ac07d81e37f3ad249d37403986",
+    "paper/last-iterate-sgd/README.md": "462afa9e6d9d384e806f8d3ec28276beac68fb94b42339f0106e1ccae3e7ef39",
+    "paper/last-iterate-sgd/attribution.md": "48bcc7c3fa28aa4bbf339594f22590c65b0b39225cb1d68bd1344a00b240a25a",
+    "experiments/square-criterion-primary-coverage-sources.json": "d2f71cb32a9c56ca2fba123322bfe8f2d3757c7e3929367280249f5199b34a88"
+  },
+  "checked_utc": "2026-12-30",
+  "lead": "https://arxiv.org/html/2611.24151",
+  "local_query": {
+    "command": "python3 -m research.tools.literature search --limit 4 '\"sublevel\" AND \"last iterate\"'",
+    "output": "No local matches; check live literature before inferring a gap.",
+    "exit_code": 0,
+    "error": null
+  },
+  "edition": {
+    "url": "https://arxiv.org/pdf/2611.24151v1",
+    "file": "build/square-criterion-primary-coverage/opw.pdf",
+    "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+    "matches": "experiments/square-criterion-primary-coverage-sources.json",
+    "version": "arXiv:2611.24151v1, 18 Nov 2026, PDF 38 pages",
+    "access": "Local pinned PDF only. Neither a live update check nor a search for priority."
+  },
+  "transcription": [
+    {
+      "command": "pdftotext -raw build/square-criterion-primary-coverage/opw.pdf build/stopped-sublevel-full-class/opw.raw",
+      "output": "Syntax Warning: Mismatch between font type and embedded font file",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "command": "pdftotext -layout build/square-criterion-primary-coverage/opw.pdf build/stopped-sublevel-full-class/opw.layout",
+      "output": "Syntax Warning: Mismatch between font type and embedded font file",
+      "exit_code": 0,
+      "error": null
+    }
+  ],
+  "rendered": [
+    {
+      "command": "pdftoppm -f 11 -l 11 -scale-to 1050 -singlefile -png build/square-criterion-primary-coverage/opw.pdf build/stopped-sublevel-full-class/opw11",
+      "exit_code": 0
+    },
+    {
+      "command": "pdftoppm -f 12 -l 12 -scale-to 1050 -singlefile -png build/square-criterion-primary-coverage/opw.pdf build/stopped-sublevel-full-class/opw12",
+      "exit_code": 0
+    }
+  ],
+  "screen": {
+    "python": "from pathlib import Path\nimport re,json\nfor x in ['raw','layout']:\n p=Path('build/stopped-sublevel-full-class/'+'opw.'+x).read_text().split('\\f'); print(x,[(i+1,m.group()[:65]) for i,s in enumerate(p) for m in re.finditer(r'(?i)sub[ -]?level|level set|stopp(?:ing|ed)|Assumption 6\\.|Theorem 4\\.2\\.',s)][:40])",
+    "output": "raw [(1, 'stopping'), (10, 'Assumption 6.'), (10, 'Theorem 4.2.'), (10, 'Theorem 4.2.')]\nlayout [(1, 'stopping'), (10, 'Assumption 6.'), (10, 'Theorem 4.2.'), (10, 'Theorem 4.2.')]",
+    "scope": "String hits only. Checked the proof rather than inferring absence from these terms."
+  },
+  "comparison": [
+    "pp.3–4 Assumptions 1–2 and (2.1); p.10 Assumption 6 and Theorem 4.2",
+    "pp.11–12 (4.1)–(4.3): conditional square against a minimizer, weighted expected gap",
+    "pp.11–12 (4.4) and normalization; pp.19–20 Lemmas B.6–B.7: moving envelope, not a fixed block sublevel"
+  ],
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
