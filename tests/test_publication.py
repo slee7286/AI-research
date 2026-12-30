@@ -6,7 +6,7 @@ from research.tools.common import sha
 
 
 class Publication(unittest.TestCase):
-    def test_proof_and_counterexample_grades_need_a_checkable_argument(self):
+    def test_proof_and_counterexample_grades_need_a_checkable_argument(self) -> None:
         plan = b'theory question'
         grade = dict(verdict='pass', plan_sha256=sha(plan), finding='Fixture only',
                      evidence='proof.tex', limitation='conditional', reversal='failed lemma',
@@ -24,12 +24,12 @@ class Publication(unittest.TestCase):
             self.assertIn(details['statement'], packet)
             self.assertIn(details['assumptions'], packet)
 
-    def test_planner_preserves_scope_even_after_context_rotation(self):
+    def test_planner_preserves_scope_even_after_context_rotation(self) -> None:
         for term in ('theoretical machine learning', 'optimization', 'statistical learning theory',
                      'counterexample', 'quantifiers'):
             self.assertIn(term, next_search.PROMPT.lower())
 
-    def test_planner_examples_use_the_exact_role_labels(self):
+    def test_planner_examples_use_the_exact_role_labels(self) -> None:
         import json
 
         prompt = next_search.PROMPT
@@ -37,13 +37,13 @@ class Publication(unittest.TestCase):
         labels = [item['why'].partition(':')[0].lower() for item in example['ranked']]
         self.assertCountEqual(labels, next_search.ROLES)
 
-    def test_icml_reminder_keeps_profile_check_without_reopening_eligibility(self):
+    def test_icml_reminder_keeps_profile_check_without_reopening_eligibility(self) -> None:
         reminder = pub.stage(datetime.fromisoformat('2026-12-31T18:00:00+00:00')).splitlines()[0]
         self.assertTrue(reminder.startswith('ABSTRACT: ICML'))
         self.assertNotIn('reviewer', reminder.lower())
         self.assertIn('profile activation and completeness', reminder.lower())
 
-    def test_aoe_boundaries_keep_later_papers_open(self):
+    def test_aoe_boundaries_keep_later_papers_open(self) -> None:
         for day, before, after in [('01-15', 'ABSTRACT: ICML', 'PAPER: ICML'),
                                    ('01-23', 'PAPER: ICML', 'PAPER: COLT'),
                                    ('01-30', 'PAPER: COLT', 'PAPER: ICALP Track A'),
@@ -58,7 +58,7 @@ class Publication(unittest.TestCase):
         self.assertIn('receipt', pub.stage(datetime.fromisoformat('2027-01-16T12:00:00+00:00')))
         self.assertNotIn('PAPER:', following)
 
-    def test_four_tracks_reach_the_agent_planner_and_public_calendar(self):
+    def test_four_tracks_reach_the_agent_planner_and_public_calendar(self) -> None:
         import re
         from research.tools import study
 
@@ -79,7 +79,7 @@ class Publication(unittest.TestCase):
         overview = (handoff.LAB / 'README.md').read_text().split('## Decision context')[0]
         self.assertCountEqual(re.findall(r'^\|\[([^]]+)\]', overview, re.M), expected)
 
-    def test_icml_agenda_is_discoverable_without_issuing_a_new_plan(self):
+    def test_icml_agenda_is_discoverable_without_issuing_a_new_plan(self) -> None:
         from research.tools import study
 
         notes = (handoff.LAB / handoff.BACKLOG).read_text()
@@ -88,7 +88,7 @@ class Publication(unittest.TestCase):
             self.assertIn(handoff.BACKLOG, text)
         self.assertIn('backlog', next_search.PROMPT)
 
-    def test_grade_requires_audit_trail(self):
+    def test_grade_requires_audit_trail(self) -> None:
         grade = dict(evidence='table 2', limitation='one population', reversal='new split',
                      ai_use='code, checked manually', paper_delta='narrow claim',
                      evidence_level='comparative', verdict='reject', cost='CPU time unknown')

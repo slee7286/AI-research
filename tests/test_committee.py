@@ -1,0 +1,157 @@
+"""Committee prompt isolation and two-phase acceptance in a disposable lab."""
+
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+from research.tools import next_search
+from research.tools.models import Record
+
+if __package__:
+    from .handoff_fixture import HandoffFixture
+else:
+    from handoff_fixture import HandoffFixture
+
+
+class Committee(unittest.TestCase):
+    roles = ('explorer', 'creative', 'adversary', 'literature')
+
+    def setUp(self) -> None:
+        self.fx = HandoffFixture()
+        self.fx.setUp()
+        self.addCleanup(self.fx.doCleanups)
+        self.fx.result.update(stalled_turns={'last-iterate-sgd': 0},
+                              next_papers={'icalp': 'Preferred question?'})
+        self.fx.receipt.write_text(json.dumps(self.fx.result))
+        self.raw = self.fx.receipt.read_bytes()
+        self.pending = self.fx.lab / '.handoff-pending.json'
+        self.calls = []
+        self.change = lambda role, proposal: proposal
+        for item in [patch.object(next_search, 'search', side_effect=self.answer),
+                     patch('time.sleep'), patch('builtins.print')]:
+            item.start()
+            self.addCleanup(item.stop)
+
+    def answer(self, prompt: str, *, searching: bool = False) -> Record:
+        role = prompt.splitlines()[0].removeprefix('Role: ')
+        self.assertEqual(searching, role == 'literature')
+        self.calls.append((role, prompt))
+        if role == 'director':
+            self.assertIn('Preferred question?', prompt)
+            for member in self.roles:
+                self.assertIn('unique-' + member, prompt)
+            proposal = dict(self.fx.proposal, papers=['icalp'],
+                            assessment={r: 'Defer: different question.' for r in self.roles})
+        else:
+            self.assertIn(role, self.roles)
+            self.assertIn('icalp', prompt)
+            for hidden in ['Preferred question?', 'unique-', self.fx.result['finding'], 'midpoint tables']:
+                self.assertNotIn(hidden, prompt)
+            self.assertEqual('Seeded lens:' in prompt, role == 'creative')
+            proposal = dict(question='unique-' + role, approach='test', objection='risk')
+            if searching:
+                proposal.update(lead=self.fx.proposal['lead'])
+        return dict(model=next_search.MODEL, usage=None, proposal=self.change(role, proposal),
+                    queries=self.fx.search.return_value['queries'] if searching else [])
+
+    def plan(self) -> Record:
+        from research.tools import handoff
+        handoff.complete(lab=self.fx.lab, preview=True)
+        self.assertEqual(self.fx.receipt.read_bytes(), self.raw)
+        self.assertEqual(self.fx.plan.read_bytes(), self.fx.original)
+        self.assertFalse((self.fx.archive / 'control').exists())
+        return json.loads(self.pending.read_bytes())
+
+    def test_preview_retries_only_director_with_exact_control_correction(self) -> None:
+        from research.tools import handoff
+        self.change = lambda r, p: dict(p, control='0 < x') if len(self.calls) == 5 else p
+        d = self.plan()
+        self.assertEqual([r for r, _ in self.calls], [*self.roles, 'director', 'director'])
+        self.assertIn('proposal.control', self.calls[-1][1])
+        self.assertIn('less than', self.calls[-1][1])
+        self.assertEqual(d['planner_attempts'], 6)
+        self.assertEqual(d['routing_version'], 2)
+        self.assertEqual(self.plan(), d)
+        self.assertEqual(handoff.complete(lab=self.fx.lab), 'trace-state')
+        self.assertEqual(handoff.read_archive(self.fx.archive / 'control')[1], d)
+        self.assertEqual(len(self.calls), 6)
+        self.assertFalse((self.fx.studies / 'trace-state.md').exists())
+
+    def test_partial_resume_reuses_blind_reports_and_never_substitutes_a_lead(self) -> None:
+        self.change = lambda r, p: dict(p, lead='https://invented.invalid') if r == 'literature' else p
+        with self.assertRaisesRegex(ValueError, 'lead'):
+            self.plan()
+        self.assertFalse(self.pending.exists())
+        self.assertEqual(self.fx.receipt.read_bytes(), self.raw)
+        self.change = lambda r, p: p
+        self.plan()
+        self.assertEqual([r for r, _ in self.calls], [*self.roles, 'literature', 'literature', 'literature', 'director'])
+
+    def test_missing_dissent_and_changed_paper_do_not_publish(self) -> None:
+        self.change = lambda r, p: dict(p, assessment={}) if r == 'director' else p
+        with self.assertRaisesRegex(ValueError, 'assessment'):
+            self.plan()
+        self.assertFalse(self.pending.exists())
+        self.change = lambda r, p: p
+        d = self.plan()
+        d['proposal']['papers'] = ['uai']
+        self.pending.write_text(json.dumps(d))
+        with self.assertRaisesRegex(ValueError, 'papers'):
+            self.plan()
+        self.assertEqual(len(self.calls), 8)
+
+    def test_already_run_study_is_a_decision_failure_not_an_automatic_retry(self) -> None:
+        (self.fx.studies / 'trace-state.md').write_text('registered')
+        with self.assertRaisesRegex(ValueError, 'existing trial'):
+            self.plan()
+        self.assertFalse(self.pending.exists())
+        self.assertEqual(len(self.calls), 5)
+        self.assertEqual(self.fx.plan.read_bytes(), self.fx.original)
+
+    def test_valid_looking_rewrite_of_frozen_preview_cannot_ship(self) -> None:
+        from research.tools import handoff
+        d = self.plan()
+        d['proposal']['test'] = 'Substitute a new study after review.'
+        self.pending.write_bytes(handoff.encode(d))
+        with self.assertRaisesRegex(ValueError, 'preview changed'):
+            handoff.complete(lab=self.fx.lab)
+        self.assertEqual(self.fx.plan.read_bytes(), self.fx.original)
+        self.assertEqual(len(self.calls), 5)
+
+    def test_broken_link_after_selection_reuses_the_exact_seal(self) -> None:
+        import os
+        link = os.link
+
+        def interrupted(source: str | Path, target: Path) -> None:
+            if target == self.pending:
+                raise OSError('stopped at pending link')
+            link(source, target)
+
+        with patch('os.link', side_effect=interrupted), self.assertRaises(OSError):
+            self.plan()
+        seal = self.fx.lab.parent / 'build/dispatch/planning' / self.fx.result['plan_sha256'] / 'decision.json'
+        data = seal.read_bytes()
+        self.assertFalse(self.pending.exists())
+        self.assertEqual(self.plan(), json.loads(data))
+        self.assertEqual(self.pending.read_bytes(), data)
+        self.assertEqual(len(self.calls), 5)
+
+    def test_real_checkout_needs_preview_before_publication(self) -> None:
+        from research.tools import handoff
+        with patch.object(handoff.common, 'ROOT', self.fx.lab.parent):
+            with self.assertRaisesRegex(ValueError, 'fixture'):
+                handoff.complete(lab=self.fx.lab, search=self.fx.search)
+            with self.assertRaisesRegex(ValueError, 'make plan'):
+                handoff.complete(lab=self.fx.lab)
+            self.assertFalse(self.pending.exists())
+            self.assertFalse(self.calls)
+            self.plan()
+            self.assertEqual(handoff.complete(lab=self.fx.lab), 'trace-state')
+
+    def test_credentialed_search_hit_blocks_before_director(self) -> None:
+        self.fx.search.return_value['queries'][0]['urls'].append('https://someone@example.com')
+        with self.assertRaisesRegex(ValueError, 'credentialed'):
+            self.plan()
+        self.assertEqual(len(self.calls), 4)
+        self.assertFalse(self.pending.exists())

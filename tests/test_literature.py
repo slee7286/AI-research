@@ -23,10 +23,10 @@ VOLUME = '''@Proceedings{COLT2026,
 
 
 class Literature(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
 
-    def test_one_download_offline_search_and_rebuild(self):
+    def test_one_download_offline_search_and_rebuild(self) -> None:
         with patch.object(literature, 'download', return_value=VOLUME) as fetch:
             for _ in range(2):
                 literature.build(self.root, [336])
@@ -37,7 +37,7 @@ class Literature(unittest.TestCase):
                 self.assertFalse(literature.search(self.root, 'unrelated', 5))
             fetch.assert_called_once_with(336)
 
-    def test_bad_refresh_preserves_previous_index_and_cache(self):
+    def test_bad_refresh_preserves_previous_index_and_cache(self) -> None:
         with patch.object(literature, 'download', return_value=VOLUME):
             literature.build(self.root, [336])
         for bad in (b'<html>challenge</html>', VOLUME[:-3], VOLUME + VOLUME,
@@ -48,6 +48,6 @@ class Literature(unittest.TestCase):
         with patch.object(literature, 'download', side_effect=AssertionError):
             literature.build(self.root, [336])
 
-    def test_missing_index_does_not_silently_query_network(self):
+    def test_missing_index_does_not_silently_query_network(self) -> None:
         with self.assertRaises(FileNotFoundError):
             literature.search(self.root, 'bound', 3)

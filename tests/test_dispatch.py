@@ -5,10 +5,11 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from research.tools import dispatch as d
+from research.tools.models import Record
 
 
 class DispatchTests(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.store = Path(self.tmp.name)
@@ -31,12 +32,12 @@ class DispatchTests(unittest.TestCase):
             }
         )
 
-    def go(self, t=None, live=True):
+    def go(self, t: Record | None = None, live: bool = True) -> Record:
         return d.dispatch(
             self.t if t is None else t, live, self.store, self.worker, plan=self.plan
         )
 
-    def test_no_spend_routes(self):
+    def test_no_spend_routes(self) -> None:
         self.assertEqual(
             self.go({"kind": "script", "question": "Hash archive?"})["route"], "script"
         )
@@ -52,7 +53,7 @@ class DispatchTests(unittest.TestCase):
         self.go(live=False)
         self.worker.assert_not_called()
 
-    def fresh_ticket(self):
+    def fresh_ticket(self) -> Record:
         self.plan.write_text("<!-- study: trial -->\n**Papers:** rates, noise\nParent's preferred proof\n")
         key = "trial:" + d.plan_key(self.plan)
         trial = self.store / "experiments/trial.md"
@@ -62,7 +63,7 @@ class DispatchTests(unittest.TestCase):
                     claim="Does the sum converge?", assumptions="The terms are nonnegative.",
                     facts="The partial sums are bounded.")
 
-    def test_fresh_worker_sees_only_the_mathematical_problem(self):
+    def test_fresh_worker_sees_only_the_mathematical_problem(self) -> None:
         ticket = self.fresh_ticket()
         preview = self.go(ticket, live=False)
         self.worker.assert_not_called()
@@ -79,7 +80,7 @@ class DispatchTests(unittest.TestCase):
         self.assertTrue(self.go(ticket)["reused"])
         self.worker.assert_called_once()
 
-    def test_frozen_plan_assigns_one_lens_without_ticket_rerolls(self):
+    def test_frozen_plan_assigns_one_lens_without_ticket_rerolls(self) -> None:
         ticket = self.fresh_ticket()
         preview = self.go(ticket, live=False)
         self.assertEqual(preview.get("lens"), "coupling")
@@ -104,7 +105,7 @@ class DispatchTests(unittest.TestCase):
             self.go(dict(ticket, paper="noise"))
         self.worker.assert_called_once()
 
-    def test_completed_pre_pilot_review_is_reused_not_relabelled(self):
+    def test_completed_pre_pilot_review_is_reused_not_relabelled(self) -> None:
         ticket = self.fresh_ticket()
         with patch.object(d, "fresh_lens", return_value=(0, "neutral", "")):
             old = self.go(ticket)
@@ -118,7 +119,7 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(receipt.read_bytes(), original)
         self.worker.assert_called_once()
 
-    def test_fresh_control_keeps_the_original_unhinted_prompt(self):
+    def test_fresh_control_keeps_the_original_unhinted_prompt(self) -> None:
         ticket = self.fresh_ticket()
         self.plan.write_text(self.plan.read_text() + "Toy inequality\n")
         ticket["key"] = "trial:" + d.plan_key(self.plan)
@@ -127,7 +128,7 @@ class DispatchTests(unittest.TestCase):
         problem = {k: ticket[k] for k in ("claim", "assumptions", "facts")}
         self.assertEqual(self.worker.call_args.args[1], d.FRESH + json.dumps(problem, sort_keys=True))
 
-    def test_fresh_pass_requires_a_current_trial_and_an_open_window(self):
+    def test_fresh_pass_requires_a_current_trial_and_an_open_window(self) -> None:
         ticket = self.fresh_ticket()
         for changes in ({"stalled_turns": 2}, {"stalled_turns": 6}, {"stalled_turns": 3.0},
                         {"paper": "unrelated"}, {"key": "other"}, {"claim": " "},
@@ -145,7 +146,7 @@ class DispatchTests(unittest.TestCase):
             self.go(ticket)
         self.worker.assert_not_called()
 
-    def test_fresh_trial_requires_exact_key_in_worktree_and_head_before_spend(self):
+    def test_fresh_trial_requires_exact_key_in_worktree_and_head_before_spend(self) -> None:
         root = self.store
         self.store = root / "research"
         self.store.mkdir()
@@ -169,7 +170,7 @@ class DispatchTests(unittest.TestCase):
                         self.worker.assert_not_called()
                         self.assertFalse(list(self.store.glob("*.json")))
 
-    def test_fresh_trial_accepts_exact_plain_and_markdown_keys(self):
+    def test_fresh_trial_accepts_exact_plain_and_markdown_keys(self) -> None:
         ticket = self.fresh_ticket()
         key = ticket["key"]
         for text in (key, f"Plan {key}", f"Freeze {key}", f"`{key}`", f"Original key: `{key}`"):
@@ -177,7 +178,7 @@ class DispatchTests(unittest.TestCase):
                 (self.store / "experiments/trial.md").write_text(text)
                 self.go(ticket)
 
-    def test_cli_rejects_conflicting_turn_counts_before_dispatch(self):
+    def test_cli_rejects_conflicting_turn_counts_before_dispatch(self) -> None:
         ticket = self.store / "request.json"
         ticket.write_text('{"kind":"fresh","stalled_turns":6,"stalled_turns":3}')
         with (patch("sys.argv", ["dispatch", str(ticket), "--run"]),
@@ -186,7 +187,7 @@ class DispatchTests(unittest.TestCase):
                 d.main()
             send.assert_not_called()
 
-    def test_fresh_pass_shares_the_challenge_budget_even_on_failure(self):
+    def test_fresh_pass_shares_the_challenge_budget_even_on_failure(self) -> None:
         ticket = self.fresh_ticket()
         self.worker.side_effect = TimeoutError
         with self.assertRaises(TimeoutError):
@@ -197,7 +198,7 @@ class DispatchTests(unittest.TestCase):
             self.go(dict(self.t, kind="challenge", stakes="Test an implication"))
         self.worker.assert_called_once()
 
-    def test_worker_rejects_tool_events_even_on_success(self):
+    def test_worker_rejects_tool_events_even_on_success(self) -> None:
         model = d.ROUTES["challenge"][1]
         events = [{"type": "system", "subtype": "init", "model": model},
                   {"type": "tool_use", "name": "todo"},
@@ -210,7 +211,7 @@ class DispatchTests(unittest.TestCase):
         self.assertIn("--safe-mode", argv)
         self.assertNotIn("--resume", argv)
 
-    def test_one_turn_worker_uses_gateway_compatible_timeout(self):
+    def test_one_turn_worker_uses_gateway_compatible_timeout(self) -> None:
         with (
             patch.object(d.subprocess, "run", side_effect=OSError) as run,
             self.assertRaises(OSError),
@@ -222,14 +223,14 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(argv[argv.index("--max-turns") + 1], "1")
         self.assertEqual(argv[argv.index("-t") + 1], "todo")
 
-    def test_reuse_instead_of_second_dispatch(self):
+    def test_reuse_instead_of_second_dispatch(self) -> None:
         a = self.go()
         b = self.go()
         self.assertEqual(b["answer"], a["answer"])
         self.assertTrue(b["reused"])
         self.worker.assert_called_once()
 
-    def test_fail_closed_on_worker_failure(self):
+    def test_fail_closed_on_worker_failure(self) -> None:
         self.worker.side_effect = ValueError("Unavailable")
         with self.assertRaises(ValueError):
             self.go()
@@ -237,12 +238,12 @@ class DispatchTests(unittest.TestCase):
             self.go()
         self.worker.assert_called_once()
 
-    def test_no_unjustified_premium_worker(self):
+    def test_no_unjustified_premium_worker(self) -> None:
         with self.assertRaises(ValueError):
             self.go(dict(self.t, kind="challenge"))
         self.worker.assert_not_called()
 
-    def test_reserve_premium_separately(self):
+    def test_reserve_premium_separately(self) -> None:
         for i in range(3):
             self.plan.write_text(f"Plan {i}")
             self.go(dict(self.t, question=str(i)))
@@ -258,7 +259,7 @@ class DispatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.go(dict(premium, question="Another?"))
 
-    def test_each_plan_has_its_own_smaller_allowance(self):
+    def test_each_plan_has_its_own_smaller_allowance(self) -> None:
         first = self.go()
         self.assertEqual(first["plan_sha256"], d.plan_key(self.plan))
         with self.assertRaisesRegex(ValueError, "plan"):
@@ -270,7 +271,7 @@ class DispatchTests(unittest.TestCase):
         self.assertNotEqual(first["plan_sha256"], later["plan_sha256"])
         self.assertEqual(self.worker.call_count, 2)
 
-    def test_failure_also_consumes_the_plan_allowance(self):
+    def test_failure_also_consumes_the_plan_allowance(self) -> None:
         self.worker.side_effect = ValueError("failed")
         with self.assertRaisesRegex(ValueError, "failed"):
             self.go()
@@ -278,12 +279,12 @@ class DispatchTests(unittest.TestCase):
             self.go(dict(self.t, question="Different wording"))
         self.worker.assert_called_once()
 
-    def test_context_bound(self):
+    def test_context_bound(self) -> None:
         with self.assertRaises(ValueError):
             self.go(dict(self.t, excerpt="X" * 13000))
         self.worker.assert_not_called()
 
-    def test_usage_unknown_not_zero(self):
+    def test_usage_unknown_not_zero(self) -> None:
         self.assertIsNone(d.usage({}))
         self.assertIsNone(d.usage({"tokens": {"input": 0, "output": 0}}))
         buckets = {"input": 14, "cache_read": 4, "output": 2}
