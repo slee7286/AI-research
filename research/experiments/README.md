@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [square-proposition-one-retention-audit](square-proposition-one-retention-audit.md) — Registered: D1 proof attribution, subgraph aggregation, Track A export and labeled shortening counts.
 - [square-italic-embedding-invariance](square-italic-embedding-invariance.md) — [ICML map-only PDF](../paper/last-iterate-sgd/embedding-audit.md) passes for specialists; [COLT direct transfer](../proofs/joint-communication.md) fails; [Track A source](../paper/icalp/track-a.tex) preserved, PDF blocked; [UAI shortening exponent](../paper/uai/README.md#how-often-does-a-successful-audit-shorten-an-interval) passes.
 - [square-integrated-export-equivalence](square-integrated-export-equivalence.md) — [ICML combined PDF](../paper/last-iterate-sgd/export-audit.md) fails font embedding, not content; [COLT main proof](../paper/colt/main-proof.md), [ICALP contribution plus P](../paper/icalp/contribution.md) and [UAI first-shortening limit](../paper/uai/README.md#the-first-possible-shortening-on-success) pass.
 - [square-edition-attribution-crosswalk](square-edition-attribution-crosswalk.md) — [ICML years and locators](../paper/last-iterate-sgd/edition-ledger.md) supported; [COLT cap theorem](../paper/colt/chain-retirement.md#varying-the-physical-cap) and base sign fix; [ICALP packed root](../proofs/packed-root.md); [UAI no shortening on success](../paper/uai/README.md#moving-positives-into-the-overlap) with shared positives. All four pass.
