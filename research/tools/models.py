@@ -192,3 +192,41 @@ LENSES = {
     "duality": "a variational or dual formulation; look for a certificate",
     "symmetry": "a symmetry or change of coordinates; look for an invariant",
 }
+
+def fields(value: object, required: set[str], label: str, *, exact: bool = False) -> Record:
+    if not isinstance(value, dict) or not required <= value.keys():
+        raise SchemaError(f'invalid or missing {label} fields')
+    if exact and value.keys() != required:
+        raise SchemaError(f'unexpected {label} fields')
+    return value
+
+
+def searches(value: object) -> list[Query]:
+    if not isinstance(value, list):
+        raise SchemaError('invalid search records')
+    records: list[Query] = []
+    for item in value:
+        row = fields(item, {'query', 'urls'}, 'query', exact=True)
+        urls = row['urls']
+        need(isinstance(urls, list) and all(isinstance(url, str) for url in urls), 'invalid search hits')
+        records.append(Query(query=text(row['query']), urls=urls))
+    return records
+
+
+def archived(row: Record) -> Decision:
+    """Project the common archive header without dropping original extension data."""
+    fields(row, {'closed', 'result_sha256', 'proposal', 'queries'}, 'archived decision')
+    decision = Decision(closed=text(row['closed']), result_sha256=text(row['result_sha256']),
+                        proposal=fields(row['proposal'], {'study'}, 'proposal'), queries=searches(row['queries']))
+    version = routing(row)
+    if version is not None:
+        decision['routing_version'] = version
+    return decision
+
+
+def usage_counts(value: object) -> Usage | None:
+    if not isinstance(value, dict):
+        return None
+    keys = ('input', 'output', 'cache_read', 'cache_write', 'reasoning', 'total',
+            'input_tokens', 'output_tokens', 'cached_input_tokens')
+    return {k: value[k] for k in keys if type(value.get(k)) is int and value[k] >= 0} or None

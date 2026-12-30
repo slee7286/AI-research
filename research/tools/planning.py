@@ -10,11 +10,10 @@ import json
 import os
 import re
 import subprocess
-import tempfile
 import time
 from datetime import UTC, datetime, timedelta
 
-from .common import need, sha
+from .common import install, need, sha
 
 
 class Failure(ValueError):
@@ -32,11 +31,7 @@ def canonical(value: object) -> bytes:
 
 
 def write_once(path: Path, record: object) -> None:
-    with tempfile.NamedTemporaryFile(dir=path.parent) as tmp:
-        tmp.write(canonical(record) + b"\n")
-        tmp.flush()
-        os.fsync(tmp.fileno())
-        os.link(tmp.name, path)
+    install(path, canonical(record) + b"\n")
 
 
 def now() -> datetime:

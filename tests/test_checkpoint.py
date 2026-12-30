@@ -155,3 +155,16 @@ class Checkpoint(unittest.TestCase):
         self.assertEqual(git(self.root, "diff", "--name-only"), self.name)
         with self.assertRaisesRegex(ValueError, "no pending"):
             checkpoint.retry(self.root)
+
+    def test_pending_marker_cannot_be_a_link(self) -> None:
+        pending = self.root / '.git/research-push.pending'
+        external = self.root / 'untrusted'
+        external.write_text(self.base + '\n')
+        pending.symlink_to(external)
+        with self.assertRaisesRegex(ValueError, 'symlink'):
+            checkpoint.retry(self.root)
+        self.assertTrue(pending.is_symlink())
+
+    def test_concurrent_checkpoint_is_excluded(self) -> None:
+        with checkpoint.locked(self.root), self.assertRaises(BlockingIOError):
+            checkpoint.retry(self.root)

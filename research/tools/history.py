@@ -4,9 +4,9 @@ from pathlib import Path
 import re
 
 from . import publication
-from .common import ROOT, local, need, sha
+from .common import ROOT, HistoryError, local, need, sha
 from .evidence import check_trial
-from .models import Record, SLUG, decode, decode_object, study
+from .models import Record, SLUG, archived, decode, decode_object, study
 from .portfolio import active_papers, check_manuscripts, check_reopening, update_turns
 from .render import decision_context, entry, grade_label, render
 from .validation import validate_decision, validate_result
@@ -20,8 +20,10 @@ def read_archive(folder: Path, *, root: Path = ROOT) -> tuple[Record, Record]:
     need(study(original) == name, "wrong archived proposal")
     decision = decode_object(local(folder / "decision.json").read_bytes())
     raw = local(folder.parent.parent / f"{name}-result.json").read_bytes()
-    need(sha(raw) == decision["result_sha256"], "changed graded result")
     result = decode_object(raw)
+    header = archived(decision)
+    if sha(raw) != header["result_sha256"]:
+        raise HistoryError("changed graded result")
     validate_decision(decision, result)
     production = folder.parent.parent.parent == root / "research"
     tracked = production and isinstance(result, dict) and "next_papers" in result
@@ -30,7 +32,7 @@ def read_archive(folder: Path, *, root: Path = ROOT) -> tuple[Record, Record]:
         check_trial(folder.parent.parent.parent, original, result, live=False)
     if production:
         publication.audit(result)
-        need(decision["plan_sha256"] == sha(original), "changed archived plan")
+        need(decision.get("plan_sha256") == sha(original), "changed archived plan")
     return result, decision
 
 
@@ -46,7 +48,8 @@ def history(lab: Path, current: str, *, resuming: bool = False, root: Path = ROO
     folders = {p.name for p in archive.iterdir() if p.is_dir()}
     if resuming and current in folders and current not in names:
         folders.remove(current)
-    need(len(names) == len(folders) and set(names) == folders, "unindexed history")
+    if len(names) != len(folders) or set(names) != folders:
+        raise HistoryError("unindexed history")
     for path in archive.parent.glob("*-result.json"):
         if path.name.removesuffix("-result.json") in folders | {current}:
             continue

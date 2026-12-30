@@ -1,4 +1,6 @@
 import hashlib
+import os
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,3 +40,30 @@ def trial_matches(text: str, key: str) -> bool:
 def local(path: Path) -> Path:
     need(path.resolve() == path, f"unexpected symlink: {path}")
     return path
+
+def sync_directory(path: Path) -> None:
+    fd = os.open(path, os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def stage_bytes(path: Path, data: bytes) -> None:
+    """Flush a new, private staging file before publishing its name."""
+    with path.open('xb') as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def install(path: Path, data: bytes, *, replace: bool = False) -> None:
+    """Publish flushed bytes on the same filesystem. Evidence is write-once."""
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        source = Path(tmp) / 'record'
+        stage_bytes(source, data)
+        if replace:
+            source.replace(path)
+        else:
+            os.link(source, path)
+        sync_directory(path.parent)

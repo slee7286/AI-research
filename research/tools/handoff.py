@@ -16,7 +16,7 @@ from . import next_search as next_search
 from .common import ROOT as ROOT, local as local, need, sha as sha, trial_matches
 from .evidence import check_trial
 from .models import (CloseoutState, FIELDS as FIELDS, Invocation, LENSES, Plan, Record, Review,
-                     SLUG as SLUG, decode_object, encode as encode, study as study, text as text)
+                     SLUG as SLUG, decode_object, encode as encode, study as study, text as text, usage_counts)
 from .portfolio import (BACKLOG as BACKLOG, backlog_question as backlog_question,
                         check_reopening as check_reopening, cycle_log as cycle_log,
                         paper_ids as paper_ids, update_turns as update_turns)
@@ -63,6 +63,7 @@ def workers_for(store: Path, frozen: str) -> list[Record]:
         row = decode_object(local(path).read_bytes())
         if row.get("plan_sha256") == frozen:
             summary = {key: row.get(key) for key in fields}
+            summary["usage"] = usage_counts(row.get("usage"))
             if row.get("purpose") == "fresh":
                 summary["purpose"] = "fresh"
                 if row.get("lens") in ("neutral", *LENSES):
@@ -247,6 +248,9 @@ def select(tx: Transition, search: Invocation | None) -> Record:
     workers = workers_for(store, frozen)
     journal = planning.Journal(store / "planning" / frozen, inputs, guard)
     stage = publication.stage()
+    if tx.seal.exists():
+        need(search is None and set(journal.cache) == {*committee.ROLES, 'director'},
+             'sealed decision lacks complete planner receipts; restore before recovery')
     if search is None:
         response = committee.select(journal, stage + "\n" + context, frozen, list(result["next_papers"]),
                                     lambda row: candidate(dict(row, **inputs)))
@@ -273,7 +277,7 @@ def stage_decision(tx: Transition, decision: Record, staging: Path) -> Record:
     need(study(replacement) == successor, 'invalid replacement')
     outgoing = staging / 'archive'
     outgoing.mkdir()
-    (outgoing / 'next.md').write_bytes(tx.plan.raw)
+    common.stage_bytes(outgoing / 'next.md', tx.plan.raw)
     data = cached if cached is not None else encode(decision)
     if selecting and decision.get('routing_version') == 2:
         if not tx.seal.exists():
@@ -282,16 +286,25 @@ def stage_decision(tx: Transition, decision: Record, staging: Path) -> Record:
         prior = decode_object(data)
         need(dict(decision, closed=prior['closed']) == prior, 'preview changed')
         decision = prior
-    (outgoing / 'decision.json').write_bytes(data)
+    common.stage_bytes(outgoing / 'decision.json', data)
+    common.sync_directory(outgoing)
     if selecting:
         os.link(outgoing / 'decision.json', tx.pending)
-    (staging / 'next.md').write_bytes(replacement)
+        common.sync_directory(tx.lab)
+    common.stage_bytes(staging / 'next.md', replacement)
     return decision
 
 
 def publish(tx: Transition, decision: Record, staging: Path, preview: bool) -> str:
     line = entry(tx.plan.name, tx.review.result, decision).encode()
-    (staging / 'index').write_bytes(tx.previous_index + line)
+    common.stage_bytes(staging / 'index', tx.previous_index + line)
+    has_pending = tx.state.pending is not None or tx.review.decision is None
+    if has_pending:
+        expected = tx.state.pending or (planning.canonical(decision) + b'\n'
+                                        if decision.get('routing_version') == 2 else encode(decision))
+        need(tx.pending.read_bytes() == expected, 'pending decision changed during publication')
+    need(closeout_state(tx.lab)._replace(pending=None) == tx.state._replace(pending=None),
+         'context changed during publication')
     tx.check_grade_and_plan()
     tx.check_index()
     if preview:
@@ -299,15 +312,20 @@ def publish(tx: Transition, decision: Record, staging: Path, preview: bool) -> s
         return study((staging / 'next.md').read_bytes())
     if not tx.saved.exists():
         (staging / 'archive').rename(tx.saved)
+        common.sync_directory(tx.saved.parent)
     else:
         need(read_archive(tx.saved) == (tx.review.result, decision), 'archive collision')
-    if tx.state.pending is not None or tx.review.decision is None:
+    if has_pending:
+        need(tx.pending.read_bytes() == expected, 'pending decision changed during publication')
         tx.pending.unlink()
+        common.sync_directory(tx.lab)
     if line.rstrip(b'\n') not in tx.previous_index.splitlines():
         tx.check_index()
         (staging / 'index').replace(tx.index)
+        common.sync_directory(tx.index.parent)
     tx.check_grade_and_plan()
     (staging / 'next.md').replace(local(tx.lab / 'next.md'))
+    common.sync_directory(tx.lab)
     return check(tx.lab)
 
 
@@ -329,8 +347,9 @@ def advance(lab: Path, staging: Path, result: Record | None, search: Invocation 
         need(staged and reviewed == sha(staged), 'review the exact committee decision before make four-finish')
     if fresh:
         grade_file = staging / 'result.json'
-        grade_file.write_bytes(review.raw)
+        common.stage_bytes(grade_file, review.raw)
         os.link(grade_file, receipt)
+        common.sync_directory(receipt.parent)
     decision = review.decision
     if decision is None:
         need(preview or lab.resolve() != common.ROOT / 'research',

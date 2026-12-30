@@ -6,7 +6,7 @@ import re
 from . import publication
 from .common import ROOT, local, need
 from .gitops import git
-from .models import Record, SLUG, study, text
+from .models import Portfolio, Record, SLUG, study, text
 
 BACKLOG = "icml-backlog.md"
 
@@ -58,9 +58,12 @@ def validate_portfolio(result: Record, before: bytes, *, required: bool=False) -
                 need(type(value) is int and value >= 0, "expected a nonnegative stalled turn count")
             else:
                 need(len(text(value).encode()) <= 320, f"shorten {field} entry to 320 bytes")
-    turns = result.get("stalled_turns", {})
-    focus = result.get("next_papers", {})
-    stopped = result.get("deadlocks", {})
+    transition = Portfolio(stalled_turns=result.get("stalled_turns", {}),
+                           next_papers=result.get("next_papers", {}), deadlocks=result.get("deadlocks", {}),
+                           reopened=result.get("reopened", {}))
+    turns = transition["stalled_turns"]
+    focus = transition["next_papers"]
+    stopped = transition["deadlocks"]
     need(turns and focus, "record stalled_turns and select next_papers")
     need(not frozen or set(turns) == set(frozen), "report every frozen paper and no others")
     need(stopped.keys() <= turns.keys(), "deadlock outside this study")

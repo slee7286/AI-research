@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from typing import Never
-from .models import Record, Usage, Query
+from .models import Record, Usage, Query, decode_object, usage_counts
+from .common import SchemaError
 
 import json
 import subprocess
@@ -128,11 +129,7 @@ def invalid_number(_: str) -> Never:
 
 
 def usage(event: Record) -> Usage | None:
-    tokens = event.get("tokens")
-    if not isinstance(tokens, dict):
-        return None
-    keys = ("input", "output", "cache_read", "cache_write", "reasoning", "total")
-    return {k: tokens[k] for k in keys if type(tokens.get(k)) is int and tokens[k] >= 0} or None
+    return usage_counts(event.get('tokens'))
 
 
 def unpack(events: list[Record], *, searching: bool) -> Record:
@@ -186,13 +183,13 @@ def read_response(events: list[Record], end: Record, searching: bool) -> Record:
             try:
                 if not isinstance(output, str):
                     raise TypeError("invalid search result")
-                data = json.loads(output)
+                data = decode_object(output)
                 if not isinstance(data, dict) or data.get("success") is not True:
                     raise transport(output, "unverified search: unsuccessful response")
                 hits = data["data"]["web"]
                 need(isinstance(hits, list), "invalid web result list")
                 urls = [row["url"] for row in hits]
-            except (KeyError, TypeError, json.JSONDecodeError) as exc:
+            except (KeyError, TypeError, SchemaError) as exc:
                 raise Failure("infrastructure", "unverified search: invalid tool response") from exc
             queries.append({"query": calls.pop(key), "urls": urls})
     if searching:

@@ -155,3 +155,15 @@ class Committee(unittest.TestCase):
             self.plan()
         self.assertEqual(len(self.calls), 4)
         self.assertFalse(self.pending.exists())
+
+    def test_seal_never_resamples_if_attempt_evidence_is_missing(self) -> None:
+        self.plan()
+        self.pending.unlink()  # crash before linking the already sealed selection
+        folder = self.fx.lab.parent / 'build/dispatch/planning' / self.fx.result['plan_sha256']
+        for path in folder.iterdir():
+            if path.name != 'decision.json':
+                path.unlink()
+        with self.assertRaisesRegex(ValueError, 'sealed'):
+            self.plan()
+        self.assertEqual(len(self.calls), 5)
+        self.assertFalse(self.pending.exists())

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .models import Record
+from .models import Record, decode_object
 
 import argparse
 import json
@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from .common import ROOT, need, sha
+from .common import ROOT, install, need, sha
 
 LIBRARY = ROOT / 'research/proofs'
 PINS = ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json')
@@ -87,9 +87,7 @@ def compile_claim(folder: Path, prove: bool) -> list[str]:
 
 
 def save(path: Path, data: object) -> None:
-    with path.open('x') as output:
-        json.dump(data, output, indent=2, sort_keys=True)
-        output.write('\n')
+    install(path, (json.dumps(data, indent=2, sort_keys=True) + '\n').encode())
 
 
 def check(name: str, action: str='index') -> int:
@@ -104,7 +102,7 @@ def check(name: str, action: str='index') -> int:
         need(not proof.exists() and not audit.exists(), 'freeze before writing the proof')
         compile_claim(folder, False)
         save(frozen, record)
-    need(json.loads(frozen.read_bytes()) == record, f'{name}: statement or toolchain changed')
+    need(decode_object(frozen.read_bytes()) == record, f'{name}: statement or toolchain changed')
     if action == 'verify':
         for file in (spec, frozen):
             rel = str(file.relative_to(ROOT))
@@ -117,7 +115,7 @@ def check(name: str, action: str='index') -> int:
         if action == 'replay':
             compile_claim(folder, False)
         return 3
-    receipt = json.loads(audit.read_bytes())
+    receipt = decode_object(audit.read_bytes())
     used = receipt['axioms']
     need(isinstance(used, list) and set(used) <= ALLOWED, 'invalid stored axioms')
     need(receipt == dict(fingerprint(folder, pins()), axioms=used), f'{name}: stale proof audit')

@@ -4,11 +4,12 @@ import re
 
 from . import committee, next_search, publication
 from .common import need, sha
-from .models import DESIGN, FIELDS, SLUG, Record, routing, study, text
+from .models import DESIGN, FIELDS, SLUG, Grade, Record, Verdict, fields, routing, searches, study, text
+from typing import get_args
 from .portfolio import paper_ids, validate_portfolio as check_maps
 
 PAPERS = publication.TRACKS
-VERDICTS = ("keep", "pass", "reject", "fail", "park", "blocked")
+VERDICTS = get_args(Verdict)
 LEVELS = ("none", "mechanism", "comparative", "replication-ready", "measured", *publication.THEORY)
 
 
@@ -20,7 +21,9 @@ def validate_portfolio(result: Record, before: bytes, *, required: bool = False)
 
 def validate_result(result: Record, before: bytes, *, require_level: bool=False, require_portfolio: bool=False) -> None:
     need(isinstance(result, dict) and result.get("verdict") in VERDICTS, "not final")
-    need(result.get("plan_sha256") == sha(before), "result for a different plan")
+    header = Grade(verdict=result["verdict"], finding=text(result.get("finding")),
+                   plan_sha256=result.get("plan_sha256", ""))
+    need(header["plan_sha256"] == sha(before), "result for a different plan")
     validate_portfolio(result, before, required=require_portfolio)
     validate_finding(result, require_level=require_level)
 
@@ -39,13 +42,16 @@ def validate_finding(result: Record, *, require_level: bool=True) -> None:
 
 
 def validate_decision(decision: Record, result: Record | None=None) -> str:
-    if routing(decision) == 2:
+    fields(decision, {'proposal', 'queries'}, 'decision')
+    version = routing(decision)
+    if version == 2:
+        fields(decision, {'committee', 'lens', 'plan_sha256', 'model', 'usage'}, 'committee')
         if result is None or not isinstance(result.get("next_papers"), dict):
             raise ValueError("missing committee paper IDs")
         committee.validate(decision, list(result["next_papers"]))
     else:
         need("committee" not in decision, "missing committee routing version")
-    proposal = decision["proposal"]
+    proposal = fields(decision["proposal"], {*FIELDS, "study", "ranked", "lead", "relevance"}, "proposal")
     need(re.fullmatch(SLUG, text(proposal["study"])), "unsafe successor name")
     minutes = proposal.get("budget")
     need(type(minutes) is int and 1 <= minutes <= 30, "budget must be 1–30 minutes")
@@ -54,33 +60,39 @@ def validate_decision(decision: Record, result: Record | None=None) -> str:
             text(proposal[field])
     ranked = proposal["ranked"]
     need(isinstance(ranked, list) and len(ranked) == 3, "rank three alternatives")
+    for choice in ranked:
+        fields(choice, {"title", "why"}, "ranked choice")
     titles = {text(c["title"]).strip().casefold() for c in ranked}
     need(len(titles) == 3, "duplicate alternatives")
     for choice in ranked:
         text(choice["why"])
     lead = text(proposal["lead"])
     need(re.fullmatch(r"https://[^\s<>]+", lead), "expected an HTTPS lead")
-    hits = {u for q in decision["queries"] if text(q["query"]) for u in q["urls"]}
+    queries = searches(decision["queries"])
+    hits = {u for q in queries for u in q["urls"]}
     need(lead in hits, "lead was not returned by search")
-    if "routing_version" in decision:
-        need(decision["routing_version"] in (1, 2), "unknown routing version")
-        next_search.validate_queries(decision["queries"])
+    if version is not None:
+        next_search.validate_queries(queries)
         next_search.validate_routes(proposal)
     return text(proposal["study"])
 
 
 def compose(before: bytes, record: Record) -> Record:
     """Derive the normal routing fields, never pool proof strength across papers."""
-    proof = record['evidence']
+    fields(record, {'arms', 'focus', 'evidence'}, 'four-paper record')
+    proof = fields(record['evidence'], {'key', 'receipts'}, 'four-paper evidence')
     need(proof['key'] == f'{study(before)}:{sha(before)}', 'four-paper key mismatch')
     arms, focus = record['arms'], record['focus']
     need(isinstance(arms, dict) and isinstance(proof['receipts'], dict) and
          arms.keys() == proof['receipts'].keys() == PAPERS.keys(), 'expected four reviewed grades')
-    need(focus in arms, 'choose one focus from the four papers')
+    need(isinstance(focus, str) and focus in arms, 'choose one focus from the four papers')
     turns, deadlocks, questions = {}, {}, {}
     for paper, arm in arms.items():
+        fields(arm, {'grade', 'stalled_turns'}, 'arm')
+        receipt = fields(proof['receipts'][paper], {'state'}, 'receipt')
+        need(receipt['state'] in ('candidate', 'failed', 'timeout'), 'unknown worker state')
         need(set(arm) <= {'grade', 'next', 'stalled_turns', 'deadlock', 'no_change'}, 'unexpected arm field')
-        row = arm['grade']
+        row = fields(arm['grade'], {'verdict', 'finding'}, 'arm grade')
         need(not set(row).intersection(('four', 'stalled_turns', 'deadlocks', 'reopened', 'next_papers',
                                         'plan_sha256')), 'routing belongs to the integrator')
         validate_finding(row)
@@ -97,8 +109,7 @@ def compose(before: bytes, record: Record) -> Record:
             need('next' not in arm, 'never assign work to a deadlocked paper')
             deadlocks[paper] = arm['deadlock']
             continue
-        proposal = arm['next']
-        need(set(proposal) == set(DESIGN), f'{paper}: incomplete next proposal')
+        proposal = fields(arm.get('next'), set(DESIGN), f'{paper}: incomplete next proposal', exact=True)
         for name in DESIGN:
             text(proposal[name])
         question = proposal['question']

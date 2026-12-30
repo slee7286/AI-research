@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable
-from .models import Query, Record
+from .models import Query, Record, Report, usage_counts
 from .planning import Journal
 
 import json
@@ -98,10 +98,15 @@ def check_hits(queries: list[Query]) -> set[str]:
     return urls
 
 
-def validate_row(role: str, row: Record, papers: list[str]) -> None:
+def validate_row(role: str, row: Record, papers: list[str]) -> Report:
     need(isinstance(row, dict) and set(row) == {'model', 'proposal', 'usage', 'queries'} and
          row['model'] == next_search.MODEL, 'invalid planner provenance')
+    usage = usage_counts(row['usage'])
+    need(row['usage'] is None or (isinstance(row['usage'], dict) and
+         all(type(count) is int for count in row['usage'].values()) and row['usage'] == usage),
+         'invalid planner usage')
     data = row['proposal']
+    report = Report(model=row['model'], usage=usage, queries=row['queries'], proposal=data)
     if role == 'literature':
         hits = check_hits(row['queries'])
     else:
@@ -116,7 +121,7 @@ def validate_row(role: str, row: Record, papers: list[str]) -> None:
         if role == 'literature':
             require(data['lead'].startswith('https://') and data['lead'] in hits,
                     'literature.lead: copy an exact HTTPS search hit')
-        return
+        return report
     fields = ['control', 'test', 'pass', 'fail', 'stop', 'lead', 'relevance', 'study']
     keys(data, fields + ['budget', 'ranked', 'papers', 'assessment'], 'proposal')
     require(data['papers'] == papers, 'proposal.papers: copy selected IDs in order')
@@ -131,6 +136,7 @@ def validate_row(role: str, row: Record, papers: list[str]) -> None:
         keys(choice, ('title', 'why'), field)
         for item in ('title', 'why'):
             plain(choice[item], field + '.' + item)
+    return report
 
 
 def validate(decision: Record, papers: list[str]) -> None:

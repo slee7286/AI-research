@@ -41,16 +41,18 @@ FRESH = (
     "At most 250 words.\n"
 )
 if __package__ or TYPE_CHECKING:
-    from .models import LENSES as LENSES
+    from .common import install
+    from .models import LENSES as LENSES, decode_object, usage_counts
 else:
     # Support dry runs via the historical direct script entry point.
     import sys
     sys.path.insert(0, str(ROOT))
-    from research.tools.models import LENSES
+    from research.tools.common import install
+    from research.tools.models import LENSES, decode_object, usage_counts
 
 
 def usage(event: Record) -> Record | None:
-    tokens = event.get("tokens")
+    tokens = usage_counts(event.get("tokens"))
     return tokens if isinstance(tokens, dict) and tokens.get("input", 0) > 0 else None
 
 
@@ -240,9 +242,7 @@ def dispatch(
     day = datetime.now(UTC).date().isoformat()
 
     def save(data: Record) -> None:
-        temp = dest.with_suffix(".tmp")
-        temp.write_text(json.dumps(data, indent=2) + "\n")
-        temp.replace(dest)
+        install(dest, (json.dumps(data, indent=2) + "\n").encode(), replace=data["state"] != "reserved")
 
     with (store / "dispatch.lock").open("a") as lock:
         try:
@@ -253,13 +253,15 @@ def dispatch(
         if fresh:
             check_fresh_trial(ticket, plan, frozen)
         if dest.exists():
-            old = json.loads(dest.read_text())
+            old = decode_object(dest.read_bytes())
+            if old.get("key") != key or old.get("route") != route:
+                raise ValueError("worker receipt identity mismatch")
             if old["state"] != "complete":
                 raise ValueError(
                     "prior failed/interrupted attempt; review receipt instead of retrying"
                 )
             return dict(old, reused=True, new_child=False)
-        receipts = [json.loads(f.read_text()) for f in store.glob("*.json")]
+        receipts = [decode_object(f.read_bytes()) for f in store.glob("*.json")]
         if sum(r["route"] == route and r["day"] == day for r in receipts) >= cap:
             raise ValueError("UTC daily attempt cap reached")
         if any(

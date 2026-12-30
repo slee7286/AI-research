@@ -171,3 +171,19 @@ class Handoff(HandoffFixture):
         handoff.complete(lab=self.lab, search=self.search)
         self.search.assert_called_once()
         self.assertEqual(handoff.check(self.lab), "trace-state")
+
+    def test_edited_pending_is_not_published_or_removed(self) -> None:
+        import os
+        pending = self.lab / '.handoff-pending.json'
+        link = os.link
+
+        def change(source: Path, target: Path) -> None:
+            link(source, target)
+            if target == pending:
+                pending.write_bytes(b'{"altered":true}')
+
+        with patch('os.link', side_effect=change), self.assertRaises(ValueError):
+            handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.assertEqual(self.plan.read_bytes(), self.original)
+        self.assertEqual(pending.read_bytes(), b'{"altered":true}')
+        self.assertFalse((self.archive / 'control').exists())

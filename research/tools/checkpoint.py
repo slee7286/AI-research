@@ -20,7 +20,7 @@ LAB = ROOT / "research"
 PLAN = "research/next.md"
 from .gitops import LEDGER as LEDGER, git as git
 from . import history
-from .common import local
+from .common import install, local, sync_directory
 from .models import encode
 from .portfolio import BACKLOG
 from .render import entry
@@ -45,7 +45,7 @@ def locked(root: Path) -> Iterator[Path]:
         need(not any((directory / name).exists() for name in (
             "MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-apply", "rebase-merge",
         )), "finish the existing Git operation first")
-        yield directory / "research-push.pending"
+        yield local(directory / "research-push.pending")
     finally:
         os.close(fd)
 
@@ -71,6 +71,7 @@ def require_public_origin(url: str) -> None:
 
 def push(root: Path, pending: Path) -> str:
     tip = pending.read_text().strip()
+    need(re.fullmatch(r"(?:[a-f0-9]{40}|[a-f0-9]{64})", tip), "invalid pending checkpoint identity")
     need(tip == git(root, "rev-parse", "HEAD"), "HEAD changed since the pending checkpoint")
     try:
         remote = remote_tip(root)
@@ -82,6 +83,7 @@ def push(root: Path, pending: Path) -> str:
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         raise ValueError(f"{exc}; checkpoint saved locally, run python3 -m research.tools.checkpoint retry") from exc
     pending.unlink()
+    sync_directory(pending.parent)
     return tip
 
 
@@ -159,7 +161,7 @@ def publish(root: Path, subject: str, paths: list[str]) -> str:
         need(not git(root, "diff", "--cached", "--name-only", base, "--", *paths),
              "index changed during commit; inspect locally")
         git(root, "restore", "--staged", f"--source={tip}", "--", *files)
-        pending.write_text(tip + "\n")
+        install(pending, (tip + "\n").encode())
         return push(root, pending)
 
 

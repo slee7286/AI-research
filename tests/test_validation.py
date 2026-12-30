@@ -172,3 +172,22 @@ class Validation(HandoffFixture):
                 handoff.complete(self.result | extra, lab=self.lab, search=self.search)
         self.search.assert_not_called()
         self.assertFalse(self.receipt.exists())
+
+    def test_bad_nested_records_fail_as_schema_errors(self) -> None:
+        for change in ({'proposal': []}, {'proposal': {}}, {'queries': [1, 2]},
+                       {'proposal': dict(self.proposal, ranked=[None] * 3)},
+                       {'queries': [{'query': 'one', 'urls': [self.proposal['lead']], 'extra': 1}]},
+                       {'routing_version': True}, {'routing_version': 3}):
+            with self.subTest(keys=list(change)), self.assertRaises(ValueError):
+                handoff.validate_decision(self.search.return_value | change)
+        for four in (None, {}, {'arms': [], 'evidence': {}}):
+            with self.subTest(four=four), self.assertRaises(ValueError):
+                handoff.validate_result(dict(self.result, four=four), self.original)
+
+    def test_ambiguous_tool_response_is_not_a_verified_search(self) -> None:
+        from research.tools import next_search
+        events = self.planner_events(self.proposal)
+        output = events[2]['output']
+        events[2]['output'] = '{"success":false,' + output[1:]
+        with self.assertRaisesRegex(ValueError, 'unverified'):
+            next_search.parse(events)
