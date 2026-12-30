@@ -149,6 +149,8 @@ the probabilities have divergent sum. The events $U_k<p_k$ are independent becau
 
 For **every** admissible deterministic schedule there are a profile $L$ satisfying the hypotheses of Theorem 1 with **finite** mass and one fixed square instance, both chosen before any draws, such that $\limsup_n\Delta_n/B_n=\infty$ almost surely. Thus even big-O with a separate event for each pair cannot hold for all attainable targets with one schedule. Nonattainment of an endpoint alone would not show this.
 
+**Attribution.** Liu and Yuan's last-iterate upper bound uses smooth, unprojected steps (Theorem 5, pp. 12, 19–20). Their Lemma 2 proof gives an averaging identity (26), p. 17.[96] We can recover the prefix estimate from it by encoding step energies and lower-bounding the averaging coefficients. The expected lower bound cited there tests at a chosen tolerance (Agarwal et al., Theorem 1(a), Oracle A and (28), pp. 4, 8–9).[97] We show in the [comparison](../../proofs/common-schedule-credit.md) that for every fixed bias and signs in that translated two-coordinate family, $a_k=k^{-3/4}$ gives $O(n^{-3/4}\log n)$ gap almost surely with global sampled subgradients. We treat the target selection and fixed-instance argument below as a short deduction, not a separate mechanism.
+
 **Proof.** First test $L^0_n=\log n\,(\log\log n)^2$ from 16 on, constant before then, and $B^0_n=(L^0_n/n)^{1/4}$. This profile has finite mass by the integral test and $L_n^0/n$ eventually decreases to zero. If $\sum(a_n/B_n^0)^2=\infty$, partition the steps into successive finite blocks, ending block $r\ge1$ when its sum of $\min(1,a_n^2/(B_n^0)^2)$ first reaches $r^2$. In the infinite-energy construction above use $T_n=\min(1,rB_n^0)$ within the block. The same raw moment and probability bounds give a sum of success probabilities at least $1/5$ in every block. Independent successes recur almost surely, with $\Delta_{n+1}/B^0_{n+1}\ge\min(1/B_n^0,r)$ eventually on them.
 
 Otherwise $H=\max(1,\sup_n a_n)<\infty$. Put $c_k=2^{-k/4}A_{2^k}$ with the strict prefix $A_n$ from §3. The [dyadic prefix estimate](../../proofs/weighted-movement.md#3-independent-forward-checks) gives
@@ -277,3 +279,5 @@ The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.
 [89] https://arxiv.org/pdf/2410.00573v2
 [91] https://polaris.imag.fr/panayotis.mertikopoulos/files/NonConvexMD.pdf
 [94] https://stanford.edu/~boyd/papers/pdf/mirror_descent_stoch.pdf
+[96] https://proceedings.mlr.press/v178/liu22d/liu22d.pdf
+[97] https://alekhagarwal.net/CameraReady_IEEE.pdf
