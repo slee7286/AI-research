@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [icml-abstract-claim-reconstruction](icml-abstract-claim-reconstruction.md) — ICML D1: registered a manuscript-only reconstruction and credit check for the working abstract.
+- [icml-abstract-claim-reconstruction](icml-abstract-claim-reconstruction.md) — ICML D1: [working abstract](../paper/last-iterate-sgd/README.md#working-abstract) retains the criterion and target dependence as synthesis. [Sentence audit](../proofs/abstract-claim-audit.md) · [sources](icml-abstract-claim-reconstruction-sources.json).
 - [universal-schedule-profile-diagonal](universal-schedule-profile-diagonal.md) — ICML D3: [no common deterministic schedule](../proofs/universal-schedule.md), written 2. One attainable profile and one fixed instance per schedule. [Sources and exact checks](universal-schedule-profile-diagonal-sources.json). [Grade](universal-schedule-profile-diagonal-result.json).
 - [projected-envelope-proof-credit](projected-envelope-proof-credit.md) — ICML D1: [decreasing smoothing](../proofs/projected-envelope-credit.md), written 2. Short reduction for the projected step, not the same noise coefficient. [Sources and exact checks](projected-envelope-proof-credit-sources.json). [Grade](projected-envelope-proof-credit-result.json).
 - [uai-audit-coverage-implication](uai-audit-coverage-implication.md) — UAI: [audit inversion](../proofs/audit-coverage.md), written 2. Coverage inherited. At fixed sample size, sharp for monotone count functions with separate budgets; audit identities can help. [Sources](uai-audit-coverage-implication-sources.json). [Grade](uai-audit-coverage-implication-result.json).
@@ -49,6 +49,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- [ICML abstract](icml-abstract-claim-reconstruction.md): do not infer schedule separation from failure at an unattainable endpoint, or novelty from different theorem statements. Reopen for an invalid implication, incompatible witness or matching prior proof.
 - ICML D3: [small dyadic prefixes](../proofs/universal-schedule.md#4-at-small-prefixes-build-a-single-finite-mass-target) do not bound individual steps. Use shocks at infinite energy or a verified global bound before protecting the flat intervals. The unattained endpoint alone says nothing about a common schedule. Reopen for a defect or a matching prior implication.
 
 - ICML D1: [an arbitrarily late sign at the optimum](../proofs/projected-envelope-credit.md#4-why-the-output-charge-cannot-just-be-dropped) defeats copying the short-step noise coefficient. The affine support needs a return to the actual loss; no argument against the rate. Reopen for a defect, changed proof or direct earlier transfer.
