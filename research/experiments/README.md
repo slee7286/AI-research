@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [discrete-slow-descent-attribution](discrete-slow-descent-attribution.md) — ICML D1: registered discrete slow-descent attribution test.
+- [discrete-slow-descent-attribution](discrete-slow-descent-attribution.md) — ICML D1: [discrete lower construction](../proofs/discrete-slow-descent.md) pinned. [Sources](discrete-slow-descent-attribution-sources.json).
 - [d1-sublevel-credit-boundary](d1-sublevel-credit-boundary.md) — ICML D1: [sublevel excursion transfer](../proofs/sublevel-credit.md), written 2. Credit maximal precedent, not direct rate coverage. [Sources](d1-sublevel-credit-boundary-sources.json). [Pass](d1-sublevel-credit-boundary-result.json).
 - [stopped-sublevel-full-class](stopped-sublevel-full-class.md) — ICML D1: [sublevel proof](../proofs/stopped-sublevel.md) adopted on the wider upper class, written 2. Envelope retained; proof choice only. [Pass](stopped-sublevel-full-class-result.json).
 - [square-criterion-primary-coverage](square-criterion-primary-coverage.md) — ICML D1: [fixed IID spikes and sublevel proof](../proofs/square-criterion-coverage.md), written 2. Keep the synthesis; test the wider proof before replacement. [Fail direct coverage](square-criterion-primary-coverage-result.json).

@@ -1,0 +1,120 @@
+{
+  "study": "discrete-slow-descent-attribution",
+  "plan_sha256": "76c311588c1922b9f5fef6c4a3f66a05749e34aebb52aec81d39774f8e1a195c",
+  "control": "8b364c3c7459b0b68a59e09a33d3c556ae94a2d0",
+  "registration": "134e0c4434752b28f6bb9e5e9ed0dc78ee93f2e4",
+  "control_sha256": {
+    "proofs/sparse-clock-priority.md": "992148f7fdfda017ed5aec670223c0d36f6da45de25836f27671c0bc222c25a3",
+    "proofs/published-discrete-clock.md": "9633996c52c4af6ed242d7606128367de65a42dbde4e5caec104a465d9b01673",
+    "paper/last-iterate-sgd/README.md": "883867408492069e51915c8b6427401b6fb17ed13c5c5d26f33cb96a4446b4b3",
+    "paper/last-iterate-sgd/attribution.md": "98be01725d4733f1e6429747b2798d38d13d4438668ea934fee84c8b719f4806"
+  },
+  "checked_utc": "2026-12-30",
+  "lead": "https://arxiv.org/html/2611.24151v1",
+  "local_queries": [
+    {
+      "command": "python3 -m research.tools.literature search '\"arbitrarily slow\" AND convex' --limit 5",
+      "output": "No local matches; check live literature before inferring a gap.",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -m research.tools.literature search '\"gradient descent\" AND \"lower bounds\"' --limit 5",
+      "output": "ICML 2026 | All {ERM}s Can Fail in Stochastic Convex Optimization Lower Bounds in Linear Dimension | https://proceedings.mlr.press/v306/burla26a.html\nCOLT 2025 | Provable Complexity Improvement of AdaGrad over SGD: Upper and Lower Bounds in Stochastic Non-Convex Optimization | https://proceedings.mlr.press/v291/jiang25c.html\nCOLT 2024 | Pruning is Optimal for Learning Sparse Features in High-Dimensions | https://proceedings.mlr.press/v247/vural24a.html\nICML 2026 | On the Provable Suboptimality of Momentum {SGD} in Nonstationary Stochastic Optimization | https://proceedings.mlr.press/v306/sahu26a.html\nALT 2025 | How rotation invariant algorithms are fooled by noise on sparse targets | https://proceedings.mlr.press/v272/warmuth25a.html",
+      "exit_code": 0
+    }
+  ],
+  "discovery": {
+    "lead_identity": "Ou, Paudice and Wang, Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD. The HTML References section is empty. Read only the bibliography on pp. 14–16 of the byte-matched v1 PDF for leads.",
+    "local_scan": "94 content hashes under build and data/literature (PDF candidates, not a paper count). pdftotext title and keyword triage; image-only, invalid or empty extracts not treated as negatives. Proceedings top hits did not identify the needed discrete residual.",
+    "terms": [
+      "arbitrarily slow",
+      "slow convergence",
+      "bad example",
+      "slow rate",
+      "slowly converg",
+      "lower bound for gradient / subgradient",
+      "slowest converge",
+      "one-dimensional",
+      "fixed instance",
+      "Huber",
+      "worst case"
+    ],
+    "screen": [
+      "OPW references include Jain et al. and Li–Chen–Wang (already compared), and Harvey et al. on nonsmooth descent. Sampled bibliographies including Jain et al., Li–Chen–Wang and Liu–Yuan. Did not repeat the blocked journal request or the OPW, flow, clock, upper or stochastic comparisons.",
+      "Local exact-performance texts: Reznikov on dimension for noisy extremizers was already compared. Chose the smooth deterministic lower witness in Condat and Richtárik §4: variable prescribed steps, one initial-distance coordinate, actual terminal objective with zero noise. Distinct from their Lemma 3.5 upper proof previously audited. Local copy build/projected-envelope-proof-credit/cr.pdf matched v1. No claim of a citation from OPW to this later work.",
+      "One proof, one edition. Related-work attributions inside it are reported as such, not verified as additional primaries. No negative priority inference from screening or from the failure of a single witness."
+    ]
+  },
+  "lookup": {
+    "query": "\"Exact Last-Iterate Bounds and Optimal Stepsizes\" \"Condat\"",
+    "limit": 6,
+    "urls": [
+      "https://arxiv.org/abs/2611.32428",
+      "https://arxiv.org/pdf/2611.32428",
+      "https://arxiv.org/html/2611.32428",
+      "https://arxiv.science/abs/2611.32428",
+      "https://research.draconitic.com/paper/cgkcm5nbabgdp",
+      "https://arcxiv.org/abs/2611.32428"
+    ]
+  },
+  "edition": "Exact Last-Iterate Bounds and Optimal Stepsizes for Proximal Stochastic Gradient Descent. Laurent Condat and Peter Richtárik. PDF dated Nov 23 2026, arXiv submission history Nov 24 v1 only at check. Versioned, live and local PDFs byte-identical. 42 PDF pages.",
+  "fetch": [
+    {
+      "http": "200 text/html; charset=utf-8 963884 https://arxiv.org/html/2611.24151v1",
+      "sha256": "1c92610f022451d0c9808e95bbd13031c7b73a74c4d0e9e12fa4f0c715961560"
+    },
+    {
+      "http": "200 application/pdf 425955 https://arxiv.org/pdf/2611.24151v1",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104"
+    },
+    {
+      "http": "200 application/pdf 646456 https://arxiv.org/pdf/2611.32428v1",
+      "sha256": "a571c9aa2a3344cfa848dcddd79b68281efc7e080f9ca141debe2c199d399ae8"
+    },
+    {
+      "http": "200 text/html; charset=utf-8 41860 https://arxiv.org/abs/2611.32428",
+      "sha256": "00d3b8331c2b1ff4c7c62c8fd4064552f14aa6772e67b1e3c8f508dd81d2324a"
+    },
+    {
+      "http": "200 application/pdf 646456 https://arxiv.org/pdf/2611.32428",
+      "sha256": "a571c9aa2a3344cfa848dcddd79b68281efc7e080f9ca141debe2c199d399ae8"
+    }
+  ],
+  "transcription": {
+    "method": "pdftotext -raw and -layout, both exit 0 with font mismatch warning. Check stacked fractions and signs against pdftoppm -singlefile -png page images. These are not independent sources.",
+    "images_inspected": [
+      3,
+      4,
+      5,
+      12,
+      14,
+      18,
+      19
+    ],
+    "locators": [
+      "Assumption 1.1 p. 2, (1)–(2) p. 3, zeros paragraph, (4)–(5) p. 4, Theorem 1.2 (8)–(11) p. 5",
+      "Proposition 3.4 (29) p. 12 vs (34) p. 14 and unnumbered initial coordinate immediately after (45) p. 19. Zero noise deletes noise coordinates. D/(1+2LS_0) is the radius, not the saturated derivative. D²/(4S_0+2/L) is the objective contribution.",
+      "Contrast Corollary 4.1 proof p. 18: absolute value in the prox, with slope D/(2S_0), not the smooth forward step. The subsequent caution about horizon dependence concerns the noisy worst case."
+    ]
+  },
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
