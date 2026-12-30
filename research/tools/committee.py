@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable
 from .models import Query, Record, Report, usage_counts
-from .planning import Journal
+from .planning import Journal, Task, jobs
 
 import json
 from functools import partial
@@ -152,12 +152,10 @@ def validate(decision: Record, papers: list[str]) -> None:
 
 def select(journal: Journal, context: str, frozen: str, papers: list[str], check_candidate: Callable[[Record], object]) -> Record:
     hint = lens(frozen)
-    reports = {}
-    for role in ROLES:
-        reports[role] = journal.run(
-            role, brief(role, papers, hint),
-            partial(next_search.search, searching=role == 'literature'),
-            partial(validate_row, role, papers=papers))
+    tasks = [Task(role, brief(role, papers, hint),
+                  partial(next_search.search, searching=role == 'literature'),
+                  partial(validate_row, role, papers=papers)) for role in ROLES]
+    reports = journal.run_all(tasks, jobs())
     hits = reports['literature']['queries']
     evidence = {r: row['proposal'] for r, row in reports.items()}
     prompt = ('Role: director\n' + next_search.PROMPT + context +

@@ -18,6 +18,7 @@ class Committee(unittest.TestCase):
     roles = ('explorer', 'creative', 'adversary', 'literature')
 
     def setUp(self) -> None:
+        self.enterContext(patch.dict('os.environ', AI_RESEARCH_PLANNER_JOBS='1'))
         self.fx = HandoffFixture()
         self.fx.setUp()
         self.addCleanup(self.fx.doCleanups)
@@ -166,4 +167,65 @@ class Committee(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'sealed'):
             self.plan()
         self.assertEqual(len(self.calls), 5)
+        self.assertFalse(self.pending.exists())
+
+    def test_director_waits_for_four_validated_roles_and_order_is_stable(self) -> None:
+        from threading import Barrier, Event, get_ident
+        from research.tools import committee
+        from unittest.mock import Mock
+
+        owner = get_ident()
+        gate = Barrier(4, timeout=5)
+        done = Event()
+        validated: list[str] = []
+        validate = committee.validate_row
+        director_prompts = []
+
+        def verify(role: str, row: Record, papers: list[str]) -> object:
+            self.assertEqual(get_ident(), owner)
+            report = validate(role, row, papers)
+            if role in self.roles:
+                validated.append(role)
+                if role == 'literature':
+                    done.set()
+            return report
+
+        def invoke(prompt: str, *, searching: bool = False) -> Record:
+            role = prompt.splitlines()[0].removeprefix('Role: ')
+            if role == 'director':
+                self.assertEqual(get_ident(), owner)
+                self.assertCountEqual(validated, self.roles)
+                director_prompts.append(prompt)
+            else:
+                self.assertNotEqual(get_ident(), owner)
+                gate.wait()
+                if role == 'explorer':
+                    self.assertTrue(done.wait(5))
+            return self.answer(prompt, searching=searching)
+
+        with patch.dict('os.environ', AI_RESEARCH_PLANNER_JOBS='4'), \
+             patch.object(committee, 'validate_row', side_effect=verify), \
+             patch.object(next_search, 'search', side_effect=invoke):
+            decision = self.plan()
+        self.assertLess(validated.index('literature'), validated.index('explorer'))
+        self.assertEqual(decision['planner_attempts'], 5)
+        self.assertEqual(len(director_prompts), 1)
+        with patch.dict('os.environ', AI_RESEARCH_PLANNER_JOBS='1'):
+            self.assertEqual(self.plan(), decision)
+        self.assertEqual(len(self.calls), 5)
+        # Independent sequential rehearsal of the same prompt, never a production checkout.
+        import tempfile
+        from research.tools import planning
+        with tempfile.TemporaryDirectory() as root:
+            journal = planning.Journal(Path(root).resolve(), {}, Mock())
+            context = director_prompts[0].split(next_search.PROMPT, 1)[1].split('\nIndependent advice', 1)[0]
+            sequential = committee.select(journal, context, decision['plan_sha256'], ['icalp'], Mock())
+        self.assertEqual(self.calls[-1][1], director_prompts[0])
+        self.assertEqual(tuple(sequential['committee']), self.roles)
+        self.assertEqual(sequential['committee'], decision['committee'])
+
+    def test_invalid_jobs_blocks_before_first_reservation(self) -> None:
+        with patch.dict('os.environ', AI_RESEARCH_PLANNER_JOBS='0'), self.assertRaisesRegex(ValueError, 'JOBS'):
+            self.plan()
+        self.assertFalse(self.calls)
         self.assertFalse(self.pending.exists())

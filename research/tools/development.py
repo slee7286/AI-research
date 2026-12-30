@@ -17,7 +17,7 @@ from .common import ROOT, need
 from .metrics import Metric, Sample
 
 FAST = ('architecture', 'models', 'formal', 'literature', 'publication', 'render',
-        'planning', 'committee', 'metrics')
+        'planning', 'coordinator', 'committee', 'metrics')
 
 
 def tests(fast: bool) -> bool:
