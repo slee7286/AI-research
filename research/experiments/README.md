@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [square-proof-dependency-cut](square-proof-dependency-cut.md) — ICML D1: registered one proof cut for both square claims; compare complete typeset texts.
+- [square-proof-dependency-cut](square-proof-dependency-cut.md) — ICML D1: [control and dependencies](../proofs/square-proof-cut.md) pinned for both square claims. [Inputs](square-proof-dependency-cut-sources.json).
 - [discrete-slow-descent-attribution](discrete-slow-descent-attribution.md) — ICML D1: [one fixed loss from finite Huber examples](../proofs/discrete-slow-descent.md), pass for the added step, written 2. Credit terminal coordinate, not recurrence. [Sources](discrete-slow-descent-attribution-sources.json). [Grade](discrete-slow-descent-attribution-result.json).
 - [d1-sublevel-credit-boundary](d1-sublevel-credit-boundary.md) — ICML D1: [sublevel excursion transfer](../proofs/sublevel-credit.md), written 2. Credit maximal precedent, not direct rate coverage. [Sources](d1-sublevel-credit-boundary-sources.json). [Pass](d1-sublevel-credit-boundary-result.json).
 - [stopped-sublevel-full-class](stopped-sublevel-full-class.md) — ICML D1: [sublevel proof](../proofs/stopped-sublevel.md) adopted on the wider upper class, written 2. Envelope retained; proof choice only. [Pass](stopped-sublevel-full-class-result.json).
