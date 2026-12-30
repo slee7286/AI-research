@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "ec7633105a7e6d2e4fdd3c97c4c8dea92fa26f73786aa07ebd39fa9d50f579ad",
+  "verdict": "pass",
+  "finding": "Credit Zhou et al. for maximal control near minimizers. Their late-start display is stronger than an endpoint bound, but not the projected sublevel claim. Reset the comparator and combine errors after entry to recover the exact excursion bound without a diameter. A fixed-diameter split can lose summability. Keep the shorter stopped square; no new rate or priority claim.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For each positive finite nondecreasing L with L_n/n eventually nonincreasing to zero and sum 1/(n L_n) finite, set B_n=(L_n/n)^(1/4), a_n=1/(n B_n) before the instance. For every such instance, rational epsilon positive and dyadic N, the chance of entering the feasible epsilon B_N gap sublevel during N through 2N-1 then reaching distance at least h=epsilon B_N/K from it by 4N is at most M times the sum of a_i squared from N through 4N-1 divided by h squared.",
+  "assumptions": "Finite-dimensional Euclidean projection on a nonempty closed convex domain from any fixed feasible start. Globally convex K-Lipschitz function, K positive finite, constrained minimum attained. Subtract a_n times the raw response before projection. Response measurable by next round, conditional mean a global subgradient given pre-response history, conditional raw second moment at most M finite. No IID or diameter requirement.",
+  "prior_result": "Zhou et al., On the Convergence of Mirror Descent Beyond Stochastic Convex Programming, Mertikopoulos and Boyd copies pp. 9, 11, 14, 25, Lemma 3.2, (4.4), (5.5), (5.8), Theorem A.3. Boyd p. 16 (5.15) allows late starting indices but tracks a minimizer with lazy scores. Eager projection is contrasted in (6.13) p. 21 there. Neither comparison directly gives this moving comparator or block budget.",
+  "argument": "research/proofs/sublevel-credit.md (D) and (E). Apply the pointwise comparison at the primal iterate and nearest point in the deterministic sublevel. Reprove the drift sign by support. Activate signed and quadratic errors at the observed first entry. Together they dominate half squared distance thereafter, forming a nonnegative submartingale. A finite first-hit inequality charges all exits to the expected quadratic sum without conditioning on entry.",
+  "independent_check": "Compared both author copies and rendered equations. Direct Euclidean expansion plus predictable localization through the crossing gives the same order by two separate maxima with factor 18. Conditioning and stopping the distance increments recovers factor one independently. With L_i=i^(1/4) the unlocalized fixed-diameter signed budget can grow as N^(1/8), so that substitution alone fails.",
+  "evidence": "research/proofs/sublevel-credit.md; research/experiments/d1-sublevel-credit-boundary-sources.json; research/experiments/d1-sublevel-credit-boundary.md",
+  "limitation": "Written level 2 for this bound only. Local entry, block summation and coverage remain necessary. No independent human verification, priority clearance or change to necessity.",
+  "reversal": "Change the credit for an earlier aligned projected sublevel argument; retract the deduction for an invalid drift sign, predictability, integrability or overshoot step.",
+  "ai_use": "gpt-6.3-astra read and compared primary texts, derived and checked both routes, edited records. Search for edition location only; PDF transcriptions checked against rendered pages and scalar calculations against rational arithmetic. Human review pending.",
+  "paper_delta": "ICML question section and attribution matrix now credit maximal estimates and distinguish a short excursion deduction from the source theorem. Retain the stopped proof and unchanged abstract.",
+  "cost": "Registration through verified evidence push including documentation: 11.50 min, local CPU, 12,400,236 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 34 calls, 120,610 uncached input, 21,790 output including 7,881 reasoning, 5,025,024 cache read, 0 cache write. Dec 30 standard price scenarios USD 3.8465 short or 7.2572 long. Actual tier, billing and CPU seconds unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does a distinct discrete slow-convergence proof already give the finite target-energy obstruction on the square, with one fixed convex objective per variable-step schedule and infinite normalized limsup?"
+  }
+}
