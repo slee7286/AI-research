@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "6dc5c19d38718162f906016d8b11de1faf1303e2ee20ba61840aab79571fceb9",
+  "verdict": "pass",
+  "finding": "ICML D1: a short joint deduction gives one slow exact gradient trajectory. Neither the sampled nested family nor a new quadratic per list suffices directly. Choose weights from strict prefixes, smooth once and use the products only for comparison. Credit the combination; keep the shorter square proof and abstract. No new rate or claim of priority.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For each admissible profile and each such schedule, there exists one globally convex differentiable 1-Lipschitz loss on the plane fixed before play such that the limsup of the last objective gap over B_n is infinite under exact projected gradient descent.",
+  "assumptions": "For n from one, L_n positive finite nondecreasing, L_n/n eventually nonincreasing to zero, B_n=(L_n/n)^(1/4). Deterministic bounded nonnegative a_k of infinite sum, A_n=sum of steps strictly before n, liminf B_n A_n zero. Euclidean projection on the unit square from (1,0); minimum on that square.",
+  "prior_result": "Hinder and Jiang arXiv:2609.34303v1 (25)–(32), Lemma 6 pp. 19–23 give nested piecewise linear expectations, not differentiable exact descent. Tsai et al. arXiv:2607.02053v1 (3), Lemma 2.1(i) proof pp. 8–9 use a list-dependent quadratic and positive steps.",
+  "argument": "research/proofs/discrete-slow-predecessor.md §§2–3. For radii r_i=4^(-i), H=max(1,sup a_k), select n_i with D_i B_(n_i) at most r_i squared divided by 16i, D_i=H+2A_(n_i). Fix signs left and allocate differences of tail slopes r_i/D_i. One envelope at H preserves order and an affine gap less a quadratic cost. Product comparison keeps position at least 3r_i/2 and gap greater than i B_(n_i).",
+  "independent_check": "Recomputed signs from (26),(29),(32), not the Figure 2 caption. In §4 solved for the prox point on each band, clipped motion including the first, zero and maximal steps through n_i minus one, integrated the surviving slope. Confirms the divergence without product or support bound. Same integrator, not external review.",
+  "evidence": "research/proofs/discrete-slow-predecessor.md §§1–4; research/experiments/d1-discrete-slow-convergence-credit-sources.json; research/experiments/d1-discrete-slow-convergence-credit.md",
+  "limitation": "Written only. One loss per schedule, not one universal loss or full stochastic necessity. Search bounded; no priority clearance.",
+  "reversal": "Reopen on a direct earlier proof, corrected source formulas or failure of simultaneous calibration, comparison or the smoothed gap estimate.",
+  "ai_use": "AI integrator searched and checked primary texts against alternate extractions, derived the transfer, reconstructed the band argument and updated credit. No execution worker or independent referee.",
+  "paper_delta": "Updated last-iterate-sgd Question and attribution matrix to credit nesting and products separately. Retain the shorter translated-slope proof, scope and abstract.",
+  "cost": "Registration through verified evidence push including documentation: 13.5 min, local CPU, 14,787,861 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 43 calls, 117,612 uncached input, 24,509 output including 9,019 reasoning, 6,996,319 cache read, 0 cache write. Dec 30 standard price scenarios USD 4.7198 short or 8.9494 long. Actual tier, billing and CPU seconds unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does a distinct second-moment last-iterate lower bound already force infinite normalized limsup almost surely on one fixed instance per deterministic schedule for every divergent profile, including schedules of finite target energy?"
+  }
+}

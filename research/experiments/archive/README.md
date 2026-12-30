@@ -59,3 +59,4 @@
 - 2026-12-30 · [anytime-stopped-crossing-transfer](anytime-stopped-crossing-transfer/next.md) · [pass](../anytime-stopped-crossing-transfer-result.json) · [search](anytime-stopped-crossing-transfer/decision.json) → colt-causal-proof-credit
 - 2026-12-30 · [colt-causal-proof-credit](colt-causal-proof-credit/next.md) · [fail](../colt-causal-proof-credit-result.json) · [search](colt-causal-proof-credit/decision.json) → d-one-tail-capacity-attribution
 - 2026-12-30 · [d-one-tail-capacity-attribution](d-one-tail-capacity-attribution/next.md) · [pass](../d-one-tail-capacity-attribution-result.json) · [search](d-one-tail-capacity-attribution/decision.json) → d1-discrete-slow-convergence-credit
+- 2026-12-30 · [d1-discrete-slow-convergence-credit](d1-discrete-slow-convergence-credit/next.md) · [pass](../d1-discrete-slow-convergence-credit-result.json) · [search](d1-discrete-slow-convergence-credit/decision.json) → square-stochastic-predecessor-audit
