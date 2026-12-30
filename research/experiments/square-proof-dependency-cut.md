@@ -43,3 +43,7 @@ Minutes 27 to 30: Compare complete standalone texts under identical accounting f
 ## Control and obligations
 
 [Backward ledger](../proofs/square-proof-cut.md) · [source checks](square-proof-dependency-cut-sources.json). The live lead matches OPW v1, not the primary for the restarted maximum. Two readings per pinned input, no new priority screen. A late-start maximum about a minimizer cannot just be called a sublevel maximum. These are obligations, not a pass. Stagnant count 0.
+
+## Freeze before comparison
+
+[Candidate](../paper/last-iterate-sgd/square-proof.md) and [instrument](../proofs/square-proof-cut.md#frozen-comparison-method). The stopped distance charges the actual crossing; a single marked oracle tests every multiplier. A common weighted square sum controls divergent mass and a **different weight** at finite pilot mass. The latter permits arbitrary sparse indices, not necessarily dyadic. One translated-slope loss uses all chosen indices. Last change: the finite-mass bridge, 0 stagnant. No result on fit or promotion yet.
