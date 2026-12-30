@@ -21,6 +21,8 @@ Siegel and Wojtowytsch construct a slow gradient flow by inverting its remaining
 Their discrete Lemma 11, pp. 255–256, bounds the sum of gaps from above for a constant step.[60]
 To get a lower bound at the selected times, replace the rectangular speeds by exponential tails with curvature controlled even for the largest step. OPW's clock comparison (B.13), p. 21, then keeps the discrete iterate on the slow side of the flow.[1] One objective works at all selected times.
 
+Even the two-way scalar test is an application of earlier work. One can have $\sum_k(a_k/B_k)^2<\infty$ and $\liminf_n B_n\sum_{k<n}a_k>0$ exactly when $\sum_n1/(nL_n)<\infty$. Sinnamon's level function controls all prefixes at once (Proposition 2.1, Definition 2.3, Corollary 2.4, Theorem 3.1 and Proposition 4.6, pp. 178–181, 190).[145] The [reduction](../../proofs/tail-capacity-attribution.md) spreads step $k$ over an interval of length $B_k^2$ and places the late barrier $1/B_{k+1}$ at its right end. This answers a question about movement, not objective gaps.
+
 A discrete comparison explains why a different loss at each horizon is not enough. Condat and Richtárik give a scalar Huber example whose threshold depends on the sum of the prescribed steps; see (34), p. 14 and the initial coordinate after (45), p. 19.[44] When the target mass and total steps diverge but target energy is finite, we can [place translated copies on one line](../../proofs/discrete-slow-descent.md). Taking the supremum of their positive slopes preserves the terminal lower bound for each scaled copy on one trajectory. This requires choosing sparse times and checking that no step skips a comparison path; it does not follow by fixing one threshold.
 
 Li, Chen and Wang (Definitions 2.1–2.2 and Theorem 2.3, pp. 3–4) give a series frontier for time-uniform confidence bounds in smooth unconstrained SGD with conditionally norm-sub-Gaussian noise.[19] Their test at $h(n)=\sqrt{L_n}$ matches ours by dyadic grouping, but their gap scale is then $B_n^2$. Matching $B_n$ instead makes their series converge even for $L_n=1$. They use both horizon-dependent quadratics and a fixed Gaussian example (Theorem 4.1, §§4.1–4.3 and Appendix C).[19] Their epoch calculation (proof of Lemma 4.8, p. 28) can replace Hardy after reweighting, though their confidence theorem does not directly transfer.[19] See the [joint derivation](../../proofs/fixed-law-frontier.md).
@@ -284,3 +286,4 @@ The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.
 [96] https://proceedings.mlr.press/v178/liu22d/liu22d.pdf
 [97] https://alekhagarwal.net/CameraReady_IEEE.pdf
 [100] https://arxiv.org/pdf/2512.13123v5
+[145] https://mat.uab.cat/pubmat/fitxers/download/FileType:pdf/FolderName:v45%281%29/FileName:45101_08.pdf

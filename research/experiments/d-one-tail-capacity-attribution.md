@@ -46,3 +46,9 @@ Minutes 26 to 30: Produce a source-pinned attribution table classifying direct c
 ## Primary comparison · 30 December UTC
 
 [Search and access receipt](d-one-tail-capacity-attribution-sources.json) · [Controls and proof lines](../proofs/tail-capacity-attribution.md). The Hardy norm control recovers 16 even for the inclusive prefix but needs the separate witness. The supplied SGD lead uses a fixed weight. The decisive alternative is Sinnamon, Publ. Mat. 45, pp. 178–181, 183, 190: the indicator test survives monotone truncation. Its measure hypothesis excludes directly putting unequal atoms on the integers. Check the continuous-to-discrete transfer before awarding credit. Stagnant turns: zero.
+
+## Transfer and reverse check
+
+**Pass as an application, not a printed step-size theorem.** [Proof §§3–4](../proofs/tail-capacity-attribution.md) gives both directions for every registered profile. Replace each unequal atom by an interval of length B squared. The barrier after cell k is the reciprocal target at k+1, not k. Sinnamon supplies a simultaneous majorant by monotone truncation. Returning its cell integrals costs at most its squared norm; testing every candidate against decreasing functions proves minimality for the fixed normalized obstacle. The adjoint calculation and the two boundary profiles separately check feasibility. This is an alternate derivation by the same integrator, not external review or a new SGD lower bound.
+
+Updated the [manuscript](../paper/last-iterate-sgd/README.md) and [credit matrix](../paper/last-iterate-sgd/attribution.md) together. Keep the short discrete proof and abstract. The search hit is a fixed-weight control only; failed live Hardy access was repaired by verifying the earlier local edition, not by treating the denial as text. No material quantifier left open in this implication. No stagnation; no fresh pass triggered.

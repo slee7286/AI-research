@@ -47,6 +47,67 @@ Crucially, the proof of Theorem 3.1, p. 181, **uses the left-ray indicator** to 
 
 **Constant check.** The proof on p. 181 uses $f_j^\circ\le P(f_j^\circ)$ and Lemma 3.2 to obtain $D(f)\le3\|Pf\|_2$. In (3.1)–(3.2), p. 183, the disjoint level intervals are compared with rightward intervals of length equal to the cumulative measure at the right endpoint. This length can be larger than the original length, whereas Lemma 3.3, p. 184, uses equality.[145] In $L^2$ the comparison follows immediately: each nonnegative coefficient squared multiplies at least its old length, and overlaps add nonnegative cross terms. Pass from finite sums by monotone convergence. The moved sum is at most $2Pf_j$ since the original intervals contributing at $x$ are disjoint, lie to its left and end at or after $x/2$. This checks the factor three by the triangle inequality; it is not the discrete factor sixteen.
 
+## 3. From simultaneous constraints to a single level function
+
+**Result (written proof, level 2).** The scalar iff is an application of §2. The inputs are the norm equivalence and the common majorizing primitive, not a printed theorem about step sizes.[145] Here are the additional steps.
+
+**Fix the tail.** Choose a finite $K\ge2$ beyond which $B$ is nonincreasing. Let $H_0=0$, $H_k=0$ for $k<K$ and $H_k=1/B_{k+1}$ for $k\ge K$. This is nondecreasing, including the jump. Feasibility is equivalent to $A_{k+1}\ge H_k$ for all $k\ge1$ with finite energy. In fact divide any eventually feasible sequence by its positive eventual floor, then increase $a_1$ by the largest remaining positive deficit, if any. Only finitely many constraints can have deficits, and this costs finite energy. Conversely the normalized inequalities give a floor of one from $K+1$ on. This normalization concerns existence, not preservation of the energy value.
+
+**Use intervals, not atoms.** Put $d_k=B_k^2$, $T_0=0$, $T_k=\sum_{j\le k}d_j$ and $I_k=(T_{k-1},T_k]$. The intervals fill the half-line since $L_k\ge L_1>0$. On $I_k$ set
+
+$$
+f=(H_k-H_{k-1})/d_k,\qquad g=a_k/d_k.
+$$
+
+Both are nonnegative, locally integrable, and can vanish. Their integrals up to $T_k$ are $H_k$ and $A_{k+1}$ respectively. Linear interpolation on each cell therefore makes the normalized inequalities equivalent to $F(x)\le\int_0^x g$ everywhere. Moreover $\|g\|_2^2=\sum_k a_k^2/d_k=E$. The current step $a_n$ never helps meet the constraint at $n$.
+
+**Evaluate the average.** Eventually
+
+$$
+T_{k-1}\asymp T_k\asymp k d_k=\sqrt{kL_k},\qquad
+H_{k-1}=1/B_k\le H_k\le (1+1/k)^{1/4}/B_k.
+$$
+
+For the clock upper bound sum $\sqrt{L_k/j}$ over $j\le k$; for the lower bound use $d_j\ge d_k$ on the last half before $k$. The barrier ratio uses $L_{k+1}\ge L_k$ as well as eventual monotonicity of $B$. Thus on every sufficiently late cell the integral satisfies
+
+$$
+\int_{I_k}(Pf)^2\,dx\asymp \frac{d_k}{B_k^2(k d_k)^2}=\frac1{kL_k}.
+$$
+
+Earlier cells contribute finitely since the slopes there are finite, including at the origin. This gives $\|Pf\|_2<\infty$ exactly for $M<\infty$, without any smoothness, strict decrease or regular variation.
+
+**Necessity.** A feasible sequence gives $Pf\le Pg$, hence $\|Pf\|_2<\infty$ by boundedness. More precisely, integrating the prefix comparison over superlevel sets of any nonnegative nonincreasing test $h$ gives $\int fh\le\int gh$ by Tonelli, since those sets are initial intervals up to endpoints. Thus $D(f)\le\sqrt E$ for every normalized candidate.
+
+**Sufficiency.** Finite mass gives $D(f)<\infty$ and the **same** $f^\circ\in L^2$ for all prefixes by §2. Take $a_k=\int_{I_k} f^\circ$. These are finite, their sums dominate $H_k$ and Cauchy–Schwarz gives
+
+$$
+\sum_k a_k^2/d_k\le\sum_k\int_{I_k}(f^\circ)^2=D(f)^2.
+$$
+
+Together the inequalities identify the minimum energy for the fixed normalized obstacle as $D(f)^2$ when finite. There is no assertion of a positive minimum over arbitrary floors. No compactness or exchange of horizon and sequence is needed: the monotone limit and the uniform norm control both occur in the source proof.[145]
+
+## 4. Reverse check and limits of the attribution
+
+Read the construction backwards, starting with **any** nonnegative square-integrable density dominating $F$ in primitive order. For $n\ge K+1$ its integral through $T_{n-1}$ sums precisely the first $n-1$ cell masses, so multiplication by $B_n$ gives at least one. Replacing the density by its cell means preserves those endpoint constraints, cannot raise cost, and restores domination even inside the cells. Going the other way, an increment from $A_n$ to $A_{n+1}$ spreads over length $B_n^2$, not $B_{n+1}^2$. Thus the minimum above is for the original energy and does not require an index-shift estimate.
+
+**Independent analytic check (same integrator).** For $g\ge0$, Cauchy–Schwarz bounds $(Pg(x))^2$ by $2x^{-3/2}\int_0^x \sqrt{s}\,g(s)^2\,ds$. Interchanging integrals gives $\|Pg\|_2\le2\|g\|_2$. Conversely if $u=Pf\in L^2$, take $g(s)=\int_s^\infty u(t)\,dt/t$. By Tonelli $\int gh=\int uPh\le2\|u\|_2\|h\|_2$ for nonnegative $h\in L^2$, so $g\in L^2$. Now
+
+$$
+\int_0^x g(s)\,ds=\int_0^x u(t)\,dt+x\int_x^\infty F(t)\,dt/t^2\ge F(x)
+$$
+
+because $F$ is nondecreasing. This separately checks both directions of feasibility, not the attribution or optimality of this second density.
+
+**Boundary checks.** For $L_n=1$, mass diverges; even though a single large first step clears any fixed finite list, no finite-energy path clears a tail. For $L_n=\log^2(n+2)$, $L_n/n$ eventually decreases to zero by differentiation and the mass converges by integral comparison. The §1 witness has finite normalized energy but $\sum_k\sqrt{k}a_k^2=\sum_k1/(k\log(k+2))=\infty$. Thus the fixed-weight hypothesis of (E.10) cannot replace the profile test.[1]
+
+| Input | Necessity | Sufficiency | Credit |
+|---|---|---|---|
+| Inclusive test, pp. 237–241 [20] | Insert weights, dominate strict prefix, sum a positive floor | Add the explicit witness | Bound explicit; synthesis only |
+| Level function, pp. 178–181, 183, 190 [145] | Spread increments, interpolate, evaluate the average | Same clock, source's infinite majorant, take cell integrals | Both directions by short application; not verbatim |
+| Stochastic last-iterate criterion | Needs an actual fixed hard instance for each schedule | Needs a uniform guarantee over the stated problem class | Neither scalar input proves this; priority open |
+
+Keep the shorter discrete argument in the [square proof](../paper/last-iterate-sgd/square-proof.md). Reopen this credit decision on a defective implication, a corrected source or a closer explicit predecessor, not merely a different proof of the same estimate.
+
 ## Sources
 
 [1] https://arxiv.org/pdf/2611.24151v1
