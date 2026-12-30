@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "11175070a703482d0c535bb5aaf56971c1e9a3f73721b50838743431cd4f6bb0",
+  "verdict": "pass",
+  "finding": "COLT: pooling delivered reports beats the isolated minimax order on the same pointwise cap. With two binary experts, T=m² for integers m at least 16 and full UB at most 2√T on every oblivious table, a single causal mixture per horizon guarantees O(√(T log T)) expected regret against one best expert, versus order T^(3/4) for loss-blind routing with isolated copies. No advance delays. This is a written existence proof, not an efficient algorithm or a novelty determination.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For each such horizon there exists one randomized pooled learner such that on every allowed table its expected regret over its private coins is at most 2√(T(1+4K)), K=ceil((log2 T)/2). This is uniformly little-o of T^(3/4).",
+  "assumptions": "Known T=m², integer m at least 16. Oblivious table fixes both binary losses and labeled end-of-round deliveries b_s from s to T. Before t observe the complete batches through t−1 including absences, no earlier signals. Actions do not affect reports. One best fixed expert, ties to one. Full UB is the minimum sum of row Euclidean norms with nonnegative unit columns on maximal chains of mutually visible rounds; at most 2√T pointwise.",
+  "prior_result": "Gatmiry and Schneider COLT 2024 pp.1,6–7, (3) and Algorithm 1 use the graph in advance. Bernasconi et al. ICML 2025 pp.3,6 Corollary 4.4 retains uniform random order. Zorin-Kranich 2404.17197v1 p.13 Theorem 2.1 motivates greedy stopping above exponent two; here use a finite endpoint estimate. Isolated lower bound separately in research/paper/colt/chain-retirement.md.",
+  "argument": "research/proofs/pooled-variation.md. Against any prior play the pre-round posterior of the hindsight winner. Charge signed expected regret to changes through each report date. Every chain sees disjoint half-open intervals. Unit columns and row Cauchy–Schwarz bound absolute charges by the realized certificate times path variation. Count greedy exits by stopped second moments at K scales. Finite minimax over complete maps removes prior dependence.",
+  "independent_check": "Same integrator, reverse audit in research/proofs/pooled-variation.md: expand by deterministic batch, reset energy by a one-step recursion, and separate the payoff hull from the target box. These recover the bound without stopped-time conditioning or assuming a distribution-free response. Four-atom timing example gives 3/16 in both expectations but unequal realized expressions. Checked ties, touching intervals, overshoots and the terminal batch.",
+  "evidence": "research/proofs/pooled-variation.md; research/experiments/colt-pooled-posterior-variation-sources.json; research/paper/colt/chain-retirement.md section Pooling the reports.",
+  "limitation": "No efficient policy, tight pooled rate, all-graph constant factor, independent referee or priority clearance. Comparison relies on the separate isolated lower bound.",
+  "reversal": "Reopen for an illegal history dependence, invalid conditioning, interval, exit or minimax step, or a defect in the isolated lower bound. An aligned earlier implication changes attribution, not the rate.",
+  "ai_use": "Planning supplied the route. The gpt-6.3-astra integrator checked primary texts in two PDF modes, derived and reverse-checked the proof, checked a timing example with exact fractions and wrote the manuscript section. No execution worker. Human verification pending.",
+  "paper_delta": "COLT now contrasts sharp isolated regret with a smaller causal pooled upper bound. Audit joint prior implications and significance before Jan 12. Return first to ICML D1 before Jan 5.",
+  "cost": "Registration through verified evidence push including documentation: 9.63 min, local CPU, 5,954,250 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 27 calls, 76,606 uncached input, 19,805 output including 7,273 reasoning, 3,378,932 cache read, 0 cache write. Dec 30 standard price scenarios USD 2.7566 short or 5.1171 long. Actual tier, billing and CPU seconds unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "colt": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does an earlier theorem on simultaneous rates or weighted prefix sums already rule out a common deterministic schedule across attainable profiles, with one fixed instance per schedule and infinite normalized limsup almost surely?"
+  }
+}

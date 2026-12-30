@@ -54,3 +54,4 @@
 - 2026-12-30 · [d1-sublevel-credit-boundary](d1-sublevel-credit-boundary/next.md) · [pass](../d1-sublevel-credit-boundary-result.json) · [search](d1-sublevel-credit-boundary/decision.json) → discrete-slow-descent-attribution
 - 2026-12-30 · [discrete-slow-descent-attribution](discrete-slow-descent-attribution/next.md) · [pass](../discrete-slow-descent-attribution-result.json) · [search](discrete-slow-descent-attribution/decision.json) → square-proof-dependency-cut
 - 2026-12-30 · [square-proof-dependency-cut](square-proof-dependency-cut/next.md) · [pass](../square-proof-dependency-cut-result.json) · [search](square-proof-dependency-cut/decision.json) → colt-pooled-posterior-variation
+- 2026-12-30 · [colt-pooled-posterior-variation](colt-pooled-posterior-variation/next.md) · [pass](../colt-pooled-posterior-variation-result.json) · [search](colt-pooled-posterior-variation/decision.json) → d1-common-schedule-implication-audit
