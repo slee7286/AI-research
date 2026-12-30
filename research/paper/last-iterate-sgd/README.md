@@ -14,7 +14,10 @@ For convex nonsmooth problems, Ou, Paudice and Wang (OPW), Theorems 4.1–4.2, p
 
 A test of step sizes answers a different question. At second moments, Nguyen et al., (2) and Theorems 2.1–2.3, pp. 2, 6–7, 12, study convergence of a prescribed fixed-point iteration.[17] Our steps $1/(kB_k)$ pass their two series conditions even when the target is impossible. Normalizing their (44) gives a rate under stronger drift, and rescaling their Appendix C.2 jumps gives another route to the infinite-energy example.[17] The [comparison](../../proofs/attainable-rate-comparison.md) explains why neither gives the general criterion.
 
-Nor do we claim the finite-energy obstruction as a new slow-convergence principle. The [alternative proof](../../proofs/sparse-clock-priority.md) combines the two-weight Hardy test (Okpoti, Persson and Wedestig, Theorem 1(i) and Remark 1(i)*, pp. 239–241) with the finite-length construction of Siegel and Wojtowytsch (Lemma 2.7 and Example 2.9, pp. 8–11).[20][18] Replacing their rectangular speeds by exponential tails controls the slope of the gradient, so OPW's discrete clock bound (B.13), p. 21, applies even to the largest step.[1] One objective then witnesses all the slow times.
+The finite-energy obstruction also follows by combining known arguments. In the [alternative proof](../../proofs/published-discrete-clock.md), the two-weight Hardy test selects times when the product of the cumulative step sum and the target is arbitrarily small (Okpoti, Persson and Wedestig, Theorem 1(i) and Remark 1(i)*, pp. 239–241).[20]
+Siegel and Wojtowytsch construct a slow gradient flow by inverting its remaining path length (Lemma 7, pp. 246–249 and Example 2, pp. 251–252; preprint Lemma 2.7 and Example 2.9).[60][18]
+Their discrete Lemma 11, pp. 255–256, bounds the sum of gaps from above for a constant step.[60]
+To get a lower bound at the selected times, replace the rectangular speeds by exponential tails with curvature controlled even for the largest step. OPW's clock comparison (B.13), p. 21, then keeps the discrete iterate on the slow side of the flow.[1] One objective works at all selected times.
 
 Li, Chen and Wang (Definitions 2.1–2.2 and Theorem 2.3, pp. 3–4) give a series frontier for time-uniform confidence bounds in smooth unconstrained SGD with conditionally norm-sub-Gaussian noise.[19] Their test at $h(n)=\sqrt{L_n}$ matches ours by dyadic grouping, but their gap scale is then $B_n^2$. Matching $B_n$ instead makes their series converge even for $L_n=1$. They use both horizon-dependent quadratics and a fixed Gaussian example (Theorem 4.1, §§4.1–4.3 and Appendix C).[19] Their epoch calculation (proof of Lemma 4.8, p. 28) can replace Hardy after reweighting, though their confidence theorem does not directly transfer.[19] See the [joint derivation](../../proofs/fixed-law-frontier.md).
 
@@ -193,7 +196,7 @@ $$
 
 Inductively $0<y_k\le2$ and $0<a_k\le k^{-1/2}$. By (E.5) the flat coordinate subtracts $a_k\xi_k\psi(v_k)/2$ with $1/2\le\xi_k\le3/2$, so stays positive without clipping.[1] Since $x\mapsto x-\eta_k\psi(x)$ is increasing and $a_k\xi_k/2\ge\eta_k$, we have $v_k\le y_k$ throughout.
 
-The one-step distance estimate of Siegel and Wojtowytsch (proof of Lemma 3.1, Step 2, p. 14), **before** summing with a constant step, gives[18]
+The one-step distance estimate of Siegel and Wojtowytsch (proof of Lemma 11, Step 2, p. 256; preprint Lemma 3.1, Step 2, p. 14), **before** summing with a constant step, gives[60][18]
 
 $$
  y_k^2-y_{k+1}^2\ge 2\eta_k g_k-\eta_k^2\psi(y_k)^2\ge\eta_k g_k=\sqrt k\,a_k^2/4.
@@ -215,7 +218,7 @@ $$
 
 Since $t>0$ on finite energy, $S_{n_j}(a)=o(T_j)$ there almost surely. Only the law entered the choice of times. No moment bound on the schedule was needed.
 
-Smooth the sparse speeds of Siegel and Wojtowytsch (Lemma 2.7, Example 2.9)[18] using exponentials: set $R_j=4T_j$ and $z(t)=\sum_{j\ge1}2^{-j-1}e^{-t/R_j}$ for $t\ge0$. Let $q=-z'$, and define $F(z(t))=\int_t^\infty q(s)^2ds$ and $F(0)=0$. The series and two derivatives converge uniformly, $z$ decreases from $1/2$ to zero, $0<q\le1/8$ and $0\le-q'\le q/4$. Thus $F'(z(t))=q(t)$ and $0\le F''(z(t))\le1/4$ in the interior. Since $F(z(t))\le q(t)z(t)$, $F'(0)=0$ on extending evenly. Extend by tangents outside $[-1/2,1/2]$. The resulting function is convex. Keeping the $j$th squared term gives $F(z(R_j))\ge4^j B_{n_j}/(32e^2)$.
+Smooth the sparse speeds of Siegel and Wojtowytsch (Lemma 7 and Example 2; preprint Lemma 2.7 and Example 2.9)[60][18] using exponentials: set $R_j=4T_j$ and $z(t)=\sum_{j\ge1}2^{-j-1}e^{-t/R_j}$ for $t\ge0$. Let $q=-z'$, and define $F(z(t))=\int_t^\infty q(s)^2ds$ and $F(0)=0$. The series and two derivatives converge uniformly, $z$ decreases from $1/2$ to zero, $0<q\le1/8$ and $0\le-q'\le q/4$. Thus $F'(z(t))=q(t)$ and $0\le F''(z(t))\le1/4$ in the interior. Since $F(z(t))\le q(t)z(t)$, $F'(0)=0$ on extending evenly. Extend by tangents outside $[-1/2,1/2]$. The resulting function is convex. Keeping the $j$th squared term gives $F(z(R_j))\ge4^j B_{n_j}/(32e^2)$.
 
 Take $f(u,v)=F(u-1/2)+v/2$, with minimum zero on $D$ and Lipschitz constant at most $\sqrt{17}/8$. Return $(\xi F'(u-1/2),1/2+Z)$ at each round, with fresh independent $\xi$ uniform on $[1/2,3/2]$ and mark $m\ge1$ of mass $2^{-m}$. For $a_k>0$, set $A=1+mB_{k+1}/a_k$ and take $Z=\pm A$ with probability $1/(4A^2)$ each, zero otherwise; at zero steps set $Z=0$. Use independent fresh draws for this last choice. Even given the schedule and past innovations the mean is the gradient and the raw second moment is at most $13/(12\cdot64)+1/4+1/2<2$. Conditioning on the realized schedule is for analysis only: the Borel kernel reads just $k,x_k,a_k$. The tower property gives the same bounds for the observed pre-response history. Both components are always present, as in OPW (E.4)–(E.7).[1]
 
@@ -263,3 +266,4 @@ The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.
 [41] https://arxiv.org/pdf/2507.07281v4
 [42] https://www.jmlr.org/papers/volume25/23-1436/23-1436.pdf
 [44] https://arxiv.org/pdf/2611.32428v1
+[60] https://link.springer.com/content/pdf/10.1007/978-3-031-66497-7_10.pdf

@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [published-discrete-clock-credit](published-discrete-clock-credit.md) — ICML D1: [published clock audit](../proofs/published-discrete-clock.md) · [sources](published-discrete-clock-credit-sources.json).
+- [published-discrete-clock-credit](published-discrete-clock-credit.md) — ICML D1: [published comparison](../proofs/published-discrete-clock.md) · [sources](published-discrete-clock-credit-sources.json). Credit the flow, not a prescribed-step lower bound.
 - [colt-oblivious-routing-dual](colt-oblivious-routing-dual.md) — COLT: [one law against all causal routers](../proofs/oblivious-routing-dual.md) · [sources and controls](colt-oblivious-routing-dual-sources.json). Criterion only; randomized lower bound open. [Pass, written 2](colt-oblivious-routing-dual-result.json).
 - [icml-abstract-claim-reconstruction](icml-abstract-claim-reconstruction.md) — ICML D1: [working abstract](../paper/last-iterate-sgd/README.md#working-abstract) retains the criterion and target dependence as synthesis. [Sentence audit](../proofs/abstract-claim-audit.md) · [sources](icml-abstract-claim-reconstruction-sources.json) · [pass, written 2](icml-abstract-claim-reconstruction-result.json).
 - [universal-schedule-profile-diagonal](universal-schedule-profile-diagonal.md) — ICML D3: [no common deterministic schedule](../proofs/universal-schedule.md), written 2. One attainable profile and one fixed instance per schedule. [Sources and exact checks](universal-schedule-profile-diagonal-sources.json). [Grade](universal-schedule-profile-diagonal-result.json).
@@ -51,6 +51,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML D1: [published slow flow](../proofs/published-discrete-clock.md#4-reverse-check-and-a-failed-shortcut) is not automatic discrete transfer. One large step can hit zero despite slow sampled gaps. Reopen for a matching discrete predecessor, correction or broken implication, not a preprint reread.
 - COLT: [one prior for all routes](../proofs/oblivious-routing-dual.md). Do not pick losses after the tape, average the graph cap, condition only on pair differences or optimize a different route per input. Reopen the criterion for a legal history or regret discrepancy; the gap still needs a uniform argument.
 - [ICML abstract](icml-abstract-claim-reconstruction.md): do not infer schedule separation from failure at an unattainable endpoint, or novelty from different theorem statements. Reopen for an invalid implication, incompatible witness or matching prior proof.
 - ICML D3: [small dyadic prefixes](../proofs/universal-schedule.md#4-at-small-prefixes-build-a-single-finite-mass-target) do not bound individual steps. Use shocks at infinite energy or a verified global bound before protecting the flat intervals. The unattained endpoint alone says nothing about a common schedule. Reopen for a defect or a matching prior implication.
