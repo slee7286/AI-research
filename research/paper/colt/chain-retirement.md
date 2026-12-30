@@ -4,7 +4,7 @@ Suppose a learner assigns each round to a copy of an immediate-feedback algorith
 
 $$ F(P)=\sum_{D\in P}\sqrt{|D|}, $$
 
-where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. If each copy uses only its own feedback, this can also cost regret against a single expert, even when the predictions are randomized.
+where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. If copies cannot share their feedback and the router sees no losses, even randomizing both the routing and predictions can cost $\Omega(T^{3/4})$ regret against a single expert on tables with full graph bound $O(\sqrt T)$.
 
 ## Setup
 
@@ -56,14 +56,14 @@ They also share signs across copies explicitly on p. 7.[9]
 
 For the implementation above, the retirement rule holds exactly the multiples of $m$ until $T$. At the start of each block all earlier copies are busy. Until the block ends only the newest one can be reused. Thus there is no tie on this particular input; ambiguity about ties elsewhere is not a way to evade the example.
 
-The point is that deterministic allocation can force the copies to discard useful observations. We do not establish a penalty for all learners lacking advance notice, or for randomized routing. See the [information audit, known-graph comparison and prior implications](../../proofs/shared-depth-regret.md).
+The point is that deterministic allocation can force the copies to discard useful observations. This particular replay does not handle randomized routing; below we use one distribution instead. See the [information audit, known-graph comparison and prior implications](../../proofs/shared-depth-regret.md).
 
 ## A test for randomized routing
 
 What if a router can toss coins and create a copy even when another is free? Unlike Algorithm 1 of BOLD, this rule does not force reuse.[10]
 A separate retirement table for each random seed will not do. The following criterion specifies what a single distribution must achieve.
 
-Keep the setup, binary loss pairs and one hindsight expert. The input fixes the whole delivery table and loss sequence before play. At time $t$ the router sees only time, past assignments and labeled arrival batches through $t-1$, including empty batches. A selected copy sees this record, the assignment and **both losses** on each of its earlier rounds. The components may share a private input-independent seed, but no actions or other information about another copy's losses. Predictions do not affect reports.
+Keep the setup, binary loss pairs and one hindsight expert. The input fixes the whole delivery table and loss sequence before play. At time $t$ the router sees only time, past assignments and labeled arrival batches through $t-1$, including empty batches. A selected copy sees this record, the assignment and **both losses** on each of its earlier rounds. A copy may be reused only once its last report has arrived. The components may share a private input-independent seed. Neither actions, shared state nor a tape cursor may relay information about another copy's losses. Predictions do not affect reports.
 
 **Criterion.** For $C\ge1$, let $v$ be the smallest worst-case expected regret on inputs with $UB(S)\le C\sqrt T$. This cap concerns the full physical graph, not the route.[2]
 Let $\nu$ range over laws supported on those inputs and $r$ over deterministic legal routers. Write $V_t^r$ for the selected copy's view before prediction, and $d_t=\ell_{t1}-\ell_{t2}$. Then
@@ -78,7 +78,36 @@ Here the delivery table is part of the input and a complete causal router is par
 
 For a given router, twice the regret is $|\sum_t d_t|+\sum_t u_t d_t$, with $u_t=1$ for expert one and $-1$ for two. In each positive-mass cell choose the opposite sign to the conditional mean, breaking ties arbitrarily. This minimizes all prediction terms simultaneously. Optimizing the router subtracts the **largest** such advantage. One router must act consistently on identical public histories, even across different tables. $\square$
 
-Fix constants $c>0,C\ge1$. At $T=m^2$, every randomized learner has a capped input forcing expected regret at least $cT^{3/4}$ if and only if one law makes the difference in braces at least $2cT^{3/4}$. We ask whether some such constants work for every sufficiently large integer $m$. The law can correlate delays with losses, but must respect the cap on every input. We have not found such a law. See the [full proof and direct regret checks](../../proofs/oblivious-routing-dual.md).
+Fix $c>0$. At $T=m^2$ it therefore suffices to find one law making the difference in braces at least $2cT^{3/4}$ under a pointwise graph cap. See the [derivation and direct checks](../../proofs/oblivious-routing-dual.md). The following construction needs only the easier direction, averaging over inputs.
+
+## A lower bound for randomized routing
+
+**Theorem.** For every integer $m\ge16$ and $T=m^2$, one distribution on delay tables and binary loss pairs, supported on $UB(S)\le2\sqrt T$, forces every randomized learner in the preceding isolated model to incur expected regret at least $T^{3/4}/320$. In particular, for each learner some fixed input attains this lower bound in expectation over its private coins.
+
+**Proof.** Choose a uniform $m$-subset of the $T$ labels. Hold the selected labels until the end of $T$ and return all others immediately at the end of their rounds. The latter form one chain; adding the $m$ held singletons gives $UB(S)\le\sqrt{T-m}+m$ even if the final label is marked. Independently draw a fair sign $H$. Given $H$, draw independent signs $d_t$ of mean $\delta H$ with $\delta=1/(16\sqrt m)$, independently of the table. Give losses $((1+d_t)/2,(1-d_t)/2)$.
+
+Fix the private tape. Let $n=\lfloor T/2\rfloor$. Just before each prediction $t\le n$, let $K_t$ be the number of earlier observations on the chosen copy. If the current label is marked, that copy cannot be used again. Charge its $K_t$ observations to this mark. These charges are disjoint even if copies were saved and reused, so $\sum_{t\le n}X_tK_t\le n$ for mark indicators $X_t$.
+
+Given the preceding marks, the assignments and $K_t$ are fixed. The conditional chance of a mark is the remaining number of marks divided by $T-t+1$. On the event $G_t$ that at least $m/4$ remain, this is at least $1/(4m)$. Hence
+
+$$
+ \sum_{t\le n}\mathbb E[1_{G_t}K_t]\le4m\,\mathbb E\sum_{t\le n}X_t K_t\le4mn.
+$$
+
+If any $G_t$ fails, the first $n$ labels contain more than $3m/4$ marks. Their hypergeometric count has mean $mn/T\le m/2$ and variance at most $m/4$ by negative pairwise covariance. Thus the exception has probability at most $4/m\le1/4$. On good prefixes the expected count of rounds with $K_t>16m$ is at most $n/4$ by the display. So at least $n/2\ge T/5$ decisions in expectation see at most $16m$ local pairs. No bound on the final chain lengths is needed.
+
+Conditional on the timing, the observed indices are fixed independently of the signs. Each local pair reveals precisely one sign. Use the two-expert test of Li and Li, Appendix D.1, (19), p. 22, with query cap $d=16m$ **only at those short decisions**.[9]
+Indeed, for $k\le d$ observations the likelihood ratios $\Lambda_\pm$ against fair independent signs have second moments $(1+\delta^2)^k$. Under the equal prior a guess of $H$ therefore succeeds with probability at most
+
+$$
+ \tfrac12\mathbb E_{\mathrm{fair}}\max(\Lambda_+,\Lambda_-)
+ \le\sqrt{(1+\delta^2)^k/2}\le\sqrt{e^{1/16}/2}<3/4,
+$$
+
+where the first expression integrates the better likelihood under the equal prior. Use expert two as the guess $+1$ and expert one as $-1$, sampling from a mixture if needed. The current sign is fresh given $H$, so a wrong guess costs $\delta$ in expectation relative to the fixed expert for $H$. A correct guess costs zero. Even long histories have nonnegative expected excess. Hindsight can only improve on this **one** comparator. Averaging also over the tape gives at least $(T/5)\delta/4=T^{3/4}/320$. The input law does not depend on the tape or the learner, so averaging over its finite support proves the fixed-input assertion. $\square$
+
+The testing argument is inherited. The step here is forcing enough short histories under one delay law without knowing the route. This does not establish optimality or a lower bound for learners that pool returned losses. For instance, Quanrud and Khashabi's delayed gradient update, Theorem 2.1, p. 3, uses a single projected point and all delivered gradients.[11]
+See the [posterior calculation, controls and source comparison](../../proofs/selected-view-hazard.md).
 
 ## What is inherited from packing and coloring?
 
@@ -113,3 +142,4 @@ For example, deliver only the multiples of $m$ at $T$, all other labels immediat
 [8] https://arxiv.org/pdf/1306.0686v2
 [9] https://arxiv.org/pdf/2612.33697v1
 [10] https://proceedings.mlr.press/v28/joulani13.pdf
+[11] https://www.kentquanrud.com/papers/delayed_learning.pdf
