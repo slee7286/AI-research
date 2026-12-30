@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [d1-sublevel-credit-boundary](d1-sublevel-credit-boundary.md) — ICML D1: registered primary-proof audit of sublevel excursion credit.
 - [stopped-sublevel-full-class](stopped-sublevel-full-class.md) — ICML D1: [sublevel proof](../proofs/stopped-sublevel.md) adopted on the wider upper class, written 2. Envelope retained; proof choice only. [Pass](stopped-sublevel-full-class-result.json).
 - [square-criterion-primary-coverage](square-criterion-primary-coverage.md) — ICML D1: [fixed IID spikes and sublevel proof](../proofs/square-criterion-coverage.md), written 2. Keep the synthesis; test the wider proof before replacement. [Fail direct coverage](square-criterion-primary-coverage-result.json).
 - [colt-serial-implication-audit](colt-serial-implication-audit.md) — COLT: [short synthesis](../proofs/serial-implication.md) at written level 2. Count marked short views, then apply the inherited test. No priority finding. [Pass](colt-serial-implication-audit-result.json).
