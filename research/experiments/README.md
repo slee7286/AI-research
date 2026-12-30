@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [hudiani-published-excursion-credit](hudiani-published-excursion-credit.md) — ICML D1: [published pages authenticated](hudiani-published-excursion-credit-sources.json). [Direct transfer fails, including the selected interval](../proofs/published-excursion.md).
+- [hudiani-published-excursion-credit](hudiani-published-excursion-credit.md) — ICML D1: [published pages authenticated](hudiani-published-excursion-credit-sources.json). [Direct transfer fails, including the selected interval](../proofs/published-excursion.md). [Manuscript credit](../paper/last-iterate-sgd/README.md#question).
 - [colt-selected-view-hazard](colt-selected-view-hazard.md) — COLT: [one bias for every randomized route](../proofs/selected-view-hazard.md) · [sources](colt-selected-view-hazard-sources.json) · [theorem](../paper/colt/chain-retirement.md#a-lower-bound-for-randomized-routing). [Pass, written 2](colt-selected-view-hazard-result.json).
 - [published-discrete-clock-credit](published-discrete-clock-credit.md) — ICML D1: [published comparison](../proofs/published-discrete-clock.md) · [sources](published-discrete-clock-credit-sources.json). Credit the flow, not a prescribed-step lower bound. [Pass, written 2](published-discrete-clock-credit-result.json).
 - [colt-oblivious-routing-dual](colt-oblivious-routing-dual.md) — COLT: [one law against all causal routers](../proofs/oblivious-routing-dual.md) · [sources and controls](colt-oblivious-routing-dual-sources.json). Criterion only; randomized lower bound open. [Pass, written 2](colt-oblivious-routing-dual-result.json).
@@ -53,6 +53,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML D1: [published Hudiani proof](../proofs/published-excursion.md) authenticated. The raw-gap inequality fails before stopping and even the unstopped proof uses a Taylor budget that can fail for all eligible starts at once. Reopen for another argument, correction or control defect, not a relaxed constant or a restart.
 - COLT: [biased signs on short histories](../proofs/selected-view-hazard.md) give one law, not one fixed input for every learner. The remaining hazard may vanish and some copies see many signs. Use only timing-selected short decisions and one comparator. Reopen for a legal side channel, charge or testing defect, or aligned prior proof.
 - ICML D1: [published slow flow](../proofs/published-discrete-clock.md#4-reverse-check-and-a-failed-shortcut) is not automatic discrete transfer. One large step can hit zero despite slow sampled gaps. Reopen for a matching discrete predecessor, correction or broken implication, not a preprint reread.
 - COLT: [one prior for all routes](../proofs/oblivious-routing-dual.md). Do not pick losses after the tape, average the graph cap, condition only on pair differences or optimize a different route per input. Reopen the criterion for a legal history or regret discrepancy; the gap still needs a uniform argument.

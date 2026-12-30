@@ -23,9 +23,10 @@ Li, Chen and Wang (Definitions 2.1–2.2 and Theorem 2.3, pp. 3–4) give a seri
 
 The order of the quantifiers also separates this question from other anytime results. De Feo, (1.4) and Theorem 1.1, p. 2, obtains a sharp $(\log t)/t$ rate for strongly convex projected SGD. The worst-case expected gap takes a supremum at each time. Even the deterministic lower construction in (2.3), p. 3, can choose a new problem after $t$ is fixed.[25] In contrast, our lower bound must return to large relative errors on one problem. Other recent results control a time-uniform exponent for clipping, a fixed-time confidence cost, or an accumulated weighted gap rather than the last gap under our assumptions.[26][27][28] See the [statement comparison](../../proofs/attainable-envelope-priority.md).
 
-Stopping at an optimum changes the question. Hudiani, Theorem 2.7(2)(b) and Corollary 3.4(2)(b), pp. 6, 8–9, stops the gap at its first zero even for ordinary SGD.[41]
+Hudiani stops the gap at the first exact optimum even for ordinary SGD (Theorem 4(2)(b), Corollary 1(2)(b), pp. 224, 227–228; v4 Theorem 2.7 and Corollary 3.4, pp. 6, 8–9).[85][41]
 Liu and Yuan already normalize a nonnegative process without stopping (Lemma 19, pp. 29–30).[42]
-The obstacle here is earlier: even without a hit, the raw gap can [increase by at least a third of the step on every even round](../../proofs/stopped-gap-transfer.md#3-a-trajectory-that-never-hits). The smooth drift estimates (3.1)–(3.2) and (38), respectively, cannot simply be reused.[41][42] We control a moving envelope instead.
+The obstacle comes before stopping. A gap that never vanishes can [rise by at least a third of the step on every even round](../../proofs/stopped-gap-transfer.md#3-a-trajectory-that-never-hits), precluding the smooth drift estimates (7)–(8), v4 (3.1)–(3.2), and Liu–Yuan (38).[85][41][42]
+Hudiani's high-probability Theorem 5 does concern the actual endpoint, but the Taylor bound in (47), p. 242, can [fail for every candidate start](../../proofs/published-excursion.md#4-could-the-unstopped-proof-bypass-this) under our assumptions.[85] We apply the distance estimate to a moving comparator before normalizing.
 
 An anytime step is not itself a pathwise guarantee. Vaidyan, Alacaoglu and Friedlander, Theorem 3.5(ii) and Remarks 3.6–3.7, p. 10, give an anytime $O(\log T/\sqrt T)$ **expected** last gap even for nonsmooth projected problems on unbounded domains under their growth condition. The version without expectation there uses a deterministic oracle.[36] Beretta et al., (1)–(6), pp. 1–2, give sharp projected bounds including conditional second moments of the noise, but optimize constant steps at each horizon and allow the instance to change with it.[37] See the [event and schedule comparison](../../proofs/sharp-envelope-priority.md).
 
@@ -267,3 +268,4 @@ The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.
 [42] https://www.jmlr.org/papers/volume25/23-1436/23-1436.pdf
 [44] https://arxiv.org/pdf/2611.32428v1
 [60] https://link.springer.com/content/pdf/10.1007/978-3-031-66497-7_10.pdf
+[85] https://link.springer.com/content/pdf/10.1007/978-3-032-24804-6_13.pdf
