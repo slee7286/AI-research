@@ -12,6 +12,7 @@ import urllib.request
 from contextlib import closing
 from datetime import UTC, datetime
 
+from .metrics import Metric, measured
 from .common import ROOT, need, sha
 
 Paper = tuple[int, str, str, str, str, str]
@@ -56,6 +57,7 @@ def records(volume: int, raw: bytes) -> Iterator[Paper]:
         yield (volume, key, fields['url'], fields['title'], fields['author'], fields.get('abstract', ''))
 
 
+@measured(Metric.INDEX)
 def build(root: Path=STORE, volumes: Iterable[int]=VOLUMES, refresh: bool=False) -> list[tuple[int, int, int]]:
     root.mkdir(exist_ok=True, parents=True)
     with closing(sqlite3.connect(root / 'index.sqlite3')) as db, db:
@@ -77,6 +79,7 @@ def build(root: Path=STORE, volumes: Iterable[int]=VOLUMES, refresh: bool=False)
         return db.execute('SELECT volume, count(*), sum(abstract != \'\') FROM papers GROUP BY volume').fetchall()
 
 
+@measured(Metric.QUERY)
 def search(root: Path, query: str, limit: int) -> list[sqlite3.Row]:
     path = root / 'index.sqlite3'
     if not path.is_file():

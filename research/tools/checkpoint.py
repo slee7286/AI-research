@@ -13,6 +13,7 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
+from .metrics import Metric, measured
 from .common import ROOT, need, sha, trial_matches
 
 MAIN = "refs/heads/main"
@@ -87,6 +88,7 @@ def push(root: Path, pending: Path) -> str:
     return tip
 
 
+@measured(Metric.COMMAND)
 def retry(root: Path) -> str:
     with locked(root) as pending:
         need(pending.is_file(), "no pending checkpoint push")
@@ -120,6 +122,7 @@ def check_candidate(root: Path, index: Path, folder: Path) -> None:
         raise ValueError("candidate failed make check:\n" + log[-2000:])
 
 
+@measured(Metric.COMMAND)
 def publish(root: Path, subject: str, paths: list[str]) -> str:
     """Leave unrelated files and the user's index intact. Never push an existing local lead."""
     need(paths and subject.strip() and subject.isprintable() and len(subject) <= 120,

@@ -15,6 +15,7 @@ from contextlib import ExitStack
 from pathlib import Path
 
 from . import checkpoint, handoff, next_search, planning, publication, study
+from .metrics import Metric, measured
 from .common import need, sha
 from .evidence import (
     brief as brief,
@@ -74,7 +75,7 @@ def prepare(root: Path, lane: Path, paper: str, spec: Record) -> str:
               'research/publication.md', 'research/agent-lab.md', 'research/literature.md',
               'research/examples', 'research/proofs', 'research/experiments', f'research/paper/{paper}',
               'research/__init__.py', 'research/tools/__init__.py', 'research/tools/common.py',
-              'research/tools/literature.py']
+              'research/tools/literature.py', 'research/tools/metrics.py']
     entries = checkpoint.git(root, 'ls-files', '--stage', '-z', '--', *inputs).split('\0')
     need(all(row.startswith('100644 ') for row in entries if row), 'expected regular research inputs')
     checkpoint.git(root, 'checkout-index', f'--prefix={work}/', '-z', '--stdin',
@@ -145,6 +146,7 @@ def run(lab: Path=handoff.LAB) -> None:
     dispatch(lab, spec, folder(lab, spec['key']))
 
 
+@measured(Metric.COMMAND)
 def dispatch(lab: Path, spec: Record, batch: Path, *, ready: Path | None=None) -> None:
     root = lab.parent
     need(not batch.exists(), 'already reserved; inspect receipts, never reroll')

@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 
 from . import publication
+from .metrics import Metric, measured, record
 from .common import ROOT, HistoryError, local, need, sha
 from .evidence import check_trial
 from .models import Record, SLUG, archived, decode, decode_object, study
@@ -33,6 +34,8 @@ def read_archive(folder: Path, *, root: Path = ROOT) -> tuple[Record, Record]:
     if production:
         publication.audit(result)
         need(decision.get("plan_sha256") == sha(original), "changed archived plan")
+    record(Metric.FILES, count=3)
+    record(Metric.RECORDS)
     return result, decision
 
 
@@ -40,6 +43,7 @@ def indexed_names(index: str) -> list[str]:
     return re.findall(rf"\]\(({SLUG})/next.md\)", index)
 
 
+@measured(Metric.ARCHIVE)
 def history(lab: Path, current: str, *, resuming: bool = False, root: Path = ROOT) -> tuple[list[str], set[str], dict[str, int]]:
     """Return grades, deadlocks and stalled counts, excluding any replayed grade."""
     archive = local(lab / "experiments/archive")
@@ -79,6 +83,7 @@ def history(lab: Path, current: str, *, resuming: bool = False, root: Path = ROO
     return grades, parked, turns
 
 
+@measured(Metric.COMMAND)
 def check(lab: Path = LAB, *, root: Path = ROOT) -> str:
     check_manuscripts(lab, root=root)
     card = decision_context(local(lab / "README.md").read_text())

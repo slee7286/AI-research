@@ -13,6 +13,7 @@ import shutil
 import subprocess
 
 from . import checkpoint, handoff, next_search, parallel, planning, publication, study
+from .metrics import Metric, measured
 from .common import need, sha
 
 from .evidence import (
@@ -188,6 +189,7 @@ def launch_integrator(lab: Path, instructions: str) -> None:
                     '--query-file', '-'], cwd=lab.parent, input=instructions, text=True, check=True)
 
 
+@measured(Metric.COMMAND)
 def auto(lab: Path) -> str:
     """Shell entry. A successful client exit is not proof of published work."""
     root = lab.parent

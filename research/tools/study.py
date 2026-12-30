@@ -11,6 +11,7 @@ import re
 import subprocess
 
 from . import handoff, history, publication
+from .metrics import Metric, measured
 from .common import need, sha, trial_matches
 
 PORTFOLIO = (publication.GOAL + " Check all four milestones in research/publication.md; prioritize the least slack. "
@@ -30,6 +31,7 @@ def verify(token: str, *, lab: Path = handoff.LAB) -> str:
     return history.verify(token, lab=lab, root=handoff.ROOT)
 
 
+@measured(Metric.PREFLIGHT)
 def preflight(expected: str | None=None, *, lab: Path=handoff.LAB) -> Identity:
     token = active(expected, lab=lab)
     name, digest = token.split(":")
@@ -58,6 +60,7 @@ def routing_note(archive: Path, predecessors: list[str], plan: bytes) -> str:
     return f"\nRouting pilot {number}/6: {task}.{note}"
 
 
+@measured(Metric.COMMAND)
 def cycle(lab: Path=handoff.LAB) -> str:
     """Inspect local state only. Recovery takes precedence over new work."""
     from . import checkpoint

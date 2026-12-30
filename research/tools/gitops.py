@@ -4,11 +4,13 @@ import os
 from pathlib import Path
 import subprocess
 
+from .metrics import Metric, measured
 from .common import need
 
 LEDGER = "research/experiments/README.md"
 
 
+@measured(Metric.GIT)
 def git(root: Path, *args: str, index: Path | None=None, stdin: bytes | None=None) -> str:
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
     if index is not None:

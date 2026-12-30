@@ -13,6 +13,7 @@ from pathlib import Path
 
 from . import checkpoint, committee, common, history as archive_chain, planning, portfolio, publication
 from . import next_search as next_search
+from .metrics import Metric, measured
 from .common import ROOT as ROOT, local as local, need, sha as sha, trial_matches
 from .evidence import check_trial
 from .models import (CloseoutState, FIELDS as FIELDS, Invocation, LENSES, Plan, Record, Review,
@@ -72,6 +73,7 @@ def workers_for(store: Path, frozen: str) -> list[Record]:
     return workers
 
 
+@measured(Metric.COMMAND)
 def complete(result: Record | None=None, *, lab: Path=LAB, search: Invocation | None=None, preview: bool=False, reviewed: str | None=None) -> str:
     need(lab.resolve() != common.ROOT / "research" or search is None, "injected search is for disposable fixtures only")
     directory = os.open(lab, os.O_DIRECTORY)
