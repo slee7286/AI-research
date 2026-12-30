@@ -1,5 +1,7 @@
 # Completed event-time ranks · ICALP Track A
 
+**Source draft; layout unverified.** The [anonymous Track A source](track-a.tex) puts the result and its two cumulative-count transfers before Appendix P, includes the peak-space proof and distinguishes the inherited rank and ordered-stream methods. The [first build](../../experiments/square-italic-embedding-invariance.md#review-icalp) stopped on a scalable-font requirement. There is no PDF evidence of placement or legibility. Hold the export, not the written theorem.
+
 ## When a delay costs no extra order of space
 
 Consider a deterministic one-pass algorithm for at most $N$ records over $U$ ordered keys. An event at integer time $s$ arrives between $s$ and $s+L$, within a horizon $T$. At every tick $t$ from $W+L$ to $T$, after all arrivals, a supplied threshold asks for the number of keys at or below it in $(t-L-W,t-L]$. Count ties separately. The allowed error is $\varepsilon$ times the population **of this window**. The external clock advances without records. There is no bound on the number at a timestamp.

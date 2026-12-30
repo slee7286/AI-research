@@ -223,6 +223,27 @@ since $x\ge7$. Smaller totals are impossible. The remaining positives in $A$ the
 
 No monotonicity in $k$, exact finite threshold, practically large gain or optimal conditional procedure follows. The [review](../../experiments/square-integrated-export-equivalence.md#review-uai) separates the inherited scalar inversion from this joint argument.
 
+### How often does a successful audit shorten an interval?
+
+Keep the preceding family, including the **smallest** maximizing total $t$, even $h\ge10^{44}$ and a placement fixed before sampling. Let $S$ denote separate acceptance of both true totals and $H$ strict shortening of either interval by joint projection. Set $p_h(k)=\Pr_k(H\mid S)$, $k_*=\lfloor t/2\rfloor$ and $N_h=\binom{2h}{h}$. Permutations within cells give bijections on labeled draws, so only $k$ matters here. The maximum below is over fixed truths, not a choice after observing the audit.
+
+**Theorem.** With $D=\sqrt{20h}$ and $m=\lfloor16\cdot10^6 D\rfloor$,
+$$
+ \frac{2}{N_h}\le p_h(k_*)\le\max_{0\le k\le t} p_h(k)
+ \le\frac{60}{19N_h}\sum_{i=0}^m\binom hi^2 .
+$$
+Consequently the natural logarithm divided by $h$ tends to $-\log 4$ both at $k_*$ and for the maximum. This is not a lower bound at every share: $p_h(0)=0$ here.
+
+**Proof.** Each inside sample of size $r$ extends to $\binom{h}{h-r}$ labeled audits. Conditional on that group's own size alone, the true count therefore has the scalar hypergeometric law [7, §6]. Rejection in either inclusive tail at or below $1/80$ has probability at most $1/80$ on that side: take the last rejected point from the left or the first from the right, with zero cost for an empty tail. This includes empty samples and censuses. Average each bound over its own size and sum four error bounds. Thus $19N_h/20\le |S|\le N_h$, without independence. On $S$ the truth itself is a feasible joint completion, so fallback cannot contribute.
+
+For any draw in $H\cap S$, take a shortened group $G$. In the preceding strip argument the product bound $qre<4Dh$ used only loss of an endpoint even when paired with the opposite **true** residual; it did not require a lower bound on $t/2-k$. Since $r+e\ge h/2$ and $q>10^{-6}$, we have $\min(r,e)\le m$, including $r=0$. The key point is that both counts measure exchanges from **fixed sets of size $h$**. For the audit $F$, $r$ counts elements of $F$ outside the complement of $G$. And $e$ counts elements of the symmetric difference $A\mathbin{\triangle} B$ missed by $F$. Thus $F$ differs by at most $m$ exchanges from one of just three centers: the two group complements and that symmetric difference.
+
+At distance $i$ from one center, choose $i$ members to remove and $i$ nonmembers to insert. This gives exactly $\binom hi^2$ draws, with no additional choices of colors. A union bound over the three centers and division by $|S|$ gives the upper bound. Distance zero from the symmetric difference alone does not imply shortening: both residual sets then agree and can be filled entirely in the shared cell.
+
+At $k_*$ the preceding complement witness works in **both** orientations. Each leaves one group unsampled, while the other sees $\lceil t/2\rceil$ positives at half size, retains the truth by symmetry and forces a positive shared residual. The two distinct draws give the lower bound after dividing by at most $N_h$. Finally $4^h/(2h+1)\le N_h\le4^h$ by the largest binomial coefficient, and $m<h/2$ here. The sum is at most $(m+1)h^{2m}$, whose logarithm is $O(\sqrt h\log h)=o(h)$. Squeezing gives both limits. $\square$
+
+This separates possibility from frequency on the specified worst separate truths. It does not quantify the subexponential factor, expected width saved on other truths, or a practical improvement. [Counting and attribution checks](../../experiments/square-italic-embedding-invariance.md#review-uai).
+
 ## Sources
 
 [3] https://userweb.ucs.louisiana.edu/~kxk4695/2022-LV-CS-2.pdf

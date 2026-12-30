@@ -13,6 +13,8 @@ $$
 $$
 Every singleton extends to a maximal chain, so the feasible set is nonempty and compact. Summing the rows gives the all-ones vector, hence $UB(S)\ge\sqrt T$. Their Algorithm 1 (p. 6) takes the graph and an allocation as input. Here neither is supplied.
 
+**Communication versus observation.** Van der Hoeven, Hadiji and van Erven ([v2](https://arxiv.org/pdf/2102.07521v2), pp. 2, 5, 10, 24, 26–27) also compare to one fixed decision. In their Theorem 7 the active node receives the current gradient before coding it. Setting the gradient to the difference of expert losses matches the comparator, not that observation. Even with $B=T$, an empty first batch can conceal either difference 0 or 1. And even granting stale updates, some tables with $UB(S)\le2\sqrt T$ give their square-root lag charge order $T^{5/8}$ rather than $\sqrt T$. The [two obstructions](../../proofs/joint-communication.md) concern direct specialization, not the algorithm's actual regret or all network methods.
+
 **Theorem (uniform physical cap).** For each known integer $T\ge256$, real $2\sqrt T\le C\le T$ and integer $0\le B\le T$, let $V=V(T,C,B)$ be the infimum over legal policies of the maximum, over fixed tables satisfying $UB(S)\le C$, of $\mathbb E R_T$ over the policy's coins. Put
 $$
  h=\lfloor C/2\rfloor,\qquad q=T/C,\qquad L=T/\sqrt{q+B}.
