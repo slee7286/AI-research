@@ -48,3 +48,7 @@ Minutes 28 to 30: Record a source-to-claim credit table and unresolved dependenc
 One integrator, no parallel study. Stop by 30 minutes including failures; advance when a step is settled. CPU, 5 GB scratch. Reserve one seeded blind pass at three stagnant turns if eligible, not for access; switch within the four at deadlock or six. Record the comparison and reverse check in `proofs/common-schedule-credit.md`; keep manuscript and matrix together on any credit change. No submission.
 
 **Timing.** ICML has least slack before Jan 5 and Jan 14. Keep the Dec 31 profile and contribution check separate. [COLT](colt-pooled-posterior-variation.md) now has a written pooled separation; protect attribution and significance before Jan 12. ICALP A and UAI have baseline comparisons, not distinct contributions yet. Protect the Jan 21 and Feb 4 evidence checks. No extra arms.
+
+## Evidence · primary screen
+
+[Inputs and exclusions](d1-common-schedule-implication-audit-sources.json) · [proof-level quantifier map](../proofs/common-schedule-credit.md). The PMLR hit was open, not previously ruled out: general convexity is in §4.2. The proof supplies a sufficient power regime; its cited lower bound changes coin bias with tolerance and controls expected error. Two works exhausted. Neither statement matches. Zero stagnant turns; the proof machinery, not the theorem titles, determines what credit survives.

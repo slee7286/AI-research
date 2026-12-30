@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [d1-common-schedule-implication-audit](d1-common-schedule-implication-audit.md) — ICML D1: registered the proof-level prior comparison for schedule dependence.
+- [d1-common-schedule-implication-audit](d1-common-schedule-implication-audit.md) — ICML D1: [two primary texts](d1-common-schedule-implication-audit-sources.json) separate sufficient powers from finite-horizon testing. [Quantifiers](../proofs/common-schedule-credit.md).
 - [colt-pooled-posterior-variation](colt-pooled-posterior-variation.md) — COLT: with full UB ≤ 2√T, one pooled policy per square horizon gives O(√(T log T)) vs isolated order T^(3/4). Written 2; priority open. [Proof](../proofs/pooled-variation.md) · [Sources](colt-pooled-posterior-variation-sources.json). [Grade](colt-pooled-posterior-variation-result.json).
 - [square-proof-dependency-cut](square-proof-dependency-cut.md) — ICML D1: adopt [shorter square proof](../paper/last-iterate-sgd/square-proof.md), written 2. [Reverse checks and typeset comparison](../proofs/square-proof-cut.md): 4.81% and 5.52% less height including references. [Source checks](square-proof-dependency-cut-sources.json). [Grade](square-proof-dependency-cut-result.json).
 - [discrete-slow-descent-attribution](discrete-slow-descent-attribution.md) — ICML D1: [one fixed loss from finite Huber examples](../proofs/discrete-slow-descent.md), pass for the added step, written 2. Credit terminal coordinate, not recurrence. [Sources](discrete-slow-descent-attribution-sources.json). [Grade](discrete-slow-descent-attribution-result.json).

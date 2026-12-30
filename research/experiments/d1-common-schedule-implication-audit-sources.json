@@ -1,0 +1,179 @@
+{
+  "study": "d1-common-schedule-implication-audit",
+  "plan_sha256": "e9ef356304b1667745dc1dd53e7640b2ae94656a4681802ef456bc630b034d57",
+  "control": "5cd4a0d23f8c557e6abc9b6f655ae67d882b5e24",
+  "registration": "2569ccd805a05d9134b36f43c19e4be33197b2ce",
+  "control_sha256": {
+    "paper/last-iterate-sgd/attribution.md": "8a3380dfd1e3ad516ff05205bfa116cf2f5bc9fb7642a7a6fe6a2851069d013f",
+    "paper/last-iterate-sgd/README.md": "34a1d7914602d7ce7e81ae70620b52741833b61f19d62155a8152f94365efc56",
+    "paper/last-iterate-sgd/square-proof.md": "d8204f8fbc08744eea07b5253b3ac9c3abbd2bb7cff4e275ea1529e1dfeeff4f",
+    "experiments/universal-schedule-profile-diagonal-result.json": "2c11abacafbd7726c592a0e21a44fa658e43426c670f4d0e46b8865b6fad15db",
+    "experiments/square-proof-dependency-cut-result.json": "043e4f4504549ba73cda2f2d41329028cf620c18709aee660dfc1531b74e7ccc",
+    "experiments/attainable-envelope-priority-crosswalk-sources.json": "89a83dffa286f34aa69a86099d132808256e4e67eebe151683b33d09a758c98e",
+    "proofs/universal-schedule.md": "5dffbc9cc6924a2bfd210c33ce3f5de50f288ef4657a5b3a348311caada4a0d1"
+  },
+  "checked_utc": "2026-12-30",
+  "lead": "https://proceedings.mlr.press/v178/liu22d/liu22d.pdf",
+  "screen": "Earlier discovery log attainable-envelope-priority-crosswalk-sources IDs 53/82 marked open. Repository and grade checks by title and identifier found discovery or planning, not an earlier proof comparison for this implication. In particular general convexity in section 4.2 is relevant despite the earlier screen. No duplicate credit for versions or mirrors.",
+  "local": [
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 '\"almost sure\" AND \"gradient\"'",
+      "results": [
+        "ICML 2026 | Taming Stochastic Gradient Descent: Almost Sure Convergence and Saddle-Point Avoidance under $(L_{0},L_{1})$-Smoothness | https://proceedings.mlr.press/v306/apidopoulos26a.html",
+        "ICML 2026 | {R}iemannian stochastic optimization for sufficient dimension reduction | https://proceedings.mlr.press/v306/pautrel26a.html",
+        "ALT 2026 | Quantitative Convergence Analysis of Projected Stochastic Gradient Descent for Non-Convex Losses via the Goldstein Subdifferential | https://proceedings.mlr.press/v313/zheng26a.html",
+        "ICML 2026 | Convergence of Two-Timescale {M}arkovian Stochastic Approximations with Applications in Reinforcement Learning | https://proceedings.mlr.press/v306/mahadevan26a.html"
+      ]
+    },
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 '\"step sizes\" AND \"lower bounds\"'",
+      "results": [
+        "No local matches; check live literature before inferring a gap."
+      ]
+    }
+  ],
+  "web_discovery": [
+    {
+      "query": "\"Liu\" \"almost sure\" gradient descent necessary conditions stepsizes COLT 2022 last iterate convergence rates",
+      "results": [
+        {
+          "title": "On Almost Sure Convergence Rates of Stochastic Gradient Methods | ML Anthology",
+          "url": "https://mlanthology.org/colt/2022/liu2022colt-almost/"
+        },
+        {
+          "title": "On Almost Sure Convergence Rates of Stochastic Gradient Methods — Lacuna",
+          "url": "https://lacuna.tiptreesystems.com/work/on-almost-sure-convergence-rates-of-stochastic-gradient-methods/wrk_4e21a31680605c0387f3f5a326a15741"
+        },
+        {
+          "title": "[2202.04295] On Almost Sure Convergence Rates of Stochastic Gradient Methods",
+          "url": "https://arxiv.org/abs/2202.04295"
+        },
+        {
+          "title": "Proceedings of Machine Learning Research vol 178:1–21, 2022 | 35th Annual",
+          "url": "https://proceedings.mlr.press/v178/liu22d/liu22d.pdf"
+        },
+        {
+          "title": "On Almost Sure Convergence Rates of Stochastic Gradient Methods - Science Explorer Abstract",
+          "url": "https://scixplorer.org/abs/2022arXiv220204295L/abstract?fromADS=true&ads_compat=1"
+        }
+      ]
+    },
+    {
+      "query": "stochastic gradient descent almost sure rates necessary weighted stepsizes last iterate universal schedules 2026",
+      "results": [
+        {
+          "title": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+          "url": "https://arxiv.org/html/2611.24151v1"
+        },
+        {
+          "title": "Stopping Rules for Stochastic Gradient Descent via Anytime-Valid Confidence Sequences",
+          "url": "https://arxiv.org/html/2512.13123"
+        },
+        {
+          "title": "Beyond Optimal Rates in Stochastic Optimization:",
+          "url": "https://arxiv.org/pdf/2608.25551"
+        },
+        {
+          "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives",
+          "url": "https://arxiv.org/pdf/2609.08537"
+        },
+        {
+          "title": "Exact Theory and Optimal Stepsizes for Stochastic Gradient Descent in Smooth Convex Minimization",
+          "url": "https://arxiv.org/pdf/2610.42048v1"
+        }
+      ]
+    },
+    {
+      "query": "\"Information-theoretic lower bounds on the oracle complexity of stochastic convex optimization\" 3235 3249 Agarwal Bartlett Wainwright filetype:pdf",
+      "results": [
+        {
+          "title": "This may be the author’s version of a work that was submitted/accepted",
+          "url": "https://eprints.qut.edu.au/76938/1/1009.0571.pdf"
+        },
+        {
+          "title": "1 Information-theoretic lower bounds on the oracle complexity of stochastic",
+          "url": "https://alekhagarwal.net/CameraReady_IEEE.pdf"
+        },
+        {
+          "title": "1 Information-theoretic lower bounds on the oracle",
+          "url": "https://www.cs.cmu.edu/~pradeepr/paperz/IEEE_lb.pdf"
+        },
+        {
+          "title": "Information-theoretic lower bounds on the oracle complexity of stochastic convex optimization",
+          "url": "https://arxiv.org/html/1009.0571.pdf"
+        },
+        {
+          "title": "arXiv:1009.0571v3 [stat.ML] 20 Nov 2011 Information-theoretic lower bounds on",
+          "url": "https://arxiv.org/pdf/1009.0571"
+        }
+      ]
+    }
+  ],
+  "selection": [
+    "Index first. Four first-query hits outside the two-text chain, no second-query hit. No inference from omissions.",
+    "First live search: use COLT edition, not secondary indexes or the like-titled arXiv 2202.04295. Second: overlap and currency only; no OPW replay or transfer of other results from search titles. Other versions and uncited alternatives not audited.",
+    "Liu and Yuan, Remark 4 p. 12 names the expectation lower bound, first reference p. 13 identifies IEEE TIT 58(5):3235–3249 (2012). Final bibliographic lookup to locate only this cited work. Use first author’s PDF, not other copies, preprint or supposed journal numbering."
+  ],
+  "sources": {
+    "liu": {
+      "url": "https://proceedings.mlr.press/v178/liu22d/liu22d.pdf",
+      "sha256": "f02b7e57c0902d3735e3a05e685017b877325759c47a5e632133aef557fffb55",
+      "transport": "200 application/pdf 307421 https://proceedings.mlr.press/v178/liu22d/liu22d.pdf",
+      "id": 96,
+      "title": "On Almost Sure Convergence Rates of Stochastic Gradient Methods",
+      "authors": "Jun Liu, Ye Yuan",
+      "edition": "COLT 2022, PMLR 178, PDF pp. 1–21",
+      "pins": [
+        "pp. 3–4 Assumptions 1–3, (2), (5), Proposition 1; p. 5 Lemma 2 (7)–(8) and SGD (9)",
+        "pp. 12–13 Theorem 5, Remark 4 and cited lower bound; pp. 17–18 Appendix B (26); pp. 19–20 Appendix D Lemma 4 (31) and SGD (32)–(33)"
+      ],
+      "render_checks": [
+        5,
+        12,
+        17,
+        19,
+        20
+      ]
+    },
+    "ab": {
+      "url": "https://alekhagarwal.net/CameraReady_IEEE.pdf",
+      "sha256": "9da9885c9e6bfe932771aa5f7cbefa13419001ce501047d2f4c9ebeb1b027209",
+      "transport": "200 application/pdf 305992 https://alekhagarwal.net/CameraReady_IEEE.pdf",
+      "id": 97,
+      "title": "Information-theoretic lower bounds on the oracle complexity of stochastic convex optimization",
+      "authors": "Alekh Agarwal, Peter L. Bartlett, Pradeep Ravikumar, Martin J. Wainwright",
+      "edition": "CameraReady_IEEE author PDF, 16 pages. No assertion of identity to typeset issue.",
+      "pins": [
+        "pp. 2–4 Definitions 1–2, (1)–(5), Theorem 1(a) (9)",
+        "p. 6 (16); p. 7 Lemma 2 (21); p. 8 Oracle A and Lemma 4; p. 9 Proof of Theorem 1(a), (27)–(28), tolerance and dimension restriction"
+      ],
+      "render_checks": [
+        2,
+        4,
+        8,
+        9
+      ]
+    }
+  },
+  "checks": "Both downloaded, no indispensable access failure. pdftotext -raw and -layout for both, rendered checks via pdftoppm including absolute values in (28), normalization in (26), and binary bound in Lemma 4. Same editions, not independent confirmations. Optional montage unavailable; used page images. Duplicate ledger flag rejected before quote attachment; single ledger used. Proof and independent calculations in proofs/common-schedule-credit.md.",
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
