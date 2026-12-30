@@ -1,0 +1,394 @@
+{
+  "study": "d-one-tail-capacity-attribution",
+  "plan_sha256": "008b38239de67f6776317bf58d87182e9356aec0fefe91f41ef138c8808f0631",
+  "control": "d0a2f851114049c6b623b4034c5f04c61c3c5d72",
+  "registration": "210a2125733f26eae1e541981333db9e9cc0c4f0",
+  "control_sha256": {
+    "paper/last-iterate-sgd/attribution.md": "f44a5f7329ab8239e5b37f07c9425eda342c0f34e397d037db09e767aef251d7",
+    "paper/last-iterate-sgd/README.md": "2e05034fbebd6fdd654ab7b113f9490d3bdd461644c8150652b427d32bc30e74",
+    "paper/last-iterate-sgd/square-proof.md": "d8204f8fbc08744eea07b5253b3ac9c3abbd2bb7cff4e275ea1529e1dfeeff4f",
+    "proofs/weighted-movement.md": "1e326cefef9951b889071f08ae179535c309bfcf5a1e7263d060c0822aa26011",
+    "experiments/weighted-movement-threshold-sources.json": "7c68818ad9b14d8d7b0b2c0ddb90cbc90f5dfff6edc54372b68a8833788ce18f",
+    "experiments/weighted-movement-threshold-result.json": "a0485f3d1970a64645010bfc147e28f8d697d0dd189a9b355ecd9f51078f1560"
+  },
+  "checked_utc": "2026-12-30",
+  "paper": "last-iterate-sgd",
+  "scope": "D1 scalar credit only. Two controls and four further works screened (cap six); versions counted once. Two local FTS searches then six live searches plus three follow-ups, up to five web results each in returned order. Titles and URLs for discovery only. One hop from MonoBFS reference 28 to the primary paper. Stopped with a two-way test and an infinite witness.",
+  "local": [
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 '\"Hardy inequality\" OR \"Hardy inequalities\"'",
+      "results": [
+        "No local matches; check live literature before inferring a gap."
+      ]
+    },
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 '\"least concave majorant\" OR \"majorization\" AND interpolation'",
+      "results": [
+        "No local matches; check live literature before inferring a gap."
+      ]
+    }
+  ],
+  "web_discovery": [
+    {
+      "query": "weighted sequences discrete inverse Hardy inequality existence majorant partial sums capacity",
+      "results": [
+        {
+          "url": "https://hal.science/hal-02528265/document",
+          "title": "WEIGHTED DISCRETE HARDY'S INEQUALITIES"
+        },
+        {
+          "url": "https://files.ele-math.com/articles/mia-08-26.pdf",
+          "title": "On weighted discrete Hardy's inequality for negative power numbers"
+        },
+        {
+          "url": "https://www.researchgate.net/publication/374789918_Hardy-type_inequalities_for_lp_sequences",
+          "title": "(PDF) Hardy-type inequalities for ℓ^p sequences"
+        },
+        {
+          "url": "https://projecteuclid.org/journals/sut-journal-of-mathematics/volume-33/issue-2/WEIGHTED-INEQUALITIES-FOR-DISCRETE-AND-INTEGRAL-HARDY-OPERATORS/10.55937/sut/1262184322.pdf",
+          "title": "WEIGHTED INEQUALITIES FOR DISCRETE AND ..."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2110.05450",
+          "title": "arXiv:2110.05450v3 [math.CA] 2 Oct 2022 TWO-WEIGHT DYADIC HARDY’S"
+        }
+      ]
+    },
+    {
+      "query": "least concave majorant derivative square integrable Cameron Martin increasing boundary Brownian motion finite energy",
+      "results": [
+        {
+          "url": "https://www.stat.berkeley.edu/~aldous/205B/bmbook.pdf",
+          "title": "Brownian Motion Draft version of May 25, 2008 Peter M¨orters and Yuval Peres 1"
+        },
+        {
+          "url": "https://www.stat.berkeley.edu/~aldous/205B/pitman_yor_guide_bm.pdf",
+          "title": "A guide to Brownian motion and related stochastic processes"
+        },
+        {
+          "url": "https://www.numdam.org/item/SPS_1997__31__16_0.pdf",
+          "title": "SÉMINAIRE DE PROBABILITÉS (STRASBOURG) RÉMI LÉANDRE JAMES R. NORRIS"
+        },
+        {
+          "url": "https://www.ism.ac.jp/editsec/aism/pdf/055_3_0487.pdf",
+          "title": "Ann. Inst. Statist. Math. Vol. 55, No. 3, 487-497 (2003)"
+        },
+        {
+          "url": "https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/CmMartGsvMeyerTheorem.pdf",
+          "title": "A Summary of The Cameron-Martin-Girsanov-Meyer Theorem(s).1 Cameron-Martin"
+        }
+      ]
+    },
+    {
+      "query": "\"least concave majorant\" derivative equivalent norm Hardy operator level function weighted interpolation Sinnamon",
+      "results": [
+        {
+          "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/MastyloSinnamon.pdf",
+          "title": "CALDER´ON-MITYAGIN COUPLES OF BANACH SPACES RELATED TO DECREASING FUNCTIONS"
+        },
+        {
+          "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/lorentz.pdf",
+          "title": "EMBEDDINGS OF CONCAVE FUNCTIONS AND DUALS OF LORENTZ SPACES Gord Sinnamon The"
+        },
+        {
+          "url": "https://www.mdpi.com/2075-1680/15/8/613",
+          "title": "Weighted Hardy Inequalities on Time Scales in the Range 0 < q < 1 < p < ∞"
+        },
+        {
+          "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/MonoBFS.pdf",
+          "title": "MONOTONICITY IN BANACH FUNCTION SPACES Gord Sinnamon University of Western"
+        },
+        {
+          "url": "https://www2.karlin.mff.cuni.cz/kma-preprints/2013-pap/2013-448.pdf",
+          "title": "A NEW ALGORITHM FOR APPROXIMATING THE LEAST CONCAVE MAJORANT"
+        }
+      ]
+    },
+    {
+      "query": "weighted discrete Hardy operator capacity obstacle tree energy admissible functions potentials characterization",
+      "results": [
+        {
+          "url": "https://ems.press/content/serial-article-files/40200",
+          "title": "Rend. Lincei Mat. Appl. 34 (2023), 657–714 DOI 10.4171/RLM/1023 © 2023"
+        },
+        {
+          "url": "https://arxiv.org/html/1811.01036",
+          "title": "Some properties related to trace inequalities for the multi-parameter Hardy operators on poly-trees"
+        },
+        {
+          "url": "https://boa.unimib.it/retrieve/a55b9126-52cc-4d2c-afc4-14bcc24462cc/Arcozzi-2023-Rend.%20Lincei%20Mat.%20Appl.-VoR.pdf",
+          "title": "Rend. Lincei Mat. Appl. (Online first) DOI 10.4171/RLM/1023 © 2023Accademia"
+        },
+        {
+          "url": "https://boa.unimib.it/bitstream/10281/478461/2/Arcozzi-2023-Rend.%20Lincei%20Mat.%20Appl.-VoR.pdf",
+          "title": "Rend. Lincei Mat. Appl. (Online first) DOI 10.4171/RLM/1023"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2407.02116",
+          "title": "arXiv:2407.02116v1 [math.AP] 2 Jul 2024 THE SPACE OF HARDY-WEIGHTS FOR"
+        }
+      ]
+    },
+    {
+      "query": "real interpolation K-functional prescribed increasing function existence K-divisibility weighted sequence spaces least majorant",
+      "results": [
+        {
+          "url": "https://www.math.umd.edu/~tadmor/references/files/Kruglyak%20K-functionals.pdf",
+          "title": "The K-functional and Calder´on-Zygmund Type Decompositions Natan Kruglyak"
+        },
+        {
+          "url": "https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-46/issue-2/Interpolation-of-weighted-L1-spaces--a-new-proof-of/10.1215/ijm/1258136200.pdf",
+          "title": "Illinois Journal of Mathematics Volume 46, Number 2, Summer 2002, Pages 405–419"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.21443v2",
+          "title": "Overlap and simultaneous projections for weighted sequence spaces with unequal exponents"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2112.13248",
+          "title": "arXiv:2112.13248v1 [math.FA] 25 Dec 2021 A DESCRIPTION OF INTERPOLATION"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.21443",
+          "title": "Overlap and simultaneous projections for weighted sequence spaces with unequal exponents"
+        }
+      ]
+    },
+    {
+      "query": "finite energy increasing boundary RKHS Brownian trend least concave majorant infinite interval non crossing probability arxiv 2026",
+      "results": [
+        {
+          "url": "https://arxiv.org/html/1402.2620",
+          "title": "1INTRODUCTION"
+        },
+        {
+          "url": "https://ar5iv.labs.arxiv.org/html/1309.7624",
+          "title": "[1309.7624] 1 Introduction"
+        },
+        {
+          "url": "https://arxiv.org/html/0809.4560",
+          "title": "1Introduction"
+        },
+        {
+          "url": "https://arxiv.org/html/1309.7624",
+          "title": "1Introduction"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.27594",
+          "title": "[2611.27594] Energy-constrained Brownian motion"
+        }
+      ]
+    },
+    {
+      "query": "Sinnamon \"Spaces defined by the level function and their duals\" Studia pdf Sinnamon down spaces level function Hardy norm",
+      "results": [
+        {
+          "url": "https://www.impan.pl/en/publishing-house/journals-and-series/studia-mathematica/all/111/1/108441/spaces-defined-by-the-level-function-and-their-duals",
+          "title": "Spaces defined by the level function and their dualsAll"
+        },
+        {
+          "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/rilevel.pdf",
+          "title": "THE LEVEL FUNCTION IN REARRANGEMENT INVARIANT SPACES Gord Sinnamon"
+        },
+        {
+          "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/sendai.pdf",
+          "title": "INTERPOLATION OF SPACES DEFINED BY THE LEVEL FUNCTION Gord Sinnamon Appeared in"
+        },
+        {
+          "url": "https://files01.core.ac.uk/download/pdf/13268446.pdf",
+          "title": "Publ. Mat. 45 (2001), 175–198 THE LEVEL FUNCTION IN REARRANGEMENT"
+        },
+        {
+          "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/MonoBFS.pdf",
+          "title": "MONOTONICITY IN BANACH FUNCTION SPACES Gord Sinnamon University of Western"
+        }
+      ]
+    },
+    {
+      "query": "site:math.uwo.ca \"level function\" Sinnamon weighted Lebesgue spaces equivalent norms average Hardy level intervals duals estimate",
+      "results": [
+        {
+          "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/MonoBFS.pdf",
+          "title": "MONOTONICITY IN BANACH FUNCTION SPACES Gord Sinnamon University of Western"
+        },
+        {
+          "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/fourier.pdf",
+          "title": "THE FOURIER TRANSFORM IN WEIGHTED LORENTZ SPACES G. Sinnamon University of"
+        },
+        {
+          "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/pushmass.pdf",
+          "title": "TRANSFERRING MONOTONICITY IN WEIGHTED NORM INEQUALITIES Gord Sinnamon"
+        },
+        {
+          "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/RastegariSinnamon.pdf",
+          "title": "FOURIER SERIES IN WEIGHTED LORENTZ SPACES JAVAD RASTEGARI AND GORD SINNAMON"
+        },
+        {
+          "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/BKdualRev.pdf",
+          "title": "ON THE BRUDNY˘I-KRUGLJAK DUALITY THEORY OF"
+        }
+      ]
+    },
+    {
+      "query": "\"The level function in rearrangement invariant spaces\" 2001 Sinnamon Publ Mat pdf 175 198 site:mat.uab.cat OR site:projecteuclid.org OR site:ddd.uab.cat OR site:raco.cat",
+      "results": [
+        {
+          "url": "https://www.raco.cat/index.php/PublicacionsMatematiques/article/download/38012/40332/",
+          "title": "Publ. Mat. 45 (2001), 175–198 THE LEVEL FUNCTION IN REARRANGEMENT"
+        },
+        {
+          "url": "https://www.raco.cat/index.php/CollectaneaMathematica/article/download/56553/67850",
+          "title": "Collect. Math. 54, 2 (2003), 181–216 c⃝2003 Universitat de Barcelona"
+        },
+        {
+          "url": "https://mat.uab.cat/pubmat/articles/view_doi/10.5565/PUBLMAT_45101_08",
+          "title": "Uab"
+        }
+      ]
+    }
+  ],
+  "transport": {
+    "opw.html": {
+      "url": "https://arxiv.org/html/2611.24151",
+      "output": "200 text/html; charset=utf-8 963884 https://arxiv.org/html/2611.24151",
+      "exit_code": 0,
+      "error": null
+    },
+    "hardy.pdf": {
+      "url": "https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+      "output": "403 text/html 146 https://www.diva-portal.org/smash/get/diva2:1004536/FULLTEXT01.pdf",
+      "exit_code": 0,
+      "error": null
+    },
+    "opw.pdf": {
+      "url": "https://arxiv.org/pdf/2611.24151v1",
+      "output": "200 application/pdf 425955 https://arxiv.org/pdf/2611.24151v1",
+      "exit_code": 0,
+      "error": null
+    },
+    "opwa.html": {
+      "url": "https://arxiv.org/abs/2611.24151",
+      "output": "200 text/html; charset=utf-8 38936 https://arxiv.org/abs/2611.24151",
+      "exit_code": 0,
+      "error": null
+    },
+    "ms.pdf": {
+      "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/MastyloSinnamon.pdf",
+      "output": "200 application/pdf 382507 https://www.math.uwo.ca/faculty/sinnamon/pdf/MastyloSinnamon.pdf",
+      "exit_code": 0,
+      "error": null
+    },
+    "lor.pdf": {
+      "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/lorentz.pdf",
+      "output": "200 application/pdf 251717 https://www.math.uwo.ca/faculty/sinnamon/pdf/lorentz.pdf",
+      "exit_code": 0,
+      "error": null
+    },
+    "mono.pdf": {
+      "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/MonoBFS.pdf",
+      "output": "200 application/pdf 328808 https://www.math.uwo.ca/faculty/sinnamon/pdf/MonoBFS.pdf",
+      "exit_code": 0,
+      "error": null
+    },
+    "ri.pdf": {
+      "url": "https://www.math.uwo.ca/faculty/sinnamon/pdf/rilevel.pdf",
+      "output": "200 application/pdf 251519 https://www.math.uwo.ca/faculty/sinnamon/pdf/rilevel.pdf",
+      "exit_code": 0,
+      "error": null
+    },
+    "rip.pdf": {
+      "url": "https://files01.core.ac.uk/download/pdf/13268446.pdf",
+      "output": "curl: (28) Operation timed out after 15002 milliseconds with 0 bytes received\n000  0 https://files01.core.ac.uk/download/pdf/13268446.pdf",
+      "exit_code": 28,
+      "error": null,
+      "exit_code_meaning": "Operation timed out"
+    },
+    "raco.pdf": {
+      "url": "https://www.raco.cat/index.php/PublicacionsMatematiques/article/download/38012/40332/",
+      "output": "403 text/html; charset=UTF-8 5358 https://www.raco.cat/index.php/PublicacionsMatematiques/article/download/38012/40332/",
+      "exit_code": 0,
+      "error": null
+    },
+    "uab.html": {
+      "url": "https://mat.uab.cat/pubmat/articles/view_doi/10.5565/PUBLMAT_45101_08",
+      "output": "200 text/html; charset=UTF-8 4300 https://mat.uab.cat/pubmat/articles/view_doi/10.5565/PUBLMAT_45101_08",
+      "exit_code": 0,
+      "error": null
+    },
+    "published.pdf": {
+      "url": "https://mat.uab.cat/pubmat/fitxers/download/FileType:pdf/FolderName:v45%281%29/FileName:45101_08.pdf",
+      "output": "200 application/pdf 208363 https://mat.uab.cat/pubmat/fitxers/download/FileType:pdf/FolderName:v45%281%29/FileName:45101_08.pdf",
+      "exit_code": 0,
+      "error": null
+    }
+  },
+  "sha256": {
+    "hardy.pdf": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+    "lor.pdf": "9c4fb022b8e98e7ea86d94e6ac0cef770ae5101417b158511f4e4dce16587b56",
+    "mono.pdf": "17313a80a20bb213baabb3a992e4af090fbe68fe8718fd15a47a397f299c9a3a",
+    "ms.pdf": "6cd0ab722f339bbe94151e0acc2ab6c0b059ce30f694402ec6944c68ecad2e04",
+    "okp.pdf": "080c9c9e68fffc0a83ca6de97c8359bf7763c5d9107dab526cbd4eedfb1c0946",
+    "opw.pdf": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+    "published.pdf": "79038e6487d62b3aafe2f2dd82dc5b8c188da969d4e922075f9f6dbb983d4313",
+    "raco.pdf": "940532d3277eada4892d3ec0617f25049ccb14ca444c19d3d1cb1d4e48b5266a",
+    "ri.pdf": "dfcece984e537ca828e6db2748fc435758fac1a575adef8d10f5cb1f7d912c67",
+    "opwa.html": "146b97f86a6ba1d40ccd16f9f7f6768bc35099f32b973a907e2af7586b76e1ef",
+    "opw.html": "1c92610f022451d0c9808e95bbd13031c7b73a74c4d0e9e12fa4f0c715961560",
+    "uab.html": "fe478aa97ddc4c6ffe2324e0e5b3b71c475c028dd28c278b158a48f96bb1c8ad"
+  },
+  "access_notes": [
+    "Transport output ends with bytes and effective URL. PDF suffix is not validation. Reject hardy.pdf (HTTP 403, same error body as the envelope-contribution-clause-audit copy), raco.pdf (403 HTML), rip.pdf (CORE timeout; no file).",
+    "okp.pdf re-extracted from build/critical-log-movement-dichotomy/hardy.pdf; matches the Dec 26 weighted-movement-threshold-sources.json digest. Live freshness unknown. opw.pdf also matches that receipt.",
+    "Used pdftotext -raw and -layout, plus page renders for notation. These are transcription checks, not independent studies. OPW font warning; published level-function delimiters and ligatures damaged in extraction. No search absence inference."
+  ],
+  "checks": [
+    {
+      "work": "Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "edition": "Ou, Paudice and Wang, arXiv:2611.24151v1, 18 Nov 2026; only version shown. Supplied HTML and history checked against v1 PDF.",
+      "file": "opw.pdf",
+      "anchors": "Theorems 4.1–2 p. 10; Appendix E, Lemma E.3 (E.10) p. 37, Cauchy tail with fixed sqrt(k) weight. References pp. 14–16 and keyword screen for Hardy, Bennett, Okpoti, Sinnamon, majorant, capacity and interpolation did not locate a weighted converse. Not a premise."
+    },
+    {
+      "work": "Scales of Weight Characterizations for Discrete Hardy and Carleman Type Inequalities",
+      "edition": "Christopher A. Okpoti, Lars-Erik Persson, Anna Wedestig, DiVA diva2:1004536 FULLTEXT01, printed pages 236–258",
+      "file": "okp.pdf",
+      "anchors": "Inclusive nonnegative sums and Bennett attribution (1.3), (1.5) p. 237; (1.9) p. 238; (2.1) p. 239; Theorem 1(i) p. 240; Remark 1(i)* p. 241. Use endpoint not open-interval bound. Renders pp. 237, 238, 241."
+    },
+    {
+      "work": "Gord Sinnamon, The level function in rearrangement invariant spaces",
+      "edition": "Publ. Mat. 45 (2001), 175–198, DOI 10.5565/PUBLMAT_45101_08; linked Article on journal page uab.html. July 10, 2000 author copy ri.pdf; journal p. 198 gives same revision date.",
+      "file": "published.pdf",
+      "anchors": [
+        "Journal pp. 175, 177–181, 183–184, 190–191. Author pp. 1, 3, 5–8, 14–15. (1.1), (2.1), Proposition 2.1(b,c), Definition 2.3 and following extension, Corollary 2.4, Theorem 3.1 with indicator and limiting argument, Lemma 3.2 (3.1)–(3.2), Proposition 4.6.",
+        "Renders: journal pp. 178, 181, 183, 190 and author pp. 3, 5, 6, 14. Extra bracket after R in journal Proposition 2.1(b): check author statement and journal p. 181 explicit prefix inequality. Lemma 3.3 uses equal lengths; check (3.2) separately by L2 positivity.",
+        "Page 191 credits Sawyer for a weighted formula, pp. 178 and 198 identify the earlier construction. Not claiming first discovery; those references not audited here."
+      ]
+    }
+  ],
+  "screen_only": [
+    "ms.pdf: Mastylo and Sinnamon, Calderón-Mityagin couples of Banach spaces related to decreasing functions, pp. 2, 15, 18–19, level function and interpolation leads.",
+    "lor.pdf: Sinnamon, Embeddings of concave functions and duals of Lorentz spaces, May 16, 2002, Theorems 2.6–2.7 pp. 8–9, embeddings not needed.",
+    "mono.pdf: Sinnamon, Monotonicity in Banach function spaces, Nov 19, 2006, informal exposition pp. 1, 3–4, 11–12, 16–17; follow reference 28 p. 32 for the norm comparison rather than citing the overview as a second proof.",
+    "Other hits, including stochastic boundary crossing, general interpolation, tree inequalities and discrete operator bounds, not checked at proof level. Prioritized the directly applicable all-input norm characterization with prefix domination."
+  ],
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

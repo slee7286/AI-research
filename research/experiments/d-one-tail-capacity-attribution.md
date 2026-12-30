@@ -42,3 +42,7 @@ Minutes 26 to 30: Produce a source-pinned attribution table classifying direct c
 - `finite energy increasing boundary RKHS Brownian trend least concave majorant infinite interval non crossing probability arxiv 2026`
 
 **Allocation.** ICML has the least slack: protect Dec 31 profile and contribution checks, Jan 5 evidence and Jan 14 abstract lock. A bounded attribution test beats a new extension before page fit and specialist review. COLT has a written separation and the fixed-update objection is checked; significance and wider credit remain. ICALP A and UAI have inherited baselines at risk but later gates. No new paper, submission or payment.
+
+## Primary comparison · 30 December UTC
+
+[Search and access receipt](d-one-tail-capacity-attribution-sources.json) · [Controls and proof lines](../proofs/tail-capacity-attribution.md). The Hardy norm control recovers 16 even for the inclusive prefix but needs the separate witness. The supplied SGD lead uses a fixed weight. The decisive alternative is Sinnamon, Publ. Mat. 45, pp. 178–181, 183, 190: the indicator test survives monotone truncation. Its measure hypothesis excludes directly putting unequal atoms on the integers. Check the continuous-to-discrete transfer before awarding credit. Stagnant turns: zero.
