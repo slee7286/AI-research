@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [square-printed-retention-coverage](square-printed-retention-coverage.md) — Registered: D1 printed retention, joined COLT draft, tied P.4 carries and quarter-phase acceptance sums.
 - [colt-uniform-opening-crosswalk](colt-uniform-opening-crosswalk.md) — Written 2: [COLT opening](../proofs/opening-crosswalk.md), [D1 pre-draw order](../proofs/referral-order.md) and [P.2 admissions](../proofs/admission-budget.md) pass. [Second half-share constant](../proofs/half-share-lattice.md) fails: integer phases separate subsequences.
 - [square-compact-retention-audit](square-compact-retention-audit.md) — Written 2: [separate D1 deduction](../paper/last-iterate-sgd/retention-addendum.md), [last public slot](../proofs/last-slot.md) and [printed nested reuse](../proofs/nested-flush.md) pass. [Half-share coefficient](../proofs/half-share-coefficient.md) equals the standard normal 79/80 quantile.
 - [square-proposition-one-retention-audit](square-proposition-one-retention-audit.md) — [D1 proof deduction](../proofs/proposition-one-retention.md) passes; [subgraph transfer](../proofs/subgraph-aggregation.md) fails; [Track A export](../paper/icalp/layout-audit.md) passes for review; [successful shortening log count](../proofs/shortening-shell.md) has matching order.
