@@ -5,14 +5,13 @@ requires the tracked trial only; live closeout also checks the local streams.
 """
 
 import hashlib
-import json
 from pathlib import Path
 import re
 
 from . import next_search, planning, publication
 from .common import local, need, sha, trial_matches
 from .gitops import LEDGER, git
-from .models import DESIGN, Record, decode_object, study
+from .models import DESIGN, Record, decode_object, study, worker_receipt
 
 SECTIONS = ('Claim', 'Evidence', 'Independent check', 'Limitations', 'Manuscript', 'Handoff')
 PAPERS = publication.TRACKS
@@ -92,7 +91,7 @@ def read_succeeded(output: str) -> bool:
     # that specific content preview, never a clipped error or partial write.
     if len(output) == 5003 and output.endswith('...'):
         return output.startswith(('{"content": "', '{"content":"'))
-    data = json.loads(output)
+    data = decode_object(output)
     return bool(data.get('content')) and not data.get('error')
 
 
@@ -110,7 +109,7 @@ def collect(lane: Path, model: str, *, registered: str | None=None) -> Record:
         for line in stream:
             if not line.startswith('{'):
                 continue
-            event = json.loads(line)
+            event = decode_object(line)
             kind = event.get('type')
             if kind == 'system' and event.get('subtype') == 'init':
                 starts.append(event)
@@ -135,7 +134,7 @@ def collect(lane: Path, model: str, *, registered: str | None=None) -> Record:
                         read_draft = True
                 if name == 'write_file' and target in (plan, report):
                     need(target != plan or plan not in written, 'rewritten preregistration')
-                    need(json.loads(event['output']).get('verified') is True and args['content'].strip(),
+                    need(decode_object(event['output']).get('verified') is True and args['content'].strip(),
                          f'unverified write: {target.name}')
                     written[target] = args['content']
     need(written.keys() == {plan, report} and not calls, 'missing plan, report or incomplete tool stream')
@@ -230,9 +229,9 @@ def evidence(key: str, lab: Path) -> Record:
         path = local(lane / 'receipt.json')
         need(path.exists(), f'{paper}: unknown completion; investigate without relaunching')
         row = read(path)
-        need(row['paper'] == paper and row['key'] == key, 'wrong receipt')
+        header = worker_receipt(row, key, paper)
         need(events_match(lane, row), f'{paper}: changed worker events')
-        state = row['state']
+        state = header['state']
         if state == 'candidate':
             need(fingerprint(lane / 'work/research') == manifest['inputs'][paper], 'changed inputs')
             need(fingerprint(lane / 'work/data/sources') == manifest['sources'][paper], 'changed sources')
@@ -240,8 +239,6 @@ def evidence(key: str, lab: Path) -> Record:
             need(all(row[k] == v for k, v in actual.items()), 'changed worker evidence')
             need(row['session'] not in sessions, 'expected distinct sessions')
             sessions.add(row['session'])
-        else:
-            need(state in ('failed', 'timeout') and row['error'], 'unknown worker state')
         receipts[paper] = dict(state=state, receipt_sha256=sha(path.read_bytes()))
     return dict(key=key, revision=revision, registration=sha(raw), receipts=receipts,
                 manifest_sha256=sha((batch / 'manifest.json').read_bytes()))

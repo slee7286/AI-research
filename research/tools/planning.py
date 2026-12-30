@@ -19,7 +19,7 @@ from .metrics import Metric, measured, record
 from .models import (Attempt, FailureKind, Invocation, Record, Reservation, Role, Usage,
                      decode_object, fields, usage_counts)
 
-from .common import install, local, need, sha, sync_directory
+from .common import install, local, need, sha
 
 
 class Failure(ValueError):
@@ -145,6 +145,7 @@ class Journal:
         self.history: list[Record] = []
         self.cache: dict[str, tuple[str, Record]] = {}
         self.outstanding: dict[Path, str] = {}
+        self.bound_files: dict[Path, str] = {}
         self.serials: dict[str, int] = {}
         self.interrupted: dict[str, str] = {}
         self.blocked_until: datetime | None = None
@@ -163,6 +164,7 @@ class Journal:
     def load(self, path: Path) -> None:
         raw = local(path).read_bytes()
         outcome = local(path.with_suffix('.json'))
+        self.bound_files[path] = sha(raw)
         if not raw.startswith(b'{'):
             # A legacy marker proves consumption, NOT success or a failure category.
             need(not outcome.exists() and re.fullmatch(rb'[A-Za-z0-9][A-Za-z0-9._ -]{0,79}\n', raw),
@@ -180,7 +182,9 @@ class Journal:
             need(path not in self.outstanding, 'missing active receipt')
             write_once(outcome, Attempt(reservation=sha(raw), status='failed', kind='interrupted',
                        end=now().isoformat(), reason='no terminal receipt; remote completion unknown'))
-        row = fields(decode_object(outcome.read_bytes()), {'reservation', 'status', 'end'}, 'outcome')
+        terminal = outcome.read_bytes()
+        self.bound_files[outcome] = sha(terminal)
+        row = fields(decode_object(terminal), {'reservation', 'status', 'end'}, 'outcome')
         need(row['reservation'] == sha(raw), 'outcome does not match reservation')
         need(row.keys() <= Attempt.__annotations__.keys(), 'invalid planner outcome fields')
         self._accept(start, row)
@@ -243,6 +247,18 @@ class Journal:
         need(sha(local(path).read_bytes()) == self.outstanding[path], 'changed reservation before invocation')
         return path
 
+    def verify(self) -> None:
+        """Check exact local inputs at acceptance; never memoize across a transition."""
+        self.guard()
+        for path, digest in self.bound_files.items():
+            need(local(path).is_file() and sha(path.read_bytes()) == digest, 'changed planner receipt')
+
+    def _publish(self, path: Path, receipt: Attempt) -> None:
+        outcome = path.with_suffix('.json')
+        write_once(outcome, receipt)
+        self.load(path)
+        need(self.bound_files[outcome] == sha(canonical(receipt) + b'\n'), 'changed planner receipt')
+
     def finish(self, task: Task, path: Path, reply: Reply) -> tuple[Task, int] | None:
         """Validate and persist one outcome before accepting it or considering a retry."""
         record(Metric.INVOCATION, reply.elapsed)
@@ -269,8 +285,7 @@ class Journal:
                               reason=str(issue), end=now().isoformat(), retry_after=issue.wait,
                               retry_seconds=delay if retry else None,
                               usage=usage_counts(value.get('usage')) if isinstance(value, dict) else issue.usage)
-            write_once(path.with_suffix('.json'), failure)
-            self.load(path)
+            self._publish(path, failure)
             print(f'{path.name} {task.role}: {issue.kind}: {issue}')
             if not retry:
                 raise
@@ -278,8 +293,7 @@ class Journal:
             return task.retry(issue), delay
         success = Attempt(status='ok', end=now().isoformat(), reservation=reservation,
                           digest=digest, result=value, usage=usage_counts(value.get('usage')))
-        write_once(path.with_suffix('.json'), success)
-        self.load(path)
+        self._publish(path, success)
         return None
 
     def run(self, role: str, prompt: str, invoke: Invocation, validate: Callable[[Record], object]) -> Record:
@@ -302,7 +316,7 @@ class Journal:
                     pending, delay = self._wave(pending, pool)
                     if delay:
                         time.sleep(delay)
-        self.guard()
+        self.verify()
         return {task.role: self.cache[task.role][1] for task in tasks}
 
     def _wave(self, tasks: list[Task], pool: ThreadPoolExecutor | None) -> tuple[list[Task], int]:

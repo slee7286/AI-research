@@ -206,3 +206,41 @@ class Coordinator(unittest.TestCase):
             journal.run_all(self.tasks(invoke), 2)
         self.assertEqual(len(journal.history), 2)
         self.assertFalse(self.journal().cache)
+
+    def test_midflight_receipt_drift_blocks_acceptance(self) -> None:
+        journal = self.journal()
+        validated = Event()
+
+        def invoke(role: str) -> Record:
+            if role == 'creative':
+                self.assertTrue(validated.wait(5))
+                [receipt] = self.folder.glob('*.json')
+                receipt.write_bytes(receipt.read_bytes() + b' ')
+            return {'role': role}
+
+        write = planning.write_once
+
+        def observe(path: Path, row: object) -> None:
+            write(path, row)
+            if path.suffix == '.json':
+                validated.set()
+
+        with patch.object(planning, 'write_once', side_effect=observe), self.assertRaisesRegex(ValueError, 'receipt'):
+            journal.run_all(self.tasks(invoke)[:2], 2)
+
+    def test_definite_failure_and_inflight_completion_do_not_start_director(self) -> None:
+        gate = Barrier(2, timeout=5)
+        journal = self.journal()
+
+        def invoke(role: str) -> Record:
+            gate.wait()
+            if role == 'explorer':
+                raise KeyboardInterrupt
+            return {'role': role}
+
+        with self.assertRaises(KeyboardInterrupt):
+            journal.run_all(self.tasks(invoke), 2)
+        self.assertEqual(set(journal.cache), {'creative'})
+        self.assertEqual(len(journal.history), 2)
+        with self.assertRaisesRegex(ValueError, 'interrupted'):
+            self.journal().run_all(self.tasks(Mock(side_effect=AssertionError)), 1)

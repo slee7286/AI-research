@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from .models import Record
+from .models import Record, decode_object, worker_receipt
 
 import argparse
-import json
 import shutil
 import subprocess
 import tempfile
@@ -16,7 +15,7 @@ from pathlib import Path
 
 from . import checkpoint, handoff, next_search, planning, publication, study
 from .metrics import Metric, measured
-from .common import need, sha
+from .common import need, sha, sync_directory
 from .evidence import (
     brief as brief,
     fingerprint as fingerprint,
@@ -174,10 +173,13 @@ def dispatch(lab: Path, spec: Record, batch: Path, *, ready: Path | None=None) -
             planning.write_once(staged / 'manifest.json', manifest)
             need(not batch.exists(), 'already reserved; inspect receipts, never reroll')
             staged.rename(batch)
+            sync_directory(batch.parent)
             if 'registration' in spec and ready is not None:
                 consumed = batch / 'reservation.json'
                 try:
                     ready.rename(consumed)
+                    sync_directory(batch)
+                    sync_directory(batch.parent)
                 except OSError:
                     if ready.exists() and not consumed.exists():
                         batch.rename(staged)
@@ -215,9 +217,8 @@ def status(lab: Path=handoff.LAB) -> dict[str, str]:
             elif batch.exists():
                 states[paper] = 'reserved; no receipt'
             continue
-        row = json.loads(path.read_bytes())
-        need(row['key'] == key and row['paper'] == paper, 'receipt mismatch')
-        states[paper] = row['state']
+        row = decode_object(path.read_bytes())
+        states[paper] = worker_receipt(row, key, paper)['state']
         if not events_match(path.parent, row) or (
                 row['state'] == 'candidate' and row['outputs'] != fingerprint(path.parent / 'work/out')):
             states[paper] = 'changed'
@@ -228,13 +229,13 @@ def review(lab: Path=handoff.LAB) -> str:
     spec = preview(lab)
     batch = folder(lab, spec['key'])
     need(set(status(lab).values()) == {'candidate'}, 'incomplete or changed round; inspect individual receipts')
-    manifest = json.loads(handoff.local(batch / 'manifest.json').read_bytes())
+    manifest = decode_object(handoff.local(batch / 'manifest.json').read_bytes())
     check_source(lab, manifest)
     sessions, reports = set(), []
     for paper in publication.TRACKS:
         lane = batch / paper
         need(fingerprint(lane / 'work/research') == manifest['inputs'][paper], 'changed inputs')
-        receipt = json.loads((lane / 'receipt.json').read_bytes())
+        receipt = decode_object((lane / 'receipt.json').read_bytes())
         result = collect(lane, spec['model'])
         need(all(receipt[k] == v for k, v in result.items()), 'stream and receipt differ')
         sessions.add(receipt['session'])

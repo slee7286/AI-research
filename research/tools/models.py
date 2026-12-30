@@ -230,3 +230,24 @@ def usage_counts(value: object) -> Usage | None:
     keys = ('input', 'output', 'cache_read', 'cache_write', 'reasoning', 'total',
             'input_tokens', 'output_tokens', 'cached_input_tokens')
     return {k: value[k] for k in keys if type(value.get(k)) is int and value[k] >= 0} or None
+
+def worker_receipt(row: Record, key: str, paper: str) -> WorkerReceipt:
+    """Only a failed spawn can have no event stream; absent and empty differ."""
+    fields(row, {'key', 'paper', 'events_sha256', 'state'}, 'worker receipt')
+    need(row['key'] == key and row['paper'] == paper, 'worker receipt mismatch')
+    state, digest = row['state'], row['events_sha256']
+    need(state in ('candidate', 'failed', 'timeout'), 'unknown worker state')
+    launch_failed = row.get('launch_failed', False)
+    need(type(launch_failed) is bool and (not launch_failed or state == 'failed'), 'invalid launch state')
+    need((digest is None and launch_failed) or
+         (isinstance(digest, str) and re.fullmatch('[0-9a-f]{64}', digest)), 'invalid worker events digest')
+    receipt = WorkerReceipt(key=key, paper=paper, state=state, events_sha256=digest,
+                            launch_failed=launch_failed)
+    if state != 'candidate':
+        error = row.get('error')
+        if not isinstance(error, str) or not error:
+            raise SchemaError('missing worker failure')
+        receipt['error'] = error
+    else:
+        fields(row, {'outputs', 'session', 'model', 'usage'}, 'candidate')
+    return receipt

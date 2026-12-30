@@ -53,3 +53,21 @@ class Metrics(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'original'):
             fail('original')
         self.assertEqual(self.folder.read_bytes(), b'')
+
+    def test_attempt_diagnostics_are_numeric_and_do_not_log_payloads(self) -> None:
+        from research.tools import planning
+        from unittest.mock import Mock
+        os.environ['AI_RESEARCH_METRICS'] = '1'
+        folder = self.folder.parent / 'journal'
+        failure = planning.Failure('schema_validation', 'invalid shape')
+        call = Mock(side_effect=[failure, {'reply': 'private-response'}])
+        journal = planning.Journal(folder, {}, Mock())
+        with patch('time.sleep'), patch('builtins.print'):
+            for _ in range(2):
+                journal.run('explorer', 'private-prompt', call, Mock())
+        counts = [json.loads(path.read_bytes())['counts'] for path in self.folder.glob('*.json')]
+        self.assertEqual(sum(c.get('retry', 0) for c in counts), 1)
+        self.assertEqual(sum(c.get('cache_hit', 0) for c in counts), 1)
+        self.assertEqual(sum(c.get('explorer', 0) for c in counts), 2)
+        for path in self.folder.glob('*.json'):
+            self.assertNotIn('private-', path.read_text())

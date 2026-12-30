@@ -23,3 +23,14 @@ class Contracts(unittest.TestCase):
         for unsupported in (None, True, 1.0, 0, '2', 3):
             with self.assertRaisesRegex(ValueError, 'unknown routing'):
                 models.routing({'routing_version': unsupported})
+
+    def test_receipt_state_and_raw_stream_identity(self) -> None:
+        row: models.Record = dict(paper='colt', key='k', state='failed', launch_failed=True,
+                                  error='spawn', events_sha256=None)
+        self.assertEqual(models.worker_receipt(row, 'k', 'colt')['state'], 'failed')
+        changes: tuple[models.Record, ...] = ({'paper': 'uai'}, {'key': 'other'}, {'state': 'done'},
+                                            {'events_sha256': 'abc'}, {'launch_failed': 1},
+                                            {'state': 'timeout'}, {'error': []})
+        for change in changes:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                models.worker_receipt(row | change, 'k', 'colt')
