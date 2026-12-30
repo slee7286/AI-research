@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [square-theorem-standalone-audit](square-theorem-standalone-audit.md) — Registered: standalone ICML audit, COLT larger sample, ICALP lossy pending state, UAI savings on success.
 - [square-stochastic-predecessor-audit](square-stochastic-predecessor-audit.md) — ICML D1 blocked on distinct proof text; COLT [sparse sharing](../paper/colt/chain-retirement.md#sharing-a-small-set-of-reports) passes; ICALP [exact-tree transfer](../proofs/reflected-counts.md) fails on bits, not accuracy; UAI [unconditional width](square-stochastic-predecessor-audit-width.py) passes with savings on failures at worst truths. [Four grades](square-stochastic-predecessor-audit-result.json).
 - [d1-discrete-slow-convergence-credit](d1-discrete-slow-convergence-credit.md) — ICML D1: [nested objectives and finite products](../proofs/discrete-slow-predecessor.md) give one slow exact gradient trajectory by a short joint deduction, written 2. [Sources](d1-discrete-slow-convergence-credit-sources.json). [Grade](d1-discrete-slow-convergence-credit-result.json).
 - [d-one-tail-capacity-attribution](d-one-tail-capacity-attribution.md) — ICML D1 pass, written 2. [Simultaneous prefix feasibility](../proofs/tail-capacity-attribution.md) is a short application of [Sinnamon](d-one-tail-capacity-attribution-sources.json), not a new stochastic inference. [Credit](../paper/last-iterate-sgd/attribution.md). [Grade](d-one-tail-capacity-attribution-result.json).
