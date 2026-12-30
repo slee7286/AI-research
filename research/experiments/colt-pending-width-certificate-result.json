@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "ab5154effc26ee3478b0e9e92113b62a781953285abadd8951f50cd66fcd3c96",
+  "verdict": "pass",
+  "finding": "COLT: the randomized isolated two-expert lower rate is tight on square horizons with full physical UB at most twice the square root of T. The current decision and pending earlier labels form an antichain; its indicator fits the graph dual. BOLD with deterministic ties and a local anytime learner therefore matches the existing lower law in order. This is a direct joint implication for the upper rate, not a new router, a pooled lower bound or priority clearance. Keep the restricted comparison and audit the lower contribution.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For every integer m at least 16 with T=m squared, one causal isolated learner has expected regret at most sqrt(2) times T^(3/4) on every permitted input. The infimum over these randomized learners of worst fixed-input expected regret is at least T^(3/4)/320 by the existing common-law lower bound.",
+  "assumptions": "Two experts, binary pairs, known horizon. The table is fixed before the private tape. Labeled pair s arrives at the end of b_s from s through T. Full graph cost UB at most 2 sqrt(T) pointwise. Time, past assignments and arrival labels only for routing, plus independent coins. Local losses stay local; no action relay or effect on reports. One best fixed expert over the whole table.",
+  "prior_result": "Joulani, György and Szepesvári, ICML 2013, Algorithm 1, (1), Theorem 1 and proof note 2, PDF pp. 4–5: transfer a square-root base bound via peak backlog. Gatmiry and Schneider, COLT 2024, (3) p. 6 and (7), Theorem 4 p. 8: the indicator of the current and pending labels is a feasible dual point. This substitution links the two directly.",
+  "argument": "research/proofs/pending-width.md §§1–5. Each physical order meets the pending set including the decision at most once. First free copy or open gives exactly its peak size W. A local square-root potential bounds regret by the square root of the list length. Sum against the same expert and use Cauchy–Schwarz for sqrt(TW). Combine with research/proofs/selected-view-hazard.md on the same class.",
+  "independent_check": "Same integrator: charged unit column masses directly in the primal, traced immediate, batched and final releases, and tested the running maximum against the printed terminal subscript. Checked the local potential by a squared difference and the global comparator by triangle inequality. BOLD with a fixed tie rule reproduces the aggregation. No external referee or formal verification.",
+  "evidence": "research/proofs/pending-width.md and research/experiments/colt-pending-width-certificate-sources.json; existing lower control in research/proofs/selected-view-hazard.md.",
+  "limitation": "Worst case within a restricted class, not the optimal constant, a graphwise lower bound or an impossibility for pooling. The significance and priority of the lower comparison remain open.",
+  "reversal": "Reopen the affected implication on an admissible width, release, local regret or comparator violation, or a defect in the common lower law. An aligned prior synthesis changes credit, not the inequalities.",
+  "ai_use": "Hermes GPT-6.3-astra compared primary PDFs with Poppler and page images, derived and cross-checked the proof, wrote evidence and manuscript changes and ran citation and repository checks. No execution worker. Human proof, credit and disclosure review pending.",
+  "paper_delta": "Added the matching corollary to research/paper/colt/chain-retirement.md and narrowed the contribution to the isolated comparison. Return to the earlier ICML evidence gate for a bounded journal edition check.",
+  "cost": "Registration preparation through verified evidence push including interruptions: 9.48 min, local CPU, 5,296,155 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 25 calls, 96,897 uncached input, 19,718 output including 7,101 reasoning, 3,647,489 cache read, 0 cache write. Dec 30 standard price scenarios USD 3.0229 short or 5.6514 long; no double charge for reasoning. Actual tier, billing and search costs unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "colt": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does an authenticated SIAM edition of Jain, Nagaraj and Netrapalli change the v2 Theorem 5 witness enough to cover the missing fixed-instance scale on all deterministic schedules?"
+  }
+}

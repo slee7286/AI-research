@@ -45,3 +45,4 @@
 - 2026-12-30 · [published-discrete-clock-credit](published-discrete-clock-credit/next.md) · [pass](../published-discrete-clock-credit-result.json) · [search](published-discrete-clock-credit/decision.json) → colt-selected-view-hazard
 - 2026-12-30 · [colt-selected-view-hazard](colt-selected-view-hazard/next.md) · [pass](../colt-selected-view-hazard-result.json) · [search](colt-selected-view-hazard/decision.json) → hudiani-published-excursion-credit
 - 2026-12-30 · [hudiani-published-excursion-credit](hudiani-published-excursion-credit/next.md) · [fail](../hudiani-published-excursion-credit-result.json) · [search](hudiani-published-excursion-credit/decision.json) → colt-pending-width-certificate
+- 2026-12-30 · [colt-pending-width-certificate](colt-pending-width-certificate/next.md) · [pass](../colt-pending-width-certificate-result.json) · [search](colt-pending-width-certificate/decision.json) → siam-fixed-witness-attribution
