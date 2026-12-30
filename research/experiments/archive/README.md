@@ -41,3 +41,4 @@
 - 2026-12-30 · [projected-envelope-proof-credit](projected-envelope-proof-credit/next.md) · [pass](../projected-envelope-proof-credit-result.json) · [search](projected-envelope-proof-credit/decision.json) → universal-schedule-profile-diagonal
 - 2026-12-30 · [universal-schedule-profile-diagonal](universal-schedule-profile-diagonal/next.md) · [pass](../universal-schedule-profile-diagonal-result.json) · [search](universal-schedule-profile-diagonal/decision.json) → icml-abstract-claim-reconstruction
 - 2026-12-30 · [icml-abstract-claim-reconstruction](icml-abstract-claim-reconstruction/next.md) · [pass](../icml-abstract-claim-reconstruction-result.json) · [search](icml-abstract-claim-reconstruction/decision.json) → colt-oblivious-routing-dual
+- 2026-12-30 · [colt-oblivious-routing-dual](colt-oblivious-routing-dual/next.md) · [pass](../colt-oblivious-routing-dual-result.json) · [search](colt-oblivious-routing-dual/decision.json) → published-discrete-clock-credit
