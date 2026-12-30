@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "4ad0af98a2166fdf701b0ecebc18fdee7bfe993a54229e2f1df182b5a890629e",
+  "verdict": "pass",
+  "finding": "ICML D1: The published Siegel and Wojtowytsch chapter supplies the continuous inversion and sparse example. Its fixed-step sum bound does not transfer slow objective values to prescribed discrete updates. A first step landing at zero can leave the sampled flow slow. After fixing the schedule, weighted prefix selection, curvature control and the OPW clock give one deterministic finite-energy witness for all selected times. Credit the short joint deduction; no change to the theorem or abstract and no priority inference.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For each admissible L with divergent sum 1/(n L_n) and every deterministic horizon-free sequence of finite nonnegative steps a_n with finite sum (a_n/B_n)^2, one fixed objective and deterministic gradient chosen after L and the schedule but before play give infinite limsup of the actual gap divided by B_n, almost surely.",
+  "assumptions": "L_n finite positive nondecreasing, L_n/n eventually nonincreasing to zero, B_n=(L_n/n)^(1/4). Euclidean projected SGD on the unit square from (1,0), globally convex 1-Lipschitz objective, global subgradient selection, conditional raw second moment at most two. Gap at n precedes update n.",
+  "prior_result": "Siegel and Wojtowytsch 2024, DOI 10.1007/978-3-031-66497-7_10, Lemma 7 pp. 246–249 and Example 2 pp. 251–252 realize slow continuous energy. Lemma 11 and Corollary 4 pp. 255–257 concern fixed-step upper estimates. Compare v1 Lemma 2.7 and Example 2.9. Okpoti, Persson and Wedestig Theorem 1(i) and Remark 1(i)* pp. 239–241 supply the Hardy inequality. Ou, Paudice and Wang v1 Lemma B.9 (B.13) p. 21 supplies the clock, not the scales.",
+  "argument": "research/proofs/published-discrete-clock.md sections 2–3. Bounded total steps use a line. Otherwise weighted Hardy gives a zero lower limit for target times strict step sum. Select all radii at twice the chosen sums. Exponential speeds control spatial curvature relative to every step. Extend with bounded slope. The discrete clock advances at most twice each step, so a single squared term gives actual gap at least j times the target on the jth selected index.",
+  "independent_check": "Same integrator, section 4: a strict-tail coefficient bound and Cauchy–Schwarz give the small products independently. Euler order gives the iterate comparison directly. For the fixed smooth example, changing only the first step to the reciprocal initial derivative preserves finite energy and infinite sampled normalized limsup by a constant shift, but the actual gap stays zero after the hit. The theorem allows retuning after a schedule change.",
+  "evidence": "research/experiments/published-discrete-clock-credit.md; research/experiments/published-discrete-clock-credit-sources.json (publisher text, DOI match, edition checks, primary locators and exclusions); research/proofs/published-discrete-clock.md.",
+  "limitation": "Finite-energy deterministic branch only. Written analysis, not a specialist audit or formal proof. No universal instance, randomized extension, mechanism novelty or priority clearance follows from this audit.",
+  "reversal": "An authenticated aligned discrete construction or direct specialization would change attribution. A defect in the scale selection, global extension, early-step comparison or quantifier order reopens the proof.",
+  "ai_use": "Hermes gpt-6.3-astra searched and matched primary sources, checked raw and layout text against page images, derived the transfer and reverse check and edited the manuscript and matrix. No study worker. Human review of proof, attribution, citations and AI disclosure remains required.",
+  "paper_delta": "ICML manuscript credits the published continuous construction, distinguishes the fixed-step upper result and cites the reusable distance step. The contribution matrix records a short joint implication rather than separate novelty. No abstract or theorem change.",
+  "cost": "Registration preparation through verified evidence push including failures and recovery: 12.16 min, local CPU, 6,344,109 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 40 calls, 161,407 uncached input, 24,345 output including 7,115 reasoning, 6,189,794 cache read, 0 cache write. Dec 30 standard price scenarios USD 4.7410 short or 8.9950 long; no double charge for reasoning. Actual tier, billing and search costs unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "colt": "Can one oblivious law with m uniformly chosen labels held to the end and independent weakly biased signs given a hidden fair bit force order T^(3/4) expected regret for every randomized isolated router at T=m^2, even with optional fresh copies?"
+  }
+}
