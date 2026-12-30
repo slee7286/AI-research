@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [colt-pooled-posterior-variation](colt-pooled-posterior-variation.md) — COLT: registered the pooled comparison on the same pointwise graph cap as isolated copies.
 - [square-proof-dependency-cut](square-proof-dependency-cut.md) — ICML D1: adopt [shorter square proof](../paper/last-iterate-sgd/square-proof.md), written 2. [Reverse checks and typeset comparison](../proofs/square-proof-cut.md): 4.81% and 5.52% less height including references. [Source checks](square-proof-dependency-cut-sources.json). [Grade](square-proof-dependency-cut-result.json).
 - [discrete-slow-descent-attribution](discrete-slow-descent-attribution.md) — ICML D1: [one fixed loss from finite Huber examples](../proofs/discrete-slow-descent.md), pass for the added step, written 2. Credit terminal coordinate, not recurrence. [Sources](discrete-slow-descent-attribution-sources.json). [Grade](discrete-slow-descent-attribution-result.json).
 - [d1-sublevel-credit-boundary](d1-sublevel-credit-boundary.md) — ICML D1: [sublevel excursion transfer](../proofs/sublevel-credit.md), written 2. Credit maximal precedent, not direct rate coverage. [Sources](d1-sublevel-credit-boundary-sources.json). [Pass](d1-sublevel-credit-boundary-result.json).
