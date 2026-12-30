@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [colt-causal-proof-credit](colt-causal-proof-credit.md) — COLT: registered the causal proof comparison under the full fractional cap.
+- [colt-causal-proof-credit](colt-causal-proof-credit.md) — COLT: [primary controls](../proofs/causal-proof-credit.md) pinned before relaxing signed terms.
 - [anytime-stopped-crossing-transfer](anytime-stopped-crossing-transfer.md) — ICML D1: [anytime proof transfer](../proofs/anytime-stopped-crossing.md), written 2. Credit the residual and weighted maximum; add the sublevel test after entry. [Sources](anytime-stopped-crossing-transfer-sources.json). [Grade](anytime-stopped-crossing-transfer-result.json).
 - [d1-common-schedule-implication-audit](d1-common-schedule-implication-audit.md) — ICML D1: [averaging recovers a prefix bound, fixed coins lose the obstruction](../proofs/common-schedule-credit.md). Written 2. Keep the diagonal as a short consequence; priority open. [Sources](d1-common-schedule-implication-audit-sources.json). [Grade](d1-common-schedule-implication-audit-result.json).
 - [colt-pooled-posterior-variation](colt-pooled-posterior-variation.md) — COLT: with full UB ≤ 2√T, one pooled policy per square horizon gives O(√(T log T)) vs isolated order T^(3/4). Written 2; priority open. [Proof](../proofs/pooled-variation.md) · [Sources](colt-pooled-posterior-variation-sources.json). [Grade](colt-pooled-posterior-variation-result.json).

@@ -1,0 +1,231 @@
+{
+  "study": "colt-causal-proof-credit",
+  "plan_sha256": "aacc11afcf9e2356f7362e3c5577f63c609f2a9fd722b0ed85512af3a33ea7fb",
+  "control": "706845c228544492323e894bbb9aeda6b03b2050",
+  "registration": "ef73d417c2cdcde7e33166b7679643da9a3f42fd",
+  "control_sha256": {
+    "paper/colt/chain-retirement.md": "66483c6692e0c80e48eb107a2207b03c86777977cd3cd548fc8d3dba4e5c7a24",
+    "proofs/pooled-variation.md": "98127fb344bacc10948653c86d1b5b35fad7846997364a82999c98c02bf97aa0",
+    "proofs/arrival-only.md": "2d39095ff0261bbb7965303d24c647e70a48e6d992a99398b5425371eab6b5af",
+    "experiments/colt-pooled-posterior-variation-result.json": "2ee981b4940fc359bdff1bdb01a54b438586704b822482a50ff1e8b0905aa26d",
+    "experiments/colt-selected-view-hazard-sources.json": "24d4d8a1016a1464fe0b2496dfa76379fdfae563e4e928ee9870719e27ab1017",
+    "experiments/colt-arrival-only-adaptation-audit-sources.json": "9cb2922cb9677b8816f482523bcfe17100d7bda2db0d89f64d9737eb1a04ac6c"
+  },
+  "checked_utc": "2026-12-30",
+  "local": [
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 '\"delayed feedback\" AND regret'",
+      "results": [
+        "ICML 2026 | Parameter-free Dynamic Regret: Time-varying Movement Costs, Delayed Feedback, and Memory | https://proceedings.mlr.press/v306/qiu26k.html",
+        "COLT 2025 | Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs | https://proceedings.mlr.press/v291/ryabchenko25a.html",
+        "ALT 2025 | Generalization bounds for mixing processes via delayed {online-to-PAC} conversions | https://proceedings.mlr.press/v272/abeles25a.html",
+        "COLT 2026 | Near-Optimal Regret for Distributed Adversarial Bandits: A Black-Box Approach | https://proceedings.mlr.press/v336/qiu26a.html"
+      ]
+    },
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 'delayed AND (experts OR gradients) AND online'",
+      "results": [
+        "No local matches; check live literature before inferring a gap."
+      ]
+    }
+  ],
+  "web_discovery": [
+    {
+      "query": "\"Quanrud\" \"delayed\" gradients full information regret updates delay online learning proof",
+      "results": [
+        {
+          "title": "Online Learning with Adversarial Delays Kent Quanrud∗and Daniel Khashabi†",
+          "url": "https://www.kentquanrud.com/papers/delayed_learning.pdf"
+        },
+        {
+          "title": "Online Learning with Adversarial Delays Kent Quanrud∗and Daniel Khashabi†",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2015/file/72da7fd6d1302c0a159f6436d01e9eb0-Paper.pdf"
+        },
+        {
+          "title": "Online Learning with Adversarial Delays — Lacuna",
+          "url": "https://lacuna.tiptreesystems.com/work/online-learning-with-adversarial-delays/wrk_370dbf14a2679495e1016dfeb75d7de7"
+        },
+        {
+          "title": "Online Learning with Adversarial Delays | ML Anthology",
+          "url": "https://mlanthology.org/neurips/2015/quanrud2015neurips-online/"
+        },
+        {
+          "title": "Online Learning with Adversarial Delays Kent Quanrud and Daniel Khashabi",
+          "url": "https://www.kentquanrud.com/posters/delayed-learning.pdf"
+        }
+      ]
+    },
+    {
+      "query": "site:proceedings.mlr.press \"hoeven23a\" delayed feedback regret",
+      "results": [
+        {
+          "title": "A Unified Analysis of Nonstochastic Delayed Feedback for Combinatorial Semi-Bandits, Linear Bandits, and MDPs",
+          "url": "https://proceedings.mlr.press/v195/hoeven23a.html"
+        }
+      ]
+    },
+    {
+      "query": "Gatmiry Schneider fractional orders online learning feedback graph adversarial delays causal regret updates 2026",
+      "results": [
+        {
+          "title": "Adversarial Online Learning with Temporal Feedback Graphs",
+          "url": "https://arxiv.org/html/2407.00571"
+        },
+        {
+          "title": "arXiv:2407.00571v1 [cs.LG] 30 Jun 2024",
+          "url": "https://arxiv.org/pdf/2407.00571"
+        },
+        {
+          "title": "[2407.00571] Adversarial Online Learning with Temporal Feedback Graphs",
+          "url": "https://ar5iv.labs.arxiv.org/html/2407.00571"
+        },
+        {
+          "title": "Proceedings of Machine Learning Research vol 247:1–25, 2024",
+          "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf"
+        },
+        {
+          "title": "The Direction of Feedback Can Determine Online Learnability | Read Paper on Bytez",
+          "url": "https://bytez.com/docs/arxiv/2612.33697/paper"
+        }
+      ]
+    }
+  ],
+  "scope": "Three preselected works. Local FTS then live discovery; results are leads, not theorem evidence. Group versions and mirrors. No citation hops, graph re-screen, random-order or offline partition tests. Other search hits, including later work, outside this test; no priority clearance.",
+  "transport": {
+    "qk.pdf": {
+      "url": "https://www.kentquanrud.com/papers/delayed_learning.pdf",
+      "output": "200 application/pdf 326364 https://www.kentquanrud.com/papers/delayed_learning.pdf",
+      "exit_code": 0,
+      "error": null
+    },
+    "vh.pdf": {
+      "url": "https://proceedings.mlr.press/v195/hoeven23a/hoeven23a.pdf",
+      "output": "200 application/pdf 484906 https://proceedings.mlr.press/v195/hoeven23a/hoeven23a.pdf",
+      "exit_code": 0,
+      "error": null
+    },
+    "gs.pdf": {
+      "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "output": "200 application/pdf 346514 https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "exit_code": 0,
+      "error": null
+    },
+    "vh.html": {
+      "url": "https://proceedings.mlr.press/v195/hoeven23a.html",
+      "output": "200 text/html; charset=utf-8 14700 https://proceedings.mlr.press/v195/hoeven23a.html",
+      "exit_code": 0,
+      "error": null
+    },
+    "gs.html": {
+      "url": "https://proceedings.mlr.press/v247/gatmiry24b.html",
+      "output": "200 text/html; charset=utf-8 13922 https://proceedings.mlr.press/v247/gatmiry24b.html",
+      "exit_code": 0,
+      "error": null
+    }
+  },
+  "sha256": {
+    "qk.pdf": "9396d63873fa51e2b4bc3d209e1ff1400de46fb1c2bb62a42623a55f1f836630",
+    "vh.pdf": "46b839f4bbe1d4841cc6f2b4557f796c9d55f4319d43a6cc445c92bf9dea8cab",
+    "gs.pdf": "6f71b09648b26db31f06c7781661eadba7ba40e7add64ebbe3a38ea39978f232",
+    "vh.html": "a06e0370532cb53e93d1da5d31cfdb63be357476a2189548b14df9d3a0f55c50",
+    "gs.html": "7d31d8d965e20bdbcc808f2c57c0d31e9a417c299ec07f2c48b98fb70fbe4032"
+  },
+  "metadata": [
+    "gs.html [('publisher', 'PMLR'), ('title', 'Adversarial Online Learning with Temporal Feedback Graphs'), ('language', 'en'), ('abstract_html_url', 'https://proceedings.mlr.press/v247/gatmiry24b.html'), ('pdf_url', 'https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf'), ('firstpage', '4548'), ('lastpage', '4572'), ('author', 'Khashayar Gatmiry'), ('author', 'Jon Schneider'), ('publication_date', '2024/06/30'), ('inbook_title', 'The Thirty Seventh Annual Conference on Learning Theory'), ('conference_title', 'The Thirty Seventh Annual Conference on Learning Theory'), ('issn', '2640-3498')]",
+    "vh.html [('publisher', 'PMLR'), ('title', 'A Unified Analysis of Nonstochastic Delayed Feedback for Combinatorial Semi-Bandits, Linear Bandits, and MDPs'), ('language', 'en'), ('abstract_html_url', 'https://proceedings.mlr.press/v195/hoeven23a.html'), ('pdf_url', 'https://proceedings.mlr.press/v195/hoeven23a/hoeven23a.pdf'), ('firstpage', '1285'), ('lastpage', '1321'), ('author', 'Dirk van der Hoeven'), ('author', 'Lukas Zierahn'), ('author', 'Tal Lancewicki'), ('author', 'Aviv Rosenberg'), ('author', 'Nicolò Cesa-Bianchi'), ('publication_date', '2023/07/12'), ('inbook_title', 'The Thirty Sixth Annual Conference on Learning Theory'), ('conference_title', 'The Thirty Sixth Annual Conference on Learning Theory')]"
+  ],
+  "extraction": [
+    {
+      "command": "pdftotext -raw build/colt-causal-proof-credit/qk.pdf build/colt-causal-proof-credit/qk.raw",
+      "exit_code": 0
+    },
+    {
+      "command": "pdftotext -layout build/colt-causal-proof-credit/qk.pdf build/colt-causal-proof-credit/qk.layout",
+      "exit_code": 0
+    },
+    {
+      "command": "pdftotext -raw build/colt-causal-proof-credit/vh.pdf build/colt-causal-proof-credit/vh.raw",
+      "exit_code": 0
+    },
+    {
+      "command": "pdftotext -layout build/colt-causal-proof-credit/vh.pdf build/colt-causal-proof-credit/vh.layout",
+      "exit_code": 0
+    },
+    {
+      "command": "pdftotext -raw build/colt-causal-proof-credit/gs.pdf build/colt-causal-proof-credit/gs.raw",
+      "exit_code": 0
+    },
+    {
+      "command": "pdftotext -layout build/colt-causal-proof-credit/gs.pdf build/colt-causal-proof-credit/gs.layout",
+      "exit_code": 0
+    }
+  ],
+  "checks": "PDF page numbers. Raw vs layout, plus rendered pages below to check notation; not independent studies. PMLR HTML publication metadata agrees with PDF title and authors. QK and GS PDF digests match both selected-view-hazard and arrival-only-adaptation-audit receipts; GS also matches pooled-posterior-variation. Use author PDF only for QK locators; no assumption of identical proceedings pagination.",
+  "works": [
+    {
+      "id": 11,
+      "edition": "Kent Quanrud and Daniel Khashabi, Online Learning with Adversarial Delays, author copy, 16 pages",
+      "file": "qk.pdf",
+      "rendered": [
+        4,
+        6,
+        8
+      ],
+      "anchors": {
+        "2–3": "End t+d_t−1; batch projected update; Theorem 2.1 and doubling discussion",
+        "4–6": "(2) signed within-batch drift, (3)–(4) norm/count; Remark 2.3",
+        "6–8": "Theorem 3.1; Lemmas 3.2–3.4. Compare both signs by swapping 3.3 inputs; follow p. 2 timing, not p. 8 indexing.",
+        "12–14,16": "Example A.4, Theorem A.5 (8)–(10), B.1 nonnegative costs"
+      }
+    },
+    {
+      "id": 15,
+      "edition": "PMLR 195 (COLT 2023), 1285–1321, 37 pages",
+      "file": "vh.pdf",
+      "rendered": [
+        5,
+        8,
+        20,
+        36
+      ],
+      "anchors": {
+        "4–5": "(1) observed and missing sets; (2) signed H1 vs H2/H3 and bias",
+        "6–8": "Lemma 2, Corollary 3, Algorithm 1, (4), Theorem 4",
+        "11–12": "Theorems 7–8: other settings, delay dependence retained",
+        "20–21,26": "Appendix A (7)–(9); Appendix B (13)–(14)",
+        "36": "Appendix E Algorithm 4 and Theorem 14: unknown maximum delay"
+      }
+    },
+    {
+      "id": 2,
+      "edition": "PMLR 247 (COLT 2024), 4548–4572, 25 pages",
+      "file": "gs.pdf",
+      "rendered": [
+        7
+      ],
+      "anchors": {
+        "1,4,6–7": "Known graph; (1) comparator; (3) maximal-order program; Algorithm 1 requires graph and allocation. Benchmark only."
+      }
+    }
+  ],
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

@@ -39,3 +39,7 @@ Minutes 26 to 30: Record a source-to-claim ledger distinguishing direct coverage
 - `Gatmiry Schneider fractional orders online learning feedback graph adversarial delays causal regret updates 2026`
 
 Record attempts, versions, pages, exclusions and anchors in `colt-causal-proof-credit-sources.json`; write the implication map and independent checks in `../proofs/causal-proof-credit.md`. No coloring, offline partition or random-order study. One integrator, advance early when settled; 30 minutes total including failures, local CPU, 5 GB scratch. Reserve the seeded blind review only for a genuine in-scope three-turn reasoning stall; no retries for a missing source. No parallel arm. ICML holds its written square proof, pending Dec 31 profile and contribution checks, D1 weighted converse, page fit and independent review. A bounded credit check now protects the COLT draft; ICALP A and UAI have inherited baselines but later gates. No submission or payment.
+
+## Primary controls
+
+[Inputs and exclusions](colt-causal-proof-credit-sources.json) · [Signed estimates](../proofs/causal-proof-credit.md#causal-controls-before-taking-absolute-values). Three primary PDFs accessible. The graph program supplies the benchmark. For the causal controls keep the signed projected and dual drift, perturbed-prefix comparison in the needed direction, and regularized-leader decomposition before any count bound. These are not the same as a posterior at a labeled return. Last change: normalized both delay conventions and checked the signed comparisons; zero stagnant turns.
