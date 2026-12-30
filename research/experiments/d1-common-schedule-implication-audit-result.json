@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "e9ef356304b1667745dc1dd53e7640b2ae94656a4681802ef456bc630b034d57",
+  "verdict": "pass",
+  "finding": "Keep the no-common-schedule result as a short consequence, not a separate mechanism. Liu and Yuan give a smooth, unprojected upper; their averaging proof recovers a known prefix bound after a shifted energy substitution and a lower estimate on the weights. Agarwal et al. tune the hard problem to the horizon. With fixed bias the translated two-coordinate Oracle A family admits a common successful power almost surely. Neither inspected route supplies the weight change, sparse attainable target and fixed witness. This is limited attribution, not novelty clearance.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For every deterministic list of finite nonnegative steps and admissible profile, finite energy E implies a strict-prefix sum of A_n squared divided by n^(3/2) sqrt(L_n) at most 128 times 2^(3/4) E via the averaging proof. For every fixed sign pair and bias in (0,1/4] of the translated Oracle A construction, steps k^(-3/4) give gap O(n^(-3/4) log n) almost surely per instance, hence little-o at all finite-mass targets.",
+  "assumptions": "A_n sums steps strictly before n. L_n positive finite nondecreasing, L_n/n eventually nonincreasing to zero, B_n=(L_n/n)^(1/4), E=sum (a_n/B_n)^2, mass=sum 1/(n L_n). Project from (1,0) on the unit square. Global convex 1-Lipschitz loss, pre-response conditional mean a global subgradient and raw second moment at most two. Fixed-member bound uses the translated absolute-value bases, fresh Oracle A coordinate and bit, c=1/2 and global sampled slopes.",
+  "prior_result": "Liu and Yuan COLT 2022 pp. 5, 12, 17–20 Lemma 2 (7), (26), Theorem 5 (31)–(33): averaging and a sufficient power regime. Agarwal et al. author PDF pp. 2–4, 6–9 Theorem 1(a), (16), (21), Oracle A, (28): expected minimax gap at a given horizon. The square proof already has a stronger 16 E bound.",
+  "argument": "proofs/common-schedule-credit.md: encode shifted energy with auxiliary weights independent of the steps, telescope and bound the unrolled products below. For fixed coins bound all long suffixes simultaneously before locating the last zero. With the square witnesses the prefix estimate closes the corollary only after the displayed additional profile construction on this route.",
+  "independent_check": "Same integrator reconstructed the quantifiers from proof lines and checked PDF displays twice. Reverse nonnegative sums for 16 E. At T=2 and bias 1/16 the first-bit test errs with probability 7/16 against printed 3/4 in the author PDF Lemma 4. Recovered the finite order by a product affinity test without that constant and checked endpoint signs under projection. No independent specialist or formal verification.",
+  "evidence": "proofs/common-schedule-credit.md; experiments/d1-common-schedule-implication-audit-sources.json; paper/last-iterate-sgd/square-proof.md Necessity and Corollary.",
+  "limitation": "Two primary texts only. Does not resolve other reductions, other oracles, priority or publication significance. Per-instance probability one, not a common event.",
+  "reversal": "Reassign credit on an earlier aligned proof of the full obstruction or an explicit joint selection argument. Reopen the deductions on a failed product bound or admissible fixed coin counterexample.",
+  "ai_use": "One AI integrator conducted local and web discovery, checked the PDFs and algebra, derived the transfer and fixed-member comparison and edited the records. No execution worker. Independent human audit pending.",
+  "paper_delta": "Updated the ICML corollary and contribution matrix together. Credit the averaging identity and expectation lower bound, retain the short square proof, no stronger originality claim.",
+  "cost": "Registration through verified evidence push including documentation: 11.78 min, local CPU, 4,401,323 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 32 calls, 120,390 uncached input, 24,456 output including 9,981 reasoning, 4,817,951 cache read, 0 cache write. Dec 30 standard price scenarios USD 3.8685 short or 7.2480 long. Actual tier, billing and CPU seconds unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Can the proof behind the open anytime confidence-sequence lead supply the finite-mass last-gap upper bound for one unchanged projected SGD schedule, almost surely at every late iterate, rather than just at a stopping time?"
+  }
+}

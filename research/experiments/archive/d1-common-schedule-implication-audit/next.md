@@ -1,0 +1,45 @@
+# Next decision: Review simultaneous rate implications
+
+<!-- study: d1-common-schedule-implication-audit -->
+
+**Proposed, not run.** Leave this for the next cycle.
+
+**Last result (pass):** COLT: pooling delivered reports beats the isolated minimax order on the same pointwise cap. With two binary experts, T=m² for integers m at least 16 and full UB at most 2√T on every oblivious table, a single causal mixture per horizon guarantees O(√(T log T)) expected regret against one best expert, versus order T^(3/4) for loss-blind routing with isolated copies. No advance delays. This is a written existence proof, not an efficient algorithm or a novelty determination.
+
+**Papers:** last-iterate-sgd
+
+- last-iterate-sgd: D1: Does an earlier theorem on simultaneous rates or weighted prefix sums already rule out a common deterministic schedule across attainable profiles, with one fixed instance per schedule and infinite normalized limsup almost surely?
+
+## One bounded goal
+
+**Control:** ICML D1 on the unit square with Euclidean projection, initial point (1,0) at index one, a globally convex one-Lipschitz loss on the plane, and an oracle whose conditional mean given pre-response history is a global subgradient at the current iterate and whose raw conditional second moment is at most two. Profiles L_n are positive, finite and nondecreasing, with L_n divided by n eventually nonincreasing to zero; B_n is the fourth root of L_n divided by n, with the quotient inside the root. Attainability means the sum of one divided by n times L_n, with the product in the denominator, is finite. Pin the supplied profile-specific control: for each attainable profile the steps one divided by the product n B_n give a last objective gap little-o of B_n almost surely per instance. Compare the closest actual primary statement and proof against this control and the proposed simultaneous obstruction, not against a generic power rate.
+
+**Test:** Minutes 0 to 4: Check the screening record and primary lead for an unscreened theorem or proof addressing simultaneous rates or necessary weighted prefix conditions. Exclude previously screened OPW power comparisons. Minutes 4 to 10: Read the relevant theorem, definitions and proof, following at most one directly cited primary necessity result. Pin exact pages, theorem identifiers, schedule restrictions, probability mode and oracle assumptions. Minutes 10 to 18: Attempt an explicit substitution for the D1 target: for every deterministic sequence of finite nonnegative steps, there exist an attainable profile and one admissible instance, both fixed before the draws, such that the limsup of the last objective gap divided by B_n is infinite almost surely. Check zero steps, irregular schedules, the prescribed starting point and projection, global loss extension, and raw rather than centered conditional moments. Minutes 18 to 24: Test joint implication with the supplied square claims. Identify the first inference not furnished by the source, particularly whether changing the weight, selecting sparse times, constructing a second attainable profile or fixing one translated-slope loss remains necessary. Do not infer slow prefixes from finite pilot mass. Minutes 24 to 28: Independently reconstruct the quantifier order from the primary proof without relying on the theorem summary. Reject horizon-dependent instances, schedule-dependent failure of a single estimate, positive finite limsup and merely positive-probability failure as substitutes. Minutes 28 to 30: Record a source-to-claim credit table and unresolved dependencies. Use local CPU only and at most 5 GB scratch. Preserve the January 5 evidence freeze, January 10 dependency and proof audit, January 12 anonymous artifact and manuscript draft, January 14 title, abstract, author and profile readiness lock, and January 22 ICML paper deadline, all AoE. Protect the other manuscripts' evidence gates; do not pivot claims after lock or submit anything.
+
+**Budget:** 30 min total, local only, 5 GB scratch, CPU by default. Use the registered resource limits. Stop if any step requires more.
+
+**Pass:** A checkable primary-source comparison identifies either an exact direct implication, a complete joint implication with every added inference identified, or a precise noncoverage boundary supported by the relevant proof and an independently checked quantifier map. Attribute direct coverage to prior work, credit only the additional steps in a joint implication, or retain D1 as a candidate with explicitly bounded literature clearance. No outcome alone establishes novelty.
+
+**Fail:** An aligned earlier proof that yields the full infinite almost-sure normalized limsup on one fixed admissible instance per arbitrary schedule falsifies independent credit for that consequence. Remove the corresponding originality claim and reassess the remaining D1 contribution before the evidence freeze. A failed substitution alone does not falsify D1 or establish originality.
+
+**Stop:** Stop at 30 minutes, two primary texts, or the first unavailable indispensable proof, whichever comes first. Block as inconclusive if no genuinely unscreened relevant source is accessible, the source's quantifiers cannot be recovered, or a necessary bridge cannot be verified. Do not repeat a twice-blocked fact without a new source or instrument, rerun power comparisons, or substitute another shock example. A deadlock requires a later authorized switch within the four manuscripts, not a renamed retry.
+
+## Why this task, not the alternatives?
+
+1. **Review simultaneous rate implications** — Unblock: Does an unscreened primary theorem or its proof already imply the D1 no-common-schedule consequence under the exact oracle and quantifier order? This directly addresses the strongest reviewer objection before the ICML evidence freeze. The contrary evidence is that the consequence is already a short synthesis, so even indirect coverage could substantially reduce its independent credit. First by impact and discrimination; cost 30 minutes.
+1. **Test weighted prefix necessity** — Challenge: Can an existing weighted prefix criterion eliminate every deterministic schedule without constructing a second attainable profile? A valid implication would narrow the claimed contribution. Finite pilot mass alone does not force slow normalized prefixes, and the previous proof already changes weights. Second because reopening this issue requires a genuinely different primary criterion, not another divergence argument. Cost 20 minutes.
+1. **Derive a simultaneous obstruction lemma** — Advance: Can the schedule obstruction be isolated as an abstract implication of the two deterministic square claims with explicit profile dependence? This could clarify what remains original after attribution. The strongest contrary fact is that the joint proof cut already supplies a short synthesis, so further abstraction may add no scientific content. Third because it cannot resolve priority and risks duplicating completed work. Cost 15 minutes.
+
+## Independent planning advice (not evidence)
+
+- **Explorer:** Defer. The proposed fixed power schedule and unit profile do not answer the universal schedule question, and the unit profile is not attainable. A favorable-sign spike test would revisit an already examined mechanism.
+
+- **Creative:** Defer. Projection-resistant exceedances concern the shock construction, not whether an earlier theorem implies the simultaneous impossibility. The existing marked-shock argument should reopen only for a concrete defect or aligned earlier proof.
+
+- **Adversary:** The proposed inverse-square-root schedule illustrates a possible obstruction but cannot settle the universal quantifier over schedules. Its constant-gap objection does not contradict the profile-specific upper control. Require a prior implication covering arbitrary schedules rather than another individual counterexample.
+
+- **Literature:** Use the assumption-alignment recommendation, but redirect it to simultaneous impossibility and weighted prefix arguments. The suggested negative-quarter exponent is an unverified lead, not evidence of coverage. Prefer an unscreened primary proof over repeating the excluded power-rate comparison; check the screening history before allocating the review budget.
+
+**Search lead, not verified evidence:** <https://proceedings.mlr.press/v178/liu22d/liu22d.pdf> — Check the primary text for simultaneous schedule statements, necessary weighted prefix conditions and proof-level implications rather than matching rate exponents. Verify its identity and prior screening status first. If it supplies only sufficient convergence conditions, record that limitation and inspect at most one directly cited primary necessity result. Do not infer priority from absence.
+
+Freeze this plan's digest before measuring. Follow `research/agent-lab.md`: save `research/experiments/d1-common-schedule-implication-audit-result.json`, review `make plan`, then run `make finish`. History: `research/experiments/archive/README.md`.
