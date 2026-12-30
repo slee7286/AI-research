@@ -71,3 +71,10 @@ class Metrics(unittest.TestCase):
         self.assertEqual(sum(c.get('explorer', 0) for c in counts), 2)
         for path in self.folder.glob('*.json'):
             self.assertNotIn('private-', path.read_text())
+
+    def test_simulation_has_no_external_transport(self) -> None:
+        from research.tools import development
+        with patch('subprocess.run', side_effect=AssertionError), \
+             patch('research.tools.next_search.search', side_effect=AssertionError), patch('time.sleep') as wait:
+            development.simulate(4)
+        self.assertEqual(wait.call_count, 4)
