@@ -30,6 +30,8 @@ Hudiani's high-probability Theorem 5 does concern the actual endpoint, but the T
 
 An anytime step is not itself a pathwise guarantee. Vaidyan, Alacaoglu and Friedlander, Theorem 3.5(ii) and Remarks 3.6–3.7, p. 10, give an anytime $O(\log T/\sqrt T)$ **expected** last gap even for nonsmooth projected problems on unbounded domains under their growth condition. The version without expectation there uses a deterministic oracle.[36] Beretta et al., (1)–(6), pp. 1–2, give sharp projected bounds including conditional second moments of the noise, but optimize constant steps at each horizon and allow the instance to change with it.[37] See the [event and schedule comparison](../../proofs/sharp-envelope-priority.md).
 
+Clipping need not close this gap. Parletta, Paudice and Salzo bound the expected last gap for two versions of their anytime rule (v1 Theorem 3 (5.4), v2 Theorem 4 (4.10)).[88][89] At $p=2$ both bounds are $o(n^{-1/8})$, yet [one fixed IID linear-loss example](../../proofs/square-criterion-coverage.md#a-fixed-law-separates-the-anytime-conclusions) gives infinite limsup after normalization by $n^{-1/8}$ almost surely for either rule, even with clipping. This separates specific schedules, not all steps. The standard projection estimate in v2 Lemma 3 (3.2) [89] also permits a [different upper proof](../../proofs/square-criterion-coverage.md#what-survives-before-taking-expectations) for our raw update: stop the distance to a low sublevel set after first entry.
+
 Fixed-instance recurrence itself has precedent. Jain, Nagaraj and Netrapalli, Theorem 5 and Appendix B, especially Lemma 12 and (25), use bounded noise on an interval. One branch gives almost-sure excursions of size at least a constant times $(\log t)/t$ infinitely often, enough to violate $O(1/t)$.[29] Kornowski and Shamir, Theorem 3 and Appendix A (6)–(8), exclude a uniform anytime $o(\sqrt{\log(t)/t})$ bound even for deterministic subgradients; their max-of-linear examples depend on the evaluation horizon.[30] The scale matters even more than that dependence: at $a_n=n^{-2/3}$ both families of examples have gap $o(n^{-1/4})$ almost surely. See the [witness comparison and common schedule](../../proofs/anytime-witness-quantifiers.md#4-one-schedule-separates-both-families).
 
 ## Model
@@ -269,3 +271,5 @@ The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.
 [44] https://arxiv.org/pdf/2611.32428v1
 [60] https://link.springer.com/content/pdf/10.1007/978-3-031-66497-7_10.pdf
 [85] https://link.springer.com/content/pdf/10.1007/978-3-032-24804-6_13.pdf
+[88] https://arxiv.org/pdf/2410.00573v1
+[89] https://arxiv.org/pdf/2410.00573v2
