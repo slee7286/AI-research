@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [colt-pooled-posterior-variation](colt-pooled-posterior-variation.md) — COLT: one causal pooled policy per square horizon beats the isolated order on the full capped class. [Proof](../proofs/pooled-variation.md) · [Sources](colt-pooled-posterior-variation-sources.json).
+- [colt-pooled-posterior-variation](colt-pooled-posterior-variation.md) — COLT: with full UB ≤ 2√T, one pooled policy per square horizon gives O(√(T log T)) vs isolated order T^(3/4). Written 2; priority open. [Proof](../proofs/pooled-variation.md) · [Sources](colt-pooled-posterior-variation-sources.json).
 - [square-proof-dependency-cut](square-proof-dependency-cut.md) — ICML D1: adopt [shorter square proof](../paper/last-iterate-sgd/square-proof.md), written 2. [Reverse checks and typeset comparison](../proofs/square-proof-cut.md): 4.81% and 5.52% less height including references. [Source checks](square-proof-dependency-cut-sources.json). [Grade](square-proof-dependency-cut-result.json).
 - [discrete-slow-descent-attribution](discrete-slow-descent-attribution.md) — ICML D1: [one fixed loss from finite Huber examples](../proofs/discrete-slow-descent.md), pass for the added step, written 2. Credit terminal coordinate, not recurrence. [Sources](discrete-slow-descent-attribution-sources.json). [Grade](discrete-slow-descent-attribution-result.json).
 - [d1-sublevel-credit-boundary](d1-sublevel-credit-boundary.md) — ICML D1: [sublevel excursion transfer](../proofs/sublevel-credit.md), written 2. Credit maximal precedent, not direct rate coverage. [Sources](d1-sublevel-credit-boundary-sources.json). [Pass](d1-sublevel-credit-boundary-result.json).
@@ -63,6 +63,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- COLT: [pooled guarantee](colt-pooled-posterior-variation.md) settles separation on the cap. The posterior substitution is false pathwise; use the signed expectation and take variation before averaging. Do not sample at a future-selected chain, repeat the random-order comparison or infer efficient constant-factor adaptation. Reopen on aligned prior work or a specific proof defect.
 - ICML D1: [joint proof cut](square-proof-dependency-cut.md) removes smoothing and enlargement on the square. Finite pilot mass alone does not force small normalized prefixes; change the weight. No repeat comparison without a proof defect, missing cost or different layout. Not evidence of page fit, significance or priority.
 - ICML D1: [one Huber threshold per finite list](discrete-slow-descent-attribution.md) is not one objective for the run. Even for the unit profile a single centered copy can decay too fast. The translated slope construction and second check are complete. Reopen for an aligned earlier proof, changed source or concrete error, not another single-horizon example.
 - ICML D1: [maximal estimates](d1-sublevel-credit-boundary.md) from both author copies checked. A late starting index does not change a minimizer into a sublevel comparator. Do not reuse a fixed diameter at shrinking thresholds. Reopen for a closer implication, edition change or proof defect.
