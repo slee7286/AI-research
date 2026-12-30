@@ -1,6 +1,6 @@
 # Completed event-time ranks · ICALP Track A
 
-**Source draft; layout unverified.** The [anonymous Track A source](track-a.tex) puts the result and its two cumulative-count transfers before Appendix P, includes the peak-space proof and distinguishes the inherited rank and ordered-stream methods. The [first build](../../experiments/square-italic-embedding-invariance.md#review-icalp) stopped on a scalable-font requirement. There is no PDF evidence of placement or legibility. Hold the export, not the written theorem.
+**Track A draft; one export checked.** The [anonymous source](track-a.tex) is unchanged. A [distinct scalable-font export](layout-audit.md) puts the title and abstract alone on p. 1, merits and both cumulative-count transfers on pp. 2–3, references on p. 4 and the full peak-space proof on pp. 5–9. The [first build](../../experiments/square-italic-embedding-invariance.md#review-icalp) remains a failed control. The new PDF is for review, not release. Check mixed full and partial batches against the printed handoff order before sign-off.
 
 ## When a delay costs no extra order of space
 

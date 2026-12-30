@@ -2,6 +2,10 @@
 
 Working manuscript · theorem and proof for review · 30 December 2026. Written derivation, not an originality claim, formal verification or independent sign-off. **Specialist review only.** The [map-only PDF](embedding-audit.md) of the [integrated candidate](integrated-candidate.tex) embeds all 15 Type 1 faces and retains both witness orders, proofs and dated credits through page 5. The [earlier PDF](export-audit.md) still requires substitution and remains on hold. Retain the [control](icml2027.tex).
 
+## Proposed addition to the upper-bound credit · not in the frozen PDF
+
+Sufficiency also follows by specializing proof ingredients in Asi and Duchi, [arXiv:1810.05633v2](https://arxiv.org/pdf/1810.05633v2), Proposition 1. Use the pointwise linear comparison before relaxing to sampled losses. Conditional descent then holds at the **current** projection onto a fixed block sublevel. Apply their Lemma 3.1 to a normalized distance process: charge a new scale at a predictable switch, or turn on its capped square gradually using the weighted gap sum. The [full deduction and proposed wording](../../proofs/proposition-one-retention.md) distinguish this substitution from our first-exit telescope. Neither Proposition 1 nor the average in Corollary 3.3 states the last-gap rate. Keep OPW and Zhou credit, I5 and both pre-draw converse orders. The comparison changes neither theorem nor the cleared referral bytes.
+
 ## Abstract for specialist review
 
 For a citation-only export use the [proposed edition ledger](edition-ledger.md): 2005 for the specified Milovy proceedings chapter, 2020 for the SIAM work. Keep the Bennett attribution and both Zhou copies; the late-start display is in 94, not 91. Neither year dates a hosted file. No changes have been applied to the abstract or anonymous control.

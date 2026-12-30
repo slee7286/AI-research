@@ -242,7 +242,15 @@ At distance $i$ from one center, choose $i$ members to remove and $i$ nonmembers
 
 At $k_*$ the preceding complement witness works in **both** orientations. Each leaves one group unsampled, while the other sees $\lceil t/2\rceil$ positives at half size, retains the truth by symmetry and forces a positive shared residual. The two distinct draws give the lower bound after dividing by at most $N_h$. Finally $4^h/(2h+1)\le N_h\le4^h$ by the largest binomial coefficient, and $m<h/2$ here. The sum is at most $(m+1)h^{2m}$, whose logarithm is $O(\sqrt h\log h)=o(h)$. Squeezing gives both limits. $\square$
 
-This separates possibility from frequency on the specified worst separate truths. It does not quantify the subexponential factor, expected width saved on other truths, or a practical improvement. [Counting and attribution checks](../../experiments/square-italic-embedding-invariance.md#review-uai).
+This separates possibility from frequency on the specified worst separate truths. [Leading exponent and attribution checks](../../experiments/square-italic-embedding-invariance.md#review-uai).
+
+### The subexponential count at half share
+
+**Refinement.** At $k_*$ let $M_h=|S\cap H|$. Along even $h$,
+$$
+ \liminf\frac{\log M_h}{\sqrt h\log h}\ge\frac34\sqrt{\frac{10^{-6}}{1-10^{-6}}}>\frac3{4000},\qquad \log M_h=\Theta(\sqrt h\log h).
+$$
+The upper order is the three-center count above. For the lower bound, omit $i=\lfloor(3/4)\sqrt{hq/(1-q)}\rfloor$ positives from one exclusive cell of $A\triangle B$ and insert $i$ outsiders, where $q=t/h$. Both truths pass eventually. The untouched group requires all its remaining positives in the shared cell. The changed group separately accepts one fewer remaining positive than that minimum. The [proof](../../proofs/shortening-shell.md) pays for this full lattice step by summing exact changes in an inclusive tail; moving a normal quantile alone would not suffice. Thus at least $2\binom{\lceil t/2\rceil}{i}\binom{h/2}{i}$ labeled draws work. This does not give the limiting coefficient, an effective onset at $10^{44}$, a result for all shares or a practical width gain.
 
 ## Sources
 
