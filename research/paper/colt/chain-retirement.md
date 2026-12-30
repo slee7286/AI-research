@@ -4,7 +4,7 @@ Suppose a learner assigns each round to a copy of an immediate-feedback algorith
 
 $$ F(P)=\sum_{D\in P}\sqrt{|D|}, $$
 
-where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. With two experts, binary losses, loss-blind routing and no feedback sharing, minimax expected regret is of order $T^{3/4}$ on square horizons under $UB(S)\le2\sqrt T$. Randomizing assignments does not lower this order. Yet with the same timing and no advance knowledge of delays, a learner that pools all returned losses can guarantee $O(\sqrt{T\log T})$ expected regret. This separates the isolated model from unrestricted use of the reports. Between these extremes, if the timing and choice of public reports are loss-blind, the budget threshold is sharp: little-o improvement over isolation is possible exactly when the number of distinct labels allowed over the run grows faster than $\sqrt T$.
+where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. With two experts, binary losses, loss-blind routing and no feedback sharing, minimax expected regret is of order $T^{3/4}$ on square horizons under $UB(S)\le2\sqrt T$. Randomizing assignments does not lower this order. Yet with the same timing and no advance knowledge of delays, pooling all returned losses reduces the minimax order to $\sqrt T$. Between these extremes, if the timing and choice of public reports are loss-blind, the budget threshold is sharp: little-o improvement over isolation is possible exactly when the number of distinct labels allowed over the run grows faster than $\sqrt T$.
 
 ## Setup
 
@@ -161,7 +161,7 @@ The comparison is about the cost of restricting information, not a new router. N
 
 What if we remove the routing restriction, but still withhold the delay schedule? At each decision the learner may now use **all** previously delivered loss pairs with their labels and arrival times. This does not make the graph or its fractional optimizer available at the outset.[2]
 
-**Theorem.** For each integer $m\ge16$, $T=m^2$, there is a single randomized pooled policy with expected regret at most $2\sqrt{T(1+4K)}$, $K=\lceil (\log_2 T)/2\rceil$, on every oblivious table of binary loss pairs and deliveries satisfying $UB(S)\le2\sqrt T$. The expectation on each table is over the policy alone.
+**Theorem.** For each integer $m\ge16$, $T=m^2$, there is a single randomized pooled policy with expected regret at most $3\sqrt T$ on every oblivious table of binary loss pairs and deliveries satisfying $UB(S)\le2\sqrt T$. The expectation on each table is over the policy alone. The minimax expected regret is at least $\sqrt T/(2\sqrt3)$.
 
 **Proof.** Start with an arbitrary joint law on such tables. Put $I=1$ if expert one wins or ties in hindsight, zero otherwise. Let $M_t$ be its conditional expectation given all report batches through $t-1$, including empty batches. This martingale ends at $M_{T+1}=I$. Respond to the law by choosing expert one with probability $M_t$. Write $d_s=\ell_{s1}-\ell_{s2}$ and $\tau_s=b_s+1$. Then
 
@@ -172,6 +172,34 @@ $$
 $$
 
 Indeed the reports do not depend on our actions. For each $k$, $d_s1_{\{b_s=k\}}$ is known after batch $k$, so multiplying it by $M_{k+1}$ in place of $I$ preserves expectation. Sum over delivery dates. No independence of losses and delays was assumed.
+
+Write $D_k=M_{k+1}-M_k$. For each **fixed** label $s$, whether $s\le k\le b_s$ is known before batch $k$: the label has started but has not returned through $k-1$. Thus $1_{\{s\le k\le b_s\}}D_k$ are martingale differences with sum $M_{\tau_s}-M_s$. Even an immediate report contributes one step. Define
+$$
+ Q_s^2=\sum_{k=s}^{b_s}D_k^2,\qquad Q^2=\sum_{k=1}^T D_k^2.
+$$
+
+We use an elementary form of the martingale square-function inequality. For a bounded martingale starting at zero, the expected absolute terminal value is at most three times the expected square root of its sum of squared increments. Indeed, just before increment $y$ let $x$ be the current value, $q$ the square root of the sum so far, $r=\sqrt{x^2+q^2}$ and $h=x/r$ (zero at $r=0$). Set $q'=\sqrt{q^2+y^2}$ and $u=\sqrt{r^2+y^2}$. The tangent bound at $u^2$ gives
+$$
+ \sqrt{(x+y)^2+(q')^2}-r-hy
+ \le (u-r)(1-hy/u)+y^2/(2u)\le3(q'-q).
+$$
+Here $|hy|\le u$, $u-r\le q'-q$ and $y^2=(q'-q)(q'+q)\le2u(q'-q)$; the all-zero case is immediate. Telescope and take expectations: the multiplier $h$ is known before the step, so the terms $hy$ have mean zero.
+
+Apply this estimate to each label separately, giving $\mathbb E R_T\le3\mathbb E\sum_s Q_s$. **Only now** choose an allocation on the realized graph. In a chain $C$ the step sets $[s,b_s]$ are disjoint since $b_s<t$ for successive $s,t$. Hence $\sum_{s\in C} Q_s^2\le Q^2$ for every chain simultaneously. By the unit column sums in (3) [1] and Cauchy–Schwarz,
+$$
+ \sum_s Q_s=\sum_C\sum_{s\in C}\lambda_{Cs}Q_s\le Q\sum_C\|\lambda_C\|_2.
+$$
+Minimizing pathwise gives $\sum_s Q_s\le UB(S)Q\le2\sqrt T Q$. Orthogonality gives $\mathbb E Q^2=\operatorname{Var}(I)\le1/4$, proving the response bound. Pre-sample its choices at every timed record to get a mixture of complete causal maps. The pure maps and admissible tables are finite, so finite minimax gives one mixture for all tables, without supplying the law to that policy.
+
+Conversely, deliver independent fair pairs $(1,0)$ or $(0,1)$ immediately. One chain costs $\sqrt T$; every policy has expected loss $T/2$. For $Z=\sum_s d_s$, the better fixed expert loses $(T-|Z|)/2$. Pairing gives $\mathbb E Z^2=T$, $\mathbb E Z^4=3T^2-2T$ and Hölder gives $(\mathbb E Z^2)^3\le(\mathbb E|Z|)^2\mathbb E Z^4$. Averaging proves the lower bound. $\square$
+
+The proof is existential. It gives neither an efficient policy nor constant-factor adaptation to every graph. The random-order guarantee of Bernasconi et al. (Corollary 4.4) uses a random permutation not imposed by the cap.[12][13] See the [signed check and timing audit](../../experiments/square-confidence-transfer-audit.md#review-colt).
+
+The order cannot in general be reached by a fixed score rule. On one admissible delivery schedule for each $T=n^6$ with $n$ a positive multiple of eight, four fixed loss tables force mean regret at least $T^{2/3}/256$ for every stationary nonincreasing response to the cumulative **reported** loss difference. Alternating runs punish a steep response; constant signs punish a flat one. This covers fixed exponential weights and the exact-loss leader with a fixed regularizer and consistent ties, not arbitrary pooled policies.[11][15] The [proof and scope](../../proofs/causal-proof-credit.md#one-clock-that-separates-the-proofs) also distinguish projected updates from cumulative scores.
+
+### A variation estimate for the sampling comparison
+
+We retain a weaker pathwise estimate for the budget argument below. Put $K=\lceil (\log_2 T)/2\rceil$. Use the same $M_t,\tau_s$ as above for now; the sampling argument will change the information in $M_t$.
 
 The best fractional allocation can depend on the future. To avoid sampling the martingale along such a choice, let $V^2$ be the maximum of $\sum_i(M_{v_i}-M_{u_i})^2$ over disjoint integer intervals $(u_i,v_i]$ in the index range from 1 to $T+1$. In a chain, $s<t$ implies $\tau_s\le t$; touching intervals are disjoint in this convention. For $a_s=|M_s-M_{\tau_s}|$ each chain thus has $\|a_C\|_2\le V$. Unit column sums and Cauchy–Schwarz give, on every path,
 
@@ -192,11 +220,7 @@ $$
  V^2\le T4^{-K}+\sum_{j=0}^{K-1}4^{-j}N_{2^{-j-2}},\qquad \mathbb E V^2\le 1+4K.
 $$
 
-As $\mathbb E V\le\sqrt{\mathbb E V^2}$, the stated bound holds against each law with a response tailored to it. Pure policies are complete maps from timed records to experts. Pre-sampling the response at each record realizes a mixture of these maps. Both the policy set of pure maps and the table set are finite, so finite minimax gives one mixture against every table. $\square$
-
-The bound is $o(T^{3/4})$ and thus separates the two minimax problems. It does not give a computationally efficient policy, the sharp pooled rate or constant-factor adaptation to every graph. The random-order guarantee of Bernasconi et al. (Corollary 4.4) uses a random permutation not imposed by the cap.[12][13] See the [quantifier and timing checks](../../proofs/pooled-variation.md#reverse-audit).
-
-A sharper analysis of the same fixed update need not suffice. On one admissible delivery schedule for each $T=n^6$ with $n$ a positive multiple of eight, four fixed loss tables force mean regret at least $T^{2/3}/256$ for every stationary nonincreasing response to the cumulative **reported** loss difference. Alternating runs punish a steep response; constant signs punish a flat one. This covers fixed exponential weights and the exact-loss leader with a fixed regularizer and consistent ties, not arbitrary pooled policies.[11][15] The [proof and scope](../../proofs/causal-proof-credit.md#one-clock-that-separates-the-proofs) also distinguish projected updates from cumulative scores. The step requiring separate justification above is a uniform estimate for every prior before minimax, not minimax itself.
+Thus $\mathbb E V\le\sqrt{1+4K}$. This [variation argument](../../proofs/pooled-variation.md#reverse-audit) charges squared **net** displacements over arbitrary intervals, unlike the sum of elementary squared increments in the sharp pooled proof.
 
 ### Sampling more than a square root of the reports
 
@@ -236,7 +260,7 @@ $$
  O\!\left(\min\left\{T^{3/4},\sqrt{T\log T}+\frac{T}{\sqrt{\max(1,B)}}\right\}\right).
 $$
 
-Thus at $B=\lfloor m^{3/2}\rfloor$ the rate is exactly $\Theta(T^{5/8})$. More generally, uniformly up to $B\le T/\log_2 T$ the order is $T/\sqrt{m+B}$. A budget sequence gives $o(T^{3/4})$ if and only if $B/m\to\infty$. The bounds need not match near full sharing.
+Thus at $B=\lfloor m^{3/2}\rfloor$ the rate is exactly $\Theta(T^{5/8})$. More generally, uniformly up to $B\le T/\log_2 T$ the order is $T/\sqrt{m+B}$. A budget sequence gives $o(T^{3/4})$ if and only if $B/m\to\infty$. At $B=T$ publishing everything permits the sharp pooled policy. The displayed bounds alone need not match in the intervening range.
 
 **Proof.** Retain the uniform set of $m$ delayed labels in the randomized-routing lower bound. Change the hidden-sign bias to $\delta=1/(4\sqrt{16m+B})$. The losses and held set are independent, with the same conditional sign laws and binary encoding as before except for this bias. The choice is made before any learner coins. One order of unheld labels and $m$ singletons certify the physical cap on every table by (3) of Gatmiry and Schneider.[2] Publication changes information, not that graph.
 

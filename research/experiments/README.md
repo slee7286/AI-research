@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [square-confidence-transfer-audit](square-confidence-transfer-audit.md) — Four decisions registered; outcomes pending.
+- [square-confidence-transfer-audit](square-confidence-transfer-audit.md) — Written 2: [ICML transfer fails](../proofs/confidence-transfer.md); [COLT full pooling](../paper/colt/chain-retirement.md#pooling-the-reports) sharp at root T; [ICALP prior estimate](../proofs/biased-rank-accounting.md) insufficient in bits; [UAI half overlap](../paper/uai/README.md#half-overlap-with-a-growing-audit) at most exponentially small saving for large even groups.
 - [square-manuscript-source-concordance](square-manuscript-source-concordance.md) — Written 2: [ICML](../paper/last-iterate-sgd/manuscript.md) both promises and credit traced; COLT matching publication rate; ICALP all fixed polylog delays; UAI 1% saving excluded at half overlap on 126 designs. No priority clearance.
 - [square-theorem-standalone-audit](square-theorem-standalone-audit.md) — ICML D1 blocked before assembly on missing primary editions. Written passes: COLT [larger hard budget](../paper/colt/chain-retirement.md#sampling-more-than-a-square-root-of-the-reports), ICALP [lossy batching](../proofs/batched-prefix.md), UAI [strict savings on success](square-theorem-standalone-audit-width.py). Keep the failed fixed-mask control, exact-state obstruction and size-six limitation.
 - [square-stochastic-predecessor-audit](square-stochastic-predecessor-audit.md) — ICML D1 blocked on distinct proof text; COLT [sparse sharing](../paper/colt/chain-retirement.md#sharing-a-small-set-of-reports) passes; ICALP [exact-tree transfer](../proofs/reflected-counts.md) fails on bits, not accuracy; UAI [unconditional width](square-stochastic-predecessor-audit-width.py) passes with savings on failures at worst truths. [Four grades](square-stochastic-predecessor-audit-result.json).
@@ -72,6 +72,10 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- [ICML D1](square-confidence-transfer-audit.md#review-last-iterate-sgd): neither confidence allocation nor deterministic blocks cure harmonic shocks at inverse-root steps. Require a distinct theorem, schedule implication or witness defect.
+- [COLT](square-confidence-transfer-audit.md#review-colt): full sharing is sharp. Only a different information restriction or a concrete flaw warrants another test. Never cancel a future-selected transform.
+- [ICALP](square-confidence-transfer-audit.md#review-icalp): a tuple estimate does not certify a bit bound, and invariant packing does not prove update reachability. Require a sharper representation argument.
+- [UAI](square-confidence-transfer-audit.md#review-uai): no further grid for the large-size upper bound. Strict improvement requires excluding every common maximizing truth, not a single favorable audit.
 - ICML D1: [the nested sum](../proofs/discrete-slow-predecessor.md) has kinks. Fix signs from the formulas, not the figure caption. Smooth once; use list-dependent quadratics only as comparisons. Reopen on a direct predecessor, source correction or failed bound.
 - ICML D1: [unequal atoms](../proofs/tail-capacity-attribution.md) are not permitted in the checked level-function theorem. Use intervals and a one-index shift. Reopen for a corrected hypothesis, failed implication or closer predecessor, not an all-input Hardy bound.
 - COLT: [fixed updates](../proofs/causal-proof-credit.md#one-clock-that-separates-the-proofs) can incur excess regret even before bounding drift by pending counts. Do not infer a pooled lower bound. Reopen on a different causal implication valid on every capped table or every joint prior.

@@ -87,6 +87,32 @@ Count draws by positives and negatives sampled in each of the three cells, multi
 
 [Independent calculation and scope](../../experiments/square-manuscript-source-concordance.md#review-uai). The strict tests retain the usual simultaneous guarantee; that fact alone does not bound each projected side error conditionally.
 
+### Half overlap with a growing audit
+
+Now take $b=h$ in the same half-overlap design. For every even $h\ge46080$,
+$$
+ 0\le (R_S-R_J)/R_S\le 20h\exp(-h/1152)\le\exp(-h/2304).
+$$
+The constants are sufficient, not a transition estimate. At a suitable worst truth for the separate procedure, the two groups have the same total. Their unaudited exclusive parts can then absorb almost every difference between retained counts.
+
+**Proof.** Choose any maximizing one-group total $t$ and realize it in both groups by the floor/ceiling construction above. Each marginal expectation depends only on its own total, so this truth $y_*$ attains $R_S$. No balance assumption is necessary. Moreover $R_S\ge1/h$: at the all-zero truth each group has $r\le h/2$ with probability at least one half by complementing the audit, and then both zero and one pass at $x=0$ since $1-r/h\ge1/2$.
+
+Put $e=1/48$. Except on a set of probability at most $10\exp(-2e^2h)$ at $y_*$, both groups obey
+$$
+ |r-h/2|\le eh,\qquad |x-t/2|\le eh,\qquad a,d\ge h/4-eh.
+$$
+Indeed, pair all $2h$ people uniformly, then choose one from each pair by independent fair coins. Symmetry gives the uniform audit. For any fixed marked set, the sampled count minus half its size is, conditional on the pairing, a sum of at most $h$ independent fair signs times $1/2$. Its exponential moment at $\lambda$ is at most $\exp(h\lambda^2/8)$ since $\cosh u\le\exp(u^2/2)$ by the power series. Apply Markov at $4e$ to either sign. Use both tails for each group and its positive set, and the upper tail for each sampled exclusive size. No independence across sets is needed.
+
+Every retained total $T$ satisfies $|x-rT/h|<eh$. Otherwise the inclusive tail on the side of $x$ is at most $1/(4e^2 h)\le1/80$: under the candidate, the count variance is at most $r/4$ because distinct draws have covariance $-(T/h)(1-T/h)/(h-1)$. This is a deterministic consequence of test inversion [7], not a high-probability assumption that the true totals pass. Thus off the exceptional set each remaining count $p=T-x$ satisfies
+$$
+ |p-t/2|\le |x-t/2|+2|x-rT/h|+2(T/h)|r-h/2|<5eh.
+$$
+Any two such counts $p,q$ differ by less than $10eh$, and each exclusive capacity is at least $11eh$. Put $\min(s,p,q)$ positives in the remaining intersection. If this fills it, individual feasibility suffices for both remainders. Otherwise only the difference needs exclusive space. Hence the whole product of separate ranges extends jointly, even on a miss.
+
+On the exceptional set at most two summed width units can be lost, with zero loss on fallback. Since $R_J$ dominates the joint expectation at $y_*$, $R_S-R_J\le20\exp(-h/1152)$. Divide by $R_S\ge1/h$. At $h=46080$ we have $20h<2^{20}<\exp(h/2304)$ and $h/2304-\log(20h)$ increases thereafter. $\square$
+
+This does not establish strictly positive savings, fill the gap between size ranges, or cover other overlaps, budgets or conditional widths. [Extremum and feasibility audit](../../experiments/square-confidence-transfer-audit.md#review-uai).
+
 ## Sources
 
 [3] https://userweb.ucs.louisiana.edu/~kxk4695/2022-LV-CS-2.pdf

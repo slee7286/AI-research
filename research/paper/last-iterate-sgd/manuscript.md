@@ -16,6 +16,8 @@ Which rates can one guarantee almost surely for the last objective gap $\Delta_n
 
 **I4.** We use OPW's squared-distance estimate for projection and their distinction between shock and movement regimes [1]. We combine this estimate with post-entry control in the spirit of the path maxima of Zhou et al. [91,94]. When the mass diverges but the normalized step energy is finite, a two-weight Hardy test [20] selects slow prefixes; translated slopes from the finite-list Huber comparison of Condat and Richtárik [44] realize them together. The schedule-dependence conclusion is a consequence of reweighting the same estimate. We do not claim separate new mechanisms for these steps. In particular, the sufficiency direction also admits a short deduction from the proof estimates in [1, Lemmas B.3, B.5–B.7] by keeping the old proximal point at the next smoothing parameter.
 
+**I5.** Could one instead sum the failure probabilities of a last-point tail bound? Eldowa and Paudice [148, Theorem 2] take two tail estimates as inputs; the stronger noise conditions of their Corollary 3 are not the decisive restriction. Their steps on a single run must be $\eta/\sqrt t$ for one constant $\eta>0$. On the square below take $f(u,v)=u$, $G_t=(1-Z_t,0)$, where independently $Z_t$ takes each sign of $\sqrt t$ with probability $1/(2t)$ and is otherwise zero. The conditional mean is $(1,0)$ and the raw second moment is two. For $t\ge4$ the positive sign forces $\Delta_{t+1}\ge\min(1,\eta/2)$ even after projection. Thus any vanishing bounds for all late outputs require nonsummable failure probabilities on those steps. This rules out that direct conversion, not other schedules.
+
 ## 2. Model and results
 
 **M.** Use Euclidean norm, $D=[0,1]^2$, $x_1=(1,0)$, $f:\mathbb R^2\to\mathbb R$ convex and globally 1-Lipschitz, $f_*=\min_D f$ (attained by compactness), and $\Delta_k=f(x_k)-f_*$. For an infinite deterministic sequence of finite $a_k\ge0$ use
@@ -152,3 +154,5 @@ This reciprocal is positive, bounded and nonincreasing. Multiplication by $n$ gi
 [44] Laurent Condat and Peter Richtárik. Exact Last-Iterate Bounds and Optimal Stepsizes for Proximal Stochastic Gradient Descent. arXiv:2611.32428v1. https://arxiv.org/pdf/2611.32428v1
 
 [91,94] Zhengyuan Zhou, Panayotis Mertikopoulos, Nicholas Bambos, Stephen Boyd and Peter W. Glynn. On the Convergence of Mirror Descent Beyond Stochastic Convex Programming. Two copies of one work, cited separately because the displays differ: [91] https://polaris.imag.fr/panayotis.mertikopoulos/files/NonConvexMD.pdf and [94] https://stanford.edu/~boyd/papers/pdf/mirror_descent_stoch.pdf
+
+[148] Khaled Eldowa and Andrea Paudice. General Tail Bounds for Non-Smooth Stochastic Mirror Descent. AISTATS 2024, PMLR 238. https://proceedings.mlr.press/v238/eldowa24a/eldowa24a.pdf
