@@ -2,20 +2,16 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-from .models import Record
-
 import argparse
 import fcntl
 import os
 import re
 import shutil
 import subprocess
+from pathlib import Path
 
 from . import checkpoint, handoff, next_search, parallel, planning, publication, study
-from .metrics import Metric, measured
 from .common import need, sha
-
 from .evidence import (
     folder as folder,
     reservation as reservation,
@@ -28,6 +24,7 @@ from .evidence import (
     MARKER as MARKER,
     BOUNDARY as BOUNDARY,
 )
+from .metrics import Metric, measured
 from .models import DESIGN as DESIGN
 from .validation import compose as compose
 
@@ -111,7 +108,7 @@ def review(key: str, lab: Path) -> str:
     return sha(planning.canonical(evidence(key, lab)))
 
 
-def grade(key: str, lab: Path, *, preview: bool=False) -> str | None:
+def grade(key: str, lab: Path, *, preview: bool = False) -> str | None:
     """Convert the integrator's four reviewed decisions into one write-once grade."""
     digest = review(key, lab)
     batch = folder(lab, key)

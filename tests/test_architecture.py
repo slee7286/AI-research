@@ -1,9 +1,9 @@
 """Keep the implementation dependency graph acyclic, including local imports."""
 
 import ast
+import unittest
 from graphlib import TopologicalSorter
 from pathlib import Path
-import unittest
 
 
 class Dependencies(unittest.TestCase):

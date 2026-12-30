@@ -1,13 +1,14 @@
 """Fault injection for the reservation owner. No subprocess or real provider."""
 
-from collections import Counter
-from datetime import UTC, datetime, timedelta
 import json
 import os
-from pathlib import Path
 import tempfile
-from threading import Barrier, Event, Lock, get_ident
 import unittest
+
+from collections import Counter
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from threading import Barrier, Event, Lock, get_ident
 from unittest.mock import Mock, patch
 
 from research.tools import planning

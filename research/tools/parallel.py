@@ -2,19 +2,17 @@
 
 from __future__ import annotations
 
-from .models import Record, decode_object, worker_receipt
-
 import argparse
 import shutil
 import subprocess
 import tempfile
 import time
+
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from pathlib import Path
 
 from . import checkpoint, handoff, next_search, planning, publication, study
-from .metrics import Metric, measured
 from .common import need, sha, sync_directory
 from .evidence import (
     brief as brief,
@@ -25,6 +23,8 @@ from .evidence import (
     events_match as events_match,
     SECTIONS as SECTIONS,
 )
+from .metrics import Metric, measured
+from .models import Record, decode_object, worker_receipt
 
 
 SECONDS = 30 * 60
@@ -40,7 +40,7 @@ FOCUS = {
 }
 
 
-def preview(lab: Path=handoff.LAB) -> Record:
+def preview(lab: Path = handoff.LAB) -> Record:
     action = study.cycle(lab)
     need(action.startswith('TRIAGE:'), 'finish recovery or the registered study first: ' + action.splitlines()[0])
     return specification(lab, study.active(lab=lab), FOCUS)
@@ -145,13 +145,13 @@ def finish_lane(lane: Path, job: subprocess.Popen[bytes], spec: Record, expected
     write_receipt(lane, spec, result)
 
 
-def run(lab: Path=handoff.LAB) -> None:
+def run(lab: Path = handoff.LAB) -> None:
     spec = preview(lab)
     dispatch(lab, spec, folder(lab, spec['key']))
 
 
 @measured(Metric.COMMAND)
-def dispatch(lab: Path, spec: Record, batch: Path, *, ready: Path | None=None) -> None:
+def dispatch(lab: Path, spec: Record, batch: Path, *, ready: Path | None = None) -> None:
     root = lab.parent
     need(not batch.exists(), 'already reserved; inspect receipts, never reroll')
     subprocess.run(['make', '--no-print-directory', 'check'], cwd=root, check=True)
@@ -204,7 +204,7 @@ def dispatch(lab: Path, spec: Record, batch: Path, *, ready: Path | None=None) -
         check_source(lab, spec)
 
 
-def status(lab: Path=handoff.LAB) -> dict[str, str]:
+def status(lab: Path = handoff.LAB) -> dict[str, str]:
     key = study.active(lab=lab)
     batch = folder(lab, key)
     states = {}
@@ -225,7 +225,7 @@ def status(lab: Path=handoff.LAB) -> dict[str, str]:
     return states
 
 
-def review(lab: Path=handoff.LAB) -> str:
+def review(lab: Path = handoff.LAB) -> str:
     spec = preview(lab)
     batch = folder(lab, spec['key'])
     need(set(status(lab).values()) == {'candidate'}, 'incomplete or changed round; inspect individual receipts')

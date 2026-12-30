@@ -2,12 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from .models import Record
-
 import argparse
 import fcntl
 import hashlib
@@ -15,10 +9,24 @@ import json
 import re
 import subprocess
 import tempfile
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 ROOT = Path(__file__).resolve().parents[2]
+
+if __package__ or TYPE_CHECKING:
+    from .common import install
+    from .models import LENSES as LENSES, Record, decode_object, usage_counts
+else:
+    # Support dry runs via the historical direct script entry point.
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from research.tools.common import install
+    from research.tools.models import LENSES, Record, decode_object, usage_counts
+
+
 STORE = ROOT / "build" / "dispatch"
 # Exact portable pins from the installed Codex catalog, not aliases like 'auto'.
 ROUTES = {
@@ -40,15 +48,6 @@ FRESH = (
     "If neither works, state the precise obstruction, not a verdict of impossibility. "
     "At most 250 words.\n"
 )
-if __package__ or TYPE_CHECKING:
-    from .common import install
-    from .models import LENSES as LENSES, decode_object, usage_counts
-else:
-    # Support dry runs via the historical direct script entry point.
-    import sys
-    sys.path.insert(0, str(ROOT))
-    from research.tools.common import install
-    from research.tools.models import LENSES, decode_object, usage_counts
 
 
 def usage(event: Record) -> Record | None:
@@ -212,7 +211,8 @@ def standard_prompt(ticket: Record) -> str | None:
 
 
 def dispatch(
-    ticket: Record, live: bool=False, store: Path=STORE, run: Callable[[str, str], Record]=worker, *, plan: Path=ROOT / "research/next.md"
+    ticket: Record, live: bool = False, store: Path = STORE,
+    run: Callable[[str, str], Record] = worker, *, plan: Path = ROOT / "research/next.md",
 ) -> Record:
     fresh = isinstance(ticket, dict) and ticket.get("kind") == "fresh"
     prompt = fresh_prompt(ticket, plan) if fresh else standard_prompt(ticket)

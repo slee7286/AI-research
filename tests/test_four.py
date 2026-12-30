@@ -1,20 +1,18 @@
 """Exercise the four-paper lifecycle against a disposable main and bare origin."""
 
 import json
-import subprocess
-from research.tools.models import Record
 import os
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
 from research.tools import checkpoint, four, handoff, parallel, publication, study
 from research.tools.common import sha
-
-from tests import test_parallel as fixture
+from research.tools.models import Record
 from tests import test_committee
-
-
+from tests import test_parallel as fixture
 from tests.test_checkpoint import git
+
 PAPERS = publication.TRACKS
 
 

@@ -17,17 +17,16 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import get_args
 
+from .common import install, local, need, sha
 from .metrics import Metric, measured, record
 from .models import (Attempt, FailureKind, Invocation, Record, Reservation, Role, Usage,
                      decode_object, fields, usage_counts)
-
-from .common import install, local, need, sha
 
 
 class Failure(ValueError):
     """Only controlled, public-safe diagnostics may go into a correction prompt."""
 
-    def __init__(self, kind: FailureKind, reason: str, *, wait: int=0) -> None:
+    def __init__(self, kind: FailureKind, reason: str, *, wait: int = 0) -> None:
         self.kind = kind
         self.wait = wait
         self.usage: Usage | None = None

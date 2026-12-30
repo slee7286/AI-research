@@ -2,17 +2,15 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-from .models import Identity
-
 import argparse
 import json
-import re
 import subprocess
+from pathlib import Path
 
 from . import handoff, history, publication
-from .metrics import Metric, measured
 from .common import need, sha, trial_matches
+from .metrics import Metric, measured
+from .models import Identity
 
 PORTFOLIO = (publication.GOAL + " Check all four milestones in research/publication.md; prioritize the least slack. "
              "Read research/icml-backlog.md and update its cycle log before grading, even on deferral. "
@@ -32,7 +30,7 @@ def verify(token: str, *, lab: Path = handoff.LAB) -> str:
 
 
 @measured(Metric.PREFLIGHT)
-def preflight(expected: str | None=None, *, lab: Path=handoff.LAB) -> Identity:
+def preflight(expected: str | None = None, *, lab: Path = handoff.LAB) -> Identity:
     token = active(expected, lab=lab)
     name, digest = token.split(":")
     report: Identity = {"study": name, "plan_sha256": digest}
@@ -61,7 +59,7 @@ def routing_note(archive: Path, predecessors: list[str], plan: bytes) -> str:
 
 
 @measured(Metric.COMMAND)
-def cycle(lab: Path=handoff.LAB) -> str:
+def cycle(lab: Path = handoff.LAB) -> str:
     """Inspect local state only. Recovery takes precedence over new work."""
     from . import checkpoint
 
@@ -130,7 +128,7 @@ def cycle(lab: Path=handoff.LAB) -> str:
                 "Close and verify only this key. Leave the successor unstarted.")
 
 
-def goal(lab: Path=handoff.LAB) -> str:
+def goal(lab: Path = handoff.LAB) -> str:
     # Never interpolate body text or search results into a slash command.
     action = cycle(lab)
     if action.startswith(("RECOVER", "BOOTSTRAP")):

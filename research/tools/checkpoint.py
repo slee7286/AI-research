@@ -2,29 +2,27 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
-
 import argparse
 import fcntl
 import os
 import re
 import subprocess
 import tempfile
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+from . import history
+from .common import ROOT, install, local, need, sha, sync_directory, trial_matches
+from .gitops import LEDGER as LEDGER, git as git
 from .metrics import Metric, measured
-from .common import ROOT, need, sha, trial_matches
+from .models import encode
+from .portfolio import BACKLOG
+from .render import entry
 
 MAIN = "refs/heads/main"
 LAB = ROOT / "research"
 PLAN = "research/next.md"
-from .gitops import LEDGER as LEDGER, git as git
-from . import history
-from .common import install, local, sync_directory
-from .models import encode
-from .portfolio import BACKLOG
-from .render import entry
 INDEX = "research/experiments/archive/README.md"
 
 
@@ -179,7 +177,7 @@ def head_matches(root: Path, path: str, content: bytes) -> bool:
     return metadata.split()[-1] == git(root, "hash-object", "--stdin", stdin=content)
 
 
-def save(token: str, subject: str, paths: list[str], *, lab: Path=LAB) -> str:
+def save(token: str, subject: str, paths: list[str], *, lab: Path = LAB) -> str:
     history.active(token, lab=lab)
     need(head_matches(lab.parent, PLAN, (lab / "next.md").read_bytes()),
          "commit the frozen plan baseline before checkpointing")
@@ -188,7 +186,7 @@ def save(token: str, subject: str, paths: list[str], *, lab: Path=LAB) -> str:
     return publish(lab.parent, subject, paths)
 
 
-def register(token: str, *, lab: Path=LAB) -> str:
+def register(token: str, *, lab: Path = LAB) -> str:
     name = history.active(token, lab=lab).split(":")[0]
     trial = f"research/experiments/{name}.md"
     need(trial_matches((lab.parent / trial).read_text(), token), "record the frozen key in the trial")
@@ -198,7 +196,7 @@ def register(token: str, *, lab: Path=LAB) -> str:
     return save(token, f"Preregister {name}", [trial, LEDGER], lab=lab)
 
 
-def close(token: str, *, lab: Path=LAB) -> str:
+def close(token: str, *, lab: Path = LAB) -> str:
     """Publish an already validated rollover. Never measure, grade or search here."""
     history.verify(token, lab=lab)
     root = lab.parent

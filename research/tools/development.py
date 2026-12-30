@@ -3,25 +3,25 @@
 from __future__ import annotations
 
 import argparse
-from collections.abc import Callable
 import cProfile
-from functools import partial
 import os
-from pathlib import Path
 import sqlite3
-from statistics import median
 import subprocess
 import tempfile
 import time
+import unittest
+from collections.abc import Callable
+from functools import partial
+from pathlib import Path
+from statistics import median
 from time import perf_counter
 from typing import ParamSpec, TypeVar
-import unittest
 from unittest.mock import patch
 
 from . import committee, handoff, literature, planning, study
-from .models import Record
 from .common import ROOT, need
 from .metrics import Metric, Sample
+from .models import Record
 
 FAST = ('architecture', 'models', 'formal', 'literature', 'publication', 'render',
         'planning', 'coordinator', 'committee', 'metrics')

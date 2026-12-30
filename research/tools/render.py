@@ -37,7 +37,8 @@ def grade_label(result: Record) -> str:
     return label
 
 
-def packet(snapshot: str, ledger: str, before: bytes, prior: list[str], result: Record, prior_turns: dict[str, int] | None=None) -> str:
+def packet(snapshot: str, ledger: str, before: bytes, prior: list[str],
+           result: Record, prior_turns: dict[str, int] | None = None) -> str:
     """Limit recurring context, not the on-disk record or latest finding."""
 
     def excerpt(note: str, size: int) -> str:

@@ -2,17 +2,15 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable
-from .models import Query, Record, Report, usage_counts
-from .planning import Journal, Task, jobs
-
 import json
+from collections.abc import Callable, Iterable
 from functools import partial
 from urllib.parse import urlsplit
 
 from . import next_search
 from .common import need, sha
-from .planning import Failure
+from .models import Query, Record, Report, usage_counts
+from .planning import Failure, Journal, Task, jobs
 
 BRIEFS = {
     "last-iterate-sgd": "Almost-sure last-iterate rates for projected SGD on Lipschitz convex "
@@ -74,7 +72,7 @@ def plain(value: object, field: str) -> None:
         raise next_search.PlannerFormatError(f"{field}: use one nonempty printable line of at most 4000 characters")
     require(value.strip() and value.isprintable() and len(value) <= 4000,
             f"{field}: use one nonempty printable line of at most 4000 characters")
-    require(not any(token in value for token in ('<', '>', '](')),
+    require('<' not in value and '>' not in value and '](' not in value,
             f"{field}: no angle brackets or links; spell out inequalities such as less than")
     if not field.endswith('.lead'):
         require('://' not in value, f"{field}: URLs belong only in lead")
@@ -150,7 +148,8 @@ def validate(decision: Record, papers: list[str]) -> None:
                                  proposal=decision['proposal'], queries=[]), papers)
 
 
-def select(journal: Journal, context: str, frozen: str, papers: list[str], check_candidate: Callable[[Record], object]) -> Record:
+def select(journal: Journal, context: str, frozen: str, papers: list[str],
+           check_candidate: Callable[[Record], object]) -> Record:
     hint = lens(frozen)
     tasks = [Task(role, brief(role, papers, hint),
                   partial(next_search.search, searching=role == 'literature'),

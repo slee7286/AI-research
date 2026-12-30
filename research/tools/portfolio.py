@@ -1,7 +1,7 @@
 """Paper identity, stagnation, reopening and reviewed backlog transitions."""
 
-from pathlib import Path
 import re
+from pathlib import Path
 
 from . import publication
 from .common import ROOT, local, need
@@ -11,7 +11,7 @@ from .models import Portfolio, Record, SLUG, study, text
 BACKLOG = "icml-backlog.md"
 
 
-def paper_ids(plan: bytes, *, fixed: bool=False) -> list[str]:
+def paper_ids(plan: bytes, *, fixed: bool = False) -> list[str]:
     rows = re.findall(r"^\*\*Papers:\*\* (.+)$", plan.decode(), re.MULTILINE)
     if not rows:
         # The existing ICML plan predates labels. Never rewrite its frozen bytes.
@@ -40,7 +40,7 @@ def check_manuscripts(lab: Path, *, root: Path = ROOT) -> None:
                  "put manuscript material under one of the four paper tracks")
 
 
-def validate_portfolio(result: Record, before: bytes, *, required: bool=False) -> None:
+def validate_portfolio(result: Record, before: bytes, *, required: bool = False) -> None:
     frozen = paper_ids(before, fixed=required)
     if 'four' in result:
         frozen = list(publication.TRACKS)
@@ -98,7 +98,8 @@ def cycle_log(notes: str) -> list[str]:
     return [line for line in sections[1].splitlines() if line.strip()]
 
 
-def review_backlog(notes: str, before: bytes, result: Record, *, production: bool = False, root: Path = ROOT) -> None:
+def review_backlog(notes: str, before: bytes, result: Record, *,
+                   production: bool = False, root: Path = ROOT) -> None:
     name = study(before)
     question = backlog_question(notes)
     log = cycle_log(notes)

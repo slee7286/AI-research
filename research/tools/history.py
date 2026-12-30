@@ -1,13 +1,13 @@
 """Reconstruct the indexed chain and verify exact study and successor identities."""
 
 import os
-from pathlib import Path
 import re
+from pathlib import Path
 
 from . import publication
-from .metrics import Metric, measured, record
 from .common import ROOT, HistoryError, local, need, sha
 from .evidence import check_trial
+from .metrics import Metric, measured, record
 from .models import Record, SLUG, archived, decode, decode_object, study
 from .portfolio import active_papers, check_manuscripts, check_reopening, update_turns
 from .render import decision_context, entry, grade_label, render
@@ -52,7 +52,8 @@ def indexed_names(index: str) -> list[str]:
 
 
 @measured(Metric.ARCHIVE)
-def history(lab: Path, current: str, *, resuming: bool = False, root: Path = ROOT) -> tuple[list[str], set[str], dict[str, int]]:
+def history(lab: Path, current: str, *, resuming: bool = False,
+            root: Path = ROOT) -> tuple[list[str], set[str], dict[str, int]]:
     """Return grades, deadlocks and stalled counts, excluding any replayed grade."""
     archive = local(lab / "experiments/archive")
     index = local(archive / "README.md").read_text()
@@ -107,7 +108,7 @@ def check(lab: Path = LAB, *, root: Path = ROOT) -> str:
     return name
 
 
-def active(expected: str | None=None, *, lab: Path = LAB, root: Path = ROOT) -> str:
+def active(expected: str | None = None, *, lab: Path = LAB, root: Path = ROOT) -> str:
     path = local(lab / "next.md")
     plan = path.read_bytes()
     name = check(lab, root=root)

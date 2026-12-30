@@ -5,8 +5,8 @@ requires the tracked trial only; live closeout also checks the local streams.
 """
 
 import hashlib
-from pathlib import Path
 import re
+from pathlib import Path
 
 from . import next_search, planning, publication
 from .common import local, need, sha, trial_matches
@@ -95,7 +95,7 @@ def read_succeeded(output: str) -> bool:
     return bool(data.get('content')) and not data.get('error')
 
 
-def collect(lane: Path, model: str, *, registered: str | None=None) -> Record:
+def collect(lane: Path, model: str, *, registered: str | None = None) -> Record:
     work = lane / 'work'
     starts, ends, calls = [], [], {}
     read_draft = False

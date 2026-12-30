@@ -2,18 +2,17 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-from collections.abc import Iterable, Iterator
-
 import argparse
 import re
 import sqlite3
 import urllib.request
+from collections.abc import Iterable, Iterator
 from contextlib import closing
 from datetime import UTC, datetime
+from pathlib import Path
 
-from .metrics import Metric, measured
 from .common import ROOT, need, sha
+from .metrics import Metric, measured
 
 Paper = tuple[int, str, str, str, str, str]
 STORE = ROOT / 'data/literature'
@@ -58,7 +57,8 @@ def records(volume: int, raw: bytes) -> Iterator[Paper]:
 
 
 @measured(Metric.INDEX)
-def build(root: Path=STORE, volumes: Iterable[int]=VOLUMES, refresh: bool=False) -> list[tuple[int, int, int]]:
+def build(root: Path = STORE, volumes: Iterable[int] = VOLUMES,
+          refresh: bool = False) -> list[tuple[int, int, int]]:
     root.mkdir(exist_ok=True, parents=True)
     with closing(sqlite3.connect(root / 'index.sqlite3')) as db, db:
         db.execute('CREATE TABLE IF NOT EXISTS sources (volume INTEGER PRIMARY KEY, url, fetched, digest, bib BLOB)')

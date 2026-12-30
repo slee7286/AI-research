@@ -7,15 +7,16 @@ import fcntl
 import os
 import subprocess
 import tempfile
+
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 from . import checkpoint, committee, common, history as archive_chain, planning, portfolio, publication
 from . import next_search as next_search
-from .metrics import Metric, measured
 from .common import ROOT as ROOT, local as local, need, sha as sha, trial_matches
 from .evidence import check_trial
+from .metrics import Metric, measured
 from .models import (CloseoutState, FIELDS as FIELDS, Invocation, LENSES, Plan, Record, Review,
                      SLUG as SLUG, decode_object, encode as encode, study as study, text as text, usage_counts)
 from .portfolio import (BACKLOG as BACKLOG, backlog_question as backlog_question,
@@ -74,7 +75,8 @@ def workers_for(store: Path, frozen: str) -> list[Record]:
 
 
 @measured(Metric.COMMAND)
-def complete(result: Record | None=None, *, lab: Path=LAB, search: Invocation | None=None, preview: bool=False, reviewed: str | None=None) -> str:
+def complete(result: Record | None = None, *, lab: Path = LAB,
+             search: Invocation | None = None, preview: bool = False, reviewed: str | None = None) -> str:
     need(lab.resolve() != common.ROOT / "research" or search is None, "injected search is for disposable fixtures only")
     directory = os.open(lab, os.O_DIRECTORY)
     try:
@@ -119,7 +121,8 @@ def closeout_state(lab: Path) -> CloseoutState:
             backlog.read_bytes() if backlog.exists() else None)
 
 
-def review_grade(lab: Path, before: bytes, raw: bytes | None, state: CloseoutState, *, submitted: Record | None=None) -> Review:
+def review_grade(lab: Path, before: bytes, raw: bytes | None, state: CloseoutState,
+                 *, submitted: Record | None = None) -> Review:
     """Check a proposed or saved grade and any interrupted decision without writing."""
     check_manuscripts(lab)
     name = study(before)

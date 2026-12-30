@@ -1,11 +1,11 @@
 """Scientific grade, four-arm composition and successor validation."""
 
 import re
+from typing import get_args
 
 from . import committee, next_search, publication
 from .common import need, sha
 from .models import DESIGN, FIELDS, SLUG, Grade, Record, Verdict, fields, routing, searches, study, text
-from typing import get_args
 from .portfolio import paper_ids, validate_portfolio as check_maps
 
 PAPERS = publication.TRACKS
@@ -19,7 +19,8 @@ def validate_portfolio(result: Record, before: bytes, *, required: bool = False)
     check_maps(result, before, required=required)
 
 
-def validate_result(result: Record, before: bytes, *, require_level: bool=False, require_portfolio: bool=False) -> None:
+def validate_result(result: Record, before: bytes, *, require_level: bool = False,
+                    require_portfolio: bool = False) -> None:
     need(isinstance(result, dict) and result.get("verdict") in VERDICTS, "not final")
     header = Grade(verdict=result["verdict"], finding=text(result.get("finding")),
                    plan_sha256=result.get("plan_sha256", ""))
@@ -28,7 +29,7 @@ def validate_result(result: Record, before: bytes, *, require_level: bool=False,
     validate_finding(result, require_level=require_level)
 
 
-def validate_finding(result: Record, *, require_level: bool=True) -> None:
+def validate_finding(result: Record, *, require_level: bool = True) -> None:
     need(result.get('verdict') in VERDICTS, 'not final')
     finding = text(result.get("finding"))
     need(len(finding.encode()) <= 4000, "summarize the finding in 4000 UTF-8 bytes")
@@ -41,7 +42,7 @@ def validate_finding(result: Record, *, require_level: bool=True) -> None:
             need(len(text(result.get("reopen")).encode()) <= 320, "limit reopen to 320 bytes")
 
 
-def validate_decision(decision: Record, result: Record | None=None) -> str:
+def validate_decision(decision: Record, result: Record | None = None) -> str:
     fields(decision, {'proposal', 'queries'}, 'decision')
     version = routing(decision)
     if version == 2:

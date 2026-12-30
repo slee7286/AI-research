@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from .models import Record, decode_object
-
 import argparse
 import json
 import os
@@ -13,6 +11,7 @@ import tempfile
 from pathlib import Path
 
 from .common import ROOT, install, need, sha
+from .models import Record, decode_object
 
 LIBRARY = ROOT / 'research/proofs'
 PINS = ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json')
@@ -61,7 +60,7 @@ def compile_claim(folder: Path, prove: bool) -> list[str]:
         env = dict(os.environ, LEAN_PATH=temp + os.pathsep + os.environ['LEAN_PATH'])
         cmd = ['lean', '--json', '-DwarningAsError=true', '-R', str(LIBRARY)]
 
-        def lean(*args: str, source: str | None=None) -> list[str]:
+        def lean(*args: str, source: str | None = None) -> list[str]:
             run = subprocess.run([*cmd, *args], input=source, capture_output=True, text=True,
                                  timeout=120, env=env, cwd=ROOT)
             need(run.returncode == 0, (run.stderr + run.stdout)[-1800:])
@@ -90,7 +89,7 @@ def save(path: Path, data: object) -> None:
     install(path, (json.dumps(data, indent=2, sort_keys=True) + '\n').encode())
 
 
-def check(name: str, action: str='index') -> int:
+def check(name: str, action: str = 'index') -> int:
     need(isinstance(name, str) and re.fullmatch('[A-Z][A-Za-z0-9]*', name), 'use a simple Lean module name')
     folder = LIBRARY / name
     need(folder.is_dir(), 'unknown formal claim')

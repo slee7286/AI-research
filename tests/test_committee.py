@@ -1,14 +1,13 @@
 """Committee prompt isolation and two-phase acceptance in a disposable lab."""
 
 import json
+import unittest
 from collections.abc import Callable
 from pathlib import Path
-import unittest
 from unittest.mock import patch
 
 from research.tools import common, next_search
 from research.tools.models import Record, decode_object
-
 from tests.handoff_fixture import HandoffFixture
 
 

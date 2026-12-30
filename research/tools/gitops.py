@@ -1,17 +1,17 @@
 """Literal-path Git transport shared by evidence readers and checkpoints."""
 
 import os
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
-from .metrics import Metric, measured
 from .common import need
+from .metrics import Metric, measured
 
 LEDGER = "research/experiments/README.md"
 
 
 @measured(Metric.GIT)
-def git(root: Path, *args: str, index: Path | None=None, stdin: bytes | None=None) -> str:
+def git(root: Path, *args: str, index: Path | None = None, stdin: bytes | None = None) -> str:
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
     if index is not None:
         env["GIT_INDEX_FILE"] = str(index)

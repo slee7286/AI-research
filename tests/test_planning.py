@@ -22,7 +22,6 @@ class Attempts(unittest.TestCase):
         self.inputs = {"plan_sha256": "d" * 64, "result_sha256": "a" * 64}
 
     def journal(self) -> planning.Journal:
-        from research.tools import planning
         return planning.Journal(self.folder, self.inputs, self.guard)
 
     def test_third_attempt_does_not_reset_or_replace_consumed_slots(self) -> None:

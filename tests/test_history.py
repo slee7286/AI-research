@@ -1,14 +1,12 @@
 """Replay the tracked evidence in place without a planner or a writable checkout."""
 
-import unittest
 import hashlib
 import json
+import unittest
 from unittest.mock import patch
 
 from research.tools import handoff, planning, study
 from research.tools.common import sha
-
-
 from tests.handoff_fixture import HandoffFixture
 from tests.test_checkpoint import git, repository
 

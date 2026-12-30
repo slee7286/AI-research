@@ -2,17 +2,15 @@
 
 from __future__ import annotations
 
-from typing import Never
-from .models import Record, Usage, Query, decode_object, usage_counts
-from .common import SchemaError
-
 import json
 import subprocess
 import tempfile
+from typing import Never
 
-from .common import need
-from .publication import GOAL
+from .common import SchemaError, need
+from .models import Record, Usage, Query, decode_object, usage_counts
 from .planning import Failure, diagnose, transport
+from .publication import GOAL
 
 MODEL = "gpt-6.3-astra"
 MODES = ("benchmark", "bound", "diagnose", "instrument", "review", "derive", "reproduce", "test")
@@ -226,7 +224,7 @@ def parse(events: list[Record]) -> Record:
     return row
 
 
-def search(prompt: str, *, searching: bool=False) -> Record:
+def search(prompt: str, *, searching: bool = False) -> Record:
     argv = [
         "hermes", "chat", "--oneshot", "--ignore-rules" if searching else "--safe-mode",
         "--provider", "openai-codex", "-m", MODEL, "--reasoning", "medium",
