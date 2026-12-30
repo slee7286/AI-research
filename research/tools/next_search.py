@@ -1,5 +1,10 @@
 """Isolated planning sessions. Verify model identity and actual search events."""
 
+from __future__ import annotations
+
+from typing import Never
+from .models import Record, Usage, Query
+
 import json
 import subprocess
 import tempfile
@@ -78,16 +83,16 @@ write less than or at most, never the ASCII comparison operators. Reorder the ra
 Evidence packet follows:\n"""
 
 
-def normalized(value):
+def normalized(value: str) -> str:
     return " ".join(value.casefold().split())
 
 
-def validate_queries(queries):
+def validate_queries(queries: list[Query]) -> None:
     need(len(queries) == 2 and len({normalized(q["query"]) for q in queries}) == 2,
          "expected two different searches")
 
 
-def validate_routes(proposal):
+def validate_routes(proposal: Record) -> None:
     """Check the shape; the integrator still checks scientific distinctness."""
     roles, questions, tasks = set(), set(), set()
     for i, choice in enumerate(proposal["ranked"]):
@@ -107,22 +112,22 @@ def validate_routes(proposal):
 
 
 class PlannerFormatError(Failure):
-    def __init__(self, message):
+    def __init__(self, message: str) -> None:
         super().__init__("schema_validation", message)
 
 
-def unique(pairs):
+def unique(pairs: list[tuple[str, object]]) -> Record:
     obj = dict(pairs)
     if len(obj) != len(pairs):
         raise Failure("malformed_output", "duplicate JSON member; use each key once")
     return obj
 
 
-def invalid_number(_):
+def invalid_number(_: str) -> Never:
     raise Failure("malformed_output", "non-finite number in JSON")
 
 
-def usage(event):
+def usage(event: Record) -> Usage | None:
     tokens = event.get("tokens")
     if not isinstance(tokens, dict):
         return None
@@ -130,7 +135,7 @@ def usage(event):
     return {k: tokens[k] for k in keys if type(tokens.get(k)) is int and tokens[k] >= 0} or None
 
 
-def unpack(events, *, searching):
+def unpack(events: list[Record], *, searching: bool) -> Record:
     need(all(isinstance(e, dict) for e in events), "invalid planner stream event")
     starts = [e for e in events if e.get("subtype") == "init"]
     ends = [e for e in events if e.get("type") == "result"]
@@ -149,17 +154,20 @@ def unpack(events, *, searching):
         raise issue from exc
 
 
-def read_response(events, end, searching):
+def read_response(events: list[Record], end: Record, searching: bool) -> Record:
     if end.get("exit_code") != 0:
         raise transport(end.get("error") or end.get("text"), "planner failed")
-    calls, queries, seen = {}, [], set()
+    calls: dict[str, str] = {}
+    queries: list[Query] = []
+    seen: set[str] = set()
     for event in events:
         kind = event.get("type")
         if kind not in ("tool_use", "tool_result"):
             continue
         need(searching and event.get("name") == "web_search", "unexpected planner tool")
         key = event.get("tool_call_id")
-        need(isinstance(key, str) and key, "invalid search call ID")
+        if not isinstance(key, str) or not key:
+            raise ValueError("invalid search call ID")
         if kind == "tool_use":
             args = event.get("input")
             need(key not in seen, "reused search call ID")
@@ -167,7 +175,8 @@ def read_response(events, end, searching):
             if not isinstance(args, dict) or args.get("limit") != 2:
                 raise PlannerFormatError(f"web_search call {len(seen)}: set explicit limit 2")
             query = args.get("query")
-            need(isinstance(query, str) and query.strip() and key not in calls, "bad query")
+            if not isinstance(query, str) or not query.strip() or key in calls:
+                raise ValueError("bad query")
             calls[key] = query
         else:
             need(key in calls, "unverified search ID")
@@ -175,6 +184,8 @@ def read_response(events, end, searching):
             if event.get("is_error"):
                 raise transport(output, "unverified search: tool error")
             try:
+                if not isinstance(output, str):
+                    raise TypeError("invalid search result")
                 data = json.loads(output)
                 if not isinstance(data, dict) or data.get("success") is not True:
                     raise transport(output, "unverified search: unsuccessful response")
@@ -206,7 +217,7 @@ def read_response(events, end, searching):
     return dict(model=MODEL, usage=usage(end), queries=queries, proposal=proposal)
 
 
-def parse(events):
+def parse(events: list[Record]) -> Record:
     """Single-session compatibility for recorded planner stream tests."""
     row = unpack(events, searching=True)
     try:
@@ -218,7 +229,7 @@ def parse(events):
     return row
 
 
-def search(prompt, *, searching=False):
+def search(prompt: str, *, searching: bool=False) -> Record:
     argv = [
         "hermes", "chat", "--oneshot", "--ignore-rules" if searching else "--safe-mode",
         "--provider", "openai-codex", "-m", MODEL, "--reasoning", "medium",

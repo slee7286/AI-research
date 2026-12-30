@@ -1,5 +1,10 @@
 """Read-only entry and exit checks for one proposal, never a study runner."""
 
+from __future__ import annotations
+
+from pathlib import Path
+from .models import Identity
+
 import argparse
 import json
 import re
@@ -17,7 +22,7 @@ PORTFOLIO = (publication.GOAL + " Check all four milestones in research/publicat
              "park it and switch within the four at handoff. Interleave or parallelize as warranted.")
 
 
-def active(expected=None, *, lab=handoff.LAB):
+def active(expected: str | None=None, *, lab: Path=handoff.LAB) -> str:
     path = handoff.local(lab / "next.md")
     plan = path.read_bytes()
     name = handoff.check(lab)
@@ -31,19 +36,20 @@ def active(expected=None, *, lab=handoff.LAB):
     return token
 
 
-def preflight(expected=None, *, lab=handoff.LAB):
+def preflight(expected: str | None=None, *, lab: Path=handoff.LAB) -> Identity:
     token = active(expected, lab=lab)
     name, digest = token.split(":")
-    report = {"study": name, "plan_sha256": digest}
+    report: Identity = {"study": name, "plan_sha256": digest}
     active(token, lab=lab)
     return report
 
 
-def routing_note(archive, predecessors, plan):
+def routing_note(archive: Path, predecessors: list[str], plan: bytes) -> str:
     """Bind the proposal to its issuing decision, not a mutable count of prompts."""
     if not predecessors:
         return ""
-    number, turns = 0, {}
+    number = 0
+    turns: dict[str, int] = {}
     for name in predecessors:
         result, decision = handoff.read_archive(archive / name)
         if decision.get("routing_version") == 1:
@@ -58,7 +64,7 @@ def routing_note(archive, predecessors, plan):
     return f"\nRouting pilot {number}/6: {task}.{note}"
 
 
-def cycle(lab=handoff.LAB):
+def cycle(lab: Path=handoff.LAB) -> str:
     """Inspect local state only. Recovery takes precedence over new work."""
     from . import checkpoint
 
@@ -127,7 +133,7 @@ def cycle(lab=handoff.LAB):
                 "Close and verify only this key. Leave the successor unstarted.")
 
 
-def goal(lab=handoff.LAB):
+def goal(lab: Path=handoff.LAB) -> str:
     # Never interpolate body text or search results into a slash command.
     action = cycle(lab)
     if action.startswith(("RECOVER", "BOOTSTRAP")):
@@ -145,7 +151,7 @@ Scope: Follow research/agent-lab.md and research/next.md within their caps. Choo
 Stop when: The study closes, the frozen plan changes unexpectedly, the budget is exhausted or recovery is unsafe. Preserve evidence and report unresolved blockers."""
 
 
-def verify(token, *, lab=handoff.LAB):
+def verify(token: str, *, lab: Path=handoff.LAB) -> str:
     need(re.fullmatch(rf"{handoff.SLUG}:[0-9a-f]{{64}}", token), "invalid plan key")
     name, digest = token.split(":")
     successor = active(lab=lab)

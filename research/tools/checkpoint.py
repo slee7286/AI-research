@@ -1,5 +1,9 @@
 """Test, commit and push one reviewed experiment milestone, never the whole checkout."""
 
+from __future__ import annotations
+
+from collections.abc import Iterator
+
 import argparse
 import fcntl
 import os
@@ -18,7 +22,7 @@ LEDGER = "research/experiments/README.md"
 INDEX = "research/experiments/archive/README.md"
 
 
-def git(root, *args, index=None, stdin=None):
+def git(root: Path, *args: str, index: Path | None=None, stdin: bytes | None=None) -> str:
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
     if index is not None:
         env["GIT_INDEX_FILE"] = str(index)
@@ -32,7 +36,7 @@ def git(root, *args, index=None, stdin=None):
 
 
 @contextmanager
-def locked(root):
+def locked(root: Path) -> Iterator[Path]:
     need(not any(os.getenv(k) for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE")),
          "use the checkout's own Git directory and index")
     need(git(root, "rev-parse", "--show-toplevel") == str(root), "not the lab checkout")
@@ -54,12 +58,12 @@ def locked(root):
         os.close(fd)
 
 
-def remote_tip(root):
+def remote_tip(root: Path) -> str:
     row = git(root, "ls-remote", "--exit-code", "origin", MAIN)
     return row.split("\t")[0]
 
 
-def require_public_origin(url):
+def require_public_origin(url: str) -> None:
     # Offline rehearsals use only an absolute local bare repository.
     if os.environ.get("GIT_ALLOW_PROTOCOL") == "file" and Path(url).is_absolute():
         return
@@ -73,7 +77,7 @@ def require_public_origin(url):
     need(visibility.strip() == "PUBLIC", "research origin must be public")
 
 
-def push(root, pending):
+def push(root: Path, pending: Path) -> str:
     tip = pending.read_text().strip()
     need(tip == git(root, "rev-parse", "HEAD"), "HEAD changed since the pending checkpoint")
     try:
@@ -89,13 +93,13 @@ def push(root, pending):
     return tip
 
 
-def retry(root):
+def retry(root: Path) -> str:
     with locked(root) as pending:
         need(pending.is_file(), "no pending checkpoint push")
         return push(root, pending)
 
 
-def review_path(root, path):
+def review_path(root: Path, path: str) -> None:
     need(re.fullmatch(r"(?:research|tests)/(?:[a-zA-Z0-9_][\w.-]*/)*[a-zA-Z0-9_][\w.-]*|README\.md|Makefile", path),
          f"expected a literal project file: {path}")
     file = root / path
@@ -110,7 +114,7 @@ def review_path(root, path):
         need(git(root, "ls-files", "--", path) == path, f"not a tracked deletion: {path}")
 
 
-def check_candidate(root, index, folder):
+def check_candidate(root: Path, index: Path, folder: Path) -> None:
     # A green dirty worktree can hide an unstaged dependency. Test exactly what will ship.
     folder.mkdir()
     git(root, "checkout-index", "--all", f"--prefix={folder}/", index=index)
@@ -122,7 +126,7 @@ def check_candidate(root, index, folder):
         raise ValueError("candidate failed make check:\n" + log[-2000:])
 
 
-def publish(root, subject, paths):
+def publish(root: Path, subject: str, paths: list[str]) -> str:
     """Leave unrelated files and the user's index intact. Never push an existing local lead."""
     need(paths and subject.strip() and subject.isprintable() and len(subject) <= 120,
          "supply a short subject and the exact files for one checkpoint")
@@ -167,13 +171,13 @@ def publish(root, subject, paths):
         return push(root, pending)
 
 
-def head_matches(root, path, content):
+def head_matches(root: Path, path: str, content: bytes) -> bool:
     need(git(root, "ls-tree", "--name-only", "HEAD", "--", path) == path,
          f"{path} is missing from the committed baseline; review prior work separately")
     return git(root, "rev-parse", f"HEAD:{path}") == git(root, "hash-object", "--stdin", stdin=content)
 
 
-def save(token, subject, paths, *, lab=LAB):
+def save(token: str, subject: str, paths: list[str], *, lab: Path=LAB) -> str:
     from . import study
 
     study.active(token, lab=lab)
@@ -184,7 +188,7 @@ def save(token, subject, paths, *, lab=LAB):
     return publish(lab.parent, subject, paths)
 
 
-def register(token, *, lab=LAB):
+def register(token: str, *, lab: Path=LAB) -> str:
     from . import study
 
     name = study.active(token, lab=lab).split(":")[0]
@@ -196,7 +200,7 @@ def register(token, *, lab=LAB):
     return save(token, f"Preregister {name}", [trial, LEDGER], lab=lab)
 
 
-def close(token, *, lab=LAB):
+def close(token: str, *, lab: Path=LAB) -> str:
     """Publish an already validated rollover. Never measure, grade or search here."""
     from . import handoff, study
 

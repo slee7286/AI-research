@@ -1,5 +1,10 @@
 """Small, local PMLR discovery index. Only `build` can make network requests."""
 
+from __future__ import annotations
+
+from pathlib import Path
+from collections.abc import Iterable, Iterator
+
 import argparse
 import re
 import sqlite3
@@ -9,26 +14,27 @@ from datetime import UTC, datetime
 
 from .common import ROOT, need, sha
 
+Paper = tuple[int, str, str, str, str, str]
 STORE = ROOT / 'data/literature'
 VOLUMES = {237: 'ALT 2024', 247: 'COLT 2024', 272: 'ALT 2025', 291: 'COLT 2025',
            313: 'ALT 2026', 336: 'COLT 2026', 306: 'ICML 2026'}
 
 
-def source(volume):
+def source(volume: int) -> str:
     return f'https://proceedings.mlr.press/v{volume}/assets/bib/bibliography.bib'
 
 
-def download(volume):
+def download(volume: int) -> bytes:
     limit = 32 * 1024 * 1024
     with urllib.request.urlopen(source(volume), timeout=40) as response:
-        raw = response.read(limit + 1)
+        raw: bytes = response.read(limit + 1)
         need(len(raw) <= limit, 'unexpected bibliography size')
         if response.getheader('Content-Length'):
             need(len(raw) == int(response.getheader('Content-Length')), 'short download')
         return raw
 
 
-def records(volume, raw):
+def records(volume: int, raw: bytes) -> Iterator[Paper]:
     """Read PMLR's generated format only, preserving nested TeX and multiline fields."""
     parts = re.split(r'(?im)^@InProceedings\{', raw.decode('utf-8'))
     need(len(parts) > 1 and parts[0].lstrip().startswith('@Proceedings{'),
@@ -50,7 +56,7 @@ def records(volume, raw):
         yield (volume, key, fields['url'], fields['title'], fields['author'], fields.get('abstract', ''))
 
 
-def build(root=STORE, volumes=VOLUMES, refresh=False):
+def build(root: Path=STORE, volumes: Iterable[int]=VOLUMES, refresh: bool=False) -> list[tuple[int, int, int]]:
     root.mkdir(exist_ok=True, parents=True)
     with closing(sqlite3.connect(root / 'index.sqlite3')) as db, db:
         db.execute('CREATE TABLE IF NOT EXISTS sources (volume INTEGER PRIMARY KEY, url, fetched, digest, bib BLOB)')
@@ -71,7 +77,7 @@ def build(root=STORE, volumes=VOLUMES, refresh=False):
         return db.execute('SELECT volume, count(*), sum(abstract != \'\') FROM papers GROUP BY volume').fetchall()
 
 
-def search(root, query, limit):
+def search(root: Path, query: str, limit: int) -> list[sqlite3.Row]:
     path = root / 'index.sqlite3'
     if not path.is_file():
         raise FileNotFoundError('run python3 -m research.tools.literature build first')

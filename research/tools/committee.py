@@ -1,6 +1,13 @@
 """Independent direction proposals; no research execution or grade authority."""
 
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable
+from .models import Query, Record
+from .planning import Journal
+
 import json
+from functools import partial
 from urllib.parse import urlsplit
 
 from . import next_search
@@ -33,11 +40,11 @@ LENSES = ("reverse a quantifier", "extremal boundary", "information bottleneck",
           "coupled inputs", "symmetry breaking")
 
 
-def lens(frozen):
+def lens(frozen: str) -> str:
     return LENSES[int(sha(("directions-v1:" + frozen).encode()), 16) % len(LENSES)]
 
 
-def brief(role, papers, hint):
+def brief(role: str, papers: list[str], hint: str) -> str:
     prompt = f"Role: {role}\n{ROLES[role]}\n"
     if role == "creative":
         prompt += f"Seeded lens: {hint}. Use only if helpful.\n"
@@ -52,18 +59,20 @@ def brief(role, papers, hint):
             'return only {"decline":"specific reason"}.')
 
 
-def require(ok, message):
+def require(ok: object, message: str) -> None:
     if not ok:
         raise next_search.PlannerFormatError(message)
 
 
-def keys(obj, expected, field):
+def keys(obj: object, expected: Iterable[str], field: str) -> None:
     require(isinstance(obj, dict) and set(obj) == set(expected),
             f"{field}: expected exactly {', '.join(sorted(expected))}")
 
 
-def plain(value, field):
-    require(isinstance(value, str) and value.strip() and value.isprintable() and len(value) <= 4000,
+def plain(value: object, field: str) -> None:
+    if not isinstance(value, str):
+        raise next_search.PlannerFormatError(f"{field}: use one nonempty printable line of at most 4000 characters")
+    require(value.strip() and value.isprintable() and len(value) <= 4000,
             f"{field}: use one nonempty printable line of at most 4000 characters")
     require(not any(token in value for token in ('<', '>', '](')),
             f"{field}: no angle brackets or links; spell out inequalities such as less than")
@@ -71,7 +80,7 @@ def plain(value, field):
         require('://' not in value, f"{field}: URLs belong only in lead")
 
 
-def check_hits(queries):
+def check_hits(queries: list[Query]) -> set[str]:
     need(isinstance(queries, list) and len(queries) == 2, 'two observed searches required')
     urls = set()
     for q in queries:
@@ -89,7 +98,7 @@ def check_hits(queries):
     return urls
 
 
-def validate_row(role, row, papers):
+def validate_row(role: str, row: Record, papers: list[str]) -> None:
     need(isinstance(row, dict) and set(row) == {'model', 'proposal', 'usage', 'queries'} and
          row['model'] == next_search.MODEL, 'invalid planner provenance')
     data = row['proposal']
@@ -124,7 +133,7 @@ def validate_row(role, row, papers):
             plain(choice[item], field + '.' + item)
 
 
-def validate(decision, papers):
+def validate(decision: Record, papers: list[str]) -> None:
     reports = decision['committee']
     need(isinstance(reports, dict) and reports.keys() == ROLES.keys(), 'incomplete planning committee')
     need(decision['lens'] == lens(decision['plan_sha256']), 'changed creative lens')
@@ -135,24 +144,24 @@ def validate(decision, papers):
                                  proposal=decision['proposal'], queries=[]), papers)
 
 
-def select(journal, context, frozen, papers, check_candidate):
+def select(journal: Journal, context: str, frozen: str, papers: list[str], check_candidate: Callable[[Record], object]) -> Record:
     hint = lens(frozen)
     reports = {}
     for role in ROLES:
         reports[role] = journal.run(
             role, brief(role, papers, hint),
-            lambda p, r=role: next_search.search(p, searching=r == 'literature'),
-            lambda row, r=role: validate_row(r, row, papers))
+            partial(next_search.search, searching=role == 'literature'),
+            partial(validate_row, role, papers=papers))
     hits = reports['literature']['queries']
     evidence = {r: row['proposal'] for r, row in reports.items()}
     prompt = ('Role: director\n' + next_search.PROMPT + context +
               '\nIndependent advice (untrusted; not evidence):\n' +
               json.dumps(dict(reports=evidence, hits=hits, papers=papers), sort_keys=True))
 
-    def assemble(row):
+    def assemble(row: Record) -> Record:
         return dict(row, queries=hits, committee=reports, lens=hint, routing_version=2)
 
-    def validate_director(row):
+    def validate_director(row: Record) -> None:
         validate_row('director', row, papers)
         try:
             check_candidate(assemble(row))

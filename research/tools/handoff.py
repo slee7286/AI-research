@@ -1,5 +1,10 @@
 """Close the graded study, retain its proposal and publish one successor."""
 
+from __future__ import annotations
+
+from .models import (CloseoutState, Invocation, Record, Review, routing, decode,
+                     decode_object, encode as encode, study as study, text as text)
+
 import argparse
 import fcntl
 import json
@@ -11,9 +16,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from . import committee, common, next_search, planning, publication
-from .common import ROOT, need, sha, trial_matches
+from .common import ROOT, need, sha as sha, trial_matches
 from .dispatch import LENSES
 
+read_grade = decode_object
 LAB = ROOT / "research"
 BACKLOG = "icml-backlog.md"
 VERDICTS = ("keep", "pass", "reject", "fail", "park", "blocked")
@@ -23,25 +29,12 @@ LEVELS = ("none", "mechanism", "comparative", "replication-ready", "measured", *
 SLOTS = ("Control", "Claim", "Venue", "Lead", "Blocker", "Counterevidence")
 
 
-def study(plan):
-    matches = re.findall(rf"^<!-- study: ({SLUG}) -->\r?$", plan.decode(), re.MULTILINE)
-    need(len(matches) == 1, "expected one valid study marker in next.md")
-    return matches[0]
-
-
-def text(value):
-    need(isinstance(value, str) and value.strip(), "empty decision field")
-    need(len(value) <= 4000 and value.isprintable(), "use one short line per field")
-    need("<" not in value and "](" not in value, "use plain text in decision fields")
-    return value
-
-
-def paper_ids(plan, *, fixed=False):
+def paper_ids(plan: bytes, *, fixed: bool=False) -> list[str]:
     rows = re.findall(r"^\*\*Papers:\*\* (.+)$", plan.decode(), re.MULTILINE)
     if not rows:
         # The existing ICML plan predates labels. Never rewrite its frozen bytes.
         return [publication.ICML_ID] if fixed else []
-    ids = rows[0].strip().split(", ")
+    ids: list[str] = rows[0].strip().split(", ")
     need(len(rows) == 1 and all(re.fullmatch(SLUG, p) for p in ids)
          and len(ids) == len(set(ids)), "invalid frozen paper IDs")
     if fixed:
@@ -49,11 +42,11 @@ def paper_ids(plan, *, fixed=False):
     return ids
 
 
-def active_papers(lab, plan):
+def active_papers(lab: Path, plan: bytes) -> list[str]:
     return paper_ids(plan, fixed=lab == ROOT / "research")
 
 
-def check_manuscripts(lab):
+def check_manuscripts(lab: Path) -> None:
     if lab != ROOT / "research":
         return
     folder = local(lab / "paper")
@@ -65,7 +58,7 @@ def check_manuscripts(lab):
                  "put manuscript material under one of the four paper tracks")
 
 
-def validate_portfolio(result, before, *, required=False):
+def validate_portfolio(result: Record, before: bytes, *, required: bool=False) -> None:
     frozen = paper_ids(before, fixed=required)
     if 'four' in result:
         from .four import compose
@@ -96,25 +89,25 @@ def validate_portfolio(result, before, *, required=False):
     need(not stopped.keys() & focus.keys(), "switch away from the deadlocked paper")
 
 
-def check_reopening(parked, result):
+def check_reopening(parked: set[str], result: Record) -> None:
     returning = parked.intersection(result.get("next_papers", {}))
     need(returning == set(result.get("reopened", {})), "record new evidence for each returning deadlock")
 
 
-def update_turns(turns, result):
+def update_turns(turns: dict[str, int], result: Record) -> None:
     turns.update(result.get("stalled_turns", {}))
     for paper in result.get("reopened", {}):
         turns.pop(paper, None)  # New evidence breaks the stagnant streak.
 
 
-def validate_result(result, before, *, require_level=False, require_portfolio=False):
+def validate_result(result: Record, before: bytes, *, require_level: bool=False, require_portfolio: bool=False) -> None:
     need(isinstance(result, dict) and result.get("verdict") in VERDICTS, "not final")
     need(result.get("plan_sha256") == sha(before), "result for a different plan")
     validate_portfolio(result, before, required=require_portfolio)
     validate_finding(result, require_level=require_level)
 
 
-def validate_finding(result, *, require_level=True):
+def validate_finding(result: Record, *, require_level: bool=True) -> None:
     need(result.get('verdict') in VERDICTS, 'not final')
     finding = text(result.get("finding"))
     need(len(finding.encode()) <= 4000, "summarize the finding in 4000 UTF-8 bytes")
@@ -127,11 +120,11 @@ def validate_finding(result, *, require_level=True):
             need(len(text(result.get("reopen")).encode()) <= 320, "limit reopen to 320 bytes")
 
 
-def compact(note):
+def compact(note: str) -> str:
     return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", note).strip()
 
 
-def decision_context(snapshot):
+def decision_context(snapshot: str) -> str:
     """Keep the six planning inputs visible even when the narrative grows long."""
     sections = re.split(r"(?m)^## Decision context$", snapshot)
     if len(sections) == 1:
@@ -145,8 +138,8 @@ def decision_context(snapshot):
     return card
 
 
-def grade_label(result):
-    label = result["verdict"]
+def grade_label(result: Record) -> str:
+    label: str = result["verdict"]
     if "evidence_level" in result:
         if "blocked_on" in result:
             label += f" [{result['blocked_on']}]"
@@ -154,10 +147,10 @@ def grade_label(result):
     return label
 
 
-def packet(snapshot, ledger, before, prior, result, prior_turns=None):
+def packet(snapshot: str, ledger: str, before: bytes, prior: list[str], result: Record, prior_turns: dict[str, int] | None=None) -> str:
     """Limit recurring context, not the on-disk record or latest finding."""
 
-    def excerpt(note, size):
+    def excerpt(note: str, size: int) -> str:
         raw = compact(note).encode()
         if len(raw) <= size:
             return raw.decode()
@@ -221,8 +214,10 @@ def packet(snapshot, ledger, before, prior, result, prior_turns=None):
     )
 
 
-def validate_decision(decision, result=None):
-    if decision.get("routing_version") == 2:
+def validate_decision(decision: Record, result: Record | None=None) -> str:
+    if routing(decision) == 2:
+        if result is None or not isinstance(result.get("next_papers"), dict):
+            raise ValueError("missing committee paper IDs")
         committee.validate(decision, list(result["next_papers"]))
     else:
         need("committee" not in decision, "missing committee routing version")
@@ -247,23 +242,10 @@ def validate_decision(decision, result=None):
         need(decision["routing_version"] in (1, 2), "unknown routing version")
         next_search.validate_queries(decision["queries"])
         next_search.validate_routes(proposal)
-    return proposal["study"]
+    return text(proposal["study"])
 
 
-def encode(row):
-    return (json.dumps(row, indent=2, allow_nan=False) + "\n").encode()
-
-
-def read_grade(raw):
-    def unique(pairs):
-        obj = dict(pairs)
-        need(len(obj) == len(pairs), "duplicate grade key")
-        return obj
-
-    return json.loads(raw, object_pairs_hook=unique)
-
-
-def render(result, proposal):
+def render(result: Record, proposal: Record) -> bytes:
     choices = proposal["ranked"]
     previous = result
     if 'four' in result:
@@ -311,12 +293,12 @@ def render(result, proposal):
     return ("\n\n".join(lines) + "\n").encode()
 
 
-def local(path):
+def local(path: Path) -> Path:
     need(path.resolve() == path, f"unexpected symlink: {path}")
     return path
 
 
-def entry(name, result, decision):
+def entry(name: str, result: Record, decision: Record) -> str:
     return (
         f"- {decision['closed'][:10]} · [{name}]({name}/next.md) · "
         f"[{result['verdict']}](../{name}-result.json) · "
@@ -324,7 +306,7 @@ def entry(name, result, decision):
     )
 
 
-def read_archive(folder):
+def read_archive(folder: Path) -> tuple[Record, Record]:
     name = folder.name
     original = local(folder / "next.md").read_bytes()
     need(study(original) == name, "wrong archived proposal")
@@ -346,11 +328,11 @@ def read_archive(folder):
     return result, decision
 
 
-def indexed_names(index):
+def indexed_names(index: str) -> list[str]:
     return re.findall(rf"\]\(({SLUG})/next.md\)", index)
 
 
-def history(lab, current, *, resuming=False):
+def history(lab: Path, current: str, *, resuming: bool=False) -> tuple[list[str], set[str], dict[str, int]]:
     """Return grades, deadlocks and stalled counts, excluding any replayed grade."""
     archive = local(lab / "experiments/archive")
     index = local(archive / "README.md").read_text()
@@ -362,12 +344,14 @@ def history(lab, current, *, resuming=False):
     for path in archive.parent.glob("*-result.json"):
         if path.name.removesuffix("-result.json") in folders | {current}:
             continue
-        record = read_grade(local(path).read_bytes())
+        record = decode(local(path).read_bytes())
         need(
             not isinstance(record, dict) or "plan_sha256" not in record,
             f"unarchived grade: {path.name}",
         )
-    grades, parked, turns = [], set(), {}
+    grades: list[str] = []
+    parked: set[str] = set()
+    turns: dict[str, int] = {}
     expected = None
     for name in names:
         need(expected in (None, name), "broken plan sequence")
@@ -386,7 +370,7 @@ def history(lab, current, *, resuming=False):
     return grades, parked, turns
 
 
-def check(lab=LAB):
+def check(lab: Path=LAB) -> str:
     check_manuscripts(lab)
     card = decision_context(local(lab / "README.md").read_text())
     if lab == ROOT / "research":
@@ -400,7 +384,7 @@ def check(lab=LAB):
     return name
 
 
-def workers_for(store, frozen):
+def workers_for(store: Path, frozen: str) -> list[Record]:
     fields = ("route", "requested_model", "runtime_model", "state", "usage")
     workers = []
     for path in sorted(store.glob("*.json")):
@@ -415,7 +399,7 @@ def workers_for(store, frozen):
     return workers
 
 
-def complete(result=None, *, lab=LAB, search=None, preview=False, reviewed=None):
+def complete(result: Record | None=None, *, lab: Path=LAB, search: Invocation | None=None, preview: bool=False, reviewed: str | None=None) -> str:
     need(lab.resolve() != common.ROOT / "research" or search is None, "injected search is for disposable fixtures only")
     directory = os.open(lab, os.O_DIRECTORY)
     try:
@@ -456,23 +440,23 @@ def complete(result=None, *, lab=LAB, search=None, preview=False, reviewed=None)
         os.close(directory)
 
 
-def backlog_question(notes):
+def backlog_question(notes: str) -> str:
     ids = re.findall(r"^## D(\d+) .+$", notes, re.M)
     need(sorted(ids) == list("123456789"), "keep all nine ICML backlog directions exactly once")
     rows = re.findall(r"^Next ICML: (.*)$", notes, re.M)
     need(len(rows) == 1 and (rows[0] == "hold" or re.fullmatch(r"D[1-9]: .+\?", rows[0])),
          "expected one Next ICML: Dn: question? or hold")
     need(len(text(rows[0]).encode()) <= 320, "shorten Next ICML to 320 UTF-8 bytes")
-    return rows[0]
+    return text(rows[0])
 
 
-def cycle_log(notes):
+def cycle_log(notes: str) -> list[str]:
     sections = notes.split("\n## Cycle log\n")
     need(len(sections) == 2, "expected one ICML cycle log")
     return [line for line in sections[1].splitlines() if line.strip()]
 
 
-def review_backlog(notes, before, result, *, production=False):
+def review_backlog(notes: str, before: bytes, result: Record, *, production: bool=False) -> None:
     name = study(before)
     question = backlog_question(notes)
     log = cycle_log(notes)
@@ -500,15 +484,15 @@ def review_backlog(notes, before, result, *, production=False):
              "copy the reviewed Next ICML question into next_papers for last-iterate-sgd")
 
 
-def closeout_state(lab):
+def closeout_state(lab: Path) -> CloseoutState:
     pending = local(lab / ".handoff-pending.json")
     backlog = local(lab / BACKLOG)
-    return (local(lab / "README.md").read_text(), local(lab / "experiments/README.md").read_text(),
+    return CloseoutState(local(lab / "README.md").read_text(), local(lab / "experiments/README.md").read_text(),
             pending.read_bytes() if pending.exists() else None,
             backlog.read_bytes() if backlog.exists() else None)
 
 
-def review_grade(lab, before, raw, state, *, submitted=None):
+def review_grade(lab: Path, before: bytes, raw: bytes | None, state: CloseoutState, *, submitted: Record | None=None) -> Review:
     """Check a proposed or saved grade and any interrupted decision without writing."""
     check_manuscripts(lab)
     name = study(before)
@@ -528,7 +512,7 @@ def review_grade(lab, before, raw, state, *, submitted=None):
 
     # Only a saved grade bound to a validated decision can predate the portfolio.
     # Even on recovery, frozen paper IDs or partial maps still force validation.
-    def check_result(grade):
+    def check_result(grade: Record) -> None:
         legacy = raw is not None and decision is not None and isinstance(grade, dict) and "next_papers" not in grade
         required = lab == ROOT / "research" and not legacy
         validate_result(grade, before, require_level=require_level, require_portfolio=required)
@@ -538,6 +522,8 @@ def review_grade(lab, before, raw, state, *, submitted=None):
         check_result(submitted)
         if raw is None:
             raw = encode(submitted)
+    if raw is None:
+        raise ValueError("missing saved grade")
     result = read_grade(raw)
     need(submitted is None or submitted == result, "different result already saved")
     check_result(result)
@@ -561,15 +547,16 @@ def review_grade(lab, before, raw, state, *, submitted=None):
             review_backlog(backlog.decode(), before, result, production=production)
             inputs["backlog_sha256"] = sha(backlog)
     elif "backlog_sha256" in decision:
-        need(backlog is not None, f"missing {BACKLOG}")
+        if backlog is None:
+            raise ValueError(f"missing {BACKLOG}")
         inputs["backlog_sha256"] = sha(backlog)
     if decision is not None:
         need(all(decision.get(k) == v for k, v in inputs.items()), "decision inputs changed")
         validate_decision(decision, result)
-    return raw, result, context, inputs, decision
+    return Review(raw, result, context, inputs, decision)
 
 
-def advance(lab, staging, result, search, *, preview=False, reviewed=None):
+def advance(lab: Path, staging: Path, result: Record | None, search: Invocation | None, *, preview: bool=False, reviewed: str | None=None) -> str:
     plan = local(lab / "next.md")
     before = plan.read_bytes()
     name = study(before)
@@ -592,21 +579,21 @@ def advance(lab, staging, result, search, *, preview=False, reviewed=None):
             staged = local(saved / 'decision.json').read_bytes()
         need(staged and reviewed == sha(staged), 'review the exact committee decision before make four-finish')
     if fresh:
-        candidate = staging / "result.json"
-        candidate.write_bytes(raw)
-        os.link(candidate, receipt)
+        grade_file = staging / "result.json"
+        grade_file.write_bytes(raw)
+        os.link(grade_file, receipt)
 
-    def check_grade_and_plan():
+    def check_grade_and_plan() -> None:
         need(local(receipt).read_bytes() == raw, "grade changed during selection")
         need(local(plan).read_bytes() == before, "plan changed during selection")
 
-    def guard():
+    def guard() -> None:
         check_grade_and_plan()
         need(not pending.exists() and not saved.exists(), "decision appeared during selection")
         need(closeout_state(lab) == state, "context changed during selection")
         need(local(index).read_bytes() == previous_index, "history changed during selection")
 
-    def candidate(row):
+    def candidate(row: Record) -> str:
         successor = validate_decision(row, result)
         for exists, reason in (
             (successor == name or (archive / successor).exists(), "reused study"),
@@ -618,7 +605,7 @@ def advance(lab, staging, result, search, *, preview=False, reviewed=None):
         return successor
 
     selecting = decision is None
-    if selecting:
+    if decision is None:
         need(preview or lab.resolve() != common.ROOT / "research", "run make plan and review the decision before make finish")
         store = local(lab.parent / "build/dispatch")
         frozen = inputs["plan_sha256"]
@@ -668,7 +655,7 @@ def advance(lab, staging, result, search, *, preview=False, reviewed=None):
     line = entry(name, result, decision).encode()
     (staging / "index").write_bytes(previous_index + line)
 
-    def check_index():
+    def check_index() -> None:
         need(
             local(index).read_bytes() == previous_index,
             "history changed during selection",

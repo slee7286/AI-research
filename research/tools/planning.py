@@ -1,5 +1,11 @@
 """Local, append-only planner receipts. Calendar dates are labels, never quotas."""
 
+from __future__ import annotations
+
+from pathlib import Path
+from collections.abc import Callable
+from .models import Record, Invocation, FailureKind, Usage
+
 import json
 import os
 import re
@@ -14,18 +20,18 @@ from .common import need, sha
 class Failure(ValueError):
     """Only controlled, public-safe diagnostics may go into a correction prompt."""
 
-    def __init__(self, kind, reason, *, wait=0):
+    def __init__(self, kind: FailureKind, reason: str, *, wait: int=0) -> None:
         self.kind = kind
         self.wait = wait
-        self.usage = None
+        self.usage: Usage | None = None
         super().__init__(reason)
 
 
-def canonical(value):
+def canonical(value: object) -> bytes:
     return json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":")).encode()
 
 
-def write_once(path, record):
+def write_once(path: Path, record: object) -> None:
     with tempfile.NamedTemporaryFile(dir=path.parent) as tmp:
         tmp.write(canonical(record) + b"\n")
         tmp.flush()
@@ -33,11 +39,11 @@ def write_once(path, record):
         os.link(tmp.name, path)
 
 
-def now():
+def now() -> datetime:
     return datetime.now(UTC)
 
 
-def transport(message, fallback):
+def transport(message: object, fallback: str) -> Failure:
     """Extract a code, never echo provider bodies, argv or untrusted search results."""
     raw = str(message)
     code = re.search(r"(?i)(?:HTTP(?:/\d(?:\.\d)?)?|status(?: code)?|error code)[: =]+([45]\d\d)\b", raw)
@@ -53,12 +59,12 @@ def transport(message, fallback):
     for cause in ("timed out", "timeout", "rate limit", "temporarily unavailable",
                   "connection reset", "connection refused", "temporary failure in name resolution"):
         if cause in raw.lower():
-            kind = "timeout" if cause in ("timed out", "timeout") else "transient_infrastructure"
+            kind: FailureKind = "timeout" if cause in ("timed out", "timeout") else "transient_infrastructure"
             return Failure(kind, f"{fallback}: {cause}")
     return Failure("infrastructure", fallback)
 
 
-def diagnose(error):
+def diagnose(error: BaseException) -> Failure:
     if isinstance(error, Failure):
         return error
     if isinstance(error, subprocess.TimeoutExpired):
@@ -85,13 +91,13 @@ BURST = 3  # Stops unattended retry storms, not a daily or cumulative limit.
 
 
 class Journal:
-    def __init__(self, folder, inputs, guard):
+    def __init__(self, folder: Path, inputs: dict[str, str], guard: Callable[[], None]) -> None:
         need(folder.resolve() == folder, "unexpected planning symlink")
         folder.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.folder, self.guard = folder, guard
         self.binding = sha(canonical(inputs))
-        self.history = []
-        self.cache = {}
+        self.history: list[Record] = []
+        self.cache: dict[str, tuple[str, Record]] = {}
         reservations = []
         for path in folder.iterdir():
             need(not path.is_symlink(), "unexpected planning symlink")
@@ -103,7 +109,7 @@ class Journal:
         for _, _, path in sorted(reservations):
             self.load(path)
 
-    def load(self, path):
+    def load(self, path: Path) -> None:
         raw = path.read_bytes()
         outcome = path.with_suffix(".json")
         if not raw.startswith(b"{"):
@@ -128,7 +134,7 @@ class Journal:
             need(row["digest"] == sha(canonical([row["reservation"], row["result"]])), "changed planner receipt")
             self.cache[start["role"]] = start["prompt"], row["result"]
 
-    def reserve(self, role, prompt, correction=""):
+    def reserve(self, role: str, prompt: str, correction: str="") -> Path:
         day = now().date().isoformat()
         serial = max((int(r["attempt"].split("-")[-1]) for r in self.history
                       if r["attempt"].startswith(day + "-")), default=0) + 1
@@ -138,13 +144,13 @@ class Journal:
                               submitted=sha((prompt + correction).encode())))
         return path
 
-    def run(self, role, prompt, invoke, validate):
+    def run(self, role: str, prompt: str, invoke: Invocation, validate: Callable[[Record], object]) -> Record:
         self.guard()
         if role in self.cache:
-            fingerprint, value = self.cache[role]
+            fingerprint, cached = self.cache[role]
             need(fingerprint == sha(prompt.encode()), "cached planner prompt changed")
-            validate(value)
-            return value
+            validate(cached)
+            return cached
         if self.history and (wait := self.history[-1].get("retry_after")):
             until = datetime.fromisoformat(self.history[-1]["end"]) + timedelta(seconds=wait)
             need(now() >= until, f"respect provider Retry-After until {until.isoformat()}")
@@ -184,3 +190,4 @@ class Journal:
                        reservation=reservation, digest=digest, result=value, usage=value.get("usage")))
             self.load(path)
             return value
+        raise RuntimeError("empty planner burst")

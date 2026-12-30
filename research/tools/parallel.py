@@ -1,5 +1,9 @@
 """Opt-in foreground Hermes workbench. Prepare candidates, never grade or publish."""
 
+from __future__ import annotations
+
+from .models import Record
+
 import argparse
 import hashlib
 import json
@@ -29,13 +33,13 @@ FOCUS = {
 }
 
 
-def preview(lab=handoff.LAB):
+def preview(lab: Path=handoff.LAB) -> Record:
     action = study.cycle(lab)
     need(action.startswith('TRIAGE:'), 'finish recovery or the registered study first: ' + action.splitlines()[0])
     return specification(lab, study.active(lab=lab), FOCUS)
 
 
-def specification(lab, key, focus):
+def specification(lab: Path, key: str, focus: dict[str, str]) -> Record:
     _, parked, turns = handoff.history(lab, key.split(':')[0])
     need(not parked and all(n < 3 for n in turns.values()), 'resolve parked papers or stalls in the normal cycle')
     need(focus.keys() == publication.TRACKS.keys(), 'expected one brief per manuscript')
@@ -50,7 +54,7 @@ def specification(lab, key, focus):
                 assignments=assignments, model=next_search.MODEL, calendar=publication.stage())
 
 
-def brief(spec, paper):
+def brief(spec: Record, paper: str) -> str:
     headings = '\n'.join('## ' + s for s in SECTIONS)
     scope = 'Local candidate work only. The normal lab key is RESERVED. Do not execute or repeat its test.'
     task = '''Select ONE distinct unchecked dependency affecting this paper's next gate. The focus above
@@ -106,11 +110,11 @@ Do not describe self-checking as external review. Preserve any supporting files 
 No grade. Summarize what the integrator must verify and stop.'''
 
 
-def folder(lab, key):
+def folder(lab: Path, key: str) -> Path:
     return handoff.local(lab.parent / 'build/parallel' / key.split(':')[1])
 
 
-def fingerprint(directory):
+def fingerprint(directory: Path) -> str:
     hashes = {}
     for path in handoff.local(directory).rglob('*'):
         if handoff.local(path).is_dir():
@@ -121,7 +125,7 @@ def fingerprint(directory):
     return sha(planning.canonical(hashes))
 
 
-def prepare(root, lane, paper, spec):
+def prepare(root: Path, lane: Path, paper: str, spec: Record) -> str:
     work = lane / 'work'
     work.mkdir(parents=True)
     # A separate empty Git directory stops accidental discovery of the parent's origin.
@@ -151,7 +155,7 @@ def prepare(root, lane, paper, spec):
     return fingerprint(work / 'research')
 
 
-def launch(lane, model):
+def launch(lane: Path, model: str) -> subprocess.Popen[bytes]:
     args = ['hermes', 'chat', '--oneshot', '--ignore-rules', '--provider', 'openai-codex',
             '-m', model, '--reasoning', 'high', '--max-turns', '150', '-t', 'terminal,file,web,vision',
             '--format', 'stream-json', '--query-file', '-']
@@ -160,7 +164,7 @@ def launch(lane, model):
         return subprocess.Popen(args, cwd=lane / 'work', stdin=prompt, stdout=events, stderr=errors)
 
 
-def read_succeeded(output):
+def read_succeeded(output: str) -> bool:
     # Hermes stream-json clips tool output, not the agent's actual read. Accept
     # that specific content preview, never a clipped error or partial write.
     if len(output) == 5003 and output.endswith('...'):
@@ -169,7 +173,7 @@ def read_succeeded(output):
     return bool(data.get('content')) and not data.get('error')
 
 
-def collect(lane, model, *, registered=None):
+def collect(lane: Path, model: str, *, registered: str | None=None) -> Record:
     work = lane / 'work'
     starts, ends, calls = [], [], {}
     read_draft = False
@@ -227,7 +231,7 @@ def collect(lane, model, *, registered=None):
                 usage=next_search.usage(ends[0]), outputs=fingerprint(work / 'out'))
 
 
-def check_source(lab, spec):
+def check_source(lab: Path, spec: Record) -> None:
     root = lab.parent
     need(checkpoint.git(root, 'rev-parse', 'HEAD') == spec['revision'], 'source revision changed')
     name = spec['key'].split(':')[0]
@@ -242,7 +246,7 @@ def check_source(lab, spec):
         need(not checkpoint.git(root, 'diff', *flags, '--name-only', '--', 'research'), 'dirty research inputs')
 
 
-def event_digest(lane):
+def event_digest(lane: Path) -> str | None:
     path = handoff.local(lane / 'events.jsonl')
     if not path.exists():  # Launch can fail before creating the stream.
         return None
@@ -251,19 +255,19 @@ def event_digest(lane):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def events_match(lane, row):
+def events_match(lane: Path, row: Record) -> bool:
     digest = event_digest(lane)
     if digest is None and not (row['state'] == 'failed' and row.get('launch_failed') is True):
         return False
     return 'events_sha256' in row and row['events_sha256'] == digest
 
 
-def write_receipt(lane, spec, result):
+def write_receipt(lane: Path, spec: Record, result: Record) -> None:
     planning.write_once(lane / 'receipt.json', dict(result, paper=lane.name, key=spec['key'],
                         events_sha256=event_digest(lane), finished=planning.now().isoformat()))
 
 
-def finish_lane(lane, job, spec, expected, deadline):
+def finish_lane(lane: Path, job: subprocess.Popen[bytes], spec: Record, expected: str, deadline: float) -> None:
     try:
         need(job.wait(timeout=max(0, deadline - time.monotonic())) == 0, 'nonzero client exit')
         need(fingerprint(lane / 'work/research') == expected, 'research inputs changed')
@@ -279,12 +283,12 @@ def finish_lane(lane, job, spec, expected, deadline):
     write_receipt(lane, spec, result)
 
 
-def run(lab=handoff.LAB):
+def run(lab: Path=handoff.LAB) -> None:
     spec = preview(lab)
     dispatch(lab, spec, folder(lab, spec['key']))
 
 
-def dispatch(lab, spec, batch, *, ready=None):
+def dispatch(lab: Path, spec: Record, batch: Path, *, ready: Path | None=None) -> None:
     root = lab.parent
     need(not batch.exists(), 'already reserved; inspect receipts, never reroll')
     subprocess.run(['make', '--no-print-directory', 'check'], cwd=root, check=True)
@@ -334,7 +338,7 @@ def dispatch(lab, spec, batch, *, ready=None):
         check_source(lab, spec)
 
 
-def status(lab=handoff.LAB):
+def status(lab: Path=handoff.LAB) -> dict[str, str]:
     key = study.active(lab=lab)
     batch = folder(lab, key)
     states = {}
@@ -356,7 +360,7 @@ def status(lab=handoff.LAB):
     return states
 
 
-def review(lab=handoff.LAB):
+def review(lab: Path=handoff.LAB) -> str:
     spec = preview(lab)
     batch = folder(lab, spec['key'])
     need(set(status(lab).values()) == {'candidate'}, 'incomplete or changed round; inspect individual receipts')
@@ -382,7 +386,7 @@ Read only: no grades, file changes, Git writes, publication or execution of the 
 ''' + '\n'.join(reports)
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('preview', 'run', 'status', 'review'))
     action = parser.parse_args().action

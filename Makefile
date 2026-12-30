@@ -38,3 +38,9 @@ plan:
 finish:
 	@python3 -m research.tools.handoff finish
 	@$(MAKE) --no-print-directory check
+
+.PHONY: typecheck
+MYPY ?= .venv/bin/mypy
+typecheck:
+	@command -v $(MYPY) >/dev/null || { printf '%s\n' 'Install mypy in .venv (see research/architecture.md)'; exit 1; }
+	@$(MYPY) --config-file mypy.ini

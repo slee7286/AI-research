@@ -4,16 +4,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def need(condition, message):
+class IntegrityError(ValueError):
+    """A research invariant failed; never continue the current transition."""
+
+
+class SchemaError(IntegrityError):
+    """An untrusted record cannot be interpreted safely."""
+
+
+class HistoryError(IntegrityError):
+    """The on-disk chain does not match its index or its evidence."""
+
+
+def need(condition: object, message: str) -> None:
     if not condition:
-        raise ValueError(message)
+        raise IntegrityError(message)
 
 
-def sha(data):
+def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def trial_matches(text, key):
+def trial_matches(text: str, key: str) -> bool:
     """An explicit declaration takes precedence over keys mentioned in notes."""
     forms = (key, f"`{key}`")
     declared = [line.partition(":")[2].strip() for line in text.splitlines()
