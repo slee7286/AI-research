@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [colt-pending-width-certificate](colt-pending-width-certificate.md) — COLT: registered matching upper-bound test.
 - [hudiani-published-excursion-credit](hudiani-published-excursion-credit.md) — ICML D1: [published pages authenticated](hudiani-published-excursion-credit-sources.json). [Direct transfer fails, including the selected interval](../proofs/published-excursion.md). [Manuscript credit](../paper/last-iterate-sgd/README.md#question). [Fail for transfer, written 2](hudiani-published-excursion-credit-result.json).
 - [colt-selected-view-hazard](colt-selected-view-hazard.md) — COLT: [one bias for every randomized route](../proofs/selected-view-hazard.md) · [sources](colt-selected-view-hazard-sources.json) · [theorem](../paper/colt/chain-retirement.md#a-lower-bound-for-randomized-routing). [Pass, written 2](colt-selected-view-hazard-result.json).
 - [published-discrete-clock-credit](published-discrete-clock-credit.md) — ICML D1: [published comparison](../proofs/published-discrete-clock.md) · [sources](published-discrete-clock-credit-sources.json). Credit the flow, not a prescribed-step lower bound. [Pass, written 2](published-discrete-clock-credit-result.json).
