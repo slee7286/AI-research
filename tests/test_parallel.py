@@ -11,10 +11,7 @@ from unittest.mock import Mock, patch
 from research.tools import parallel, publication
 from research.tools.common import sha
 
-if __package__:
-    from .test_checkpoint import git, repository
-else:
-    from test_checkpoint import git, repository
+from tests.test_checkpoint import git, repository
 
 
 # A real process barrier: serial execution cannot pass this fixture.
@@ -81,7 +78,7 @@ emit(type='result', exit_code=0, session_id='session-'+('colt' if fault == 'shar
 
 
 class PaperLab(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         tmp = self.enterContext(tempfile.TemporaryDirectory())
         self.root = Path(tmp).resolve() / 'work'
         self.lab = self.root / 'research'
@@ -116,7 +113,7 @@ class PaperLab(unittest.TestCase):
 
 
 class Parallel(PaperLab):
-    def test_preview_is_local_read_only_and_distinguishes_the_frozen_study(self):
+    def test_preview_is_local_read_only_and_distinguishes_the_frozen_study(self) -> None:
         spec = parallel.preview(self.lab)
         self.assertEqual(spec['key'], self.key)
         self.assertEqual(spec['revision'], self.tip)
@@ -127,7 +124,7 @@ class Parallel(PaperLab):
         self.assertFalse((self.root / 'build').exists())
         self.assertEqual(git(self.root, 'status', '--porcelain', '-uno'), '')
 
-    def test_four_overlapping_sessions_one_read_only_checkout(self):
+    def test_four_overlapping_sessions_one_read_only_checkout(self) -> None:
         (self.root / 'private').mkdir()
         (self.lab / 'untracked.md').write_text('unrelated')
         first = next(iter(publication.TRACKS))
@@ -146,7 +143,7 @@ class Parallel(PaperLab):
         self.assertEqual(git(self.root, 'status', '--porcelain', '-uno'), '')
         self.assertFalse((self.studies / 'frozen.md').exists())
 
-    def test_rejects_incomplete_stream_fallback_or_missing_check_without_reroll(self):
+    def test_rejects_incomplete_stream_fallback_or_missing_check_without_reroll(self) -> None:
         with patch.dict(os.environ, FAULT_colt='partial', FAULT_uai='fallback', FAULT_icalp='no-check'):
             parallel.run(self.lab)
         self.assertEqual(parallel.status(self.lab), {
@@ -158,25 +155,25 @@ class Parallel(PaperLab):
         (self.store / 'colt/events.jsonl').unlink()
         self.assertEqual(parallel.status(self.lab)['colt'], 'changed')
 
-    def test_rejects_missing_context_premature_measurement_and_mutation(self):
+    def test_rejects_missing_context_premature_measurement_and_mutation(self) -> None:
         with patch.dict(os.environ, {'FAULT_last-iterate-sgd': 'no-read', 'FAULT_colt': 'early',
                                      'FAULT_icalp': 'rewrite', 'FAULT_uai': 'edit'}):
             parallel.run(self.lab)
         self.assertEqual(set(parallel.status(self.lab).values()), {'failed'})
 
-    def test_rejects_out_of_bounds_incomplete_or_unverified_final_work(self):
+    def test_rejects_out_of_bounds_incomplete_or_unverified_final_work(self) -> None:
         with patch.dict(os.environ, {'FAULT_last-iterate-sgd': 'outside', 'FAULT_colt': 'blank',
                                      'FAULT_icalp': 'unverified', 'FAULT_uai': 'swap'}):
             parallel.run(self.lab)
         self.assertEqual(set(parallel.status(self.lab).values()), {'failed'})
 
-    def test_review_requires_four_distinct_sessions(self):
+    def test_review_requires_four_distinct_sessions(self) -> None:
         with patch.dict(os.environ, FAULT_uai='shared'):
             parallel.run(self.lab)
         with self.assertRaisesRegex(ValueError, 'separate Hermes sessions'):
             parallel.review(self.lab)
 
-    def test_hermes_clipped_read_preview_is_not_a_missing_or_failed_read(self):
+    def test_hermes_clipped_read_preview_is_not_a_missing_or_failed_read(self) -> None:
         (self.lab / 'paper/colt/draft.md').write_text('long line\n' * 800)
         git(self.root, 'commit', '-qam', 'Long manuscript')
         git(self.root, 'push', '-q', 'origin', 'main')
@@ -185,7 +182,7 @@ class Parallel(PaperLab):
         self.assertEqual(parallel.status(self.lab), {
             'last-iterate-sgd': 'candidate', 'colt': 'candidate', 'icalp': 'failed', 'uai': 'failed'})
 
-    def test_review_checks_evidence_and_rejects_changed_report(self):
+    def test_review_checks_evidence_and_rejects_changed_report(self) -> None:
         parallel.run(self.lab)
         message = parallel.review(self.lab)
         for paper in publication.TRACKS:
@@ -195,7 +192,7 @@ class Parallel(PaperLab):
         with self.assertRaisesRegex(ValueError, 'incomplete'):
             parallel.review(self.lab)
 
-    def test_review_rejects_raw_event_changes_even_if_summary_is_identical(self):
+    def test_review_rejects_raw_event_changes_even_if_summary_is_identical(self) -> None:
         parallel.run(self.lab)
         lane = self.store / 'uai'
         events = lane / 'events.jsonl'
@@ -206,13 +203,13 @@ class Parallel(PaperLab):
             parallel.review(self.lab)
         self.assertEqual(parallel.status(self.lab)['uai'], 'changed')
 
-    def test_registered_work_blocks_launch(self):
+    def test_registered_work_blocks_launch(self) -> None:
         (self.studies / 'frozen.md').write_text('Original key: ' + self.key)
         with self.assertRaisesRegex(ValueError, 'RESUME'):
             parallel.run(self.lab)
         self.assertFalse(self.store.exists())
 
-    def test_pending_publication_and_dirty_inputs_block_before_dispatch(self):
+    def test_pending_publication_and_dirty_inputs_block_before_dispatch(self) -> None:
         pending = self.root / '.git/research-push.pending'
         pending.write_text(self.tip)
         with self.assertRaisesRegex(ValueError, 'RECOVER'):
@@ -226,14 +223,14 @@ class Parallel(PaperLab):
             parallel.run(self.lab)
         self.assertFalse(self.store.exists())
 
-    def test_timeout_receipt_hashes_events_only_after_reaping_client(self):
+    def test_timeout_receipt_hashes_events_only_after_reaping_client(self) -> None:
         lane = self.store / 'colt'
         lane.mkdir(parents=True)
         events = lane / 'events.jsonl'
         events.touch()
         job = Mock()
 
-        def wait(timeout=None):
+        def wait(timeout: float | None = None) -> int:
             if timeout is not None:
                 raise subprocess.TimeoutExpired('fixture', timeout)
             job.kill.assert_called_once()
@@ -241,13 +238,13 @@ class Parallel(PaperLab):
             return -9
 
         job.wait.side_effect = wait
-        parallel.finish_lane(lane, job, dict(key=self.key), None, 0)
+        parallel.finish_lane(lane, job, dict(key=self.key), "unreachable", 0)
         row = json.loads((lane / 'receipt.json').read_bytes())
         self.assertEqual(row['state'], 'timeout')
         self.assertEqual(events.read_bytes(), b'last partial output\xff')
         self.assertEqual(row['events_sha256'], sha(events.read_bytes()))
 
-    def test_timeout_preserves_other_reports(self):
+    def test_timeout_preserves_other_reports(self) -> None:
         with patch.dict(os.environ, {'FAULT_last-iterate-sgd': 'hang'}), patch.object(parallel, 'SECONDS', 1):
             parallel.run(self.lab)
         states = parallel.status(self.lab)

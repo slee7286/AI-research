@@ -2,26 +2,22 @@
 
 import json
 import os
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
-from research.tools import checkpoint, four, handoff, publication, study
+from research.tools import checkpoint, four, handoff, parallel, publication, study
 from research.tools.common import sha
+from research.tools.models import Record
+from tests import test_committee
+from tests import test_parallel as fixture
+from tests.test_checkpoint import git
 
-if __package__:
-    from . import test_parallel as fixture
-    from . import test_planning
-else:
-    import test_parallel as fixture
-    import test_planning
-
-
-git = fixture.git
 PAPERS = publication.TRACKS
 
 
 class Four(fixture.PaperLab):
-    def setUp(self):
+    def setUp(self) -> None:
         super().setUp()
         self.store = self.root / 'build/four' / self.key.split(':')[1]
         self.trial = self.studies / 'frozen.md'
@@ -39,7 +35,7 @@ class Four(fixture.PaperLab):
         self.enterContext(patch.object(handoff, 'ROOT', self.root))
         self.enterContext(patch.object(handoff, 'LAB', self.lab))
 
-    def prepare(self):
+    def prepare(self) -> None:
         self.registration = f'Original key: {self.key}\n<!-- four-paper:v1 -->\n'
         for paper in PAPERS:
             self.registration += (f'\n## Arm: {paper}\nQuestion: Test {paper}?\n'
@@ -49,7 +45,7 @@ class Four(fixture.PaperLab):
         self.trial.write_text(self.registration)
         self.ledger.write_text(self.ledger.read_text() + '[Frozen](frozen.md)\n')
 
-    def test_single_prompt_and_registration_before_dispatch(self):
+    def test_single_prompt_and_registration_before_dispatch(self) -> None:
         self.assertIn('make four-run', four.prompt(self.lab))
         self.assertIn('TRIAGE', four.cycle(self.lab))
         self.assertFalse(self.store.exists())
@@ -70,18 +66,18 @@ class Four(fixture.PaperLab):
         with self.assertRaisesRegex(ValueError, 'registered|reserved'):
             four.run(self.key, self.lab)
 
-    def test_workspace_failure_preserves_the_original_dispatch_right(self):
+    def test_workspace_failure_preserves_the_original_dispatch_right(self) -> None:
         self.prepare()
         ready = four.reservation(self.lab, self.key)
-        prepare = four.parallel.prepare
-        launch = four.parallel.launch
+        prepare = parallel.prepare
+        launch = parallel.launch
 
-        def fail_setup(root, lane, paper, spec):
+        def fail_setup(root: Path, lane: Path, paper: str, spec: Record) -> None:
             prepare(root, lane, paper, spec)
             raise OSError('workspace full')
 
-        with patch.object(four.parallel, 'prepare', side_effect=fail_setup), \
-                patch.object(four.parallel, 'launch') as start:
+        with patch.object(parallel, 'prepare', side_effect=fail_setup), \
+                patch.object(parallel, 'launch') as start:
             with self.assertRaisesRegex(OSError, 'workspace full'):
                 four.run(self.key, self.lab)
             start.assert_not_called()
@@ -90,48 +86,48 @@ class Four(fixture.PaperLab):
         self.assertIn('four-run', four.cycle(self.lab))
         original = ready.stat().st_ino
 
-        def start_once(lane, model):
+        def start_once(lane: Path, model: str) -> subprocess.Popen[bytes]:
             self.assertFalse(ready.exists())
             self.assertEqual((self.store / 'reservation.json').stat().st_ino, original)
             self.assertEqual(four.read(self.store / 'manifest.json')['inputs'].keys(), PAPERS.keys())
             return launch(lane, model)
 
-        with patch.object(four.parallel, 'launch', side_effect=start_once):
+        with patch.object(parallel, 'launch', side_effect=start_once):
             four.run(self.key, self.lab)
         four.review(self.key, self.lab)
 
-    def test_failed_reservation_move_withdraws_only_the_unstarted_batch(self):
+    def test_failed_reservation_move_withdraws_only_the_unstarted_batch(self) -> None:
         self.prepare()
         ready = four.reservation(self.lab, self.key)
         rename = Path.rename
 
-        def fail_move(path, target):
+        def fail_move(path: Path, target: Path) -> Path:
             if path == ready:
                 self.assertTrue((self.store / 'manifest.json').is_file())
                 raise OSError('cannot consume reservation')
             return rename(path, target)
 
-        with patch.object(Path, 'rename', fail_move), patch.object(four.parallel, 'launch') as start:
+        with patch.object(Path, 'rename', fail_move), patch.object(parallel, 'launch') as start:
             with self.assertRaisesRegex(OSError, 'cannot consume reservation'):
                 four.run(self.key, self.lab)
             start.assert_not_called()
         self.assertTrue(ready.is_file())
         self.assertFalse(self.store.exists())
 
-    def test_partial_startup_records_failure_and_reviews_remaining_workers_once(self):
+    def test_partial_startup_records_failure_and_reviews_remaining_workers_once(self) -> None:
         self.prepare()
         failed = list(PAPERS)[1]
-        launch = four.parallel.launch
+        launch = parallel.launch
         attempts = []
 
-        def start(lane, model):
+        def start(lane: Path, model: str) -> subprocess.Popen[bytes]:
             attempts.append(lane.name)
             if lane.name == failed:
                 (self.barrier / failed).touch()  # Release the three fixture processes.
                 raise OSError('spawn refused')
             return launch(lane, model)
 
-        with patch.object(four.parallel, 'launch', side_effect=start):
+        with patch.object(parallel, 'launch', side_effect=start):
             four.run(self.key, self.lab)
             four.review(self.key, self.lab)
             with self.assertRaisesRegex(ValueError, 'registered|reserved'):
@@ -147,10 +143,10 @@ class Four(fixture.PaperLab):
         with self.assertRaisesRegex(ValueError, 'changed'):
             four.review(self.key, self.lab)
 
-    def test_review_binds_raw_events_for_every_worker_state(self):
+    def test_review_binds_raw_events_for_every_worker_state(self) -> None:
         self.prepare()
         with patch.dict(os.environ, FAULT_colt='partial', FAULT_uai='hang'), \
-                patch.object(four.parallel, 'SECONDS', 1):
+                patch.object(parallel, 'SECONDS', 1):
             four.run(self.key, self.lab)
         four.review(self.key, self.lab)
         for paper, state in [('icalp', 'candidate'), ('colt', 'failed'), ('uai', 'timeout')]:
@@ -166,7 +162,7 @@ class Four(fixture.PaperLab):
                     four.review(self.key, self.lab)
             events.write_bytes(raw)
 
-    def test_missing_arm_or_different_key_never_publishes(self):
+    def test_missing_arm_or_different_key_never_publishes(self) -> None:
         self.prepare()
         with self.assertRaisesRegex(ValueError, 'frozen plan'):
             four.run('other:' + '0' * 64, self.lab)
@@ -176,7 +172,7 @@ class Four(fixture.PaperLab):
         self.assertEqual(self.tip, git(self.remote, 'rev-parse', 'main'))
         self.assertFalse(self.store.exists())
 
-    def test_read_frozen_plan_and_arm_before_work_and_pin_local_sources(self):
+    def test_read_frozen_plan_and_arm_before_work_and_pin_local_sources(self) -> None:
         papers = self.root / 'data/four/colt'
         papers.mkdir(parents=True)
         (papers / 'source.pdf').write_bytes(b'%PDF-1.4\nFixture only')
@@ -194,7 +190,7 @@ class Four(fixture.PaperLab):
         with self.assertRaisesRegex(ValueError, 'sources'):
             four.review(self.key, self.lab)
 
-    def test_shell_entry_requires_verified_closeout_even_if_hermes_exits_zero(self):
+    def test_shell_entry_requires_verified_closeout_even_if_hermes_exits_zero(self) -> None:
         with patch.object(four, 'launch_integrator') as launch:
             with self.assertRaisesRegex(ValueError, 'not closed'):
                 four.auto(self.lab)
@@ -202,8 +198,8 @@ class Four(fixture.PaperLab):
             self.assertIn(self.key, launch.call_args.args[1])
             self.assertFalse(self.store.exists())
 
-    def test_shell_entry_rechecks_the_original_key(self):
-        def integrate(lab, prompt):
+    def test_shell_entry_rechecks_the_original_key(self) -> None:
+        def integrate(lab: Path, prompt: str) -> None:
             self.assertEqual(lab, self.lab)
             self.assertIn('make four-grade', prompt)
             _, reviewed = self.stage_decision()
@@ -214,7 +210,7 @@ class Four(fixture.PaperLab):
             launch.assert_called_once()
         self.assertFalse((self.studies / 'trace-state.md').exists())
 
-    def test_registration_push_recovery_consumes_only_an_unused_local_reservation(self):
+    def test_registration_push_recovery_consumes_only_an_unused_local_reservation(self) -> None:
         self.prepare()
         hook = self.remote / 'hooks/pre-receive'
         hook.parent.mkdir(exist_ok=True)
@@ -235,12 +231,12 @@ class Four(fixture.PaperLab):
         with self.assertRaisesRegex(ValueError, 'registered'):
             four.run(self.key, self.lab)
 
-    def integrate(self):
+    def integrate(self) -> None:
         self.prepare()
         four.run(self.key, self.lab)
         self.grade = self.studies / 'frozen-result.json'
         self.draft = self.store / 'grade.json'
-        self.record: dict = dict(reviewed=four.review(self.key, self.lab), focus='icalp', arms={})
+        self.record: Record = dict(reviewed=four.review(self.key, self.lab), focus='icalp', arms={})
         paths = ['research/experiments/frozen.md', checkpoint.LEDGER, 'research/README.md']
         self.ledger.write_text(self.ledger.read_text() + 'Four negatives retained.\n')
         self.overview.write_text(self.overview.read_text().replace('written|', 'reviewed|'))
@@ -264,7 +260,7 @@ class Four(fixture.PaperLab):
                                 '- [frozen](experiments/frozen.md) — D1: Check logged.\n')
         self.draft.write_text(json.dumps(self.record))
 
-    def test_four_grades_share_one_handoff_not_one_verdict(self):
+    def test_four_grades_share_one_handoff_not_one_verdict(self) -> None:
         self.integrate()
         self.record['arms']['uai']['grade']['verdict'] = 'keep'
         self.draft.write_text(json.dumps(self.record))
@@ -283,7 +279,7 @@ class Four(fixture.PaperLab):
             four.grade(self.key, self.lab)
         self.assertFalse((self.studies / 'archive/frozen').exists())
 
-    def test_incomplete_grades_and_report_drift_cannot_be_published(self):
+    def test_incomplete_grades_and_report_drift_cannot_be_published(self) -> None:
         self.integrate()
         self.record['arms']['colt']['grade'].pop('independent_check')
         self.draft.write_text(json.dumps(self.record))
@@ -294,9 +290,10 @@ class Four(fixture.PaperLab):
         with self.assertRaisesRegex(ValueError, 'changed'):
             four.review(self.key, self.lab)
 
-    def test_preview_is_read_only_and_post_grade_manuscript_drift_stops_planning(self):
+    def test_preview_is_read_only_and_post_grade_manuscript_drift_stops_planning(self) -> None:
         self.integrate()
         packet = four.grade(self.key, self.lab, preview=True)
+        assert packet is not None
         self.assertIn('Selected arm: icalp', packet)
         self.assertFalse(self.grade.exists())
         four.grade(self.key, self.lab)
@@ -307,7 +304,7 @@ class Four(fixture.PaperLab):
         with self.assertRaisesRegex(ValueError, 'checkpoint'):
             study.cycle(self.lab)
 
-    def test_failed_worker_can_only_be_blocked_or_parked(self):
+    def test_failed_worker_can_only_be_blocked_or_parked(self) -> None:
         with patch.dict(os.environ, FAULT_uai='partial'):
             self.integrate()
         with self.assertRaisesRegex(ValueError, 'failed worker'):
@@ -318,10 +315,10 @@ class Four(fixture.PaperLab):
         four.grade(self.key, self.lab)
         self.assertEqual(json.loads(self.grade.read_bytes())['four']['arms']['uai']['grade']['verdict'], 'blocked')
 
-    def stage_decision(self):
+    def stage_decision(self) -> tuple[test_committee.Committee, str]:
         self.integrate()
         four.grade(self.key, self.lab)
-        committee = test_planning.Committee()
+        committee = test_committee.Committee()
         self.addCleanup(committee.doCleanups)
         committee.setUp()
         handoff.complete(lab=self.lab, preview=True)
@@ -329,7 +326,7 @@ class Four(fixture.PaperLab):
         self.assertIn('four-finish', four.cycle(self.lab))
         return committee, sha((self.lab / '.handoff-pending.json').read_bytes())
 
-    def test_publish_checked_tree_and_verify_before_stopping(self):
+    def test_publish_checked_tree_and_verify_before_stopping(self) -> None:
         committee, reviewed = self.stage_decision()
         tip = git(self.remote, 'rev-parse', 'main')
         with self.assertRaisesRegex(ValueError, 'review'):
@@ -357,7 +354,7 @@ class Four(fixture.PaperLab):
         with self.assertRaisesRegex(ValueError, 'changed four-paper trial'):
             study.cycle(self.lab)
 
-    def test_interrupted_rollover_closes_without_rerunning_any_agent(self):
+    def test_interrupted_rollover_closes_without_rerunning_any_agent(self) -> None:
         committee, reviewed = self.stage_decision()
         with patch.object(checkpoint, 'close', side_effect=ValueError('interrupted')):
             with self.assertRaisesRegex(ValueError, 'advanced'):
@@ -367,7 +364,7 @@ class Four(fixture.PaperLab):
         self.assertIn('trace-state', four.verify(self.key, self.lab))
         self.assertEqual(len(committee.calls), 5)
 
-    def test_ordinary_result_cannot_bypass_four_paper_registration(self):
+    def test_ordinary_result_cannot_bypass_four_paper_registration(self) -> None:
         self.integrate()
         ordinary = dict(self.record['arms']['colt']['grade'], plan_sha256=self.key.split(':')[1],
                         stalled_turns={'colt': 0}, next_papers={'colt': 'What now?'})

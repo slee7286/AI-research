@@ -1,22 +1,35 @@
 """One Hermes integrator, four registered decisions, one verified publication."""
 
+from __future__ import annotations
+
 import argparse
 import fcntl
 import os
 import re
 import shutil
 import subprocess
+from pathlib import Path
 
-from . import checkpoint, handoff, parallel, planning, publication, study
-from .common import need, sha, trial_matches
+from . import checkpoint, handoff, next_search, parallel, planning, publication, study
+from .common import need, sha
+from .evidence import (
+    folder as folder,
+    reservation as reservation,
+    trial_path as trial_path,
+    registration as registration,
+    read as read,
+    evidence as evidence,
+    check_trial as check_trial,
+    PAPERS as PAPERS,
+    MARKER as MARKER,
+    BOUNDARY as BOUNDARY,
+)
+from .metrics import Metric, measured
+from .models import DESIGN as DESIGN
+from .validation import compose as compose
 
-PAPERS = publication.TRACKS
-MARKER = '<!-- four-paper:v1 -->'
-BOUNDARY = '\n## Outcomes\n'
-DESIGN = ('question', 'control', 'test', 'pass', 'fail', 'stop')
 
-
-def prompt(lab):
+def prompt(lab: Path) -> str:
     return f'''Run one autonomous four-paper research cycle in {lab.parent}. Start with make cycle
 and make four-cycle. Follow research/agent-lab.md and research/four.md. You are the independent
 integrator. Recover unfinished work first and stop after recovery. Otherwise retain the frozen
@@ -29,7 +42,7 @@ make four-finish and make four-verify. Leave every successor unstarted. Never ne
 Complete the workflow autonomously; do not stop at worker reports or ask me to relay prompts.'''
 
 
-def cycle(lab):
+def cycle(lab: Path) -> str:
     action = study.cycle(lab)
     if not action.startswith('TRIAGE:'):
         return action + '\nRecovery only. Do not start another round.'
@@ -37,42 +50,10 @@ def cycle(lab):
     need(not parallel.folder(lab, spec['key']).exists(), 'local candidate round exists; reconcile before measuring')
     return (action + '\nFOUR: follow research/four.md instead of the single-arm registration. '
             'Freeze all four arms; keep next.md binding for ' + ', '.join(spec['reserved']) + '.\n'
-            'After disclosure review: make four-run KEY=' + spec['key'])
+            f"After disclosure review: make four-run KEY={spec['key']}")
 
 
-def folder(lab, key):
-    return handoff.local(lab.parent / 'build/four' / key.split(':')[1])
-
-
-def reservation(lab, key):
-    return handoff.local(folder(lab, key).with_suffix('.ready.json'))
-
-
-def trial_path(lab, key):
-    return handoff.local(lab / 'experiments' / (key.split(':')[0] + '.md'))
-
-
-def registration(raw, key):
-    text = raw.decode()
-    need(trial_matches(text, key) and text.splitlines().count(MARKER) == 1, 'missing four-paper key or marker')
-    need(text.count(BOUNDARY) == 1 and text.endswith(BOUNDARY), 'end registration with ## Outcomes')
-    blocks = re.split(r'(?m)^## Arm: ', text[:-len(BOUNDARY)])[1:]
-    arms = {block.partition('\n')[0]: block.partition('\n')[2].strip() for block in blocks}
-    need(len(blocks) == 4 and arms.keys() == PAPERS.keys(), 'register exactly the four paper IDs once')
-    questions = set()
-    for paper, block in arms.items():
-        values = {}
-        for name in DESIGN:
-            rows = re.findall(rf'(?m)^{name.title()}: (.*)$', block)
-            need(len(rows) == 1 and rows[0].strip(), f'{paper}: expected one {name.title()}: line')
-            values[name] = rows[0].strip().casefold()
-        need(values['pass'] != values['fail'], f'{paper}: identical pass and fail')
-        questions.add(values['question'])
-    need(len(questions) == 4, 'four distinct decisions required')
-    return arms
-
-
-def local_sources(root, paper):
+def local_sources(root: Path, paper: str) -> str:
     """Only explicitly staged, flat per-paper source folders go to the workers."""
     directory = handoff.local(root / 'data/four' / paper)
     if directory.exists():
@@ -83,7 +64,7 @@ def local_sources(root, paper):
     return parallel.fingerprint(directory)
 
 
-def run(key, lab):
+def run(key: str, lab: Path) -> None:
     preflight = study.preflight(key, lab=lab)
     root = lab.parent
     trial = trial_path(lab, key)
@@ -121,127 +102,13 @@ def run(key, lab):
     parallel.dispatch(lab, spec, batch, ready=ready)
 
 
-def read(path):
-    return handoff.read_grade(handoff.local(path).read_bytes())
-
-
-def evidence(key, lab):
-    """Reconcile the four local streams with the exact published registration."""
-    batch = folder(lab, key)
-    manifest = read(batch / 'manifest.json')
-    revision = manifest['revision']
-    need(manifest['key'] == key and manifest['model'] == parallel.next_search.MODEL, 'wrong manifest')
-    root = lab.parent
-    need(re.fullmatch('[0-9a-f]{40,64}', revision) and
-         checkpoint.git(root, 'merge-base', 'HEAD', revision) == revision, 'detached registration')
-    trial = trial_path(lab, key)
-    prefix, marker, _ = trial.read_bytes().partition(BOUNDARY.encode())
-    raw = prefix + marker
-    arms = registration(raw, key)
-    need(sha(raw) == manifest['registration'] and
-         checkpoint.git(root, 'rev-parse', f'{revision}:{trial.relative_to(root)}') ==
-         checkpoint.git(root, 'hash-object', '--stdin', stdin=raw), 'registration changed')
-    sessions, receipts = set(), {}
-    for paper in PAPERS:
-        lane = batch / paper
-        need(arms[paper] in manifest['assignments'][paper] and
-             handoff.local(lane / 'brief.txt').read_text() == parallel.brief(manifest, paper), 'changed brief')
-        path = handoff.local(lane / 'receipt.json')
-        need(path.exists(), f'{paper}: unknown completion; investigate without relaunching')
-        row = read(path)
-        need(row['paper'] == paper and row['key'] == key, 'wrong receipt')
-        need(parallel.events_match(lane, row), f'{paper}: changed worker events')
-        state = row['state']
-        if state == 'candidate':
-            need(parallel.fingerprint(lane / 'work/research') == manifest['inputs'][paper], 'changed inputs')
-            need(parallel.fingerprint(lane / 'work/data/sources') == manifest['sources'][paper], 'changed sources')
-            actual = parallel.collect(lane, manifest['model'], registered=key)
-            need(all(row[k] == v for k, v in actual.items()), 'changed worker evidence')
-            need(row['session'] not in sessions, 'expected distinct sessions')
-            sessions.add(row['session'])
-        else:
-            need(state in ('failed', 'timeout') and row['error'], 'unknown worker state')
-        receipts[paper] = dict(state=state, receipt_sha256=sha(path.read_bytes()))
-    return dict(key=key, revision=revision, registration=sha(raw), receipts=receipts,
-                manifest_sha256=sha((batch / 'manifest.json').read_bytes()))
-
-
-def review(key, lab):
+def review(key: str, lab: Path) -> str:
     need(study.cycle(lab).startswith('RESUME:'), 'recover first')
     study.active(key, lab=lab)
     return sha(planning.canonical(evidence(key, lab)))
 
 
-def compose(before, record):
-    """Derive the normal routing fields, never pool proof strength across papers."""
-    proof = record['evidence']
-    need(proof['key'] == f'{handoff.study(before)}:{sha(before)}', 'four-paper key mismatch')
-    arms, focus = record['arms'], record['focus']
-    need(isinstance(arms, dict) and isinstance(proof['receipts'], dict) and
-         arms.keys() == proof['receipts'].keys() == PAPERS.keys(), 'expected four reviewed grades')
-    need(focus in arms, 'choose one focus from the four papers')
-    turns, deadlocks, questions = {}, {}, {}
-    for paper, arm in arms.items():
-        need(set(arm) <= {'grade', 'next', 'stalled_turns', 'deadlock', 'no_change'}, 'unexpected arm field')
-        row = arm['grade']
-        need(not set(row).intersection(('four', 'stalled_turns', 'deadlocks', 'reopened', 'next_papers',
-                                        'plan_sha256')), 'routing belongs to the integrator')
-        handoff.validate_finding(row)
-        publication.audit(row)
-        need(isinstance(row.get('independent_check'), str) and row['independent_check'].strip(),
-             f'{paper}: missing independent_check')
-        if row['evidence_level'] in publication.THEORY:
-            need('maturity' in row, f'{paper}: record proof maturity')
-        if proof['receipts'][paper]['state'] != 'candidate':
-            need(row['verdict'] in ('blocked', 'park') and row['evidence_level'] == 'none',
-                 f'{paper}: failed worker cannot support a finding')
-        turns[paper] = arm['stalled_turns']
-        if 'deadlock' in arm:
-            need('next' not in arm, 'never assign work to a deadlocked paper')
-            deadlocks[paper] = arm['deadlock']
-            continue
-        proposal = arm['next']
-        need(set(proposal) == set(DESIGN), f'{paper}: incomplete next proposal')
-        for name in DESIGN:
-            handoff.text(proposal[name])
-        question = proposal['question']
-        need(question.endswith('?') and len(question.encode()) <= 320 and proposal['pass'] != proposal['fail'],
-             f'{paper}: invalid next question or identical outcomes')
-        questions[paper] = question
-    need(focus in questions and len(set(questions.values())) == len(questions), 'choose distinct viable successors')
-    primary = handoff.paper_ids(before, fixed=True)[0]
-    return dict(arms[primary]['grade'], plan_sha256=sha(before), four=record, stalled_turns=turns,
-                deadlocks=deadlocks, next_papers={focus: questions[focus]})
-
-
-def check_trial(lab, before, result, *, live):
-    key = f'{handoff.study(before)}:{sha(before)}'
-    trial = trial_path(lab, key)
-    raw = trial.read_bytes() if trial.exists() else b''
-    need((MARKER.encode() in raw.splitlines()) == ('four' in result), 'four-paper trial requires four grades')
-    if 'four' not in result:
-        return
-    record = result['four']
-    need(record['trial_sha256'] == sha(raw), 'changed four-paper trial')
-    prefix, marker, reviews = raw.partition(BOUNDARY.encode())
-    registration(prefix + marker, key)
-    need(sha(prefix + marker) == record['evidence']['registration'], 'changed four-paper registration')
-    blocks = re.split(r'(?m)^## Review: ', reviews.decode())[1:]
-    need(len(blocks) == 4 and {b.partition('\n')[0] for b in blocks if b.partition('\n')[2].strip()} == PAPERS.keys(),
-         'write one independent review per paper in the trial')
-    if live:
-        need(record['evidence'] == evidence(key, lab), 'changed four-paper evidence')
-        root = lab.parent
-        need(checkpoint.git(root, 'rev-parse', 'HEAD') == record['integrated'] and not
-             checkpoint.git(root, 'diff', 'HEAD', '--name-only', '--', 'research/paper', 'research/proofs',
-                            'research/README.md', checkpoint.LEDGER, str(trial.relative_to(root))),
-             'restore the reviewed evidence checkpoint before planning or closing')
-        draft = read(folder(lab, key) / 'grade.json')
-        need(draft == dict(reviewed=sha(planning.canonical(record['evidence'])),
-                           focus=record['focus'], arms=record['arms']), 'grade differs from reviewed draft')
-
-
-def grade(key, lab, *, preview=False):
+def grade(key: str, lab: Path, *, preview: bool = False) -> str | None:
     """Convert the integrator's four reviewed decisions into one write-once grade."""
     digest = review(key, lab)
     batch = folder(lab, key)
@@ -273,9 +140,10 @@ def grade(key, lab, *, preview=False):
         if preview:
             return context
         planning.write_once(lab / 'experiments' / (handoff.study(before) + '-result.json'), result)
+    return None
 
 
-def verify(key, lab):
+def verify(key: str, lab: Path) -> str:
     summary = study.verify(key, lab=lab)
     name = key.split(':')[0]
     root = lab.parent
@@ -303,7 +171,7 @@ def verify(key, lab):
     return summary + ' Four decisions verified on origin/main. No successor started.'
 
 
-def finish(key, reviewed, lab):
+def finish(key: str, reviewed: str, lab: Path) -> str:
     before = handoff.local(lab / 'next.md').read_bytes()
     name = handoff.study(before)
     need(key == f'{name}:{sha(before)}', 'not the frozen plan')
@@ -312,13 +180,14 @@ def finish(key, reviewed, lab):
     return verify(key, lab)
 
 
-def launch_integrator(lab, instructions):
+def launch_integrator(lab: Path, instructions: str) -> None:
     subprocess.run(['hermes', 'chat', '--oneshot', '--provider', 'openai-codex', '-m',
-                    parallel.next_search.MODEL, '--reasoning', 'high', '--max-turns', '250',
+                    next_search.MODEL, '--reasoning', 'high', '--max-turns', '250',
                     '--query-file', '-'], cwd=lab.parent, input=instructions, text=True, check=True)
 
 
-def auto(lab):
+@measured(Metric.COMMAND)
+def auto(lab: Path) -> str:
     """Shell entry. A successful client exit is not proof of published work."""
     root = lab.parent
     directory = os.open(root, os.O_DIRECTORY)
@@ -354,7 +223,7 @@ def auto(lab):
         os.close(directory)
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     actions = {'prompt': prompt, 'cycle': cycle, 'auto': auto}
     parser.add_argument('action', choices=(*actions, 'run', 'review', 'preview', 'grade', 'finish', 'verify'))
@@ -381,7 +250,7 @@ def main():
             grade(key, lab)
             print('Four grades recorded. Run make plan, inspect the decision, then make four-cycle.')
         elif action == 'finish':
-            print(finish(key, os.environ.get('REVIEWED'), lab))
+            print(finish(key, os.environ.get('REVIEWED', ''), lab))
         else:
             print(verify(key, lab))
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:

@@ -1,65 +1,63 @@
 """Test, commit and push one reviewed experiment milestone, never the whole checkout."""
 
+from __future__ import annotations
+
 import argparse
 import fcntl
 import os
 import re
 import subprocess
 import tempfile
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from .common import ROOT, need, sha, trial_matches
+from . import history
+from .common import ROOT, install, local, need, sha, sync_directory, trial_matches
+from .gitops import LEDGER as LEDGER, git as git
+from .metrics import Metric, measured
+from .models import encode
+from .portfolio import BACKLOG
+from .render import entry
 
 MAIN = "refs/heads/main"
 LAB = ROOT / "research"
 PLAN = "research/next.md"
-LEDGER = "research/experiments/README.md"
 INDEX = "research/experiments/archive/README.md"
 
 
-def git(root, *args, index=None, stdin=None):
-    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
-    if index is not None:
-        env["GIT_INDEX_FILE"] = str(index)
-    result = subprocess.run(
-        ["git", "--literal-pathspecs", *args], cwd=root, env=env,
-        capture_output=True, input=stdin, timeout=60, check=False,
-    )
-    # Git's diagnostics may repeat credentials embedded in a remote URL.
-    need(result.returncode == 0, f"git {args[0]} failed; check the repository and origin")
-    return result.stdout.decode().rstrip("\n")
-
-
 @contextmanager
-def locked(root):
+def locked(root: Path) -> Iterator[Path]:
     need(not any(os.getenv(k) for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE")),
          "use the checkout's own Git directory and index")
-    need(git(root, "rev-parse", "--show-toplevel") == str(root), "not the lab checkout")
-    directory = Path(git(root, "rev-parse", "--absolute-git-dir"))
+    paths = git(root, "rev-parse", "--show-toplevel", "--absolute-git-dir").split("\n")
+    need(len(paths) == 2 and paths[0] == str(root), "not the lab checkout")
+    directory = Path(paths[1])
     fd = os.open(directory, os.O_DIRECTORY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        need(git(root, "branch", "--show-current") == "main", "expected main")
-        need(git(root, "rev-parse", "--abbrev-ref", "@{upstream}") == "origin/main",
-             "expected main tracking origin/main")
+        try:
+            refs = git(root, "rev-parse", "--symbolic-full-name", "HEAD", "@{upstream}")
+        except ValueError as exc:
+            raise ValueError("expected main tracking origin/main") from exc
+        need(refs == MAIN + "\nrefs/remotes/origin/main", "expected main tracking origin/main")
         url = git(root, "remote", "get-url", "--push", "--all", "origin")
         need("\n" not in url and url == git(root, "remote", "get-url", "origin"),
              "expected one matching fetch and push destination")
         need(not any((directory / name).exists() for name in (
             "MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-apply", "rebase-merge",
         )), "finish the existing Git operation first")
-        yield directory / "research-push.pending"
+        yield local(directory / "research-push.pending")
     finally:
         os.close(fd)
 
 
-def remote_tip(root):
+def remote_tip(root: Path) -> str:
     row = git(root, "ls-remote", "--exit-code", "origin", MAIN)
     return row.split("\t")[0]
 
 
-def require_public_origin(url):
+def require_public_origin(url: str) -> None:
     # Offline rehearsals use only an absolute local bare repository.
     if os.environ.get("GIT_ALLOW_PROTOCOL") == "file" and Path(url).is_absolute():
         return
@@ -73,8 +71,9 @@ def require_public_origin(url):
     need(visibility.strip() == "PUBLIC", "research origin must be public")
 
 
-def push(root, pending):
+def push(root: Path, pending: Path) -> str:
     tip = pending.read_text().strip()
+    need(re.fullmatch(r"(?:[a-f0-9]{40}|[a-f0-9]{64})", tip), "invalid pending checkpoint identity")
     need(tip == git(root, "rev-parse", "HEAD"), "HEAD changed since the pending checkpoint")
     try:
         remote = remote_tip(root)
@@ -86,16 +85,18 @@ def push(root, pending):
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         raise ValueError(f"{exc}; checkpoint saved locally, run python3 -m research.tools.checkpoint retry") from exc
     pending.unlink()
+    sync_directory(pending.parent)
     return tip
 
 
-def retry(root):
+@measured(Metric.COMMAND)
+def retry(root: Path) -> str:
     with locked(root) as pending:
         need(pending.is_file(), "no pending checkpoint push")
         return push(root, pending)
 
 
-def review_path(root, path):
+def review_path(root: Path, path: str) -> None:
     need(re.fullmatch(r"(?:research|tests)/(?:[a-zA-Z0-9_][\w.-]*/)*[a-zA-Z0-9_][\w.-]*|README\.md|Makefile", path),
          f"expected a literal project file: {path}")
     file = root / path
@@ -110,7 +111,7 @@ def review_path(root, path):
         need(git(root, "ls-files", "--", path) == path, f"not a tracked deletion: {path}")
 
 
-def check_candidate(root, index, folder):
+def check_candidate(root: Path, index: Path, folder: Path) -> None:
     # A green dirty worktree can hide an unstaged dependency. Test exactly what will ship.
     folder.mkdir()
     git(root, "checkout-index", "--all", f"--prefix={folder}/", index=index)
@@ -122,7 +123,8 @@ def check_candidate(root, index, folder):
         raise ValueError("candidate failed make check:\n" + log[-2000:])
 
 
-def publish(root, subject, paths):
+@measured(Metric.COMMAND)
+def publish(root: Path, subject: str, paths: list[str]) -> str:
     """Leave unrelated files and the user's index intact. Never push an existing local lead."""
     need(paths and subject.strip() and subject.isprintable() and len(subject) <= 120,
          "supply a short subject and the exact files for one checkpoint")
@@ -157,26 +159,26 @@ def publish(root, subject, paths):
         need(git(root, "rev-parse", "HEAD") == base and git(root, "branch", "--show-current") == "main",
              "checkout changed during check")
         git(root, "commit", "-qm", subject, index=index)
-        tip = git(root, "rev-parse", "HEAD")
-        need(git(root, "show", "-s", "--format=%P %T", tip) == f"{base} {tree}",
+        tip, _, identity = git(root, "show", "-s", "--format=%H %P %T", "HEAD").partition(" ")
+        need(identity == f"{base} {tree}",
              "commit does not match the checked tree; inspect locally")
         need(not git(root, "diff", "--cached", "--name-only", base, "--", *paths),
              "index changed during commit; inspect locally")
         git(root, "restore", "--staged", f"--source={tip}", "--", *files)
-        pending.write_text(tip + "\n")
+        install(pending, (tip + "\n").encode())
         return push(root, pending)
 
 
-def head_matches(root, path, content):
-    need(git(root, "ls-tree", "--name-only", "HEAD", "--", path) == path,
+def head_matches(root: Path, path: str, content: bytes) -> bool:
+    row = git(root, "ls-tree", "-z", "HEAD", "--", path)
+    metadata, _, name = row.partition("\t")
+    need(name == path + "\0" and metadata.startswith(("100644 blob ", "100755 blob ")),
          f"{path} is missing from the committed baseline; review prior work separately")
-    return git(root, "rev-parse", f"HEAD:{path}") == git(root, "hash-object", "--stdin", stdin=content)
+    return metadata.split()[-1] == git(root, "hash-object", "--stdin", stdin=content)
 
 
-def save(token, subject, paths, *, lab=LAB):
-    from . import study
-
-    study.active(token, lab=lab)
+def save(token: str, subject: str, paths: list[str], *, lab: Path = LAB) -> str:
+    history.active(token, lab=lab)
     need(head_matches(lab.parent, PLAN, (lab / "next.md").read_bytes()),
          "commit the frozen plan baseline before checkpointing")
     need(all(p != PLAN and not p.startswith("research/experiments/archive/") for p in paths),
@@ -184,10 +186,8 @@ def save(token, subject, paths, *, lab=LAB):
     return publish(lab.parent, subject, paths)
 
 
-def register(token, *, lab=LAB):
-    from . import study
-
-    name = study.active(token, lab=lab).split(":")[0]
+def register(token: str, *, lab: Path = LAB) -> str:
+    name = history.active(token, lab=lab).split(":")[0]
     trial = f"research/experiments/{name}.md"
     need(trial_matches((lab.parent / trial).read_text(), token), "record the frozen key in the trial")
     need(f"]({name}.md)" in (lab.parent / LEDGER).read_text(), "link the trial in the ledger")
@@ -196,20 +196,18 @@ def register(token, *, lab=LAB):
     return save(token, f"Preregister {name}", [trial, LEDGER], lab=lab)
 
 
-def close(token, *, lab=LAB):
+def close(token: str, *, lab: Path = LAB) -> str:
     """Publish an already validated rollover. Never measure, grade or search here."""
-    from . import handoff, study
-
-    study.verify(token, lab=lab)
+    history.verify(token, lab=lab)
     root = lab.parent
     name = token.split(":")[0]
     trial = f"research/experiments/{name}.md"
     folder = f"research/experiments/archive/{name}"
-    result, decision = handoff.read_archive(root / folder)
+    result, decision = history.read_archive(root / folder)
     files = [PLAN, INDEX, f"{folder}/next.md", f"{folder}/decision.json",
              f"research/experiments/{name}-result.json", LEDGER, "research/README.md"]
     if "backlog_sha256" in decision:
-        backlog = handoff.local(lab / handoff.BACKLOG)
+        backlog = local(lab / BACKLOG)
         need(sha(backlog.read_bytes()) == decision["backlog_sha256"], "backlog changed after grading")
         files.append(str(backlog.relative_to(root)))
     if (root / trial).exists():
@@ -217,16 +215,16 @@ def close(token, *, lab=LAB):
     if not head_matches(root, PLAN, (root / PLAN).read_bytes()):
         need(head_matches(root, PLAN, (root / folder / "next.md").read_bytes()),
              "the archived plan is not the committed baseline")
-        line = handoff.entry(name, result, decision).encode()
+        line = entry(name, result, decision).encode()
         index = (root / INDEX).read_bytes()
         need(index.endswith(line) and head_matches(root, INDEX, index[:-len(line)]),
              "unexpected archive index edits")
         if not git(root, "ls-files", "--", trial):
             need(not git(root, "status", "--porcelain", "--", trial, LEDGER, "research/README.md"),
                  "unregistered study has additional edits; review them separately")
-        grades, _, _ = handoff.history(lab, decision["proposal"]["study"])
+        grades, _, _ = history.history(lab, decision["proposal"]["study"])
         sources = [(lab / "README.md").read_text(), (root / LEDGER).read_text(), grades[:-1]]
-        need(sha(handoff.encode(sources)) == decision["sources_sha256"], "handoff changed after grading")
+        need(sha(encode(sources)) == decision["sources_sha256"], "handoff changed after grading")
     else:
         need(not git(root, "status", "--porcelain", "--", *files), "already committed; unexpected edits")
     return publish(root, f"Record {name}: {result['verdict']} and advance the plan", files)

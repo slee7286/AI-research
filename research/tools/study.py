@@ -1,12 +1,16 @@
 """Read-only entry and exit checks for one proposal, never a study runner."""
 
+from __future__ import annotations
+
 import argparse
 import json
-import re
 import subprocess
+from pathlib import Path
 
-from . import handoff, publication
+from . import handoff, history, publication
 from .common import need, sha, trial_matches
+from .metrics import Metric, measured
+from .models import Identity
 
 PORTFOLIO = (publication.GOAL + " Check all four milestones in research/publication.md; prioritize the least slack. "
              "Read research/icml-backlog.md and update its cycle log before grading, even on deferral. "
@@ -17,33 +21,29 @@ PORTFOLIO = (publication.GOAL + " Check all four milestones in research/publicat
              "park it and switch within the four at handoff. Interleave or parallelize as warranted.")
 
 
-def active(expected=None, *, lab=handoff.LAB):
-    path = handoff.local(lab / "next.md")
-    plan = path.read_bytes()
-    name = handoff.check(lab)
-    need(
-        not (lab / ".handoff-pending.json").exists(),
-        "pending decision; reconcile first",
-    )
-    need(path.read_bytes() == plan, "plan changed during check")
-    token = f"{name}:{sha(plan)}"
-    need(expected is None or expected == token, "not the frozen plan; stop")
-    return token
+def active(expected: str | None = None, *, lab: Path = handoff.LAB) -> str:
+    return history.active(expected, lab=lab, root=handoff.ROOT)
 
 
-def preflight(expected=None, *, lab=handoff.LAB):
+def verify(token: str, *, lab: Path = handoff.LAB) -> str:
+    return history.verify(token, lab=lab, root=handoff.ROOT)
+
+
+@measured(Metric.PREFLIGHT)
+def preflight(expected: str | None = None, *, lab: Path = handoff.LAB) -> Identity:
     token = active(expected, lab=lab)
     name, digest = token.split(":")
-    report = {"study": name, "plan_sha256": digest}
+    report: Identity = {"study": name, "plan_sha256": digest}
     active(token, lab=lab)
     return report
 
 
-def routing_note(archive, predecessors, plan):
+def routing_note(archive: Path, predecessors: list[str], plan: bytes) -> str:
     """Bind the proposal to its issuing decision, not a mutable count of prompts."""
     if not predecessors:
         return ""
-    number, turns = 0, {}
+    number = 0
+    turns: dict[str, int] = {}
     for name in predecessors:
         result, decision = handoff.read_archive(archive / name)
         if decision.get("routing_version") == 1:
@@ -58,7 +58,8 @@ def routing_note(archive, predecessors, plan):
     return f"\nRouting pilot {number}/6: {task}.{note}"
 
 
-def cycle(lab=handoff.LAB):
+@measured(Metric.COMMAND)
+def cycle(lab: Path = handoff.LAB) -> str:
     """Inspect local state only. Recovery takes precedence over new work."""
     from . import checkpoint
 
@@ -106,7 +107,7 @@ def cycle(lab=handoff.LAB):
         trial = handoff.local(studies / f"{name}.md")
         if trial.exists():
             need(trial_matches(trial.read_text(), token), "existing trial has a different or missing key")
-            from .four import MARKER, reservation
+            from .evidence import MARKER, reservation
 
             if MARKER in trial.read_text().splitlines():
                 path = str(trial.relative_to(root))
@@ -127,7 +128,7 @@ def cycle(lab=handoff.LAB):
                 "Close and verify only this key. Leave the successor unstarted.")
 
 
-def goal(lab=handoff.LAB):
+def goal(lab: Path = handoff.LAB) -> str:
     # Never interpolate body text or search results into a slash command.
     action = cycle(lab)
     if action.startswith(("RECOVER", "BOOTSTRAP")):
@@ -143,28 +144,6 @@ Verify: Report decisive evidence, verified origin/main checkpoints, passing `mak
 Constraints: First run make cycle. Recover unfinished work without confirmation. Otherwise run make check and python3 -m research.tools.study preflight {token}. Before measuring, preregister with python3 -m research.tools.checkpoint register {token}. Use checkpoint save for every coherent tested change as it lands. Never rerun a graded study or a validated decision.
 Scope: Follow research/agent-lab.md and research/next.md within their caps. Choose tools and scoped workers autonomously. No conference submission, background monitoring or successor execution.
 Stop when: The study closes, the frozen plan changes unexpectedly, the budget is exhausted or recovery is unsafe. Preserve evidence and report unresolved blockers."""
-
-
-def verify(token, *, lab=handoff.LAB):
-    need(re.fullmatch(rf"{handoff.SLUG}:[0-9a-f]{{64}}", token), "invalid plan key")
-    name, digest = token.split(":")
-    successor = active(lab=lab)
-    folder = handoff.local(lab / "experiments/archive" / name)
-    need(folder.is_dir(), f"{name} not closed")
-    result, decision = handoff.read_archive(folder)
-    need(
-        result["plan_sha256"] == digest == decision["plan_sha256"],
-        "different archived plan",
-    )
-    proposal = decision["proposal"]
-    need(
-        successor == f"{proposal['study']}:{sha(handoff.render(result, proposal))}",
-        "active plan is not the exact successor; stop",
-    )
-    outcome = result['verdict']
-    if 'four' in result:
-        outcome = '; '.join(f"{paper}: {arm['grade']['verdict']}" for paper, arm in result['four']['arms'].items())
-    return f"Closed {name}: {outcome}. Successor: {proposal['study']}. Stop."
 
 
 if __name__ == "__main__":

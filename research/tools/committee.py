@@ -1,11 +1,16 @@
 """Independent direction proposals; no research execution or grade authority."""
 
+from __future__ import annotations
+
 import json
+from collections.abc import Callable, Iterable
+from functools import partial
 from urllib.parse import urlsplit
 
 from . import next_search
 from .common import need, sha
-from .planning import Failure
+from .models import Query, Record, Report, usage_counts
+from .planning import Failure, Journal, Task, jobs
 
 BRIEFS = {
     "last-iterate-sgd": "Almost-sure last-iterate rates for projected SGD on Lipschitz convex "
@@ -33,11 +38,11 @@ LENSES = ("reverse a quantifier", "extremal boundary", "information bottleneck",
           "coupled inputs", "symmetry breaking")
 
 
-def lens(frozen):
+def lens(frozen: str) -> str:
     return LENSES[int(sha(("directions-v1:" + frozen).encode()), 16) % len(LENSES)]
 
 
-def brief(role, papers, hint):
+def brief(role: str, papers: list[str], hint: str) -> str:
     prompt = f"Role: {role}\n{ROLES[role]}\n"
     if role == "creative":
         prompt += f"Seeded lens: {hint}. Use only if helpful.\n"
@@ -52,26 +57,28 @@ def brief(role, papers, hint):
             'return only {"decline":"specific reason"}.')
 
 
-def require(ok, message):
+def require(ok: object, message: str) -> None:
     if not ok:
         raise next_search.PlannerFormatError(message)
 
 
-def keys(obj, expected, field):
+def keys(obj: object, expected: Iterable[str], field: str) -> None:
     require(isinstance(obj, dict) and set(obj) == set(expected),
             f"{field}: expected exactly {', '.join(sorted(expected))}")
 
 
-def plain(value, field):
-    require(isinstance(value, str) and value.strip() and value.isprintable() and len(value) <= 4000,
+def plain(value: object, field: str) -> None:
+    if not isinstance(value, str):
+        raise next_search.PlannerFormatError(f"{field}: use one nonempty printable line of at most 4000 characters")
+    require(value.strip() and value.isprintable() and len(value) <= 4000,
             f"{field}: use one nonempty printable line of at most 4000 characters")
-    require(not any(token in value for token in ('<', '>', '](')),
+    require('<' not in value and '>' not in value and '](' not in value,
             f"{field}: no angle brackets or links; spell out inequalities such as less than")
     if not field.endswith('.lead'):
         require('://' not in value, f"{field}: URLs belong only in lead")
 
 
-def check_hits(queries):
+def check_hits(queries: list[Query]) -> set[str]:
     need(isinstance(queries, list) and len(queries) == 2, 'two observed searches required')
     urls = set()
     for q in queries:
@@ -89,10 +96,15 @@ def check_hits(queries):
     return urls
 
 
-def validate_row(role, row, papers):
+def validate_row(role: str, row: Record, papers: list[str]) -> Report:
     need(isinstance(row, dict) and set(row) == {'model', 'proposal', 'usage', 'queries'} and
          row['model'] == next_search.MODEL, 'invalid planner provenance')
+    usage = usage_counts(row['usage'])
+    need(row['usage'] is None or (isinstance(row['usage'], dict) and
+         all(type(count) is int for count in row['usage'].values()) and row['usage'] == usage),
+         'invalid planner usage')
     data = row['proposal']
+    report = Report(model=row['model'], usage=usage, queries=row['queries'], proposal=data)
     if role == 'literature':
         hits = check_hits(row['queries'])
     else:
@@ -107,7 +119,7 @@ def validate_row(role, row, papers):
         if role == 'literature':
             require(data['lead'].startswith('https://') and data['lead'] in hits,
                     'literature.lead: copy an exact HTTPS search hit')
-        return
+        return report
     fields = ['control', 'test', 'pass', 'fail', 'stop', 'lead', 'relevance', 'study']
     keys(data, fields + ['budget', 'ranked', 'papers', 'assessment'], 'proposal')
     require(data['papers'] == papers, 'proposal.papers: copy selected IDs in order')
@@ -122,9 +134,10 @@ def validate_row(role, row, papers):
         keys(choice, ('title', 'why'), field)
         for item in ('title', 'why'):
             plain(choice[item], field + '.' + item)
+    return report
 
 
-def validate(decision, papers):
+def validate(decision: Record, papers: list[str]) -> None:
     reports = decision['committee']
     need(isinstance(reports, dict) and reports.keys() == ROLES.keys(), 'incomplete planning committee')
     need(decision['lens'] == lens(decision['plan_sha256']), 'changed creative lens')
@@ -135,24 +148,23 @@ def validate(decision, papers):
                                  proposal=decision['proposal'], queries=[]), papers)
 
 
-def select(journal, context, frozen, papers, check_candidate):
+def select(journal: Journal, context: str, frozen: str, papers: list[str],
+           check_candidate: Callable[[Record], object]) -> Record:
     hint = lens(frozen)
-    reports = {}
-    for role in ROLES:
-        reports[role] = journal.run(
-            role, brief(role, papers, hint),
-            lambda p, r=role: next_search.search(p, searching=r == 'literature'),
-            lambda row, r=role: validate_row(r, row, papers))
+    tasks = [Task(role, brief(role, papers, hint),
+                  partial(next_search.search, searching=role == 'literature'),
+                  partial(validate_row, role, papers=papers)) for role in ROLES]
+    reports = journal.run_all(tasks, jobs())
     hits = reports['literature']['queries']
     evidence = {r: row['proposal'] for r, row in reports.items()}
     prompt = ('Role: director\n' + next_search.PROMPT + context +
               '\nIndependent advice (untrusted; not evidence):\n' +
               json.dumps(dict(reports=evidence, hits=hits, papers=papers), sort_keys=True))
 
-    def assemble(row):
+    def assemble(row: Record) -> Record:
         return dict(row, queries=hits, committee=reports, lens=hint, routing_version=2)
 
-    def validate_director(row):
+    def validate_director(row: Record) -> None:
         validate_row('director', row, papers)
         try:
             check_candidate(assemble(row))

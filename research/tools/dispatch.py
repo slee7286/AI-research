@@ -1,5 +1,7 @@
 """Project-local research dispatch. Dry-run by default. No background agents."""
 
+from __future__ import annotations
+
 import argparse
 import fcntl
 import hashlib
@@ -7,10 +9,24 @@ import json
 import re
 import subprocess
 import tempfile
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 ROOT = Path(__file__).resolve().parents[2]
+
+if __package__ or TYPE_CHECKING:
+    from .common import install
+    from .models import LENSES as LENSES, Record, decode_object, usage_counts
+else:
+    # Support dry runs via the historical direct script entry point.
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from research.tools.common import install
+    from research.tools.models import LENSES, Record, decode_object, usage_counts
+
+
 STORE = ROOT / "build" / "dispatch"
 # Exact portable pins from the installed Codex catalog, not aliases like 'auto'.
 ROUTES = {
@@ -32,21 +48,14 @@ FRESH = (
     "If neither works, state the precise obstruction, not a verdict of impossibility. "
     "At most 250 words.\n"
 )
-# Order and wording belong to the v1 assignment. Keep a neutral control.
-LENSES = {
-    "coupling": "an independent copy or a coupling; look for a pairwise identity",
-    "extremal": "an extremal case; look for a tight boundary or minimal witness",
-    "duality": "a variational or dual formulation; look for a certificate",
-    "symmetry": "a symmetry or change of coordinates; look for an invariant",
-}
 
 
-def usage(event):
-    tokens = event.get("tokens")
+def usage(event: Record) -> Record | None:
+    tokens = usage_counts(event.get("tokens"))
     return tokens if isinstance(tokens, dict) and tokens.get("input", 0) > 0 else None
 
 
-def worker(model, prompt):
+def worker(model: str, prompt: str) -> Record:
     # No project checkout or conversation history in the worker's context.
     with tempfile.TemporaryDirectory() as tmp:
         argv = [
@@ -108,11 +117,11 @@ def worker(model, prompt):
         }
 
 
-def plan_key(path):
+def plan_key(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def fresh_lens(key):
+def fresh_lens(key: str) -> tuple[int, str, str]:
     """Assign the shared slot from the frozen plan, never from editable ticket text."""
     seed = int.from_bytes(hashlib.sha256(f"fresh-lens-v1:{key}".encode()).digest()[:4], "big")
     slot = seed % (2 * len(LENSES))
@@ -122,7 +131,7 @@ def fresh_lens(key):
     return seed, label, f"First try {LENSES[label]}. If it does not fit, set it aside. "
 
 
-def fresh_prompt(ticket, plan):
+def fresh_prompt(ticket: Record, plan: Path) -> str:
     """Keep the routing data and the integrator's proof attempt out of the prompt."""
     if not __package__:
         raise ValueError("run fresh reviews via python3 -m research.tools.dispatch")
@@ -151,7 +160,7 @@ def fresh_prompt(ticket, plan):
     return FRESH + json.dumps(problem, ensure_ascii=False, sort_keys=True)
 
 
-def check_fresh_trial(ticket, plan, frozen):
+def check_fresh_trial(ticket: Record, plan: Path, frozen: str) -> None:
     from . import checkpoint, handoff, study
     from .common import trial_matches
 
@@ -170,7 +179,7 @@ def check_fresh_trial(ticket, plan, frozen):
             raise ValueError("register before dispatching")
 
 
-def standard_prompt(ticket):
+def standard_prompt(ticket: Record) -> str | None:
     if not isinstance(ticket, dict) or set(ticket) - {
         "kind",
         "question",
@@ -202,15 +211,18 @@ def standard_prompt(ticket):
 
 
 def dispatch(
-    ticket, live=False, store=STORE, run=worker, *, plan=ROOT / "research/next.md"
-):
+    ticket: Record, live: bool = False, store: Path = STORE,
+    run: Callable[[str, str], Record] = worker, *, plan: Path = ROOT / "research/next.md",
+) -> Record:
     fresh = isinstance(ticket, dict) and ticket.get("kind") == "fresh"
     prompt = fresh_prompt(ticket, plan) if fresh else standard_prompt(ticket)
     # A blind pass replaces, rather than adds to, the premium review allowance.
     route, model, cap = ROUTES["challenge" if fresh else ticket["kind"]]
-    request = {"route": route, "requested_model": model, "new_child": False}
+    request: Record = {"route": route, "requested_model": model, "new_child": False}
     if not model:
         return request
+    if prompt is None:
+        raise ValueError("missing worker prompt")
     scope = "hermes-one-turn-v1"
     hint = ""
     if fresh:
@@ -229,10 +241,8 @@ def dispatch(
     dest = store / (key + ".json")
     day = datetime.now(UTC).date().isoformat()
 
-    def save(data):
-        temp = dest.with_suffix(".tmp")
-        temp.write_text(json.dumps(data, indent=2) + "\n")
-        temp.replace(dest)
+    def save(data: Record) -> None:
+        install(dest, (json.dumps(data, indent=2) + "\n").encode(), replace=data["state"] != "reserved")
 
     with (store / "dispatch.lock").open("a") as lock:
         try:
@@ -243,13 +253,15 @@ def dispatch(
         if fresh:
             check_fresh_trial(ticket, plan, frozen)
         if dest.exists():
-            old = json.loads(dest.read_text())
+            old = decode_object(dest.read_bytes())
+            if old.get("key") != key or old.get("route") != route:
+                raise ValueError("worker receipt identity mismatch")
             if old["state"] != "complete":
                 raise ValueError(
                     "prior failed/interrupted attempt; review receipt instead of retrying"
                 )
             return dict(old, reused=True, new_child=False)
-        receipts = [json.loads(f.read_text()) for f in store.glob("*.json")]
+        receipts = [decode_object(f.read_bytes()) for f in store.glob("*.json")]
         if sum(r["route"] == route and r["day"] == day for r in receipts) >= cap:
             raise ValueError("UTC daily attempt cap reached")
         if any(
@@ -275,8 +287,8 @@ def dispatch(
         return row
 
 
-def main():
-    def unique_fields(pairs):
+def main() -> None:
+    def unique_fields(pairs: list[tuple[str, object]]) -> Record:
         fields = dict(pairs)
         if len(fields) != len(pairs):
             raise ValueError("duplicate ticket field")

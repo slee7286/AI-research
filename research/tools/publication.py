@@ -1,8 +1,11 @@
 """Publication reminders and ML-specific evidence requirements."""
 
+from __future__ import annotations
+
 from datetime import datetime, timedelta, timezone
 
 from .common import need
+from .models import Record
 
 AOE = timezone(timedelta(hours=-12))
 THEORY = ('proof', 'counterexample')
@@ -23,7 +26,7 @@ GOAL = (
 )
 
 
-def stage(now=None):
+def stage(now: datetime | None = None) -> str:
     today = (now or datetime.now(AOE)).astimezone(AOE).date().isoformat()
     reminders, closed = [], []
     if today <= ICML_ABSTRACT:
@@ -46,7 +49,7 @@ def stage(now=None):
     return '\n'.join(reminders)
 
 
-def audit(grade):
+def audit(grade: Record) -> None:
     if 'maturity' in grade:
         from .formal import maturity
 

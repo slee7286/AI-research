@@ -10,19 +10,20 @@ from unittest.mock import patch
 from research.tools import checkpoint
 
 
-def git(root, *args):
+def git(root: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
 
 
-def repository(case, root):
+def repository(case: unittest.TestCase, root: Path) -> Path:
     clean = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     clean.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_ALLOW_PROTOCOL="file")
+    for actor in ('AUTHOR', 'COMMITTER'):
+        clean[f'GIT_{actor}_NAME'] = 'Lab test'
+        clean[f'GIT_{actor}_EMAIL'] = 'lab@example.invalid'
     case.enterContext(patch.dict(os.environ, clean, clear=True))
     remote = root.parent / (root.name + ".git")
     git(root, "init", "-q", "-b", "main", "--template=")
     git(root, "init", "-q", "-b", "main", "--bare", "--template=", str(remote))
-    git(root, "config", "user.name", "Lab test")
-    git(root, "config", "user.email", "lab@example.invalid")
     git(root, "remote", "add", "origin", str(remote))
     (root / "Makefile").write_text("check:\n\t@test -f research/next.md\n")
     git(root, "add", "--", "Makefile", "research")
@@ -32,7 +33,7 @@ def repository(case, root):
 
 
 class Checkpoint(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         temp = self.enterContext(tempfile.TemporaryDirectory())
         self.root = Path(temp).resolve() / "work"
         self.tools = self.root / "research/tools"
@@ -45,12 +46,12 @@ class Checkpoint(unittest.TestCase):
         self.file.write_text("# Independent measurement\n")
         self.name = "research/tools/measure.py"
 
-    def publish(self, *paths):
+    def publish(self, *paths: str) -> str:
         return checkpoint.publish(self.root, "Measure the frozen input", list(paths) or [self.name])
 
-    def test_remote_check_requires_public_lab_origin(self):
+    def test_remote_check_requires_public_lab_origin(self) -> None:
         url = 'https://github.com/slee7286/AI-research.git'
-        with patch.object(checkpoint.subprocess, 'check_output', return_value='PUBLIC\n') as gh:
+        with patch.object(subprocess, 'check_output', return_value='PUBLIC\n') as gh:
             checkpoint.require_public_origin(url)
             with self.assertRaisesRegex(ValueError, 'origin'):
                 checkpoint.require_public_origin('https://github.com/slee7286/unrelated.git')
@@ -59,7 +60,7 @@ class Checkpoint(unittest.TestCase):
                 with self.subTest(visibility=visibility), self.assertRaisesRegex(ValueError, 'public'):
                     checkpoint.require_public_origin(url)
 
-    def test_only_reviewed_files_reach_origin_and_repeating_is_a_noop(self):
+    def test_only_reviewed_files_reach_origin_and_repeating_is_a_noop(self) -> None:
         (self.root / "notes").write_text("user index\n")
         git(self.root, "add", "notes")
         (self.root / "notes").write_text("user worktree\n")
@@ -78,7 +79,7 @@ class Checkpoint(unittest.TestCase):
         self.publish()
         self.assertEqual(git(self.remote, "diff", "--name-status", tip, "main"), "D\t" + self.name)
 
-    def test_wrong_branch_foreign_commit_or_overlapping_index_stops_before_commit(self):
+    def test_wrong_branch_foreign_commit_or_overlapping_index_stops_before_commit(self) -> None:
         git(self.root, "switch", "-qc", "work")
         with self.assertRaisesRegex(ValueError, "main"):
             self.publish()
@@ -93,7 +94,7 @@ class Checkpoint(unittest.TestCase):
             self.publish()
         self.assertEqual(git(self.remote, "rev-parse", "main"), self.base)
 
-    def test_theory_source_not_downloaded_papers(self):
+    def test_theory_source_not_downloaded_papers(self) -> None:
         for name in ('proof.tex', 'sources.bib', 'Lemma.lean'):
             (self.tools / name).write_text('test\n')
             checkpoint.review_path(self.root, 'research/tools/' + name)
@@ -102,7 +103,7 @@ class Checkpoint(unittest.TestCase):
             with self.assertRaises(ValueError):
                 checkpoint.review_path(self.root, 'research/tools/' + name)
 
-    def test_unsafe_paths_are_never_pathspecs(self):
+    def test_unsafe_paths_are_never_pathspecs(self) -> None:
         (self.tools / "link.py").symlink_to(self.file)
         (self.tools / "large.bin").write_bytes(bytes(2_000_000))
         for path in (".", ":(glob)**", "research/tools", "research/tools/link.py", "research/tools/large.bin",
@@ -113,7 +114,7 @@ class Checkpoint(unittest.TestCase):
         self.assertFalse(git(self.root, "diff", "--cached", "--name-only"))
         self.assertEqual(git(self.root, "rev-parse", "HEAD"), self.base)
 
-    def test_checks_run_against_only_the_candidate_tree(self):
+    def test_checks_run_against_only_the_candidate_tree(self) -> None:
         (self.root / "Makefile").write_text("check:\n\t@test -f research/tools/measure.py\n")
         with self.assertRaisesRegex(ValueError, "make check"):
             self.publish("Makefile")
@@ -122,7 +123,7 @@ class Checkpoint(unittest.TestCase):
         self.publish("Makefile", self.name)
         self.assertNotEqual(git(self.remote, "rev-parse", "main"), self.base)
 
-    def test_lost_remote_confirmation_does_not_duplicate_or_repush(self):
+    def test_lost_remote_confirmation_does_not_duplicate_or_repush(self) -> None:
         with (
             patch.object(checkpoint, "remote_tip", return_value=self.base),
             self.assertRaisesRegex(ValueError, "did not confirm"),
@@ -137,7 +138,7 @@ class Checkpoint(unittest.TestCase):
         self.assertEqual(checkpoint.retry(self.root), tip)
         self.assertEqual(git(self.remote, "rev-parse", "main^"), self.base)
 
-    def test_rejected_push_retries_only_the_recorded_commit(self):
+    def test_rejected_push_retries_only_the_recorded_commit(self) -> None:
         hook = self.remote / "hooks/pre-receive"
         hook.parent.mkdir(exist_ok=True)
         hook.write_text("#!/bin/sh\nexit 1\n")
@@ -155,3 +156,25 @@ class Checkpoint(unittest.TestCase):
         self.assertEqual(git(self.root, "diff", "--name-only"), self.name)
         with self.assertRaisesRegex(ValueError, "no pending"):
             checkpoint.retry(self.root)
+
+    def test_pending_marker_cannot_be_a_link(self) -> None:
+        pending = self.root / '.git/research-push.pending'
+        external = self.root / 'untrusted'
+        external.write_text(self.base + '\n')
+        pending.symlink_to(external)
+        with self.assertRaisesRegex(ValueError, 'symlink'):
+            checkpoint.retry(self.root)
+        self.assertTrue(pending.is_symlink())
+
+    def test_concurrent_checkpoint_is_excluded(self) -> None:
+        with checkpoint.locked(self.root), self.assertRaises(BlockingIOError):
+            checkpoint.retry(self.root)
+
+    def test_head_match_uses_one_tree_snapshot_and_exact_blob(self) -> None:
+        name = 'research/next.md'
+        with patch.object(checkpoint, 'git', wraps=checkpoint.git) as run:
+            self.assertTrue(checkpoint.head_matches(self.root, name, self.plan.read_bytes()))
+            self.assertEqual(run.call_count, 2)
+        self.assertFalse(checkpoint.head_matches(self.root, name, self.plan.read_bytes() + b' '))
+        with self.assertRaisesRegex(ValueError, 'missing'):
+            checkpoint.head_matches(self.root, 'research/absent.md', b'')

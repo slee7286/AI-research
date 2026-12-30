@@ -1,5 +1,7 @@
 """Freeze a statement before proving it. Receipts are not a substitute for replay."""
 
+from __future__ import annotations
+
 import argparse
 import json
 import os
@@ -8,14 +10,15 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from .common import ROOT, need, sha
+from .common import ROOT, install, need, sha
+from .models import Record, decode_object
 
 LIBRARY = ROOT / 'research/proofs'
 PINS = ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json')
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
 
-def axioms(report, name):
+def axioms(report: str, name: str) -> list[str]:
     if report == f"'{name}' does not depend on any axioms":
         return []
     result = re.fullmatch(rf"'{re.escape(name)}' depends on axioms: \[([^\]]+)\]", report)
@@ -26,16 +29,16 @@ def axioms(report, name):
     return sorted(used)
 
 
-def pins():
+def pins() -> dict[str, str]:
     return {name: sha((ROOT / name).read_bytes()) for name in PINS}
 
 
-def fingerprint(folder, versions):
+def fingerprint(folder: Path, versions: dict[str, str]) -> Record:
     return {'pins': versions, 'statement': sha((folder / 'Statement.lean').read_bytes()),
             'proof': sha((folder / 'Proof.lean').read_bytes())}
 
 
-def check_environment():
+def check_environment() -> None:
     toolchain = (ROOT / 'lean-toolchain').read_text().strip()
     prefix = subprocess.check_output(['lean', '--print-prefix'], text=True).strip()
     expected = subprocess.check_output(['elan', 'which', 'lean'], text=True).strip()
@@ -49,7 +52,7 @@ def check_environment():
         subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--'], cwd=path, check=True)
 
 
-def compile_claim(folder, prove):
+def compile_claim(folder: Path, prove: bool) -> list[str]:
     name = folder.name
     with tempfile.TemporaryDirectory() as temp:
         out = Path(temp) / name
@@ -57,7 +60,7 @@ def compile_claim(folder, prove):
         env = dict(os.environ, LEAN_PATH=temp + os.pathsep + os.environ['LEAN_PATH'])
         cmd = ['lean', '--json', '-DwarningAsError=true', '-R', str(LIBRARY)]
 
-        def lean(*args, source=None):
+        def lean(*args: str, source: str | None = None) -> list[str]:
             run = subprocess.run([*cmd, *args], input=source, capture_output=True, text=True,
                                  timeout=120, env=env, cwd=ROOT)
             need(run.returncode == 0, (run.stderr + run.stdout)[-1800:])
@@ -82,13 +85,11 @@ def compile_claim(folder, prove):
         return axioms(reports[1], 'audited') if prove else used
 
 
-def save(path, data):
-    with path.open('x') as output:
-        json.dump(data, output, indent=2, sort_keys=True)
-        output.write('\n')
+def save(path: Path, data: object) -> None:
+    install(path, (json.dumps(data, indent=2, sort_keys=True) + '\n').encode())
 
 
-def check(name, action='index'):
+def check(name: str, action: str = 'index') -> int:
     need(isinstance(name, str) and re.fullmatch('[A-Z][A-Za-z0-9]*', name), 'use a simple Lean module name')
     folder = LIBRARY / name
     need(folder.is_dir(), 'unknown formal claim')
@@ -100,7 +101,7 @@ def check(name, action='index'):
         need(not proof.exists() and not audit.exists(), 'freeze before writing the proof')
         compile_claim(folder, False)
         save(frozen, record)
-    need(json.loads(frozen.read_bytes()) == record, f'{name}: statement or toolchain changed')
+    need(decode_object(frozen.read_bytes()) == record, f'{name}: statement or toolchain changed')
     if action == 'verify':
         for file in (spec, frozen):
             rel = str(file.relative_to(ROOT))
@@ -113,7 +114,7 @@ def check(name, action='index'):
         if action == 'replay':
             compile_claim(folder, False)
         return 3
-    receipt = json.loads(audit.read_bytes())
+    receipt = decode_object(audit.read_bytes())
     used = receipt['axioms']
     need(isinstance(used, list) and set(used) <= ALLOWED, 'invalid stored axioms')
     need(receipt == dict(fingerprint(folder, pins()), axioms=used), f'{name}: stale proof audit')
@@ -122,16 +123,17 @@ def check(name, action='index'):
     return 5
 
 
-def maturity(record):
+def maturity(record: Record) -> None:
     level = record.get('maturity')
-    need(type(level) is int and 0 <= level <= 6, 'invalid proof maturity')
+    if type(level) is not int or not 0 <= level <= 6:
+        raise ValueError('invalid proof maturity')
     required = []
     if level in (1, 2, 5, 6):
         required += ['statement', 'assumptions']
     if level in (2, 5, 6):
         required += ['argument', 'independent_check']
     if level >= 3:
-        need(check(record.get('formal_claim')) >= (5 if level >= 5 else 3),
+        need(check(record.get('formal_claim', '')) >= (5 if level >= 5 else 3),
              'no verified target proof')
     if level == 4:
         lemmas = record.get('verified_lemmas')
