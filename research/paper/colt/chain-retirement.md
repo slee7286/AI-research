@@ -186,6 +186,8 @@ As $\mathbb E V\le\sqrt{\mathbb E V^2}$, the stated bound holds against each law
 
 The bound is $o(T^{3/4})$ and thus separates the two minimax problems. It does not give a computationally efficient policy, the sharp pooled rate or constant-factor adaptation to every graph. The random-order guarantee of Bernasconi et al. (Corollary 4.4) uses a random permutation not imposed by the cap.[12][13] See the [quantifier and timing checks](../../proofs/pooled-variation.md#reverse-audit).
 
+A sharper analysis of the same fixed update need not suffice. On one admissible delivery schedule for each $T=n^6$ with $n$ a positive multiple of eight, four fixed loss tables force mean regret at least $T^{2/3}/256$ for every stationary nonincreasing response to the cumulative **reported** loss difference. Alternating runs punish a steep response; constant signs punish a flat one. This covers fixed exponential weights and the exact-loss leader with a fixed regularizer and consistent ties, not arbitrary pooled policies.[11][15] The [proof and scope](../../proofs/causal-proof-credit.md#one-clock-that-separates-the-proofs) also distinguish projected updates from cumulative scores. The step requiring separate justification above is a uniform estimate for every prior before minimax, not minimax itself.
+
 ## What is inherited from packing and coloring?
 
 There is a close precedent for the adversary. In Figure 2 of Mellou, Molinaro and Zhou, $k^2$ jobs of size $1/k$ arrive together, filling $k$ bins in the illustration. One job per bin stays for a long time, whereas the offline packing groups those jobs together.[7]
@@ -223,3 +225,4 @@ For example, deliver only the multiples of $m$ at $T$, all other labels immediat
 [12] https://arxiv.org/pdf/2510.02820v1
 [13] https://raw.githubusercontent.com/mlresearch/v267/main/assets/bernasconi25b/bernasconi25b.pdf
 [14] https://arxiv.org/pdf/2404.17197
+[15] https://proceedings.mlr.press/v195/hoeven23a/hoeven23a.pdf
