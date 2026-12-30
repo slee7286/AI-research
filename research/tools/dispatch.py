@@ -30,10 +30,10 @@ else:
 STORE = ROOT / "build" / "dispatch"
 # Exact portable pins from the installed Codex catalog, not aliases like 'auto'.
 ROUTES = {
-    "script": ("script", None, 0),
-    "decision": ("premium-parent", None, 0),
-    "extract": ("economy", "gpt-6-luna", 3),
-    "challenge": ("premium-review", "gpt-6-astra", 1),
+    "script": ("script", None),
+    "decision": ("premium-parent", None),
+    "extract": ("economy", "gpt-6-luna"),
+    "challenge": ("premium-review", "gpt-6-astra"),
 }
 PREFIX = (
     "Use only this evidence packet. Do not call tools, delegate, or edit files. "
@@ -68,9 +68,9 @@ def worker(model: str, prompt: str) -> Record:
             "-m",
             model,
             "--reasoning",
-            "low" if model == ROUTES["extract"][1] else "high",
+            "max",
             "--max-turns",
-            "1",
+            "0",
             "-t",
             "todo",
             "--format",
@@ -84,7 +84,6 @@ def worker(model: str, prompt: str) -> Record:
             text=True,
             input=prompt,
             capture_output=True,
-            timeout=90,
             check=False,
         )
         events = [
@@ -108,8 +107,8 @@ def worker(model: str, prompt: str) -> Record:
                 f"worker or route verification failed (exit {result.returncode}); no fallback or retry"
             )
         text = ends[0].get("text", "").strip()
-        if not text or len(text) > 2200:
-            raise ValueError("empty or oversized worker handoff")
+        if not text:
+            raise ValueError("empty worker handoff")
         return {
             "answer": text,
             "usage": usage(ends[0]),
@@ -217,12 +216,13 @@ def dispatch(
     fresh = isinstance(ticket, dict) and ticket.get("kind") == "fresh"
     prompt = fresh_prompt(ticket, plan) if fresh else standard_prompt(ticket)
     # A blind pass replaces, rather than adds to, the premium review allowance.
-    route, model, cap = ROUTES["challenge" if fresh else ticket["kind"]]
+    route, model = ROUTES["challenge" if fresh else ticket["kind"]]
     request: Record = {"route": route, "requested_model": model, "new_child": False}
     if not model:
         return request
     if prompt is None:
         raise ValueError("missing worker prompt")
+    # Stable cache namespace: changing execution effort must not repeat a ticket.
     scope = "hermes-one-turn-v1"
     hint = ""
     if fresh:
@@ -262,10 +262,11 @@ def dispatch(
                 )
             return dict(old, reused=True, new_child=False)
         receipts = [decode_object(f.read_bytes()) for f in store.glob("*.json")]
-        if sum(r["route"] == route and r["day"] == day for r in receipts) >= cap:
-            raise ValueError("UTC daily attempt cap reached")
+        # Allow distinct extractions after success. Never retry a failed/unknown
+        # attempt or reroll the single seeded blind/adversarial comparison.
         if any(
-            r["route"] == route and r.get("plan_sha256") == frozen for r in receipts
+            r["route"] == route and r.get("plan_sha256") == frozen
+            and (route != ROUTES["extract"][0] or r.get("state") != "complete") for r in receipts
         ):
             raise ValueError(f"{route} attempt already reserved for this plan")
         row = dict(

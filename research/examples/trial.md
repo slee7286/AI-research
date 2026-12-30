@@ -14,13 +14,13 @@ Original key: paste literal slug:digest
 - One proof obligation, planned argument, strongest obstruction and a candidate counterexample. Name which step would be invalidated and how to verify a witness meets every hypothesis.
 - Claim maturity before / after (0–6), frozen Lean name, paper locator, checked lemmas, open steps, axiom audit and independent statement comparison where applicable:
 - Independent check: separate derivation, direct calculation or proof audit. Name the exact pass, refutation and unresolved outcomes. No simulated proof.
-- Literature review: freeze queries, citation hops, inclusions, deduplication, source and time caps. For supporting computation also record reproducible commands, environment, inputs and rights.
-- Time, allowed calls, prior attempts, remaining budget and hard stop. Reserve the review slot for a blind pass at 3 stagnant turns or specify why not:
+- Literature review: freeze queries, citation hops, inclusions, deduplication, source restrictions and scientific stops. For supporting computation also record reproducible commands, environment, inputs and rights.
+- Resource policy (unlimited for new plans), allowed calls, prior attempts and scientific stops. Reserve the review slot for a blind pass at 3 stagnant turns or specify why not:
 
 ## After evidence
 
 - [Backlog closeout](../agent-lab.md#icml-backlog-at-closeout): update the affected direction and append the keyed outcome or deferral before grading. If selecting ICML next, copy the exact Next ICML value into its paper question.
-- By paper: last checkable change, consecutive stagnant turns, obstacle and alternative at 3, stop on deadlock or by 6. Record unrun vs attempted, reopening trigger or new evidence, and why the next papers should run together or in sequence.
+- By paper: last checkable change, consecutive stagnant turns, obstacle and request for council redirection at 3, stop on deadlock or by 6. Record unrun vs attempted, reopening trigger or new evidence, and why the next papers should run together or in sequence.
 - Fresh-context review if triggered: paper, obstacle, count, used or skipped and why, assigned lens (neutral or named hint), new vs repeated lead, independent check, tokens, cost and decision impact. Do not publish the raw prompt or answer.
 - Dated attempt ledger: revision, exact command or query, exit, observed results, failures, exclusions, receipt links, resource use. Never erase a failed arm.
 - [Literature](../literature.md#discovery-policy-for-future-cycles), if applicable: local PMLR check, provider usage and new relevant works vs repeats. Per work link prior record, title, DOI/arXiv aliases and lineage, exact edition, verified theorem and proof pages, assumptions, quantifiers, implications both ways, unresolved access and originality questions. Publish only disclosure-reviewed details.

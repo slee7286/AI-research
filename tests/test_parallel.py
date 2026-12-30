@@ -4,11 +4,12 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from research.tools import parallel, publication
+from research.tools import parallel, publication, resources
 from research.tools.common import sha
 
 from tests.test_checkpoint import git, repository
@@ -21,7 +22,8 @@ from pathlib import Path
 cwd = Path.cwd()
 paper = cwd.parent.name
 args = sys.argv[1:]
-assert args[args.index('--reasoning')+1] == 'high'
+assert args[args.index('--reasoning')+1] == 'xhigh'
+assert args[args.index('--max-turns')+1] == '0'
 assert args[args.index('-m')+1] == 'gpt-6.3-astra'
 assert '--oneshot' in args and '--yolo' not in args
 brief = sys.stdin.read()
@@ -87,7 +89,8 @@ class PaperLab(unittest.TestCase):
         (self.studies / 'archive/README.md').write_text('# History\n')
         (self.studies / 'README.md').write_text('Prior negatives.\n')
         self.plan = self.lab / 'next.md'
-        self.plan.write_text('<!-- study: frozen -->\n**Papers:** colt\n\nReserved comparison.\n')
+        self.plan.write_text('<!-- study: frozen -->\n**Papers:** colt\n'
+                             f'**Budget:** {resources.OPEN_BUDGET}\n\nReserved comparison.\n')
         self.key = 'frozen:' + sha(self.plan.read_bytes())
         overview = []
         for paper in publication.TRACKS:
@@ -245,7 +248,8 @@ class Parallel(PaperLab):
         self.assertEqual(row['events_sha256'], sha(events.read_bytes()))
 
     def test_timeout_preserves_other_reports(self) -> None:
-        with patch.dict(os.environ, {'FAULT_last-iterate-sgd': 'hang'}), patch.object(parallel, 'SECONDS', 1):
+        with (patch.dict(os.environ, {'FAULT_last-iterate-sgd': 'hang'}),
+              patch.object(parallel, 'worker_deadline', side_effect=lambda _: time.monotonic() + 1)):
             parallel.run(self.lab)
         states = parallel.status(self.lab)
         self.assertEqual(states.pop('last-iterate-sgd'), 'timeout')

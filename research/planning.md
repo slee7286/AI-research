@@ -11,7 +11,7 @@ turn an unverified conjecture into evidence.
 
 Run `make plan` only for a reviewed terminal grade. It spends real calls. Each
 new seat is a fresh foreground Hermes one-shot session in an empty temporary
-working directory (OpenAI Codex, gpt-6.3-astra, 180 seconds per call). Sessions
+working directory (OpenAI Codex, gpt-6.3-astra, xhigh reasoning, no per-call timer). Sessions
 run sequentially by default, never as a conversation. They share a model,
 so agreement is not independent scientific verification.
 
@@ -25,7 +25,7 @@ session, grading history, other reports or model feedback from other roles.
    reproducible lens, not a model sampling seed. No reroll on retry.
 3. **Adversary:** ask what could defeat the mathematical claim or its significance.
 4. **Literature:** search closest and adjacent work with two distinct public
-   queries, explicitly requesting two results each, within three turns. Only
+   queries, explicitly requesting two results each. Only
    this seat uses search. Require call/result pairs, observed hits and an exact
    HTTPS lead. Keep search results untrusted. Snippets are not citations.
 5. **Director:** see all four reports, actual hits, publication stage and the
@@ -34,7 +34,14 @@ session, grading history, other reports or model feedback from other roles.
    one bounded winner. Respect the grade's paper order, open questions, stagnant
    counts, frozen claims and budget. Decline with a specific reason if necessary.
 
-Non-search roles have one turn in safe mode; any observed tool event fails
+At three or more consecutive stagnant turns the council must suggest a different
+route at this normal post-grade step. The Director alone sees the stall record.
+For every stalled paper not already parked, including nonfocus arms, require one
+`redirections` entry naming a changed premise and falsifier. Review each entry;
+these are advisory notes, not authorizations, evidence or stall resets. Park by
+six; no proposed route reopens a deadlock without the recorded new evidence.
+
+Non-search roles use safe mode; any observed tool event fails
 validation. Literature disables injected rules and memory, requests only the
 search toolset and rejects other tools. No planning seat receives a study worker
 slot or authority to write the lab. Queries go to external search. Never include
@@ -80,8 +87,10 @@ Verify the original key and stop. Older decisions retain their original format.
 
 ## Failure and recovery
 
-There is no daily or cumulative cap on planning calls. Study limits, deadlines,
-provider limits and research-worker allowances are separate and unchanged.
+There is no daily or cumulative cap on planning calls or productive turns.
+New proposals use `"budget":"unlimited"`, not an elapsed-time or scratch quota.
+Legacy numeric decisions replay unchanged. Deadlines, provider limits, retry
+backoff, role boundaries and search-event validation still apply.
 `make cycle` is the read-only entry point after any interruption. Never rerun a
 study to fix its planning. For grade-only recovery compare the original bytes
 and review `build/dispatch/planning/DIGEST/` (digest after the colon in KEY).

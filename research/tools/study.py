@@ -15,7 +15,8 @@ from .models import Identity
 PORTFOLIO = (publication.GOAL + " Check all four milestones in research/publication.md; prioritize the least slack. "
              "Read research/icml-backlog.md and update its cycle log before grading, even on deferral. "
              "Keep the frozen plan first. When last-iterate-sgd is next, route its Next ICML question. "
-             "After 3 stagnant turns on a paper, use one fresh-context review if in scope and budget. "
+             "After 3 stagnant turns on a paper stop the route, use one eligible fresh-context review, "
+             "and ask the planning council for a different direction at grade. "
              "Keep the plan's seeded assignment (neutral or one proof hint); no rerolls. "
              "Verify the lead; do not reset the count for advice. On deadlock or 6 stagnant turns, "
              "park it and switch within the four at handoff. Interleave or parallelize as warranted.")
@@ -115,7 +116,7 @@ def cycle(lab: Path = handoff.LAB) -> str:
                 step = 'four-review' if registered and not reservation(lab, token).exists() else 'four-run'
                 return (f"RESUME: four-paper trial. Follow research/four.md; never duplicate a launch.\n"
                         f"KEY: {token}\nAfter review: make {step} KEY={token}")
-            action = "RESUME: inspect registration, receipts, job state and remaining budget. No restart or redesign."
+            action = "RESUME: inspect registration, receipts, job state and registered resource policy. No restart or redesign."
         else:
             need(not checkpoint.git(root, "ls-files", "--", str(trial.relative_to(root))),
                  "tracked trial missing; reconcile first")
@@ -142,8 +143,8 @@ Outcome: Grade once from observed evidence, archive the frozen plan and propose 
 Portfolio: {PORTFOLIO}
 Verify: Report decisive evidence, verified origin/main checkpoints, passing `make check` and `python3 -m research.tools.study verify {token}`.
 Constraints: First run make cycle. Recover unfinished work without confirmation. Otherwise run make check and python3 -m research.tools.study preflight {token}. Before measuring, preregister with python3 -m research.tools.checkpoint register {token}. Use checkpoint save for every coherent tested change as it lands. Never rerun a graded study or a validated decision.
-Scope: Follow research/agent-lab.md and research/next.md within their caps. Choose tools and scoped workers autonomously. No conference submission, background monitoring or successor execution.
-Stop when: The study closes, the frozen plan changes unexpectedly, the budget is exhausted or recovery is unsafe. Preserve evidence and report unresolved blockers."""
+Scope: Follow research/agent-lab.md and research/next.md and any approved resource amendment. Unlimited productive work on new plans; respect legacy limits. Choose tools and scoped workers autonomously. No conference submission, background monitoring or successor execution.
+Stop when: The study closes, the frozen plan changes unexpectedly, a registered stop applies or recovery is unsafe. Preserve evidence and report unresolved blockers."""
 
 
 if __name__ == "__main__":

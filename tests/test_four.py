@@ -3,10 +3,11 @@
 import json
 import os
 import subprocess
+import time
 from pathlib import Path
 from unittest.mock import patch
 
-from research.tools import checkpoint, four, handoff, parallel, publication, study
+from research.tools import checkpoint, four, handoff, parallel, publication, resources, study
 from research.tools.common import sha
 from research.tools.models import Record
 from tests import test_committee
@@ -45,6 +46,14 @@ class Four(fixture.PaperLab):
         self.trial.write_text(self.registration)
         self.ledger.write_text(self.ledger.read_text() + '[Frozen](frozen.md)\n')
 
+    def test_integrator_has_no_turn_ceiling(self) -> None:
+        with patch.object(subprocess, 'run') as invoke:
+            four.launch_integrator(self.lab, 'fixture')
+        args = invoke.call_args.args[0]
+        self.assertEqual(args[args.index('--max-turns') + 1], '0')
+        self.assertEqual(args[args.index('--reasoning') + 1], 'xhigh')
+        self.assertIsNone(invoke.call_args.kwargs.get('timeout'))
+
     def test_single_prompt_and_registration_before_dispatch(self) -> None:
         self.assertIn('make four-run', four.prompt(self.lab))
         self.assertIn('TRIAGE', four.cycle(self.lab))
@@ -52,12 +61,16 @@ class Four(fixture.PaperLab):
         self.prepare()
         four.run(self.key, self.lab)
         manifest = json.loads((self.store / 'manifest.json').read_bytes())
+        self.assertIsNone(manifest['minutes'])
         self.assertEqual(manifest['revision'], git(self.remote, 'rev-parse', 'main'))
         self.assertEqual(self.registration.rstrip(), git(self.remote, 'show', 'main:research/experiments/frozen.md'))
         for paper in PAPERS:
             lane = self.store / paper
             brief = (lane / 'brief.txt').read_text()
             self.assertIn(f'Test {paper}?', brief)
+            self.assertIn('3 stagnant turns', brief)
+            self.assertIn('council', brief)
+            self.assertNotIn('1 GB scratch', brief)
             self.assertIn('binding' if paper == 'colt' else 'out of scope', brief)
             self.assertNotIn('Local candidate work only', brief)
             self.assertEqual((lane / 'work/research/experiments/frozen.md').read_text(), self.registration)
@@ -65,6 +78,51 @@ class Four(fixture.PaperLab):
         self.assertIn('four-review', study.cycle(self.lab))
         with self.assertRaisesRegex(ValueError, 'registered|reserved'):
             four.run(self.key, self.lab)
+
+    def test_review_requires_exact_resource_terms_of_published_plan(self) -> None:
+        self.prepare()
+        four.run(self.key, self.lab)
+        path = self.store / 'manifest.json'
+        manifest = json.loads(path.read_bytes())
+        manifest['minutes'] = 30
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, 'resource policy'):
+            four.review(self.key, self.lab)
+
+    def test_legacy_plan_keeps_deadline_without_amendment(self) -> None:
+        self.plan.write_text('<!-- study: frozen -->\n**Papers:** colt\n**Budget:** 5 min total\n')
+        git(self.root, 'commit', '-qam', 'Legacy finite plan')
+        git(self.root, 'push', '-q', 'origin', 'main')
+        self.key = 'frozen:' + sha(self.plan.read_bytes())
+        self.store = four.folder(self.lab, self.key)
+        self.prepare()
+        four.run(self.key, self.lab)
+        self.assertEqual(four.read(self.store / 'manifest.json')['minutes'], 5)
+        self.assertIn('within 5 minutes', (self.store / 'icalp/brief.txt').read_text())
+        four.review(self.key, self.lab)
+
+    def test_missing_budget_keeps_old_default_for_review_only(self) -> None:
+        self.plan.write_text('<!-- study: frozen -->\n**Papers:** colt\n')
+        git(self.root, 'commit', '-qam', 'Legacy plan without a budget')
+        git(self.root, 'push', '-q', 'origin', 'main')
+        self.key = 'frozen:' + sha(self.plan.read_bytes())
+        self.store = four.folder(self.lab, self.key)
+        self.prepare()
+        with self.assertRaisesRegex(ValueError, 'explicit resource budget'):
+            four.run(self.key, self.lab)
+        self.assertFalse(self.store.exists())
+
+        # Reproduce only the old launcher's default, not the review path.
+        with patch.object(resources, 'minutes', return_value=30):
+            four.run(self.key, self.lab)
+        path = self.store / 'manifest.json'
+        manifest = four.read(path)
+        self.assertEqual(manifest['minutes'], 30)
+        four.review(self.key, self.lab)
+        manifest['minutes'] = None
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, 'resource policy'):
+            four.review(self.key, self.lab)
 
     def test_workspace_failure_preserves_the_original_dispatch_right(self) -> None:
         self.prepare()
@@ -146,7 +204,7 @@ class Four(fixture.PaperLab):
     def test_review_binds_raw_events_for_every_worker_state(self) -> None:
         self.prepare()
         with patch.dict(os.environ, FAULT_colt='partial', FAULT_uai='hang'), \
-                patch.object(parallel, 'SECONDS', 1):
+                patch.object(parallel, 'worker_deadline', side_effect=lambda _: time.monotonic() + 1):
             four.run(self.key, self.lab)
         four.review(self.key, self.lab)
         for paper, state in [('icalp', 'candidate'), ('colt', 'failed'), ('uai', 'timeout')]:
@@ -335,6 +393,7 @@ class Four(fixture.PaperLab):
             handoff.complete(lab=self.lab)
         self.assertEqual(tip, git(self.remote, 'rev-parse', 'main'))
         report = four.finish(self.key, reviewed, self.lab)
+        self.assertIn('**Budget:** unlimited', self.plan.read_text())
         self.assertIn('trace-state', report)
         for paper in PAPERS:
             self.assertIn(f'{paper}: reject', report)

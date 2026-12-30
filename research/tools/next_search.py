@@ -33,10 +33,10 @@ Respect their IDs and venue deadlines. Reserve time for proof audit and writing.
 On DEADLOCK switch within the four; do not retry the obstacle under another name.
 Supporting questions must identify the manuscript and claim they advance.
 At 3 stagnant turns only consider a materially different route. Allow one
-blind, fresh-context review within the existing review budget if not already
-tried for that obstacle. Advice is not evidence or a reason to reset the count.
+blind, fresh-context review if not already tried for that obstacle.
+Advice is not evidence or a reason to reset the count.
 For parallel papers specify independent arms, checks and stopping rules in one
-winning plan under one total budget. For sequential work plan only the selected next paper.
+winning plan. For sequential work plan only the selected next paper.
 Keep contributions distinct and respect each paper's own abstract lock.
 
 Compare three different decisions. Use each role ONCE, in merit order, best first.
@@ -57,7 +57,9 @@ on one fact require a new source or instrument. Avoid near-duplicate variants.
 Specify only the winner. State quantifiers, assumptions and target conclusion.
 Use control for the closest result under aligned assumptions. Identify a decisive
 proof step, falsifier and independent check. A failed proof does not refute a
-claim; simulation cannot prove it. Max 30 minutes, local CPU only, 5 GB scratch.
+claim; simulation cannot prove it. Local CPU only. No elapsed-time, scratch, token or turn quota.
+Do not impose timing caps in the test or stops. Stop on decisive evidence, a scientific
+stop or stagnation, not to fill an allocation. Park by six stagnant turns.
 Respect the Venue row. Work backward from abstract readiness,
 evidence freeze, anonymous artifact and manuscript. Prioritize the paper's
 largest reviewer objection. Review primary work before more runs when novelty
@@ -65,8 +67,8 @@ is unclear. After abstract lock do not pivot claims. Never submit or release.
 Your role is planning only. Do not start runs or contact people. Give concrete
 steps and observable thresholds, preserve unknowns, and explain what changes if wrong.
 
-Return ONLY a JSON object, no fences. Budget is an integer number of minutes from 1
-to 30. Use single-line plain text for strings (no angle brackets, Markdown links or
+Return ONLY a JSON object, no fences. Budget must be the string "unlimited".
+Use single-line plain text for strings (no angle brackets, Markdown links or
 URLs outside lead). Spell inequalities in WORDS in every field, including control;
 write less than or at most, never the ASCII comparison operators. Reorder the ranked examples by merit. Exactly these fields:
 {"study":"fresh-lowercase-hyphen-slug", "ranked":[{"title":"Derive a lemma","why":"Advance: Question? Reason."},
@@ -76,7 +78,7 @@ write less than or at most, never the ASCII comparison operators. Reorder the ra
 "adversary":"answer the objection or explain how it blocks a choice", "literature":"which comparison matters and why"},
 "lead":"one exact https URL among the verified search hits", "relevance":"what to check there and how it affects the choice",
 "control":"pinned comparison and scope", "test":"specific step-by-step method for first choice only",
-"budget":30, "pass":"success criterion and consequence",
+"budget":"unlimited", "pass":"success criterion and consequence",
 "fail":"falsifying result and consequence", "stop":"when to block as inconclusive"}
 
 Evidence packet follows:\n"""
@@ -227,13 +229,13 @@ def parse(events: list[Record]) -> Record:
 def search(prompt: str, *, searching: bool = False) -> Record:
     argv = [
         "hermes", "chat", "--oneshot", "--ignore-rules" if searching else "--safe-mode",
-        "--provider", "openai-codex", "-m", MODEL, "--reasoning", "medium",
-        "--max-turns", "3" if searching else "1", "-t", "search" if searching else "todo",
+        "--provider", "openai-codex", "-m", MODEL, "--reasoning", "xhigh",
+        "--max-turns", "0", "-t", "search" if searching else "todo",
         "--format", "stream-json", "--query-file", "-",
     ]
     with tempfile.TemporaryDirectory() as tmp:
         run = subprocess.run(argv, cwd=tmp, text=True, input=prompt,
-                             capture_output=True, timeout=180, check=False)
+                             capture_output=True, check=False)
     events = [json.loads(line, object_pairs_hook=unique, parse_constant=invalid_number)
               for line in run.stdout.splitlines() if line.startswith("{")]
     if run.returncode:
