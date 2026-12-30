@@ -48,3 +48,4 @@
 - 2026-12-30 · [colt-pending-width-certificate](colt-pending-width-certificate/next.md) · [pass](../colt-pending-width-certificate-result.json) · [search](colt-pending-width-certificate/decision.json) → siam-fixed-witness-attribution
 - 2026-12-30 · [siam-fixed-witness-attribution](siam-fixed-witness-attribution/next.md) · [blocked](../siam-fixed-witness-attribution-result.json) · [search](siam-fixed-witness-attribution/decision.json) → d1-short-core-dependency-trace
 - 2026-12-30 · [d1-short-core-dependency-trace](d1-short-core-dependency-trace/next.md) · [pass](../d1-short-core-dependency-trace-result.json) · [search](d1-short-core-dependency-trace/decision.json) → colt-serial-implication-audit
+- 2026-12-30 · [colt-serial-implication-audit](colt-serial-implication-audit/next.md) · [pass](../colt-serial-implication-audit-result.json) · [search](colt-serial-implication-audit/decision.json) → square-criterion-primary-coverage

@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [colt-serial-implication-audit](colt-serial-implication-audit.md) — COLT: [short synthesis](../proofs/serial-implication.md) at written level 2. Count marked short views, then apply the inherited test. No priority finding.
+- [colt-serial-implication-audit](colt-serial-implication-audit.md) — COLT: [short synthesis](../proofs/serial-implication.md) at written level 2. Count marked short views, then apply the inherited test. No priority finding. [Pass](colt-serial-implication-audit-result.json).
 - [d1-short-core-dependency-trace](d1-short-core-dependency-trace.md) — ICML D1: [short proof](../paper/last-iterate-sgd/main-proof.md) · [two derivations](../proofs/short-core-dependency-trace.md) · [source checks](d1-short-core-dependency-trace-sources.json). Both abstract claims retained, written 2. [Pass](d1-short-core-dependency-trace-result.json).
 - [siam-fixed-witness-attribution](siam-fixed-witness-attribution.md) — ICML D1: journal comparison blocked · [edition checks](siam-fixed-witness-attribution-sources.json): the open PDF is a conference abstract, not the journal proof. [Blocked](siam-fixed-witness-attribution-result.json).
 - [colt-pending-width-certificate](colt-pending-width-certificate.md) — COLT: [matching minimax order](../proofs/pending-width.md) for isolated copies on capped square horizons. [Upper rate inherited](colt-pending-width-certificate-sources.json). [Pass, written 2](colt-pending-width-certificate-result.json).

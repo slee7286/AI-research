@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "0054ba236d8a57ce825ff8394efa90a3ac5da2b8e8618cc9d06d1296832f725f",
+  "verdict": "pass",
+  "finding": "COLT: short synthesis, not direct coverage. Simultaneous bin conditioning fails even at capacity. Counting marked short decisions before bounding their frequency avoids a depletion tail and lets the existing sign test force incurred regret. Keep the isolated rate with narrower credit; significance and priority are open.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For each integer m at least 16 and T=m² there is one oblivious law with full physical UB at most 2√T on every input under which every randomized isolated learner incurs expected regret at least T^(3/4)/320 against the best fixed expert in hindsight. A fixed bad input may depend on the learner.",
+  "assumptions": "Uniform m labels held to end T, others delivered at their round end. Independent fair H in {-1,1}; given H, independent signs of mean H/(16√m), encoding complementary binary loss pairs. Time, assignments, earlier arrival labels and independent randomness only for routing. New copies allowed; reuse after feedback only. Public timing and own earlier pairs, no loss relay or effect on delivery.",
+  "prior_result": "Mellou, Molinaro and Zhou v1 Figure 2, Lemma 9 and Appendix A (4)–(6): simultaneous initial placement, independent durations and active time in the randomized argument. Li and Li v1 Appendix D.1 p. 22 (19) and Two experts: per-decision testing and comparator, not serial counts. Gatmiry and Schneider COLT 2024 §3.2 (3) defines the cap.",
+  "argument": "research/proofs/serial-implication.md steps 1–4. Conditioning on filling the first copy through m makes the chance of no mark exceed one half, contradicting the transferred (5). By n=floor(T/2), at most n/(16m) marks retire long histories out of n/m marks in expectation. Predictable short views have conditional marking probability at most 2/m, giving at least 15n/32 short decisions in expectation. Apply (19) conditionally on timing and tape, comparing throughout to one hidden expert. Unmarked order plus marked singletons certifies the pointwise cap.",
+  "independent_check": "Same integrator backward reconstruction in the proof note: swap a short mark to later unmarked positions, with at most m inverse moves, giving at least the same count. Product affinity bounds total variation by 1/4 so testing error is at least 3/8. Checked exhausted marks, final-label timing, floors and hidden comparator averaging. No human or formal check.",
+  "evidence": "research/proofs/serial-implication.md; research/experiments/colt-serial-implication-audit-sources.json (30 Dec 2026, editions, commands, exclusions); research/experiments/colt-serial-implication-audit.md.",
+  "limitation": "Two-proof implication, not priority clearance. No pooled lower bound, no universal bad input or lower bound for each graph. Written mathematics, not formal verification.",
+  "reversal": "Reopen on a legal relay, rank-charge overlap, test or comparator defect; drop independent credit if a prior covers the serial step or isolated theorem.",
+  "ai_use": "Hermes gpt-6.3-astra checked editions and rendered pages, developed the witness and short count, rederived the count and testing factors and revised the proof, trial and claim map. Human mathematical, originality and disclosure review pending.",
+  "paper_delta": "COLT randomized lower theorem unchanged. Replace variance argument by a marked short-view count, attribute the synthesis, keep upper rate inherited. Assess significance of isolation before Jan 12.",
+  "cost": "Registration through verified evidence push including documentation: 9.49 min, local CPU, 2,654,668 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 27 calls, 83,750 uncached input, 19,412 output including 7,674 reasoning, 3,842,257 cache read, 0 cache write. Dec 30 standard price scenarios USD 2.9834 short or 5.5785 long. Actual tier, billing and CPU seconds unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "colt": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: Does an unscreened primary result on necessary and sufficient almost-sure rates already imply the square-model criterion with target-dependent steps and fixed witnesses, beyond the recorded OPW and Hardy combination?"
+  }
+}

@@ -1,0 +1,45 @@
+# Next decision: Review the joint lower-bound implication
+
+<!-- study: colt-serial-implication-audit -->
+
+**Proposed, not run.** Leave this for the next cycle.
+
+**Last result (pass):** ICML D1: The shortened square-model proof retains the exact almost-sure rate criterion and the failure of every common schedule on an attainable target. The crossing payment, both fixed-instance branches and the finite-mass diagonal survive without supplementary premises. Retain the cut for specialist review. This does not settle priority or eight-page fit. Interleave a COLT prior-implication check because the matching upper rate is inherited.
+
+**Papers:** colt
+
+- colt: Does a joint application of Mellou, Molinaro and Zhou’s hidden-departure argument and the Li and Li fixed-view test already imply the isolated randomized regret lower bound under one oblivious law, or is a separate serial short-view bound needed?
+
+## One bounded goal
+
+**Control:** Pin the authenticated editions of Mellou, Molinaro and Zhou Figure 2 and Lemma 9 and Li and Li v1 Appendix D.1 equation (19). Compare their strongest joint implication, not merely their stated theorems, against this target: for each integer m at least 16 and T equal to m squared, one oblivious distribution fixed before the router and its random draws forces expected regret at least T to the three-fourths power divided by 320 for every legal randomized isolated router, relative to the best single fixed expert in hindsight. The full physical graph upper bound must be at most twice the square root of T on every supported input. The law chooses a uniform subset of m labels held until the end of T, with all other feedback returned at the end of its round, and an independent fair hidden bit taking values plus or minus one. Conditional on the bit, independent signs have mean the bit divided by 16 times the square root of m, with the entire product in the denominator, and encode complementary binary loss pairs. Routing uses only time, assignments, arrival labels and independent randomness; a fresh instance may open or a previous instance may resume only after feedback. Decisions use only their own earlier loss pairs and permitted loss-independent information. No loss relay. Distinguish simultaneous departures, pooled observations, chain cost and average graph cost from this control.
+
+**Test:** Minutes 0 to 6: Locate and authenticate both primary texts and versions from available materials, recording exact pages, statements and proof lines. Treat the supplied lead only as a discovery aid. Minutes 6 to 12: Build a two-source implication table for quantifier order, sampling without replacement, serial decision and return timing, routing filtration, local loss access, comparator, incurred regret and pointwise graph bound. Mark each entry explicit, deduced or missing. Minutes 12 to 20: Attempt a line-by-line transfer of the hidden-departure argument, conditioning on independent routing randomness without choosing the law afterward. Identify the first inference needed to obtain in expectation at least T divided by 5 first-half decisions with at most 16m earlier local pairs. Check whether the cited argument supplies it directly, by a short rank charge, or not at all. Explicitly inspect histories with exhausted marks; do not substitute an unconditional marking probability for a conditional one. Minutes 20 to 25: Trace the fixed-view testing argument through the actual local information set, conditioning only on loss-independent routing data. Check the conversion to expected incurred regret against one fixed comparator and then the hindsight comparator, including constants and the pointwise graph condition. Minutes 25 to 28: Independently reconstruct the quantifier and conditioning chain backward from the target, checking whether any step selects a loss table after seeing a router, imports pooled observations or requires simultaneous jobs. Minutes 28 to 30: Record exact source anchors and classify direct coverage, short deduction, separate serial dependency or unresolved access. Use local CPU only and at most 5 GB scratch. Protect the ICML January 5 freeze and January 14 abstract and author lock. For COLT reserve January 12 for evidence freeze and portal readiness, January 19 for the draft, January 24 for proof audit, January 27 for anonymous artifact and manuscript handoff, and January 29 AoE for the paper deadline. Do not submit or release.
+
+**Budget:** 30 min total, local only, 5 GB scratch, CPU by default. Use the registered resource limits. Stop if any step requires more.
+
+**Pass:** Both primary versions are authenticated and every required implication is accounted for with exact anchors or explicit added reasoning. Direct coverage removes the standalone lower-bound novelty claim; a short deduction requires attribution as a synthesis and a reassessment of its significance. A precisely isolated serial dependency warrants a subsequent proof task only if the other transfers survive. None of these classifications alone establishes novelty.
+
+**Fail:** An explicit legal information history, quantifier mismatch or violated numerical implication falsifies a claimed transfer. Record the exact failed premise and withdraw that implication, not the target theorem. If the primary texts already cover the complete target, reject the proposed independent contribution rather than relabeling inherited reasoning.
+
+**Stop:** Stop at 30 minutes or earlier if an essential primary version cannot be authenticated, the relevant filtration cannot be reconstructed, or the short-view inference remains undecidable from the available evidence. Mark the corresponding comparison inconclusive, preserve the unresolved dependency and require a new source or instrument after two blocks on the same fact. Do not substitute simulation, repeated tie-rule searches or a failed proof for a resolution.
+
+## Why this task, not the alternatives?
+
+1. **Review the joint lower-bound implication** — Unblock: Do the two cited primary arguments already imply the common-law randomized regret lower bound under serial isolated feedback? Rank one because direct coverage would remove the central contribution, while a short deduction would materially narrow it. Cost 30 minutes. The strongest contrary fact is that the inherited sign test and a short rank charge may suffice without a new lower-bound mechanism.
+1. **Derive a serial short-view certificate** — Advance: Can one prove the required expected count of short local histories uniformly over randomized routing policies despite depletion of hidden marks? Rank two because a separate certificate could close a genuine transfer gap, but its contribution depends on the primary comparison. Cost 25 minutes. The strongest contrary fact is that an elementary rank charge may already be implicit in the hidden-departure argument.
+1. **Test the isolation boundary** — Challenge: Can a legal randomized router exploit arrival information to invalidate the proposed fixed-view testing reduction? Rank three because a counterexample would change the theorem statement, but this is less discriminating about priority than the joint audit. Cost 20 minutes. The strongest contrary fact is that loss-independent routing and independent hidden signs appear to prevent precisely this information channel.
+
+## Independent planning advice (not evidence)
+
+- **Explorer:** Defer. Finite longest-chain experiments address partition cost rather than incurred regret and cannot resolve the selected implication.
+
+- **Creative:** Defer. The idle-machine heuristic revisits an upper-bound direction whose rate is already attributed to BOLD and the dual. Its lockup objection does not establish a randomized regret lower bound.
+
+- **Adversary:** Retain the demand for a genuine falsifier, but reject adaptive deterministic minimax enumeration as the instrument. The relevant objection is whether the same oblivious law works for every randomized router without pooled losses or route-specific tables.
+
+- **Literature:** Use the distinction between color count and chain-length distribution as a warning against transferring objectives. Defer the proposed coloring comparison. The decisive comparison is Mellou, Molinaro and Zhou Figure 2 and Lemma 9 jointly with Li and Li v1 Appendix D.1 equation (19), with serial timing and information sets aligned.
+
+**Search lead, not verified evidence:** <https://www.kentquanrud.com/papers/delayed_learning.pdf> — Unverified search lead. Check its bibliographic identity, delayed-feedback timing, comparator and cited reductions for routes to the relevant primary arguments. Do not identify it with either named source without verification or treat a generic delayed-learning guarantee as the isolated lower bound.
+
+Freeze this plan's digest before measuring. Follow `research/agent-lab.md`: save `research/experiments/colt-serial-implication-audit-result.json`, review `make plan`, then run `make finish`. History: `research/experiments/archive/README.md`.
