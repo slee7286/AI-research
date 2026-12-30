@@ -60,6 +60,8 @@ Fix positive finite nondecreasing $L_n$, $B_n=(L_n/n)^{1/4}$ eventually nonincre
 
 ## Credit in the square manuscript
 
+The [abstract candidate](abstract-candidate.md) uses [1] for estimates, not the profile criterion, and [20] for the weighted inequality, not a stochastic result. Keep I2–I5 with it. [Comparison and edition pins](../../experiments/square-abstract-bidirectional-equivalence.md#review-last-iterate-sgd): Lacoste-Julien, Schmidt and Bach, [v2](https://arxiv.org/pdf/1212.2002v2), (1)–(4), pp. 1–3, use strong convexity and telescope a weighted sum in expectation. The averaged objective and last squared distance do not give either pathwise last-gap assertion by substitution. Nor do our assertions provide that expected averaged rate. No change of contribution category.
+
 [Sentence map](concordance.md) · [main text](manuscript.md) · [edition check](../../experiments/square-manuscript-source-concordance.md#review-last-iterate-sgd). The restored five files close the intake stop below, not the priority question. T1 is the proposed synthesis; T2 is a consequence requiring the change of weight, not a second independent mechanism.
 
 - U1–U5: [1] (4.1)–(4.3) gives the minimizer estimate. Replace the comparator by the current projection onto a block sublevel and charge the overshoot. [91] (5.5), (5.8) and [94] (5.15) concern path control at a minimizer. The short envelope deduction from [1] pp. 18–20 is explicit in item 32; do not sell the upper bound as a new principle.

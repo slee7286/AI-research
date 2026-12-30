@@ -2,6 +2,10 @@
 
 Working manuscript · theorem and proof for review · 30 December 2026. Written derivation, not an originality claim, formal verification or independent sign-off.
 
+## Abstract for specialist review
+
+Use the [six-sentence candidate](abstract-candidate.md) with the existing title, manuscript body and numbered references. The [two-way check](../../experiments/square-abstract-bidirectional-equivalence.md#review-last-iterate-sgd) covers the mathematical promises and credit, not readability, author consent or the final typesetting. The nine sentences below, the manuscript and its paired TeX layout remain the unchanged control.
+
 ## Working abstract
 
 Which rates can one guarantee almost surely for the last objective gap $\Delta_n=f(x_n)-\min_D f$ of projected stochastic subgradient descent? We use Euclidean projection onto $D=[0,1]^2$ from $x_1=(1,0)$ and a globally convex, 1-Lipschitz objective on $\mathbb R^2$. The oracle sees the current step and iterate; conditional on the history up to that query, its response has mean in $\partial f(x_n)$ and raw second moment at most two. For a positive finite nondecreasing sequence $L_n$ with $L_n/n$ eventually nonincreasing to zero, set $B_n=(L_n/n)^{1/4}$. There exists a deterministic horizon-free sequence of finite nonnegative steps giving $\Delta_n=o(B_n)$ almost surely on every such instance exactly when $\sum_{n\ge1}1/(nL_n)<\infty$. The criterion is unchanged for almost-sure $O(B_n)$, with a separate probability-one event for each instance; when the series converges, $a_n=1/(nB_n)$ gives the little-o guarantee. When it diverges, for every admissible deterministic schedule there is a fixed instance, chosen before any draws, with $\limsup_n\Delta_n/B_n=+\infty$ almost surely. The proof also rules out one schedule for all attainable targets: for each schedule we can choose both a profile with convergent series and a fixed instance before any draws so that the same infinite limsup holds almost surely. We use the distance and lower-bound estimates of Ou, Paudice and Wang, a stopped distance to a sublevel set, and weighted bounds for cumulative steps obtainable from a discrete Hardy inequality.[1][20]

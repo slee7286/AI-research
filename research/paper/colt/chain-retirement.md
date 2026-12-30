@@ -163,33 +163,52 @@ What if we remove the routing restriction, but still withhold the delay schedule
 
 **Theorem.** For each integer $m\ge16$, $T=m^2$, there is a single randomized pooled policy with expected regret at most $3\sqrt T$ on every oblivious table of binary loss pairs and deliveries satisfying $UB(S)\le2\sqrt T$. The expectation on each table is over the policy alone. The minimax expected regret is at least $\sqrt T/(2\sqrt3)$.
 
-**Proof.** Start with an arbitrary joint law on such tables. Put $I=1$ if expert one wins or ties in hindsight, zero otherwise. Let $M_t$ be its conditional expectation given all report batches through $t-1$, including empty batches. This martingale ends at $M_{T+1}=I$. Respond to the law by choosing expert one with probability $M_t$. Write $d_s=\ell_{s1}-\ell_{s2}$ and $\tau_s=b_s+1$. Then
-
+**Proof.** We prove the upper bound together with a sampling estimate. Use a fresh copy at every decision and only public information. In the sharing model, for any positive integer budget $B\le T$, set $p=B/(2T)$. For full pooling take instead $B=T$, $p=1$. We will obtain, respectively,
 $$
- \mathbb E R_T=\mathbb E\sum_s d_s(M_s-I)
- =\mathbb E\sum_s d_s(M_s-M_{\tau_s})
- \le\mathbb E\sum_s |M_s-M_{\tau_s}|.
+ 3m+\tfrac12\sqrt{T(1-p)/p}+2T/B,\qquad 3m.
+$$
+The same delay bound applies because the return of a label is public even when its losses are not.
+
+Before choosing any law on tables, fix independent Bernoulli marks $X_s$ of parameter $p$ in distribution, independently of the table and prediction coins. Initially ignore the cutoff: publish each marked pair at the end of its delivery round. Write $J_k=\{s:b_s=k\}$. The record $\mathcal F_t$ before decision $t$ contains the timed sets $J_k$, even empty ones, and the labeled publications for $k<t$. Assignments are deterministic. A returned label's mark is known, but an unprinted pair is hidden; do not use marks of unreturned labels. Include batch $T$ for analysis only.
+
+Take any joint law on the allowed tables. Write $d_s=\ell_{s1}-\ell_{s2}$, $I=1_{\{\sum_s d_s\le0\}}$, $M_t=\mathbb E[I\mid\mathcal F_t]$, $D_k=M_{k+1}-M_k$ and $\tau_s=b_s+1$. Respond to this law by playing expert one with probability $M_t$. For $p<1$ a record with $a$ returned and $j$ printed labels weights each compatible table by its prior mass times $p^j(1-p)^{a-j}$: match the arrival history and just the printed values. Under full pooling $M_{T+1}=I$, but in general we use only orthogonality and conditional Jensen:
+$$
+ Q^2=\sum_k D_k^2,\qquad
+ \mathbb E Q^2=\mathbb E(M_{T+1}-M_1)^2\le\operatorname{Var}(I)\le1/4.
 $$
 
-Indeed the reports do not depend on our actions. For each $k$, $d_s1_{\{b_s=k\}}$ is known after batch $k$, so multiplying it by $M_{k+1}$ in place of $I$ preserves expectation. Sum over delivery dates. No independence of losses and delays was assumed.
-
-Write $D_k=M_{k+1}-M_k$. For each **fixed** label $s$, whether $s\le k\le b_s$ is known before batch $k$: the label has started but has not returned through $k-1$. Thus $1_{\{s\le k\le b_s\}}D_k$ are martingale differences with sum $M_{\tau_s}-M_s$. Even an immediate report contributes one step. Define
+Set $Z_k=\sum_{s\in J_k}(1-X_s/p)d_s$. In the uncapped process,
 $$
- Q_s^2=\sum_{k=s}^{b_s}D_k^2,\qquad Q^2=\sum_{k=1}^T D_k^2.
+ \begin{aligned}
+ \mathbb E R_T&=\mathbb E\sum_s d_s(M_s-I)
+ =\mathbb E\sum_s(X_s/p)d_s(M_s-M_{\tau_s})\\
+ &=\mathbb E\sum_s d_s(M_s-M_{\tau_s})+\mathbb E\sum_k Z_kD_k.
+ \end{aligned}
 $$
+Indeed actions do not change reports. Given the table and marks delivered before $s$, $X_s$ is fresh, so inserting $X_s/p$ in the first sum preserves expectation. Separately, $X_sd_s1_{\{b_s=k\}}$ is known after batch $k$, even for an unprinted return. Thus in this marked product we can replace $I$ by $M_{k+1}$ on each return slice. Expanding $X_s/p=1-(1-X_s/p)$, the centered term against $M_s$ vanishes by freshness. Given the table and marks from strictly earlier batches, $M_k$ is fixed and $Z_k$ has mean zero; do **not** cancel it against $M_{k+1}$. Under the same conditioning distinct centered marks within the batch have zero cross moments. Hence
+$$
+ \mathbb E\sum_k Z_k^2=\frac{1-p}{p}\mathbb E\sum_s d_s^2\le T(1-p)/p.
+$$
+Cauchy–Schwarz over batches and outcomes gives the cost $\tfrac12\sqrt{T(1-p)/p}$.
 
-We use an elementary form of the martingale square-function inequality. For a bounded martingale starting at zero, the expected absolute terminal value is at most three times the expected square root of its sum of squared increments. Indeed, just before increment $y$ let $x$ be the current value, $q$ the square root of the sum so far, $r=\sqrt{x^2+q^2}$ and $h=x/r$ (zero at $r=0$). Set $q'=\sqrt{q^2+y^2}$ and $u=\sqrt{r^2+y^2}$. The tangent bound at $u^2$ gives
+For the first term fix a label $s$. Before batch $k$, $s\le k\le b_s$ means that $s$ has started and has not appeared in any earlier physical batch. Thus $y_k=1_{\{s\le k\le b_s\}}D_k$ are martingale differences, even for a label that will never be printed. Their sum is $M_{\tau_s}-M_s$ and their sum of squares is $Q_s^2=\sum_{k=s}^{b_s}D_k^2$. Immediate feedback contributes one step.
+
+Here is the square-function estimate with the constant we need (compare the Davis inequalities [14, Theorem 1.10]). Before an increment $y$ let $x$ be the accumulated sum, $q$ the square root of the sum of squares so far, $r=\sqrt{x^2+q^2}$ and $h=x/r$ (zero if $r=0$). Put $q'=\sqrt{q^2+y^2}$, $u=\sqrt{r^2+y^2}$. The tangent at $u^2$ gives
 $$
  \sqrt{(x+y)^2+(q')^2}-r-hy
  \le (u-r)(1-hy/u)+y^2/(2u)\le3(q'-q).
 $$
-Here $|hy|\le u$, $u-r\le q'-q$ and $y^2=(q'-q)(q'+q)\le2u(q'-q)$; the all-zero case is immediate. Telescope and take expectations: the multiplier $h$ is known before the step, so the terms $hy$ have mean zero.
+Indeed $|hy|\le u$, $u-r\le q'-q$ and $y^2=(q'-q)(q'+q)\le2u(q'-q)$; if $u=0$ the step is trivial. Telescope from zero. Since $h$ is known before the step, $\mathbb E[hy]=0$. This bounds $\mathbb E|M_{\tau_s}-M_s|$ by $3\mathbb E Q_s$.
 
-Apply this estimate to each label separately, giving $\mathbb E R_T\le3\mathbb E\sum_s Q_s$. **Only now** choose an allocation on the realized graph. In a chain $C$ the step sets $[s,b_s]$ are disjoint since $b_s<t$ for successive $s,t$. Hence $\sum_{s\in C} Q_s^2\le Q^2$ for every chain simultaneously. By the unit column sums in (3) [1] and Cauchy–Schwarz,
+Sum these expectations **before** using a realized allocation. In each physical chain $C$ the step sets $[s,b_s]$ are disjoint since $b_s<t$ for successive labels $s,t$. Consequently $\sum_{s\in C}Q_s^2\le Q^2$ simultaneously for all chains. For every feasible allocation in (3) [1], unit column sums and Cauchy–Schwarz give
 $$
  \sum_s Q_s=\sum_C\sum_{s\in C}\lambda_{Cs}Q_s\le Q\sum_C\|\lambda_C\|_2.
 $$
-Minimizing pathwise gives $\sum_s Q_s\le UB(S)Q\le2\sqrt T Q$. Orthogonality gives $\mathbb E Q^2=\operatorname{Var}(I)\le1/4$, proving the response bound. Pre-sample its choices at every timed record to get a mixture of complete causal maps. The pure maps and admissible tables are finite, so finite minimax gives one mixture for all tables, without supplying the law to that policy.
+Minimize on this path. Since $|d_s|\le1$, the first term in the regret decomposition is at most $3\mathbb E\sum_s Q_s\le3\mathbb E[UB(S)Q]\le3m$. No future chain weight was used in a martingale cancellation.
+
+For $p=B/(2T)$ publish only the first $B$ marked returns ordered by date then label, suppressing later successes even within the exhausting batch. Play expert two from the **next** decision on. This enforces the cap on every tape without inspecting losses for selection. Couple to the uncapped rule with the same marks and response choices through the action preceding exhaustion. All actions agree if $N=\sum_s X_s<B$. Since $\mathbb E N=B/2$ and $\operatorname{Var}(N)\le B/2$, Chebyshev gives $\Pr(N\ge B)\le2/B$, including equality. The comparator cancels, so the extra expected loss is at most $2T/B$. For $p=1$ publish everything; there is no cutoff cost and $Z_k=0$.
+
+Finally form the finite game of complete deterministic public response maps against admissible joint tables, averaging the fixed publisher tape **inside** each entry. For each prior, presample choices at all nonexhausted records using the uncapped probabilities, independently of that tape, arbitrarily at null records. Before exhaustion the records coincide; afterwards the fallback is fixed. Since actions cannot affect a record, the mixture realizes the prior bound just proved. Finite minimax now gives one mixture for all tables in each case, without giving it the law or the graph. At $B=T$ printing everything permits any pooled policy, and a pooled learner can simulate any legal sharing policy from its seed and all past returns.
 
 Conversely, deliver independent fair pairs $(1,0)$ or $(0,1)$ immediately. One chain costs $\sqrt T$; every policy has expected loss $T/2$. For $Z=\sum_s d_s$, the better fixed expert loses $(T-|Z|)/2$. Pairing gives $\mathbb E Z^2=T$, $\mathbb E Z^4=3T^2-2T$ and Hölder gives $(\mathbb E Z^2)^3\le(\mathbb E|Z|)^2\mathbb E Z^4$. Averaging proves the lower bound. $\square$
 
@@ -197,57 +216,14 @@ The proof is existential. It gives neither an efficient policy nor constant-fact
 
 The order cannot in general be reached by a fixed score rule. On one admissible delivery schedule for each $T=n^6$ with $n$ a positive multiple of eight, four fixed loss tables force mean regret at least $T^{2/3}/256$ for every stationary nonincreasing response to the cumulative **reported** loss difference. Alternating runs punish a steep response; constant signs punish a flat one. This covers fixed exponential weights and the exact-loss leader with a fixed regularizer and consistent ties, not arbitrary pooled policies.[11][15] The [proof and scope](../../proofs/causal-proof-credit.md#one-clock-that-separates-the-proofs) also distinguish projected updates from cumulative scores.
 
-### A variation estimate for the sampling comparison
-
-We retain a weaker pathwise estimate for the budget argument below. Put $K=\lceil (\log_2 T)/2\rceil$. Use the same $M_t,\tau_s$ as above for now; the sampling argument will change the information in $M_t$.
-
-The best fractional allocation can depend on the future. To avoid sampling the martingale along such a choice, let $V^2$ be the maximum of $\sum_i(M_{v_i}-M_{u_i})^2$ over disjoint integer intervals $(u_i,v_i]$ in the index range from 1 to $T+1$. In a chain, $s<t$ implies $\tau_s\le t$; touching intervals are disjoint in this convention. For $a_s=|M_s-M_{\tau_s}|$ each chain thus has $\|a_C\|_2\le V$. Unit column sums and Cauchy–Schwarz give, on every path,
-
-$$
- \sum_s a_s=\sum_C\langle\lambda_C,a_C\rangle
- \le V\sum_C\|\lambda_C\|_2,
- \qquad \sum_s a_s\le V\,UB(S)\le 2\sqrt T V,
-$$
-
-where the inner product restricts both vectors to $C$ and the second inequality uses an optimal allocation.
-
-For the variation estimate we use the greedy stopping idea in the proof of Lépingle's inequality (Zorin-Kranich, Theorem 2.1, p. 13), not an endpoint invocation of the theorem.[14]
-Starting at 1, reset whenever the distance from the last reset value first reaches or exceeds $r>0$. If $N_r$ counts resets after the start, then $r^2\mathbb E N_r\le\mathbb E(I-M_1)^2\le1/4$. Indeed the increments between these stopping times, finished and padded at $T+1$, are orthogonal: membership of step $k$ to $k+1$ in a segment is known at $k$, so cross terms vanish by conditioning. Include the unfinished segment in the sum of squares, but not in the count.
-
-Any $(u,v]$ of displacement greater than $2r$ contains a reset, or both values would be within $r$ of the same anchor. Disjoint intervals cannot use the same reset. Group displacements in $(2^{-j-1},2^{-j}]$ for $0\le j<K$ and bound the remaining at most $T$ displacements by $2^{-K}$. Simultaneously for all partitions,
-
-$$
- V^2\le T4^{-K}+\sum_{j=0}^{K-1}4^{-j}N_{2^{-j-2}},\qquad \mathbb E V^2\le 1+4K.
-$$
-
-Thus $\mathbb E V\le\sqrt{1+4K}$. This [variation argument](../../proofs/pooled-variation.md#reverse-audit) charges squared **net** displacements over arbitrary intervals, unlike the sum of elementary squared increments in the sharp pooled proof.
-
 ### Sampling more than a square root of the reports
 
-Keep the hard publication budget of the sparse-sharing model, but raise it to $B=\lfloor m^{3/2}\rfloor$ distinct labels. There is now a policy with worst-case expected regret at most
+Take $B=\lfloor m^{3/2}\rfloor$, $p=B/(2T)$ and $K=\lceil(\log_2 T)/2\rceil$. The sampled policy above uses no private losses. Since $K\ge4$, its $3m$ delay cost is at most $2\sqrt{T(1+4K)}$. In particular its worst-case expected regret is at most
 $$
- 2\sqrt{T(1+4K)}+\tfrac12\sqrt{T(1-p)/p}+2T/B,\qquad p=B/(2T),
+ 2\sqrt{T(1+4K)}+\tfrac12\sqrt{T(1-p)/p}+2T/B
+ =O(T^{5/8})=o(T^{3/4}),
 $$
-which is $O(T^{5/8})=o(T^{3/4})$. The cap on the **full** graph is unchanged. A fresh copy at each decision suffices: no private losses are needed. The key is to charge the delays on the full graph and the cost of sampling to the innovations of a single posterior.
-
-**Proof.** First ignore the hard budget. Mark each label $s$ by an independent Bernoulli $X_s$ of parameter $p$, independent of the table and of prediction coins. Publish marked pairs at the end of their delivery round for use at the next decision. Predict without looking at marks of unreturned labels, even if the entire tape is available. Keep the arrival metadata, so on delivery the presence or absence of a publication reveals the mark. Extend the record through batch $T$ just for analysis.
-
-Under any joint law on allowed tables let $M_t$ now be the conditional mean of the same hindsight indicator given this smaller public history through $t-1$. Respond as before. Given the table and previously revealed marks, $X_s$ is fresh at prediction $s$. Moreover $X_s d_s1_{\{b_s=k\}}$ is observable after batch $k$ even if $X_s=0$. Conditioning first before prediction and then, separately, on the public record after each possible delivery gives
-$$
- p\,\mathbb E R_T=\mathbb E\sum_s X_s d_s(M_s-I)
- =\mathbb E\sum_s X_s d_s(M_s-M_{\tau_s}).
-$$
-It would be wrong to require $M_{T+1}=I$ now. Write $D_k=M_{k+1}-M_k$. Orthogonality and conditional Jensen give $\mathbb E\sum_k D_k^2=\mathbb E(M_{T+1}-M_1)^2\le\mathbb E(I-M_1)^2\le 1/4$. Thus the same reset proof gives $\mathbb E V^2\le1+4K$.
-
-Put $Z_k=\sum_{s:b_s=k}(p-X_s)d_s$. Center the marks in the last display. The terms against $M_s$ cancel in expectation by freshness. Against $M_{k+1}$ only $D_k$ remains: given the table and the flags from strictly earlier batches, $M_k$ is fixed and $Z_k$ has mean zero. Consequently
-$$
- \mathbb E R_T=\mathbb E\sum_s d_s(M_s-M_{\tau_s})+p^{-1}\mathbb E\sum_k Z_k D_k.
-$$
-On each path the first sum is bounded by $V\,UB(S)$, using the physical intervals exactly as above. For the second sum, condition only on the table: even if deliveries concentrate in one batch, distinct centered marks have zero cross moments. Hence $\mathbb E\sum_k Z_k^2\le p(1-p)T$. Cauchy–Schwarz over times and outcomes gives the second term in the bound. We did not assume independence of the batch and the **new** posterior.
-
-Publish just the first $B$ marked returns in delivery order, breaking ties by label. Switch permanently to expert two once the budget is filled. With the same coins and prediction randomness, actions agree with the ideal policy if $\sum_s X_s<B$. The sum has mean $B/2$ and variance at most $B/2$, so the exceptional probability is at most $2/B$ by Chebyshev. There the comparator cancels and the extra cost is at most $T$. This enforces the cap on every run without conditioning the sampling law. Selection, stopping and routing are loss-blind.
-
-Finally fix this randomized publisher and integrate over its tape in the finite game of pure public response maps versus tables. For every law we exhibited a mixture of such maps independent of the tape, using only its public effects. Finite minimax produces a single mixture for all tables. $\square$
+using $B\ge m^{3/2}/2$ and $\log T=O(T^{1/4})$. The same numerical delay comparison holds for full pooling. The [separate variation estimate](../../proofs/pooled-variation.md#paying-once-per-scale) uses the greedy stopping idea in Zorin-Kranich's proof of Lépingle's inequality [14, Theorem 2.1, p. 13], not the theorem at exponent two. It bounds net displacements, not just elementary increments. Its bound $\mathbb E V^2\le1+4K$ also holds for the uncapped sampled record: in the stopping argument use $\mathbb E(M_{T+1}-M_1)^2\le1/4$ for the total expected segment energy. No variation bound is needed for the regret proof.
 
 This is an existence result. It gives no efficient implementation; the converse below settles the order at this budget. Sampling a uniform fixed-size subset and retaining the constant conditional propensity argument would be invalid. [Proof audit and failed control](../../experiments/square-theorem-standalone-audit.md#review-colt).
 
@@ -267,29 +243,16 @@ The short-history calculation counts only assignments, so it still gives at leas
 
 Conditional on the fixed metadata and tape, the hidden sign is still fair and these $k$ signs are independent given it. The second moment under fair signs of either likelihood ratio is $(1+\delta^2)^k\le e^{1/16}$. The two-way test (19) of Li and Li[9] thus bounds the chance of guessing correctly by $\sqrt{e^{1/16}/2}<3/4$. Compare throughout to the one expert favored by the hidden sign. Each short decision costs at least $\delta/4$ in conditional expectation, and every other decision costs at least zero. Averaging yields $T\delta/20$, also a lower bound against hindsight. Some fixed joint input attains at least this expectation over the learner's tape.
 
-**Upper bound.** Put $R_B=T/\sqrt{m+B}$ and $L=\log_2 T$; $8\le L\le m$. Below $m$ use isolation at cost at most $2R_B$. From $m$ through $T/L$ use the preceding sampled estimate with $p=B/(2T)$. The variation term is at most $2\sqrt{3TL}\le2\sqrt6 R_B$ since $1+4\lceil L/2\rceil\le3L$. The variance and overflow terms are each at most $R_B$ for $B\ge m\ge16$, by $m+B\le2B$. At $B=T$ publish everything and use the pooled policy at cost at most $3m$.
-
-It remains to handle $T/L<B<T$. We show the upper bound
+**Upper bound.** Put $R_B=T/\sqrt{m+B}$. For $0\le B<m$ ignore the channel: $\sqrt2 T^{3/4}\le2R_B$. For $m\le B<T$ take $p=B/(2T)$ in the sampled bound. Since $m+B\le2B$, $B\ge16$ and $B\le T$,
 $$
- 3m+\tfrac12\sqrt{T(1-p)/p}+2T/B.
+ \tfrac12\sqrt{T(1-p)/p}\le T/\sqrt{2B}\le R_B,\qquad
+ 2T/B\le R_B,\qquad 3m\le3\sqrt2 R_B.
 $$
-The first term is at most $3\sqrt2 R_B$, so both comparisons fit the stated constant. Choose a new copy every time. Fix the independent marks and the rule for exposing them **in distribution**, before introducing any prior: each $X_s$ is Bernoulli with parameter $p$, independent of the table and prediction coins, unused until delivery. First analyze printing all marked arrivals, ordered by label within each batch. The actual publisher stops at the $B$th printed pair.
+Thus $(3\sqrt2+2)R_B$ suffices throughout this range. At $B=T$ full pooling costs at most $3m\le3\sqrt2 R_B$.
 
-Use the preceding sign convention $d_s=\ell_{s1}-\ell_{s2}$, $I=1_{\{\sum_s d_s\le0\}}$. Under any supported joint law let $M_t$ be the posterior mean of $I$ on the uncapped public record before action $t$ and play expert one with that probability. This record contains the timed sets $A_k=\{s:b_s=k\}$, including empties, and the labeled printed pairs for $k<t$. Assignments are deterministic. On an atom with returned union $A$ and printed union $J$, each compatible table has weight equal to its prior mass times $p^{|J|}(1-p)^{|A|-|J|}$; compatibility checks the exact arrivals and just the printed values. Unreturned marks and unprinted losses are not observed. The record extends through $T$ for analysis, but $M_{T+1}$ need not equal $I$.
+For comparison, with $L=\log_2 T$ we have $8\le L\le m$ and $1+4\lceil L/2\rceil\le3L$. On $m\le B\le T/L$ even the weaker numerical delay term is at most $2\sqrt{3TL}\le2\sqrt6 R_B$ since $m+B\le2T/L$. Both constants after adding the two sampling costs are below seven. Finally $16m+B\le16(m+B)$, and $R_B/T^{3/4}=(1+B/m)^{-1/2}$. This proves both directions of the threshold, including necessity along every subsequence with bounded $B/m$. At the stated floor $m+B$ is of order $m^{3/2}$, proving the matching $T^{5/8}$ order. $\square$
 
-Write $D_k=M_{k+1}-M_k$ and $Z_k=\sum_{s\in A_k}(1-X_s/p)d_s$, here normalizing the innovation by $p$. Then the uncapped expected regret is
-$$
- \mathbb E\sum_s d_s(M_s-I)
- =\mathbb E\sum_s (X_s/p)d_s(M_s-M_{b_s+1})
- =\mathbb E\sum_s d_s(M_s-M_{b_s+1})+\mathbb E\sum_k D_k Z_k.
-$$
-The mark is fresh at prediction given the table and earlier delivered marks. On each return slice $X_sd_s1_{\{b_s=k\}}$ is observable after batch $k$, permitting projection of $I$. Subtract the centered term against $M_s$ by freshness and against $M_k$ by conditioning on the table and strictly earlier marks. Do **not** cancel it against $M_{k+1}$. Under this last conditioning the centered factors within a batch have zero cross moments and each has variance $(1-p)/p$. Consequently $\mathbb E\sum_k Z_k^2\le T(1-p)/p$. Orthogonality and conditional Jensen give $\mathbb E Q^2=\mathbb E\sum_k D_k^2\le\operatorname{Var}(I)\le1/4$. Cauchy–Schwarz on rounds and outcomes gives the displayed variance cost.
-
-The remaining charge uses the physical clock, not publication times. Even for an unprinted label $s$, before batch $k$ the event $s\le k\le b_s$ means precisely that $s$ has started and has not appeared in earlier physical batches. Thus the pooled square-function proof applies to this **smaller** filtration: for each fixed label, bound the expected absolute displacement by $3\mathbb E Q_s$ with $Q_s^2=\sum_{k=s}^{b_s}D_k^2$. Only now use a realized fractional optimizer. The step sets are disjoint on each chain, so $\sum_s Q_s\le UB(S)Q$ pathwise by row Cauchy–Schwarz and unit column sums. The expected charge is at most $3(2m)/2$. A future chain weight never multiplies a centered transform.
-
-Couple the two processes on the same tape and response choices until exhaustion. The exhausting action precedes the batch; suppress later successes even within that batch and play expert two from the next action on. Every seed respects the cap, without loss-dependent silence. As above the additional cost is at most $T\Pr(\sum X_s\ge B)\le2T/B$, including equality. Fix this route and publisher and average that tape **inside** each payoff of a finite game of complete public response maps against legal tables. For each prior, presample the responses at all nonexhausted records independently of the publisher tape, arbitrarily at null records; records are action-independent. The resulting mixture meets the bound in prior expectation. Finite minimax gives one mixture against every table. This proves the upper bound. The lower bound precludes little-o on any subsequence with bounded $B/m$. $\square$
-
-This recalibrates the selected-view test; it supplies neither a new testing inequality nor a guarantee for arbitrary encoders. BOLD's Theorem 1 uses outstanding feedback, not this budget.[10] Hold multiples of $m$ to $T$, returning others immediately: one immediate chain and $m$ singletons certify the cap, yet forced reuse gives $m$ lists of length $m$. Even before Jensen, summing square-root guarantees costs $m\sqrt m$ in place of order $m$ at $B=T-1$. This separates certificates, not regrets. A publications-only clock, efficient computation and adaptation to each graph remain outside the result. [Lower control](../../experiments/square-manuscript-source-concordance.md#review-colt) · [atom and stopping audit](../../experiments/sparse-public-stopped-innovations.md#review-colt).
+This recalibrates the selected-view test; it supplies neither a new testing inequality nor a guarantee for arbitrary encoders. BOLD's Theorem 1 uses outstanding feedback, not this budget.[10] Hold multiples of $m$ to $T$, returning others immediately: one immediate chain and $m$ singletons certify the cap, yet forced reuse gives $m$ lists of length $m$. Even before Jensen, summing square-root guarantees costs $m\sqrt m$ in place of order $m$ at $B=T-1$. This separates certificates, not regrets. A publications-only clock, efficient computation and adaptation to each graph remain outside the result. [Lower control](../../experiments/square-manuscript-source-concordance.md#review-colt) · [atom and stopping audit](../../experiments/sparse-public-stopped-innovations.md#review-colt). · [common proof and negative controls](../../proofs/public-clock-cut.md).
 
 ## What is inherited from packing and coloring?
 
@@ -327,5 +290,5 @@ For example, deliver only the multiples of $m$ at $T$, all other labels immediat
 [11] https://www.kentquanrud.com/papers/delayed_learning.pdf
 [12] https://arxiv.org/pdf/2510.02820v1
 [13] https://raw.githubusercontent.com/mlresearch/v267/main/assets/bernasconi25b/bernasconi25b.pdf
-[14] https://arxiv.org/pdf/2404.17197
+[14] https://arxiv.org/pdf/2404.17197v1
 [15] https://proceedings.mlr.press/v195/hoeven23a/hoeven23a.pdf

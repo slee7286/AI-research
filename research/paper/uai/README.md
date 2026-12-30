@@ -129,6 +129,42 @@ The complement of $A$ gives the reverse shortening. These distinct labeled subse
 
 The two audits need not retain the true totals. This proves neither a useful magnitude of improvement nor shortening on successful reports, a first strict size, or a result for other overlaps or budgets. [Earlier upper-bound audit](../../experiments/square-confidence-transfer-audit.md#review-uai) · [strictness and equal-maxima control](../../experiments/sparse-public-stopped-innovations.md#review-uai).
 
+### A worst truth where shortening requires a miss
+
+Strict improvement in unconditional risk need not mean narrower intervals when both intervals cover. In the same half-overlap design with $b=h$, for **every even $h\ge10^{44}$** there is a separate-risk maximizer at which **no** audit retaining both true totals shortens either interval. The cutoff is only sufficient. The truth may depend on $h$, but not on the draw.
+
+**Choosing the truth.** Write $n=h/2$ and $W(t)=S(t)/\binom{2h}{h}$ for expected one-group width in counts. Complementing the labels interchanges the inclusive tails, so $W(t)=W(h-t)$. Take the smallest maximizer $t\le n$. Put $t$ positives in each exclusive cell and none in the intersection or outside. Separate risk is the sum of the two marginal expectations divided by $h$, regardless of their dependence. This truth realizes the maximum of each summand. We do not assume the center maximizes.
+
+**There are many positives to spare.** We show $q=t/h>\eta=10^{-6}$. Conditional on a group's own audit size $r$, each inside subset is equally likely. For every fixed coloring the true total passes with probability at least $39/40$: for each inclusive tail the rejected counts have probability at most $1/80$ by taking the extreme rejected count toward the center [7, §6]. Now average this counting inequality over all $2^h$ colorings. Given the subset and observed colors, each possible remaining count accounts for at most a fraction
+$$
+ b_u=2^{-u}\binom{u}{\lfloor u/2\rfloor}\le (u+1)^{-1/2},\qquad u=h-r,
+$$
+of the completions. Indeed $b_0=1$, $b_{2j+1}=b_{2j+2}=b_{2j}(2j+1)/(2j+2)$ and $(2j+1)(2j+3)<(2j+2)^2$. An interval of width $w$ contains at most $w+1$ integers. Thus the conditional average width is at least $(39/40)\sqrt{u+1}-1$. Complementing the audit gives $r\le n$ with probability at least half. The maximum dominates the coloring average, so
+$$
+ W(t)\ge (39/80)\sqrt{n+1}-1/2>\sqrt h/5.
+$$
+This average is a device for bounding a maximum over fixed truths, not a label model.
+
+For any retained total $T$ with observed count $x$, let $\mu=rT/h$. The sampling variance is at most $\min(\mu,h/4)$ by the without-replacement formula above. Chebyshev applied to the tail on the side of $x$ gives
+$$
+ |x-\mu|<D:=\sqrt{20h},\qquad |x-\mu|\le\sqrt{80\mu}\le\mu/2+40.
+$$
+Thus $\mu\le2t+80$ even on misses since $x\le t$. For $r\ge h/4$ the diameter of the retained totals is at most $8\sqrt{80(2t+80)}$. The audit size has mean $h/2$ and variance at most $h/4$, so the remaining event costs at most $h(4/h)=4$ expected counts. Consequently $\sqrt h/6<W(t)-4\le8\sqrt{80(2t+80)}$. If $q\le\eta$, squaring would give $1<36\cdot64\cdot80(2\eta+80/h)<1$.
+
+**Success forces interior sample sizes.** Order the groups as $G,H$ either way. Write $r=r_G$ and $u=h-r$. The audit misses exactly $r$ people outside $G$ and samples $u$ there. All $t$ positives of $H$ are outside $G$. Hence $t-r\le x_H\le u$. At most $u$ shared members are missed and at most $r$ sampled, so $n-u\le r_H\le n+r$. If both totals pass, $|x_H-qr_H|<D$, whence
+$$
+ (1+q)\min(r,u)\ge t/2-D.
+$$
+Using $q\le1/2$ and $D\le\eta h/8$ gives $r_G,h-r_G\ge\beta h$ for both groups, where $\beta=\eta/4$. Every retained $G$ total differs from its truth by less than $2D/\beta$, applying the deviation bound twice. Yet the true remaining count $y_H=t-x_H$ satisfies
+$$
+ y_H\ge\eta\beta h-D>2D/\beta,
+$$
+since $D<5\sqrt h$ and $\eta\beta\sqrt h>5(1+2/\beta)$.
+
+**Extending an endpoint.** Let $a,d,s$ be remaining capacities in the $G$ exclusive, $H$ exclusive and shared cells. The true residuals satisfy $y_G\le a$, $y_H\le d$. For any retained $G$ residual $p=T-x_G$ use $j=\max(0,p-a)$ shared positives. Individual feasibility gives $j\le s$, and $j\le\max(0,T-t)\le y_H$. Fill the exclusive cells with $p-j$ and $y_H-j$ positives. Both are feasible integers, and $H$ keeps its passing truth. Swapping groups realizes the other endpoints, not necessarily in the same filling. The truth itself precludes fallback. Thus both projections are unchanged on every success. $\square$
+
+Success has probability at least $19/20$ by the four side bounds. The complement audits used above shorten on misses at this particular truth. We have neither located the joint maximizer nor attributed the difference of two maxima to misses under one common maximizer. [Counterexample and checks](../../experiments/square-abstract-bidirectional-equivalence.md#review-uai).
+
 ## Sources
 
 [3] https://userweb.ucs.louisiana.edu/~kxk4695/2022-LV-CS-2.pdf
