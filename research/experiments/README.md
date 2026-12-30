@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [d1-sublevel-credit-boundary](d1-sublevel-credit-boundary.md) — ICML D1: [maxima after entry](../proofs/sublevel-credit.md) from prior point estimates with a changed comparator and combined errors. [Editions](d1-sublevel-credit-boundary-sources.json).
+- [d1-sublevel-credit-boundary](d1-sublevel-credit-boundary.md) — ICML D1: [sublevel excursion transfer](../proofs/sublevel-credit.md), written 2. Credit maximal precedent, not direct rate coverage. [Sources](d1-sublevel-credit-boundary-sources.json).
 - [stopped-sublevel-full-class](stopped-sublevel-full-class.md) — ICML D1: [sublevel proof](../proofs/stopped-sublevel.md) adopted on the wider upper class, written 2. Envelope retained; proof choice only. [Pass](stopped-sublevel-full-class-result.json).
 - [square-criterion-primary-coverage](square-criterion-primary-coverage.md) — ICML D1: [fixed IID spikes and sublevel proof](../proofs/square-criterion-coverage.md), written 2. Keep the synthesis; test the wider proof before replacement. [Fail direct coverage](square-criterion-primary-coverage-result.json).
 - [colt-serial-implication-audit](colt-serial-implication-audit.md) — COLT: [short synthesis](../proofs/serial-implication.md) at written level 2. Count marked short views, then apply the inherited test. No priority finding. [Pass](colt-serial-implication-audit-result.json).
@@ -60,7 +60,8 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
-- ICML: [stopped sublevels](stopped-sublevel-full-class.md) retain the actual crossing, not a cap. A legal terminal shock defeats a cap but not the tail bound. Do not repeat the full proof choice without a failed step, a contradictory instance or a simpler control. Earlier set-distance credit remains open.
+- ICML D1: [maximal estimates](d1-sublevel-credit-boundary.md) from both author copies checked. A late starting index does not change a minimizer into a sublevel comparator. Do not reuse a fixed diameter at shrinking thresholds. Reopen for a closer implication, edition change or proof defect.
+- ICML: [stopped sublevels](stopped-sublevel-full-class.md) retain the actual crossing, not a cap. A legal terminal shock defeats a cap but not the tail bound. Do not repeat the full proof choice without a failed step, a contradictory instance or a simpler control. See the maximal comparison above.
 - ICML: [PPS AT1](square-criterion-primary-coverage.md) already checked in both editions. Expected last bounds do not transfer to all-index almost-sure rates on those steps. Do not repeat without changed proof or witness defect. Not an all-schedule IID lower bound.
 - COLT: [joint implication](colt-serial-implication-audit.md) settled for the two pinned proofs. No repeat of simultaneous-bin conditioning or depletion estimates. Reopen for earlier aligned coverage, a legal leak or a proof defect. Isolation and significance still need review.
 - ICML D1: [standalone proof](d1-short-core-dependency-trace.md) passed internally. Do not repeat unchanged; reopen on a dependency defect or new cut. Not a specialist review, priority finding or page check.
