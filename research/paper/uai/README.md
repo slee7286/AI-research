@@ -31,7 +31,23 @@ An audit record can carry more than the count. Suppose a group has four missing 
 The finite-population translation in Angelopoulos et al., v4, Corollary B.1, pp. 23–24, starts from a valid interval for mean prediction minus outcome.[33]
 That translation fits after restricting to the missing members; it does not supply the endpoint ordering. A two-sample asymptotic expansion such as van der Laan and van der Laan, v2, Theorem 1, p. 13, is a different guarantee.[24]
 
-**Remaining question.** What joint width guarantee, if any, can use group overlap beyond this baseline when both procedures see the same record? Fix a loss, comparison class and quantifiers first. An improvement due only to recycling unused tail budget or using the audit as a coin would not settle that question. No shortest-interval or simultaneous optimality claim is made.
+## A strict width comparison at equal information
+
+Fix two groups, all labels missing, zero scores and one uniform audit. Both procedures see the complete labeled audit. Use the same strict tests above with $c=\delta/4$, intersected with each group's sample feasibility $[x,x+h-r]$. Compare these separate intervals with the coordinate ranges over all binary completions agreeing with the audit and passing **both** tests. If there are no such completions, return the separate intervals. Divide totals by group sizes in both procedures.
+
+Projection never widens either interval. It preserves the simultaneous success event exactly: whenever both intervals cover, the true completion itself is feasible. For disjoint groups every retained pair can be realized by filling each unaudited part separately, so the rules agree. This argument does not generally preserve each conditional side error.
+
+**Example.** Let $M=12$, $b=3$, $\delta=1/4$, $A=\{1,\ldots,6\}$ and $B=\{2,\ldots,7\}$. Maximize over fixed binary truths the audit expectation of the sum of the two signed-gap widths. The risks are $247/165$ separately and $329/220$ jointly, a decrease of $1/660$.
+
+**Proof.** With at most two audited members every feasible observation has mass at least $1/15>c$. At three, mixed triples have mass at least $4/20$ under any feasible total. For three zeros, total three gives lower tail $1/20$ and total two gives $4/20$; reflect for three ones. Thus only a homogeneous triple inside a group removes one unit from its feasible width.
+
+Without a cut, either group's extremes are individually attainable. For a cut wholly in the intersection both constraints coincide up to exchanging the two exclusive labels; set those labels equal. Otherwise the triple contains one exclusive member and two shared members. The remaining three members of that group are shared and at least one must have the sampled color. The other group's range loses exactly one unit too: its exclusive member is free and either one or all three remaining shared members can have the sampled color.
+
+Sum count widths over all draws before dividing by $6\binom{12}3$. Sample feasibility contributes $12\binom{11}3=1980$. A group with $t$ positives causes $\binom t3+\binom{6-t}3$ scalar cuts, two at $t=3$ and at least four otherwise. At three, exactly one of the two homogeneous triples contains its exclusive member, so the group also causes one transferred cut. Both groups can have total three together. Hence the maxima are $1980-4$ and $1980-6$ before division. Changing only $B$ to $\{7,\ldots,12\}$ gives $247/165$ for both. $\square$
+
+Even the projected endpoints meet the original conditional side budgets here. At three draws from a group, a given side can err only on one of twenty samples at truth three. At two, an erroneous raised lower endpoint requires both positives at the sampled shared pair and the other group's positive exclusive member as the outsider: at most one of ninety samples. Reflect for the other side; smaller samples incur no error.
+
+At the maximizing truths every transferred cut occurs on an audit that already misses the causing group's truth. The improvement is unconditional, not a claim of narrower intervals on successful audits or optimality among all procedures. [Exact check by membership cells](../../experiments/square-stochastic-predecessor-audit-width.py) · [review](../../experiments/square-stochastic-predecessor-audit.md#review-uai).
 
 [Proof, tie example, identical records and exact reproduction](../../proofs/audit-coverage.md) · [comparison and limitations](../../experiments/uai-audit-coverage-implication.md).
 

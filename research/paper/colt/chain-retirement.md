@@ -111,6 +111,16 @@ where the first expression integrates the better likelihood under the equal prio
 This is a short synthesis. Mellou, Molinaro and Zhou's random durations motivate the law, but their simultaneous placement estimate (Appendix A, (5)) fails for serial reuse.[7] The [marked-decision count](../../proofs/serial-implication.md) replaces that estimate and lets us apply Li and Li's test locally.[9] The result does not cover pooling. For instance, Quanrud and Khashabi's delayed gradient update, Theorem 2.1, p. 3, uses a single projected point and all delivered gradients.[11]
 See the [posterior calculation, controls and source comparison](../../proofs/selected-view-hazard.md).
 
+### Sharing a small set of reports
+
+**Corollary.** The same law still forces expected regret at least $T^{3/4}/320$ if every copy may also see up to $m$ distinct labeled pairs made public over the **entire** run. Only reports delivered before the decision may be published. The timing, choice and repetition of labels must depend only on past arrival metadata, assignments, time and the independent seed. Routing stays loss-blind; other channels remain excluded.
+
+**Proof.** Count short decisions using only earlier assignments to the selected copy. These sets are disjoint for different retired copies, whereas published labels need not be. Thus the same hazard calculation gives at least $T/5$ short decisions in expectation. Only now fix the complete delivery table and seed. They fix the publication lists as well as the route. Replay the selected copy from its private pairs and all publications to date, including any used in earlier actions. A duplicate reveals the same sign, not another independent draw. Even publishing the whole budget early gives at most $17m$ distinct signs at a short decision, none current.
+
+Keep $\delta=1/(16\sqrt m)$, not the bias recalibrated for a larger sample. The likelihood bound (19) of Li and Li[9] now gives success at most $\sqrt{e^{17/256}/2}\le\sqrt{128/239}<3/4$. The current sign is still fresh given $H$. Summing excess over the one expert for $H$ gives $(T/5)\delta/4$ as before. $\square$
+
+The upper policy below can ignore the channel. This is a robustness result, not a sharp communication threshold. Even silence could carry additional information if the publisher could inspect unshared losses. [Independent test and limits](../../experiments/square-stochastic-predecessor-audit.md#review-colt).
+
 ## Matching the lower bound
 
 **Corollary.** For integer $m\ge16$ and $T=m^2$, let $v$ be the worst-case expected regret minimized over randomized isolated learners, with $UB(S)\le2\sqrt T$ on every input. Then
