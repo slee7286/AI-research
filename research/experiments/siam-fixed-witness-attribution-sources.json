@@ -1,0 +1,267 @@
+{
+  "study": "siam-fixed-witness-attribution",
+  "plan_sha256": "5c1089980cd6b01db6b9bb7e7ede75e9c61380a3af3f1669ef6732557a8b3726",
+  "registered": "164d414ebd7dc40d508002a2bf7eb53d32bca9f4",
+  "access_utc": "2026-12-30",
+  "target": {
+    "doi": "10.1137/19M128908X",
+    "title": "Making the Last Iterate of SGD Information Theoretically Optimal",
+    "authors": [
+      "Jain",
+      "Nagaraj",
+      "Netrapalli"
+    ],
+    "journal": "SIAM Journal on Optimization",
+    "volume": "31",
+    "issue": "2",
+    "pages": "1108-1130",
+    "year": 2021
+  },
+  "decision": "Blocked at edition authentication. One target work; records and copies are not independent studies. No journal proof comparison or v2 reanalysis.",
+  "local": [
+    {
+      "command": "python3 -m research.tools.literature search '\"Making the Last Iterate\"' --limit 5",
+      "exit": 0,
+      "result": "No local matches; check live literature before inferring a gap."
+    },
+    {
+      "command": "python3 -m research.tools.literature search '\"last iterate\" AND (Nagaraj OR Netrapalli)' --limit 5",
+      "exit": 0,
+      "result": "No local matches; check live literature before inferring a gap."
+    }
+  ],
+  "web_search_limit": 6,
+  "discovery_only": [
+    {
+      "query": "\"10.1137/19M128908X\" \"pdf\" repository published version Jain",
+      "urls": [
+        "https://www.semanticscholar.org/paper/Making-the-Last-Iterate-of-SGD-Information-Optimal-Jain-Nagaraj/2356ba3d0b9b281fa888bab65daf11b1602863ed",
+        "https://epubs.siam.org/doi/abs/10.1137/19M128908X",
+        "https://www.researchgate.net/publication/350868192_Making_the_Last_Iterate_of_SGD_Information_Theoretically_Optimal",
+        "https://arxiv.org/pdf/2312.08531",
+        "https://epubs.siam.org/doi/abs/10.1137/24M1717762",
+        "https://arxiv.org/pdf/2210.01864"
+      ],
+      "exclusion": "Record, abstract, request for PDF and other works citing the target. Semantic Scholar checked separately below."
+    },
+    {
+      "query": "\"Making the Last Iterate\" \"SIAM J. OPTIM.\" Jain \"1108\" filetype:pdf",
+      "urls": [
+        "https://arxiv.org/pdf/2611.11992",
+        "https://arxiv.org/pdf/2312.07142",
+        "https://arxiv.org/pdf/2612.01916",
+        "https://arxiv.org/pdf/2611.32428",
+        "https://arxiv.org/pdf/2612.38556"
+      ],
+      "exclusion": "Other papers, not the target body."
+    },
+    {
+      "query": "\"Making the Last Iterate of SGD\" 2021 journal Jain institutional repository OR archive OR erratum",
+      "urls": [
+        "https://dblp.org/pid/32/465-2.html",
+        "https://learningtheory.org/colt2019/call.html",
+        "https://www.jmlr.org/papers/volume25/21-1125/21-1125.pdf",
+        "https://proceedings.mlr.press/v134/sebbouh21a/sebbouh21a.pdf",
+        "https://arxiv.org/pdf/2003.01247",
+        "https://arxiv.org/html/2003.01247"
+      ],
+      "exclusion": "Author bibliography, conference information and citing papers."
+    },
+    {
+      "query": "\"Making the Last Iterate of SGD Information Theoretically Optimal\" Jain accepted full text site:edu OR site:ac.in OR site:microsoft.com",
+      "urls": [
+        "https://ui.adsabs.harvard.edu/abs/2019arXiv190412443J/abstract"
+      ],
+      "exclusion": "ADS preprint record."
+    },
+    {
+      "query": "\"Making the Last Iterate of SGD\" \"1108\" \"Netrapalli\" site:repository.ias.ac.in OR site:par.nsf.gov OR site:research.microsoft.com OR site:arxiv.org OR site:people.csail.mit.edu",
+      "urls": [
+        "https://arxiv.org/abs/1904.12443",
+        "https://arxiv.org/pdf/1904.12443",
+        "https://arxiv.org/html/1904.12443",
+        "https://arxiv.org/html/2312.08531",
+        "https://arxiv.org/pdf/2312.08531",
+        "https://par.nsf.gov/servlets/purl/10342577"
+      ],
+      "exclusion": "Preprint links, citing work and a different proceedings item (PMLR 167), not the journal text."
+    },
+    {
+      "query": "\"10.1137/19M128908X\" \"correction\" OR \"erratum\" OR \"published version\" OR \"repository\" -site:arxiv.org",
+      "urls": [
+        "https://www.provael.com/errata/",
+        "https://support.springernature.com/en/support/solutions/articles/6000281741-post-publication-book-corrections",
+        "https://github.com/opengwas/opengwasdb-stores/pull/701",
+        "https://medicalforummonthly.com/index.php/mfm/retractions",
+        "https://pubmed.ncbi.nlm.nih.gov/27991413/",
+        "https://ijournalse.org/index.php/ESJ/errata-and-corrigenda"
+      ],
+      "exclusion": "Unrelated corrections and policies, not evidence for or against a correction to this article."
+    }
+  ],
+  "crossref_link_not_retried": [
+    {
+      "URL": "https://epubs.siam.org/doi/pdf/10.1137/19M128908X",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "prior_receipt": "anytime-witness-quantifier-audit-sources.json",
+  "openalex": {
+    "id": "https://openalex.org/W2940467104",
+    "open_access": {
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_url": "http://proceedings.mlr.press/v99/jain19a/jain19a.pdf",
+      "any_repository_has_fulltext": true
+    },
+    "locations": [
+      {
+        "version": "publishedVersion",
+        "landing_page_url": "https://doi.org/10.1137/19m128908x",
+        "pdf_url": null
+      },
+      {
+        "version": "publishedVersion",
+        "landing_page_url": "http://proceedings.mlr.press/v99/jain19a/jain19a.pdf",
+        "pdf_url": null
+      },
+      {
+        "version": "submittedVersion",
+        "landing_page_url": "http://arxiv.org/abs/1904.12443",
+        "pdf_url": "https://arxiv.org/pdf/1904.12443"
+      }
+    ]
+  },
+  "openaire_url_fields": [
+    "http://arxiv.org/abs/1904.12443",
+    "http://arxiv.org/pdf/1904.12443",
+    "http://proceedings.mlr.press/v99/jain19a.html",
+    "https://arxiv.org/abs/1904.12443",
+    "https://dblp.org/rec/conf/colt/0002NN19.html",
+    "https://dblp.org/rec/journals/corr/abs-1904-12443.html",
+    "https://dblp.org/rec/journals/siamjo/JainNN21.html",
+    "https://doi.org/10.1137/19M128908X",
+    "https://doi.org/10.1137/19m128908x",
+    "https://doi.org/10.48550/arXiv.1904.12443",
+    "https://dx.doi.org/10.1137/19m128908x",
+    "https://dx.doi.org/10.48550/arxiv.1904.12443",
+    "https://zbmath.org/7341861"
+  ],
+  "transport": "curl --proto =https --proto-redir =https --connect-timeout 6 --max-time 19 -sSL --max-filesize 25000000 -w \"%{http_code} %{content_type} %{size_download} %{url_effective}\" -o FILE URL. Historical observations, not a retry list. Exit 0 does not imply HTTP success. Responses local only.",
+  "observations": {
+    "cr": {
+      "url": "https://api.crossref.org/works/10.1137/19M128908X",
+      "exit": 0,
+      "http_type_bytes_effective_url": "200 application/json 7401 https://api.crossref.org/works/10.1137/19M128908X",
+      "sha256": "9c49c673b872ec6a40b74f86602fe4784ea8195dc2ef3d4fc39b3963b0237664",
+      "disposition": "DOI, authors, journal, pages and landing URL match. Only link in the Crossref link field is the previously blocked PDF, not fetched again."
+    },
+    "oa": {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1137/19M128908X",
+      "exit": 0,
+      "http_type_bytes_effective_url": "200 application/json 19563 https://api.openalex.org/works/https://doi.org/10.1137/19M128908X",
+      "sha256": "91068a166bb4107c398343bf43a3ec6235ebbeda13ef892cb9c1f94a763f1a9a",
+      "disposition": "Same work and pagination. Journal location lacks pdf_url. The other publishedVersion is PMLR; arXiv is submittedVersion."
+    },
+    "ss": {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1137/19M128908X?fields=title,year,venue,externalIds,openAccessPdf",
+      "exit": 0,
+      "http_type_bytes_effective_url": "404 application/json 59 https://api.semanticscholar.org/graph/v1/paper/DOI:10.1137/19M128908X?fields=title,year,venue,externalIds,openAccessPdf",
+      "sha256": "98ea8117a912355af097385f64ec153d4987341e28bb4d9ccbea357c24baa0e3",
+      "disposition": "DOI lookup failed, not a statement about the paper."
+    },
+    "air": {
+      "url": "https://api.openaire.eu/search/publications?doi=10.1137/19M128908X",
+      "exit": 0,
+      "http_type_bytes_effective_url": "200 application/xml;charset=UTF-8 28425 https://api.openaire.eu/search/publications?doi=10.1137/19M128908X",
+      "sha256": "bae93873030487330fbe3286a4561f41a05d6c76912a3de204ad1ff2321b07de",
+      "disposition": "Matching index entry. URL fields point to DOI, bibliography records, proceedings and preprint, not a verified journal PDF."
+    },
+    "landing": {
+      "url": "https://doi.org/10.1137/19M128908X",
+      "exit": 0,
+      "http_type_bytes_effective_url": "403 text/html; charset=UTF-8 5079 https://epubs.siam.org/doi/10.1137/19M128908X",
+      "sha256": "903693896ce0d2901e9aaf07922db75b9f96e88edefcc0f0e1012da807c4dd12",
+      "disposition": "DOI resolves to the Crossref primary resource; HTML challenge, not article text. Ordinary browser also returned a verification page. No bypass."
+    },
+    "lead": {
+      "url": "https://arxiv.org/pdf/2611.24151",
+      "exit": 0,
+      "http_type_bytes_effective_url": "200 application/pdf 425955 https://arxiv.org/pdf/2611.24151",
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+      "disposition": "Ou, Paudice and Wang, arXiv:2611.24151v1, 18 Nov 2026: citation p. 1, bibliography p. 15 confirms title, journal, issue and pages only. No proof or correction pointer in the matched material."
+    },
+    "colt": {
+      "url": "https://proceedings.mlr.press/v99/jain19a/jain19a.pdf",
+      "exit": 0,
+      "http_type_bytes_effective_url": "200 application/pdf 145630 https://proceedings.mlr.press/v99/jain19a/jain19a.pdf",
+      "sha256": "2ac445e010c570b1eda69ca5e20f25f6839b97ef288de46fb810c00f75a2a50a",
+      "disposition": "OpenAlex oa_url over HTTPS. Four pages. PDF p. 1 imprint: PMLR vol 99:1–4, COLT 2019. Extended abstract note points to arXiv:1904.12443 v2; not SIAM."
+    },
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/siamjo/JainNN21.html",
+      "exit": 0,
+      "http_type_bytes_effective_url": "202 text/html; charset=utf-8 7439 https://dblp.org/rec/journals/siamjo/JainNN21.html",
+      "sha256": "5744bcb64ba3d3c23bae885b5fff039e5efd311746c63f1a02045929a2b9ec2e",
+      "disposition": "Anti-bot page, no article."
+    },
+    "ssbyid": {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/2356ba3d0b9b281fa888bab65daf11b1602863ed?fields=title,year,venue,externalIds,openAccessPdf",
+      "exit": 0,
+      "http_type_bytes_effective_url": "429 application/json 174 https://api.semanticscholar.org/graph/v1/paper/2356ba3d0b9b281fa888bab65daf11b1602863ed?fields=title,year,venue,externalIds,openAccessPdf",
+      "sha256": "65ab993d12c5c2cc9b68e6da2bb79b326930283e520363ffcdc145f88cd5a148",
+      "disposition": "Rate limited. No inference about openAccessPdf."
+    },
+    "oaPDF": {
+      "url": "https://content.openalex.org/works/W2940467104.pdf",
+      "exit": 0,
+      "http_type_bytes_effective_url": "401 application/json 121 https://content.openalex.org/works/W2940467104.pdf",
+      "sha256": "a51a6fb41efa67bc3eaa6f96a1f8bbe74716087a26174490cb54bb1d4279c0a8",
+      "disposition": "Authentication required. No inference about underlying version."
+    },
+    "zb": {
+      "url": "https://zbmath.org/7341861",
+      "exit": 0,
+      "http_type_bytes_effective_url": "403 text/html; charset=UTF-8 4888 https://zbmath.org/7341861",
+      "sha256": "b4c78a23186ae69405bbcae1566413a37793a98719f0e0dda6012111c52a0709",
+      "disposition": "Challenge, not article."
+    },
+    "s2page": {
+      "url": "https://www.semanticscholar.org/paper/Making-the-Last-Iterate-of-SGD-Information-Optimal-Jain-Nagaraj/2356ba3d0b9b281fa888bab65daf11b1602863ed",
+      "exit": 0,
+      "http_type_bytes_effective_url": "202 text/html; charset=UTF-8 0 https://www.semanticscholar.org/paper/Making-the-Last-Iterate-of-SGD-Information-Optimal-Jain-Nagaraj/2356ba3d0b9b281fa888bab65daf11b1602863ed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "Empty response."
+    },
+    "arxmeta": {
+      "url": "https://arxiv.org/abs/1904.12443",
+      "exit": 0,
+      "http_type_bytes_effective_url": "200 text/html; charset=utf-8 42297 https://arxiv.org/abs/1904.12443",
+      "sha256": "b0eb9b2d7b98c539175c36b0e27d8ad01739e20d45ac3114663394b208d8ba11",
+      "disposition": "Metadata for the already compared preprint (v2); did not fetch that proof again."
+    }
+  },
+  "checks": "pdfinfo; pdftotext -raw and -layout on colt and lead; also visually checked lead p. 15 after font warning. Two readings of a PDF are transcription checks, not independent proof reviews.",
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

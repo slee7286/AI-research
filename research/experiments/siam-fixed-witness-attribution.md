@@ -48,3 +48,24 @@ Run the first two queries on local PMLR FTS (five hits each), then the four web 
 - `"Making the Last Iterate of SGD Information Theoretically Optimal" Jain accepted full text site:edu OR site:ac.in OR site:microsoft.com`
 
 New routes: DOI resolution, Crossref version links, OpenAlex locations, OpenAIRE and Semantic Scholar, and public publisher or institutional links up to one hop from these records or results. Check the [secondary lead](https://arxiv.org/pdf/2611.24151) for a journal or correction pointer only. Match authors, edition, DOI, venue, pagination and actual proof in the body. No retry of the old blocked PDF, access bypass, metadata-only inference or use of an unverified mirror. Keep downloads out of Git. Start the seven-minute access gate with study execution including registration; stop sooner if the routes are exhausted. Thirty minutes total including failures, CPU only and 5 GB additional scratch. One integrator. Reserve the single blind review for an eligible mathematical stall at three stagnant turns, never for access. At most one different in-scope route; park on deadlock or six stagnant turns.
+
+## After evidence · 30 December 2026
+
+**Blocked at the edition check.** The apparent open copy is the wrong publication. The [access receipt](siam-fixed-witness-attribution-sources.json) records both local queries, all six discovery searches, candidate URLs, response types, hashes, checks and exclusions. The last access checks finished about 1.9 minutes from registration preparation, before the seven-minute cap. No more retrieval. The remaining work is documentation and closeout.
+
+### Comparison sheet · fixed-instance obstruction
+
+1. **Which publication?** Crossref identifies Jain, Nagaraj and Netrapalli, *SIAM Journal on Optimization* 31(2), 1108–1130 (2021). Its sole version-of-record link is marked for similarity checking.[1] It matches the [old failed PDF request](anytime-witness-quantifier-audit-sources.json), not new access. The distinct DOI landing route returned a verification page, not article text.
+2. **Which open file?** OpenAlex groups that DOI with a second `publishedVersion` at PMLR and a submitted version at arXiv. The journal location has no PDF URL; `open_access.oa_url` selects PMLR.[2] Page 1 of the linked four-page PDF gives COLT 2019, volume 99, and explicitly labels it an extended abstract pointing to arXiv:1904.12443 v2.[25] This rules out that file, not an inaccessible copy behind a different endpoint.
+3. **Does a second route identify the proof?** The OpenAIRE URL fields lead back to DOI, bibliography, conference and preprint records.[4] Ou, Paudice and Wang v1 cite the paper on p. 1 and give the journal reference on p. 15, not a proof or correction in those passages.[6] Raw and layout extractions agree on the decisive identifiers in both PDFs. A visual check of p. 15 confirmed the citation after a font warning. These are transcription checks, not independent proofs.
+4. **First missing line.** There is no authenticated journal statement here to align with v2 Theorem 5, let alone an Appendix B counterpart or correction. Schedule split, expectation versus almost-sure event, horizon and path dependence, rescaling into the square, conditional moments and the unbounded normalized limsup on one problem are all **unknown for the journal**. No journal branch mapping, special-schedule calculation, transfer lemma, simulation or repeat v2 analysis was run. Neither scientific pass nor scientific failure applies.
+
+The search results are leads only. A missing index match, inaccessible page or absent correction in this search says nothing about existence or priority. Reopen only with newly accessible, authenticated journal or corrected full text for this DOI including the proof. Do not repeat the same access routes. Compare any changed branch before transferring a single locator.
+
+## Sources
+
+[1] https://api.crossref.org/works/10.1137/19M128908X
+[2] https://api.openalex.org/works/https://doi.org/10.1137/19M128908X
+[4] https://api.openaire.eu/search/publications?doi=10.1137/19M128908X
+[6] https://arxiv.org/pdf/2611.24151
+[25] https://proceedings.mlr.press/v99/jain19a/jain19a.pdf
