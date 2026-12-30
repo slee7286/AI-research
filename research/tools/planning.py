@@ -317,11 +317,13 @@ class Journal:
 
     @measured(Metric.PLANNING)
     def run_all(self, tasks: list[Task], limit: int) -> dict[str, Record]:
+        need(not self.outstanding, 'unfinished planner attempt; reopen the journal under the lab lock')
         need(type(limit) is int and 1 <= limit <= 4, 'invalid planner concurrency')
         need(len({task.role for task in tasks}) == len(tasks), 'duplicate planner role')
         need(all(task.role in get_args(Role) for task in tasks), 'unknown planner role')
         if len(tasks) > 1:
             need(all(task.role not in ('director', 'planner') for task in tasks), 'dependent planner role')
+        self.verify()
         missing = [task for task in tasks if not self.reusable(task)]
         # Bounded waves: do not release the next group until all prior outcomes
         # are accounted for. This also makes a provider delay global, not per lane.

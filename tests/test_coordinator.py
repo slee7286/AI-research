@@ -252,3 +252,19 @@ class Coordinator(unittest.TestCase):
             failure = planning.transport('HTTP 429\nRetry-After: Thu, 01 Jan 2026 00:01:02 GMT', 'planner')
         self.assertEqual(failure.wait, 61)
         self.assertEqual(failure.kind, 'transient_infrastructure')
+
+    def test_same_owner_cannot_retry_an_unfinished_write(self) -> None:
+        journal = self.journal()
+        invoke = Mock(return_value={})
+        write = planning.write_once
+
+        def stop(path: Path, row: object) -> None:
+            if path.suffix:
+                raise OSError('disk full')
+            write(path, row)
+
+        with patch.object(planning, 'write_once', side_effect=stop), self.assertRaises(OSError):
+            journal.run('explorer', 'first', invoke, Mock())
+        with self.assertRaisesRegex(ValueError, 'unfinished'):
+            journal.run('explorer', 'first', invoke, Mock())
+        invoke.assert_called_once()
