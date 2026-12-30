@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "0a9ca4f58406d681ae0f90af88379fbca93f551cdaefd58ba131aa3fa362dd76",
+  "verdict": "pass",
+  "finding": "ICML D1: The shortened square-model proof retains the exact almost-sure rate criterion and the failure of every common schedule on an attainable target. The crossing payment, both fixed-instance branches and the finite-mass diagonal survive without supplementary premises. Retain the cut for specialist review. This does not settle priority or eight-page fit. Interleave a COLT prior-implication check because the matching upper rate is inherited.",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "statement": "For each admissible L and B_n=(L_n/n)^(1/4), finite sum of 1/(n L_n) iff some deterministic horizon-free steps give last objective gap o(B_n) almost surely on every legal instance, also iff such steps exist for O(B_n). At divergence each schedule admits one fixed instance chosen before draws with almost-sure infinite normalized limsup. Each proposed common schedule also admits a finite-mass L and one instance, both fixed before draws, with that infinite limsup almost surely.",
+  "assumptions": "Positive finite nondecreasing L on positive integers with L_n/n eventually nonincreasing to zero. Finite nonnegative deterministic steps. Euclidean projection onto the unit square from (1,0), convex globally 1-Lipschitz objective on the plane, gap to its constrained minimum. Given pre-response history including step and iterate the oracle mean is a global subgradient there, raw second moment at most two. Events per instance; eventual constants may be random.",
+  "prior_result": "Full control research/paper/last-iterate-sgd/README.md lines 7 and 35–169 at a0c7fa6d481a40c1b96cf508fec7069a61e0b08e. Ou, Paudice and Wang v1, Theorems 4.1–4.2 p. 10, (B.10)–(B.11) p. 20 and Appendix E: proof mechanisms, not the stated general profile test. Okpoti, Persson and Wedestig pp. 237–241, Theorem 1(i), inclusive Hardy endpoint p=q=s=2. Short synthesis, not an independent new mechanism.",
+  "argument": "research/paper/last-iterate-sgd/main-proof.md: lines 11–30 use 1/(k B_k), conditional projected distances and a stopped normalized envelope. Lines 34–60 enlarge the divergent scale then use independent shocks at infinite energy or strict-prefix averaging and a single staircase at finite energy. Lines 66–78 use a finite pilot: block shocks or dyadic prefix selection and a summable reciprocal supremum. No deleted premise needed.",
+  "independent_check": "research/proofs/short-core-dependency-trace.md: backward derivations U, N and D then a separate source-order reconstruction from the frozen extract alone. Both reach each abstract claim, including the actual next-iterate shock and attainable-target quantifiers. Withholding the error budget loses tail control, withholding admissibility loses the corollary. Python checked structure only. Same integrator, not external review.",
+  "evidence": "research/experiments/d1-short-core-dependency-trace.md; research/experiments/d1-short-core-dependency-trace-sources.json pins the control and cut, source readings, forward graph and withholding checks. Replay at the end of the proof note.",
+  "limitation": "Internal written audit limited to the square claims. No Lean, independent specialist, page-fit, novelty or wider-domain sign-off. The SIAM proof remains unauthenticated.",
+  "reversal": "Reopen on a changed cut or a specific lost premise, legal counterexample, horizon dependence, crossing error or defective finite-mass profile. Restore the missing step or narrow the claim. A matching prior changes attribution.",
+  "ai_use": "Hermes gpt-6.3-astra drafted the extract and audit, compared pinned sources in two extraction modes, encoded and checked the graph, and updated the claim map. Human review and disclosure checks pending. No execution worker.",
+  "paper_delta": "Retain research/paper/last-iterate-sgd/main-proof.md as the standalone candidate. Secondary results can be separated; keep the wider control, credit and limitations. No abstract expansion. Protect Jan 5 evidence freeze.",
+  "cost": "Registration through verified evidence push including documentation: 9.31 min, local CPU, 326,390 study scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 36 calls, 64,520 uncached input, 18,254 output including 1,104 reasoning, 4,784,217 cache read, 0 cache write. Dec 30 standard price scenarios USD 3.1600 short or 5.9549 long. Actual tier, billing and CPU seconds unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "colt": "Does a joint application of Mellou, Molinaro and Zhou’s hidden-departure argument and the Li and Li fixed-view test already imply the isolated randomized regret lower bound under one oblivious law, or is a separate serial short-view bound needed?"
+  }
+}
