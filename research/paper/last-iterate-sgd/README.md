@@ -1,6 +1,6 @@
 # A Sharp Summability Criterion for Almost-Sure Last-Iterate Convergence of Projected SGD
 
-Working manuscript · theorem and proof for review · 29 December 2026. Written derivation, not an originality claim, formal verification or independent sign-off.
+Working manuscript · theorem and proof for review · 30 December 2026. Written derivation, not an originality claim, formal verification or independent sign-off.
 
 ## Question
 
@@ -71,6 +71,8 @@ $$
 Taking $z$ to be a minimizer and telescoping expectations gives $\sum_k a_k\mathbb E\Delta_k<\infty$ since $a_k^2\le k^{-3/2}/\sqrt{L_1}$. To control excursions between small gaps, use the same calculation with a moving comparator. This is the projected square of Davis and Drusvyatskiy, proof of Theorem 3.1, (3.6)–(3.8), pp. 13–14, used conditionally rather than importing their IID theorem.[21] The same projected square follows from Vaidyan, Friedlander and Alacaoglu (3.3), p. 5: set the regularizer to the indicator and [complete the square](../../proofs/proximal-attribution.md#2-a-deduction-using-just-the-proximal-inequalities) **before** conditioning. Their Corollary 3.4, p. 6, instead gives an expected gap with smooth components and a horizon-dependent step.[31]
 
 For the change of parameter we test the old minimizer directly, as in Böhm and Wright, proof of Lemma 4.1, pp. 11–12.[23] See also Boţ and Böhm, Lemma 2.6 (5), p. 5, and OPW's proof of (B.9) and (B.10) on p. 20 for an [alternative signed argument](../../proofs/pre-opw-envelope-chain.md#3-combining-the-earlier-estimates).[24][1]
+
+Condat and Richtárik, Lemma 3.5 (32)–(33), pp. 13–14, already propagate an envelope with the smoothing parameter reduced by twice the step.[44] Their pointwise inequality applies to a supporting plane at the old proximal point with the constraint as regularizer. [Returning to the original loss](../../proofs/projected-envelope-credit.md#3-a-one-step-reduction-that-preserves-the-projection) costs an extra quadratic term: even at a minimizer of the absolute value, their noise coefficient for the plane can be too small for the true envelope. We use the shorter projected square directly.
 
 Put $Y_\lambda(x)=\min_{z\in D}(f(z)-f_*+\|x-z\|^2/(2\lambda))$. Write $x=x_k$, $\lambda=B_k$, $\mu=B_{k+1}$. The objective in $z$ is continuous, coercive and strictly convex, so it has a unique minimizer $w$ on $D$. Testing at $x_*$ gives $\|x-w\|\le\|x-x_*\|$. Thus at fixed $\lambda$ converging inputs have bounded minimizers; every cluster point minimizes at the limit by continuity. Uniqueness gives continuous dependence, so $w$ is known at step $k$, and the distance bound gives square integrability. Comparing with $x$ gives $f(x)-f(w)\ge\|x-w\|^2/(2\lambda)$. Use $w$ as a competitor at $(x_{k+1},\mu)$ and apply the projected square:
 
@@ -233,3 +235,4 @@ The earlier [combined comparison, §§3–6](../../proofs/criterion-implication.
 [40] https://math.stackexchange.com/questions/1931193/convergence-of-series-based-on-iteratively-applying-the-logarithm-function/1931288
 [41] https://arxiv.org/pdf/2507.07281v4
 [42] https://www.jmlr.org/papers/volume25/23-1436/23-1436.pdf
+[44] https://arxiv.org/pdf/2611.32428v1

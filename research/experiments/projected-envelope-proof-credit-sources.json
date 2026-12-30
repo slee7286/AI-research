@@ -1,0 +1,205 @@
+{
+  "study": "projected-envelope-proof-credit",
+  "plan_sha256": "888abe768b0cdc5bb75af50ebff10c860cd3e446c69187f2781529b958d1b6cc",
+  "accessed_utc": "2026-12-30",
+  "scope": "CR Lemma 3.5 proof transfer on the actual projected update. Two primary texts, zero additional citation hops. No claim of exhaustive novelty or equivalence with any other edition.",
+  "discovery": {
+    "local_first": [
+      {
+        "command": "python3 -m research.tools.literature search '\"Moreau envelope\" AND stochastic' --limit 5",
+        "output": [
+          "ICML 2026 | {M}o{SSP}: A Momentum-Based Single-Loop Stochastic Penalty Method for Nonconvex Constrained {DC}-regularized Optimization | https://proceedings.mlr.press/v306/li26ab.html",
+          "ALT 2026 | Quantitative Convergence Analysis of Projected Stochastic Gradient Descent for Non-Convex Losses via the Goldstein Subdifferential | https://proceedings.mlr.press/v313/zheng26a.html",
+          "ICML 2026 | Towards Understanding Generalization of Federated Adversarial Learning: Perspective of Algorithmic Stability | https://proceedings.mlr.press/v306/yang26f.html"
+        ]
+      },
+      {
+        "command": "python3 -m research.tools.literature search 'Condat AND Richtarik' --limit 5",
+        "output": [
+          "No local matches; check live literature before inferring a gap."
+        ]
+      },
+      {
+        "command": "python3 -m research.tools.literature search '\"last iterate\" AND subgradient' --limit 5",
+        "output": [
+          "No local matches; check live literature before inferring a gap."
+        ]
+      }
+    ],
+    "screen": "Three title exclusions: nonconvex penalty, nonconvex Goldstein and federated stability, not the pinned proof. Two misses are not evidence of absence.",
+    "web": [
+      {
+        "query": "\"2611.32428\" Condat Richtárik proximal stochastic gradient Moreau envelope",
+        "limit": 5,
+        "hit_urls_in_order": [
+          "https://arxiv.org/abs/2611.32428",
+          "https://arxiv.org/pdf/2611.32428",
+          "https://arxiv.org/html/2611.32428",
+          "https://arxiv.science/abs/2611.32428",
+          "https://arcxiv.org/abs/2611.32428"
+        ]
+      },
+      {
+        "query": "\"2611.24151\" projected SGD almost sure last iterate Moreau envelope",
+        "limit": 5,
+        "hit_urls_in_order": [
+          "https://arxiv.org/html/2611.24151",
+          "https://arxiv.org/pdf/2611.24151",
+          "https://research.draconitic.com/paper/ay2nj1czsghys",
+          "https://arxiv.org/abs/2611.24151",
+          "https://arxiv.org/abs/2611.24151v1"
+        ]
+      }
+    ],
+    "screen_web": "Use arXiv histories and v1 PDFs, not search snippets, unpinned HTML or mirrors. Treat all versions of one work as a single study. Prior D1 screen research/proofs/upper-attribution.md [44] is CR; the planner PDF lead [6 in this search ledger] matches OPW [1], not CR."
+  },
+  "downloads": {
+    "cr.pdf": {
+      "id": 44,
+      "url": "https://arxiv.org/pdf/2611.32428v1",
+      "status": "200 application/pdf 646456 https://arxiv.org/pdf/2611.32428v1",
+      "exit": 0,
+      "sha256": "a571c9aa2a3344cfa848dcddd79b68281efc7e080f9ca141debe2c199d399ae8"
+    },
+    "opw.pdf": {
+      "id": 1,
+      "url": "https://arxiv.org/pdf/2611.24151v1",
+      "status": "200 application/pdf 425955 https://arxiv.org/pdf/2611.24151v1",
+      "exit": 0,
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104"
+    },
+    "cr-abs.html": {
+      "id": 43,
+      "url": "https://arxiv.org/abs/2611.32428",
+      "status": "200 text/html; charset=utf-8 41860 https://arxiv.org/abs/2611.32428",
+      "exit": 0,
+      "sha256": "00d3b8331c2b1ff4c7c62c8fd4064552f14aa6772e67b1e3c8f508dd81d2324a"
+    },
+    "opw-abs.html": {
+      "id": 2,
+      "url": "https://arxiv.org/abs/2611.24151",
+      "status": "200 text/html; charset=utf-8 38936 https://arxiv.org/abs/2611.24151",
+      "exit": 0,
+      "sha256": "146b97f86a6ba1d40ccd16f9f7f6768bc35099f32b973a907e2af7586b76e1ef"
+    },
+    "lead.pdf": {
+      "id": 6,
+      "url": "https://arxiv.org/pdf/2611.24151",
+      "status": "200 application/pdf 425955 https://arxiv.org/pdf/2611.24151",
+      "exit": 0,
+      "sha256": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104"
+    }
+  },
+  "editions": [
+    {
+      "work": "Laurent Condat and Peter Richtárik, Exact Last-Iterate Bounds and Optimal Stepsizes for Proximal Stochastic Gradient Descent",
+      "history_id": 43,
+      "pdf_id": 44,
+      "v1_utc": "2026-11-24 11:30:49",
+      "note": "No other revision listed on access. Title-page date Nov 23 is distinct from posting.",
+      "pages": 42,
+      "checked": [
+        "p. 2 Assumption 1.1; p. 3 (1)–(2); p. 5 Thm 1.2(i) (9): full-objective prox split, iterate filtration, unconditional noise second moment and expected last gap.",
+        "p. 9 (16)–(18); p. 13 (30)–(31), Lemma 3.5 (32)–(33); p. 14 proof: pointwise, no noise law, exact internal decrement, short and long denominators.",
+        "Appendix A pp. 34–37 (102)–(115): predictable vector, smooth interpolation, prox inclusions and short certificate. Long (122) p. 38 not used. Rendered pp. 13, 34, 35 for the decrement, constants and signs."
+      ],
+      "decision": "Use (32) and short (33) only on affine support plus indicator. See proof §§3–4 for output cost, normal check and failure of coefficient copying."
+    },
+    {
+      "work": "Ou, Paudice and Wang, Nearly Tight Almost Sure Convergence Rates for the Last iterate of SGD",
+      "history_id": 2,
+      "pdf_id": 1,
+      "v1_utc": "2026-11-18 09:55:52",
+      "pages": 38,
+      "note": "Only v1 listed on access; lead.pdf unversioned and byte-identical.",
+      "checked": [
+        "pp. 3–4 Assumptions 1–2 and (2.1); pp. 10–11 Assumption 6, Theorem 4.2 and (4.2); p. 22 (B.19) shifted logarithmic scales.",
+        "pp. 19–20 (B.7), support inside (B.9), Lemma B.7 (B.10) and relaxation to (B.11). Rendered p. 20 for the sign and comparator."
+      ],
+      "decision": "Projected conditional square and retained support already suffice. Neither this search lead nor a theorem about an expected gap authenticates CR."
+    }
+  ],
+  "reproduce": {
+    "fetch": "curl -fLsS URL -o FILE using downloads, sha256sum FILE. Unencrypted public PDFs, local only; no redistribution.",
+    "read": [
+      "pdfinfo STEM.pdf",
+      "pdftotext -layout STEM.pdf STEM.layout",
+      "pdftotext -raw STEM.pdf STEM.raw",
+      "pdftoppm -f PAGE -l PAGE -singlefile -png STEM.pdf OUTPUT"
+    ],
+    "checks": "Poppler 26.01.0. Layout and raw extraction and visual comparison are transcription checks of the same primary, not independent editions. Reconcile typeset fractions, bars and prime placement using the rendered pages.",
+    "issues": "Optional pdf_read.py --meta failed (exit 2, missing pypdf); pdfinfo succeeded. Poppler font mismatch warnings did not prevent extraction. Raw bytes, not a truncated file preview, bind registration. No failed HTTP primary or source substitution."
+  },
+  "arithmetic": {
+    "command": "python3 -c with the following lines joined by newline; Python 3.14.9, standard library only",
+    "code": [
+      "from fractions import Fraction as Q",
+      "from collections import Counter",
+      "C=Counter()",
+      "clip=lambda x:max(0,min(1,x))",
+      "P=lambda b,x:clip(x-b)",
+      "Y=lambda b,x:P(b,x)+(x-P(b,x))**2/(2*b)",
+      "l=Q(1,2); a=Q(1,16); r=l-2*a",
+      "for m in [l,Q(31,64),l-a]:",
+      " for j in range(33):",
+      "  x=Q(j,32);p=P(l,x);v=(x-p)/l",
+      "  assert l-m<=a and m>=r and 0<=v<=1",
+      "  assert Y(m,x)/m <= (l/m)**2*Y(l,x)/l",
+      "  if x<=m: assert Y(m,x)/m == (l/m)**2*Y(l,x)/l",
+      "  if m<l and x>m: assert Y(m,x)/m < (l/m)**2*Y(l,x)/l",
+      "  C['boundary' if x<=m else 'interior' if x>l else 'mixed']+=1",
+      "  for G in map(Q,[-4,-1,0,1,2,5]):",
+      "   e=G-v;q=clip(x-a*G);N=(x-a*G-q)/a;u=clip(q-r*v)",
+      "   Psi=p+v*(u-p)+(q-u)**2/(2*r)",
+      "   z=p+a/(l-a)*(q-p)",
+      "   assert (p-q)*N<=0 and q-r*v-z==-a*r/(l-a)*(e+N)",
+      "   assert r*(e+N)**2-2*(l-a)*(e+N)*N==(l-a)**2*e**2/l-l*(N+a*e/l)**2",
+      "   assert Psi<=Y(l,x)-a*v*e+a*a*e**2/(2*l)",
+      "   assert Y(m,q)<=Psi+(q-p-m*v)**2/(2*m)-(m-r)*v*v/2",
+      "   assert Y(m,q)<=Y(l,x)-a*(l-a)/m*v*e+((l-a)**2-l*m)*v*v/(2*m)+a*a*e*e/(2*m)",
+      "   C['steps']+=1",
+      "   C['nonzero normals']+=int(N!=0)",
+      "assert Q(7,2)**8 < Q(4)**8/2 < Q(63,16)**8",
+      "assert Q(1,8)-Q(1,4)==-Q(1,8) and max(0,Q(1,8)-Q(1,4))==0",
+      "print(C, Q(4)**8/2,Q(1,4)**2/(2*Q(63,16)))",
+      "n=65536",
+      "assert 256**2==n and 8*(n+1)<n*n",
+      "assert (1-2*Q(1,n))**8 < Q(n,n+1) < (1-Q(1,n*n))**8",
+      "print('Late kink:',n,Q(1,2*(n*n-1)),Q(1,8*(n+1)))",
+      "assert Q(4)**8/2 < Q(15,4)**8",
+      "for m in [l,Q(31,64),l-a]:",
+      " for j in range(33):",
+      "  x=Q(j,32)",
+      "  diff=(l/m)**2*Y(l,x)/l-Y(m,x)/m",
+      "  formula=0 if x<=m else (x-m)**2/(2*m**2) if x<=l else ((l-m)*(x-l)+(l-m)**2/2)/m**2",
+      "  assert diff==formula",
+      "print('Initial decrement above step; exact interval residuals OK')"
+    ],
+    "stdout": [
+      "Counter({'steps': 594, 'nonzero normals': 78, 'boundary': 48, 'interior': 48, 'mixed': 3}) 32768 1/126",
+      "Late kink: 65536 1/8589934590 1/524296",
+      "Initial decrement above step; exact interval residuals OK"
+    ],
+    "scope": "Scalar interval algebra with arbitrary inputs, including active projections. Not a sample of oracle laws or an asymptotic proof. Boundary counts include the seam t=mu. Sign examples compare eighth powers at n=1 and 65536."
+  },
+  "pricing_reference": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
