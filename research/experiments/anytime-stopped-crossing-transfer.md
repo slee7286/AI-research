@@ -36,3 +36,9 @@ Minutes 26 to 30: Record a source-to-claim ledger distinguishing direct coverage
 - `"2611.24151" last iterate almost sure stochastic gradient projection rates`
 
 **Limits.** One integrator, advance early when settled. Thirty minutes including failures, local CPU, 5 GB scratch. Reserve the seeded blind slot on three stagnant reasoning turns if eligible, not for access. Switch at deadlock or six, within four papers at handoff. ICML has least slack: protect Dec 31 profile and contribution checks and Jan 5 freeze. COLT now has the pooled separation, not priority; protect Jan 12 comparison and portal revisit. ICALP A and UAI have only baselines, with later evidence gates Jan 21 and Feb 4. No parallel study, submission or payment.
+
+## Evidence · 30 December 2026 UTC
+
+[Edition, discovery and extraction receipt](anytime-stopped-crossing-transfer-sources.json) · [source-to-claim comparison](../proofs/anytime-stopped-crossing.md#1-put-the-statements-on-one-clock). Both local queries were empty. Ten live hits collapsed to the two registered works; matched records to the full versioned PDFs and their byte-identical unversioned copies. Compared raw and layout extractions and checked rendered signs, powers and indices, including the OPW font warning. These are transcription checks, not independent authorities.
+
+AJ v5 covers weighted gaps; the stopped point is an average. Even taking confidence to one on a fixed run yields a summable weighted error on the overlap, not a post-entry maximum. Its (16), (20) and (26) survive as drift and algebra; (17) needs a separate check. OPW v1 confirms the fixed-minimizer route under the raw moment hypothesis, not a direct theorem for this entire schedule family. No additional source followed. Last progress: isolated the transfer boundary; zero stagnant turns.

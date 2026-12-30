@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [anytime-stopped-crossing-transfer](anytime-stopped-crossing-transfer.md) — ICML D1: registered the anytime proof comparison for the all-iterate upper.
+- [anytime-stopped-crossing-transfer](anytime-stopped-crossing-transfer.md) — ICML D1: [pinned](anytime-stopped-crossing-transfer-sources.json) the weighted output and one-step drift before testing exit.
 - [d1-common-schedule-implication-audit](d1-common-schedule-implication-audit.md) — ICML D1: [averaging recovers a prefix bound, fixed coins lose the obstruction](../proofs/common-schedule-credit.md). Written 2. Keep the diagonal as a short consequence; priority open. [Sources](d1-common-schedule-implication-audit-sources.json). [Grade](d1-common-schedule-implication-audit-result.json).
 - [colt-pooled-posterior-variation](colt-pooled-posterior-variation.md) — COLT: with full UB ≤ 2√T, one pooled policy per square horizon gives O(√(T log T)) vs isolated order T^(3/4). Written 2; priority open. [Proof](../proofs/pooled-variation.md) · [Sources](colt-pooled-posterior-variation-sources.json). [Grade](colt-pooled-posterior-variation-result.json).
 - [square-proof-dependency-cut](square-proof-dependency-cut.md) — ICML D1: adopt [shorter square proof](../paper/last-iterate-sgd/square-proof.md), written 2. [Reverse checks and typeset comparison](../proofs/square-proof-cut.md): 4.81% and 5.52% less height including references. [Source checks](square-proof-dependency-cut-sources.json). [Grade](square-proof-dependency-cut-result.json).
