@@ -1,0 +1,157 @@
+{
+  "study": "colt-selected-view-hazard",
+  "plan_sha256": "e3beb3c522f85be6ac592fb742e4068e56994fe61378f96ca3daf1ceb4d3e92a",
+  "baseline": "5be7034bdde0b60b3b3f0e7d206c50987d84ed90",
+  "registration": "2faa62b4688b4ba957554577dc61e3d3d356afa3",
+  "accessed_utc": "2026-12-30",
+  "inputs": {
+    "paper/colt/chain-retirement.md": "b1d81022a7678d729a29fcedd5c565cb52a31dc7191014db5e1b9a68d99fffe1",
+    "proofs/oblivious-routing-dual.md": "5e551bbdd4f015829337b60cb7470b8e119dab20dc703c1d33c10c4bf92f2c2e",
+    "proofs/hidden-departure-priority.md": "3e0451904162057e5d1ace42235f88f1be16e87440c552135750d909ced05110",
+    "proofs/shared-depth-regret.md": "58dac011a9f60ad919bbdfe55f44b0e7568dbb10c57c6542d0cb3ffd2495b943"
+  },
+  "local": [
+    {
+      "command": "python3 -m research.tools.literature search '\"delayed feedback\" AND \"experts\"' --limit 5",
+      "exit": 0,
+      "output": "No local matches; check live literature before inferring a gap."
+    },
+    {
+      "command": "python3 -m research.tools.literature search '\"delays\" AND \"lower bound\" AND \"regret\"' --limit 5",
+      "exit": 0,
+      "output": "No local matches; check live literature before inferring a gap."
+    }
+  ],
+  "searches": [
+    {
+      "query": "online learning experts delayed feedback independent copies lower bound regret BOLD reduction",
+      "limit": 5,
+      "urls": [
+        "https://arxiv.org/pdf/1306.0686v2",
+        "https://sites.ualberta.ca/~szepesva/papers/DelayedOnlineLearning.pdf",
+        "https://lacuna.tiptreesystems.com/work/online-learning-under-delayed-feedback/wrk_bbefa1b42d7be120339f32f8f3f4fbe8",
+        "https://arxiv.org/html/1306.0686v2",
+        "https://proceedings.mlr.press/v28/joulani13.pdf"
+      ]
+    },
+    {
+      "query": "2026 adversarial prediction delayed feedback temporal feedback graphs experts minimax lower bound",
+      "limit": 5,
+      "urls": [
+        "https://arxiv.org/html/2612.33697",
+        "https://arxiv.org/html/2407.00571",
+        "https://bytez.com/docs/arxiv/2612.33697/paper",
+        "https://arxiv.org/pdf/2407.00571",
+        "https://ar5iv.labs.arxiv.org/html/2407.00571"
+      ]
+    },
+    {
+      "query": "online learning delayed feedback Quanrud Khashabi gradients delayed losses regret",
+      "limit": 5,
+      "urls": [
+        "https://www.kentquanrud.com/papers/delayed_learning.pdf",
+        "https://www.semanticscholar.org/paper/Online-Learning-with-Adversarial-Delays-Quanrud-Khashabi/0e1837e39c9a5c6ab9c7d838bc9407141059a1ac",
+        "https://mlanthology.org/neurips/2015/quanrud2015neurips-online/",
+        "https://papers.nips.cc/paper/5833-online-learning-with-adversarial-delays",
+        "https://lacuna.tiptreesystems.com/work/online-learning-with-adversarial-delays/wrk_370dbf14a2679495e1016dfeb75d7de7"
+      ]
+    },
+    {
+      "query": "information theoretic lower bounds distributed online learning expert advice communication independent predictions hidden bias",
+      "limit": 5,
+      "urls": [
+        "https://arxiv.org/pdf/1311.3494",
+        "https://arxiv.org/html/2603.09168",
+        "https://arxiv.org/html/1311.3494",
+        "https://arxiv.org/pdf/2603.09168",
+        "https://arxiv.org/pdf/2501.03132"
+      ]
+    }
+  ],
+  "screen": [
+    "1: Joulani et al. preprint, mirrors and proceedings are one work. Use the proceedings for the actual wrapper, not a claim about every implementation.",
+    "2: Li and Li, and Gatmiry and Schneider, each counted once across versions. Check both the optimization formula and the bounded-query proof, not just the statements.",
+    "3: Quanrud and Khashabi author PDF matches the previously inspected copy. Ignore index entries and snippets.",
+    "4: distributed estimation, distributed experts and communication bounds. Discovery only. No premise taken from these leads and no proof-level exclusion. No exhaustive priority inference."
+  ],
+  "retrieval": [
+    {
+      "command": "curl -sS -L --connect-timeout 6 --max-time 22 --max-redirs 4 --max-filesize 26000000 --proto '=https' -w '%{http_code} %{content_type} %{size_download} %{url_effective}' -o build/colt-selected-view-hazard/qk.pdf https://www.kentquanrud.com/papers/delayed_learning.pdf",
+      "exit": 0,
+      "result": "200 application/pdf 326364 https://www.kentquanrud.com/papers/delayed_learning.pdf"
+    },
+    {
+      "command": "curl -sS -L --connect-timeout 6 --max-time 22 --max-redirs 4 --max-filesize 26000000 --proto '=https' -w '%{http_code} %{content_type} %{size_download} %{url_effective}' -o build/colt-selected-view-hazard/ll-latest.pdf https://arxiv.org/pdf/2612.33697",
+      "exit": 0,
+      "result": "200 application/pdf 532683 https://arxiv.org/pdf/2612.33697"
+    }
+  ],
+  "sha256": {
+    "build/colt-selected-view-hazard/qk.pdf": "9396d63873fa51e2b4bc3d209e1ff1400de46fb1c2bb62a42623a55f1f836630",
+    "build/colt-selected-view-hazard/ll-latest.pdf": "afcf9dbb6a34cdef2abf72d9d8a3045830c366ef6a9eb0b8f65086d8d23ee9b1",
+    "build/colt-oblivious-routing-dual/gs.pdf": "6f71b09648b26db31f06c7781661eadba7ba40e7add64ebbe3a38ea39978f232",
+    "build/colt-oblivious-routing-dual/bold.pdf": "0f2317fdd858aaa2d9c7f7a34f8420882593693bc353f9a2caf9c1078f94b284"
+  },
+  "extraction": {
+    "commands": [
+      "pdftotext -layout build/colt-selected-view-hazard/qk.pdf build/colt-selected-view-hazard/qk.layout",
+      "pdftotext -raw build/colt-selected-view-hazard/qk.pdf build/colt-selected-view-hazard/qk.raw",
+      "pdftotext -layout build/colt-selected-view-hazard/ll-latest.pdf build/colt-selected-view-hazard/ll.layout",
+      "pdftotext -raw build/colt-selected-view-hazard/ll-latest.pdf build/colt-selected-view-hazard/ll.raw",
+      "pdftotext -layout build/colt-oblivious-routing-dual/gs.pdf build/colt-selected-view-hazard/gs.layout",
+      "pdftotext -raw build/colt-oblivious-routing-dual/gs.pdf build/colt-selected-view-hazard/gs.raw",
+      "pdftotext -layout build/colt-oblivious-routing-dual/bold.pdf build/colt-selected-view-hazard/bold.layout",
+      "pdftotext -raw build/colt-oblivious-routing-dual/bold.pdf build/colt-selected-view-hazard/bold.raw",
+      "pdftoppm -f 22 -l 22 -singlefile -scale-to 1250 -png build/colt-selected-view-hazard/ll-latest.pdf build/colt-selected-view-hazard/ll22",
+      "pdftoppm -f 3 -l 3 -singlefile -scale-to 1250 -png build/colt-selected-view-hazard/qk.pdf build/colt-selected-view-hazard/qk3",
+      "pdftoppm -f 6 -l 6 -singlefile -scale-to 1250 -png build/colt-oblivious-routing-dual/gs.pdf build/colt-selected-view-hazard/gs6"
+    ],
+    "tools": "Poppler 26.01.0. All commands exited 0. Li and Li extraction warned of font type mismatches. A Python search pattern emitted an escape warning. Checked decisive text in layout and raw forms, then inspected rendered pages for the objective, testing constants and delayed gradient formula. Page numbers below are printed locators, not claims of independent refereeing."
+  },
+  "editions": [
+    {
+      "id": 11,
+      "url": "https://www.kentquanrud.com/papers/delayed_learning.pdf",
+      "pages": "Quanrud and Khashabi, Online Learning with Adversarial Delays, author PDF pp. 2–3, Theorem 2.1, (2) p. 4. Byte match to build/colt-arrival-only-adaptation-audit/qk.pdf.",
+      "scope": "A common projected point receives the sum of gradients on delivery, no copy assignment required. One fixed comparator, total delay with immediate reports counted as one; not a physical graph guarantee for isolated copies."
+    },
+    {
+      "id": 2,
+      "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "pages": "Gatmiry and Schneider, COLT 2024, §3.2 p. 6 (3), Corollary 8 p. 10 and Appendix D.3 pp. 22–23. Cached PDF matches colt-oblivious-routing-dual-sources.json.",
+      "scope": "Full graph cost and known-graph result. Biased independent observations given a common bit and total variation testing already used. Does not supply a uniform route-independent count by itself."
+    },
+    {
+      "id": 9,
+      "url": "https://arxiv.org/pdf/2612.33697v1",
+      "pages": "Li and Li, The Direction of Feedback Can Determine Online Learnability, arXiv:2612.33697v1 dated 20 Dec 2026. Current unversioned PDF identical to pinned v1 in colt-oblivious-routing-dual-sources.json. Eq. (5) p. 6, (10) p. 15, Appendix D.1 (19) and Two experts p. 22.",
+      "scope": "Strongest overlap: exact hidden-sign experiment and per-decision testing loss with d queries, including adaptive queries. Apply only on timing-selected short views, with d=16m. No deterministic cap on every decision."
+    },
+    {
+      "id": 10,
+      "url": "https://proceedings.mlr.press/v28/joulani13.pdf",
+      "pages": "Joulani, György and Szepesvári, ICML 2013, Algorithm 1 p. 4; Theorem 1 proof footnote 2 p. 5. Cached PDF matches colt-oblivious-routing-dual-sources.json.",
+      "scope": "Free copies, feedback to issuer and delay-determined lists. Our model allows opening additional copies. Impose isolation rather than attributing that restriction to every wrapper."
+    }
+  ],
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}

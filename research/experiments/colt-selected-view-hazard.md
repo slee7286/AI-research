@@ -45,3 +45,11 @@ Then live discovery (up to five per query):
 Up to ten public document requests including version checks, one hop from hits or prior citations. Compare models, single comparator and timing, not just exponents. Pin the author PDF and use the matching historical copy if necessary. Check decisive passages twice via raw and layout extraction, inspecting images if unclear. Use matching cached editions of cited controls with digests and locators. Deduplicate versions. Log exclusions and retrieval failures separately from evidence. No novelty inference from a miss.
 
 One integrator, no extraction worker. Reserve one seeded blind review at three eligible stagnant turns, at most one distinct alternative within this plan, stop immediately on deadlock or by six. Thirty minutes total execution including failed attempts, local CPU, 5 GB scratch. No prior attempt. No successor work.
+
+## After evidence · 30 December 2026
+
+[Physical comparison and selected-history lemma](../proofs/selected-view-hazard.md) · [Search and extraction record](colt-selected-view-hazard-sources.json)
+
+Two local searches missed, four live queries found the earlier graph and copy results, the proposed lead and adjacent work. Two live PDFs matched previously checked editions. Re-extracted the matching COLT graph and ICML wrapper PDFs. The author PDF verifies a pooled update, not an isolated-learner counterargument. Li and Li Appendix D.1 is a closer control than their optimization formula: even the biased sign experiment is inherited. No novelty claim. No additional access needed for the proof. See the receipt for failures, versions and exclusions.
+
+**First milestone.** One fixed-size held set sampled uniformly gives the physical cap on each table. For every fixed tape the expected number of first-half decisions with at most $16m$ local pairs is at least $T/5$ for $m\ge16$. Only the conditional hazard before assignment outcomes can be used; the last holds may be exhausted. Checked the disjoint charge again by counting holds on long histories rather than their total ranks. No implication from cost to regret assumed. The remaining obligation is to turn this count into one common-comparator regret bound.

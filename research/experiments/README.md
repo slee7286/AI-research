@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [colt-selected-view-hazard](colt-selected-view-hazard.md) — COLT: registered one loss law against all randomized isolated routes.
+- [colt-selected-view-hazard](colt-selected-view-hazard.md) — COLT: [selected histories](../proofs/selected-view-hazard.md) · [controls](colt-selected-view-hazard-sources.json).
 - [published-discrete-clock-credit](published-discrete-clock-credit.md) — ICML D1: [published comparison](../proofs/published-discrete-clock.md) · [sources](published-discrete-clock-credit-sources.json). Credit the flow, not a prescribed-step lower bound. [Pass, written 2](published-discrete-clock-credit-result.json).
 - [colt-oblivious-routing-dual](colt-oblivious-routing-dual.md) — COLT: [one law against all causal routers](../proofs/oblivious-routing-dual.md) · [sources and controls](colt-oblivious-routing-dual-sources.json). Criterion only; randomized lower bound open. [Pass, written 2](colt-oblivious-routing-dual-result.json).
 - [icml-abstract-claim-reconstruction](icml-abstract-claim-reconstruction.md) — ICML D1: [working abstract](../paper/last-iterate-sgd/README.md#working-abstract) retains the criterion and target dependence as synthesis. [Sentence audit](../proofs/abstract-claim-audit.md) · [sources](icml-abstract-claim-reconstruction-sources.json) · [pass, written 2](icml-abstract-claim-reconstruction-result.json).
