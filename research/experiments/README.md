@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [square-proof-dependency-cut](square-proof-dependency-cut.md) — ICML D1: [preferred square proof](../paper/last-iterate-sgd/square-proof.md) passes in writing (2), [reverse check and paired typesetting](../proofs/square-proof-cut.md). Both claims, 4.81% less height at 450 pt; page fit open. [Inputs](square-proof-dependency-cut-sources.json).
+- [square-proof-dependency-cut](square-proof-dependency-cut.md) — ICML D1: adopt [shorter square proof](../paper/last-iterate-sgd/square-proof.md), written 2. [Reverse checks and typeset comparison](../proofs/square-proof-cut.md): 4.81% and 5.52% less height including references. [Source checks](square-proof-dependency-cut-sources.json).
 - [discrete-slow-descent-attribution](discrete-slow-descent-attribution.md) — ICML D1: [one fixed loss from finite Huber examples](../proofs/discrete-slow-descent.md), pass for the added step, written 2. Credit terminal coordinate, not recurrence. [Sources](discrete-slow-descent-attribution-sources.json). [Grade](discrete-slow-descent-attribution-result.json).
 - [d1-sublevel-credit-boundary](d1-sublevel-credit-boundary.md) — ICML D1: [sublevel excursion transfer](../proofs/sublevel-credit.md), written 2. Credit maximal precedent, not direct rate coverage. [Sources](d1-sublevel-credit-boundary-sources.json). [Pass](d1-sublevel-credit-boundary-result.json).
 - [stopped-sublevel-full-class](stopped-sublevel-full-class.md) — ICML D1: [sublevel proof](../proofs/stopped-sublevel.md) adopted on the wider upper class, written 2. Envelope retained; proof choice only. [Pass](stopped-sublevel-full-class-result.json).
@@ -62,6 +62,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML D1: [joint proof cut](square-proof-dependency-cut.md) removes smoothing and enlargement on the square. Finite pilot mass alone does not force small normalized prefixes; change the weight. No repeat comparison without a proof defect, missing cost or different layout. Not evidence of page fit, significance or priority.
 - ICML D1: [one Huber threshold per finite list](discrete-slow-descent-attribution.md) is not one objective for the run. Even for the unit profile a single centered copy can decay too fast. The translated slope construction and second check are complete. Reopen for an aligned earlier proof, changed source or concrete error, not another single-horizon example.
 - ICML D1: [maximal estimates](d1-sublevel-credit-boundary.md) from both author copies checked. A late starting index does not change a minimizer into a sublevel comparator. Do not reuse a fixed diameter at shrinking thresholds. Reopen for a closer implication, edition change or proof defect.
 - ICML: [stopped sublevels](stopped-sublevel-full-class.md) retain the actual crossing, not a cap. A legal terminal shock defeats a cap but not the tail bound. Do not repeat the full proof choice without a failed step, a contradictory instance or a simpler control. See the maximal comparison above.
