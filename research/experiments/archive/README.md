@@ -46,3 +46,4 @@
 - 2026-12-30 · [colt-selected-view-hazard](colt-selected-view-hazard/next.md) · [pass](../colt-selected-view-hazard-result.json) · [search](colt-selected-view-hazard/decision.json) → hudiani-published-excursion-credit
 - 2026-12-30 · [hudiani-published-excursion-credit](hudiani-published-excursion-credit/next.md) · [fail](../hudiani-published-excursion-credit-result.json) · [search](hudiani-published-excursion-credit/decision.json) → colt-pending-width-certificate
 - 2026-12-30 · [colt-pending-width-certificate](colt-pending-width-certificate/next.md) · [pass](../colt-pending-width-certificate-result.json) · [search](colt-pending-width-certificate/decision.json) → siam-fixed-witness-attribution
+- 2026-12-30 · [siam-fixed-witness-attribution](siam-fixed-witness-attribution/next.md) · [blocked](../siam-fixed-witness-attribution-result.json) · [search](siam-fixed-witness-attribution/decision.json) → d1-short-core-dependency-trace

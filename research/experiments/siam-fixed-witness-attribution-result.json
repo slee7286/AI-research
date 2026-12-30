@@ -1,0 +1,21 @@
+{
+  "plan_sha256": "5c1089980cd6b01db6b9bb7e7ede75e9c61380a3af3f1669ef6732557a8b3726",
+  "verdict": "blocked",
+  "finding": "ICML D1 journal attribution remains unresolved. OpenAlex links DOI 10.1137/19M128908X to an open publishedVersion, but the PDF identifies itself as the 2019 COLT extended abstract pointing to arXiv v2. The journal landing page returned a challenge. No authenticated SIAM proof or correction was available in this bounded review. A changed branch could still cover the required fixed-instance scale for every deterministic schedule. Preserve v2-only credit and consolidate the main proof; no priority or rate inference.",
+  "evidence_level": "none",
+  "maturity": 0,
+  "blocked_on": "jnn-siam-authenticated-full-text",
+  "reopen": "Newly accessible authenticated SIAM edition for DOI 10.1137/19M128908X or verified correction with the full witness proof, not the conference abstract, a citation or the preprint.",
+  "evidence": "research/experiments/siam-fixed-witness-attribution.md comparison sheet and research/experiments/siam-fixed-witness-attribution-sources.json: Crossref link and resource, OpenAlex locations and oa_url, PMLR 99 PDF p. 1 imprint and version note, OpenAIRE URLs, Ou et al. v1 pp. 1 and 15, access failures.",
+  "limitation": "Stopped at edition authentication. No journal theorem, branch comparison, rescaling or probability-one check. The earlier common-schedule separation in research/proofs/anytime-witness-quantifiers.md §§2 and 4 is not evidence about this edition.",
+  "reversal": "Compare the authenticated proof to v2 by content. Change credit for exactly the supported branches; full transfer requires one legal fixed instance before draws for each profile and schedule, almost-sure unbounded normalized limsup and the independent special-schedule check.",
+  "ai_use": "Parent gpt-6.3-astra performed discovery, metadata and HTTP checks, compared raw and layout text, checked the rendered bibliography and drafted the decision. No execution workers or independent specialist review. Human citation, originality and contribution checks pending.",
+  "paper_delta": "Retain the existing preprint citation and synthesis framing. Updated the claim map, exclusions and ICML backlog. Prioritize a standalone shortened proof before the dependency and draft gates. No manuscript, mathematical or other-track change.",
+  "cost": "Registration preparation through verified evidence push including failures and documentation: 8.08 min (retrieval stopped at about 1.9 min), local CPU, 1,158,330 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 26 calls, 95,561 uncached input, 16,007 output including 6,521 reasoning, 4,027,077 cache read, 0 cache write. Dec 30 standard price scenarios USD 3.0156 short or 5.7111 long; no double charge for reasoning. Actual tier, billing, CPU seconds and search costs unknown. Excludes intake, grade, committee and final closeout.",
+  "stalled_turns": {
+    "last-iterate-sgd": 0
+  },
+  "next_papers": {
+    "last-iterate-sgd": "D1: After moving secondary results to a supplement, does a shortened main-text proof still establish Theorem 1 and the no-common-schedule corollary without using the removed material?"
+  }
+}

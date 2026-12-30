@@ -74,6 +74,10 @@ The search results are leads only. A missing index match, inaccessible page or a
 
 **AI use.** The parent gpt-6.3-astra session searched, checked metadata against the PDF pages, rejected the edition mismatch and drafted the records. It did not inspect a journal proof or obtain independent specialist approval. Human checks of proofs, priority, citations, contributions, consent and AI disclosure remain outstanding.
 
+**Execution cost.** Registration preparation through verified evidence push including failures and documentation: 8.08 min (retrieval stopped at about 1.9 min), local CPU, 1,158,330 scratch bytes at cutoff, no GPU or execution worker. Parent gpt-6.3-astra session deltas: 26 calls, 95,561 uncached input, 16,007 output including 6,521 reasoning, 4,027,077 cache read, 0 cache write. Dec 30 standard price scenarios USD 3.0156 short or 5.7111 long; no double charge for reasoning. Actual tier, billing, CPU seconds and search costs unknown. Excludes intake, grade, committee and final closeout. Price basis in the source receipt. Planning advice and usage are separate: [decision](archive/siam-fixed-witness-attribution/decision.json) and the local reservation journal keyed by plan digest.
+
+[Final grade](siam-fixed-witness-attribution-result.json) · [Frozen plan](archive/siam-fixed-witness-attribution/next.md).
+
 ## Sources
 
 [1] https://api.crossref.org/works/10.1137/19M128908X
