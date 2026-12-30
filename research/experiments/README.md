@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [stopped-sublevel-full-class](stopped-sublevel-full-class.md) — ICML D1: pinned the full envelope and square controls; [OPW proof lines](stopped-sublevel-full-class-sources.json).
+- [stopped-sublevel-full-class](stopped-sublevel-full-class.md) — ICML D1: [full-class sublevel proof](../proofs/stopped-sublevel.md) and terminal overshoot check, written level 2.
 - [square-criterion-primary-coverage](square-criterion-primary-coverage.md) — ICML D1: [fixed IID spikes and sublevel proof](../proofs/square-criterion-coverage.md), written 2. Keep the synthesis; test the wider proof before replacement. [Fail direct coverage](square-criterion-primary-coverage-result.json).
 - [colt-serial-implication-audit](colt-serial-implication-audit.md) — COLT: [short synthesis](../proofs/serial-implication.md) at written level 2. Count marked short views, then apply the inherited test. No priority finding. [Pass](colt-serial-implication-audit-result.json).
 - [d1-short-core-dependency-trace](d1-short-core-dependency-trace.md) — ICML D1: [short proof](../paper/last-iterate-sgd/main-proof.md) · [two derivations](../proofs/short-core-dependency-trace.md) · [source checks](d1-short-core-dependency-trace-sources.json). Both abstract claims retained, written 2. [Pass](d1-short-core-dependency-trace-result.json).

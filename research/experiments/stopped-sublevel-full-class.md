@@ -43,3 +43,46 @@ Minutes 25 to 30: Independently reconstruct the exit estimate using a distance p
 ## Inputs and first comparison
 
 [Edition checks](stopped-sublevel-full-class-sources.json) · [dependency comparison](../proofs/stopped-sublevel.md#scope-and-controls). No local index match. OPW v1 is the supplied lead, verified against the earlier receipt. Raw and layout extractions agreed on the decisive steps; inspected the rendered (4.1)–(4.4) pages as well after the font warnings. These are transcription checks of one work. Retain (4.3), not the moving smoothing estimate, as a common input to reconstruct. No gap inferred. Compare against the shorter local envelope, not just the rate printed in OPW. Progress: pinned the common step and the point of departure. Stagnant turns: 0.
+
+## Evidence · 30 December 2026 UTC
+
+**Pass for proof choice only.** [Full proof §§1–4](../proofs/stopped-sublevel.md#proof-on-the-full-class) and [second derivation](../proofs/stopped-sublevel.md#second-derivation-and-boundary-tests). The substitution advances from proposal to written proof (2). The underlying rate stays at 2. No new Lean statement or machine check. One integrator; the separate finite-interval supermartingale check is not external review.
+
+- The original minimizer bound controls integrability even for the nearest point in an unbounded sublevel. Every missed window would spend at least half the tolerance from a vanishing tail. No conditioning on eventual entry.
+- The pre-response indicator charges the update **into** the crossing. The process frozen at its actual value spends exactly the same amount. Charge each update to at most two dyadic blocks; their output windows abut. Intersect countably many tolerances per instance. No new assumption or missing lemma identified.
+- A legal rare response at the last update of an unbounded strip example disproves a pathwise cap: the exit square is 49 times the threshold square. The expected charge is 49/7200, below 2/49. The path enters at the last eligible index and exits at the terminal index. This is not a counterexample to the bound, schedule or criterion.
+- [Dependency comparison](../proofs/stopped-sublevel.md#choice-of-proof): another projection and explicit window accounting replace a penalized minimization, parameter cancellation, normalized drift and small-mean subsequence. The envelope remains valid. The proof needs no new imported research lemma; priority of the argument itself is not resolved.
+
+**Diagnostic log.** Local Python 3.14, standard library, no input data. Exact three-atom calculation in the boundary test; checked the stopping identity on 16,384 distance traces (not assumed to be legal SGD runs). One auxiliary profile check stopped on a mixed integer/float plateau: at $(N,i)=(32,49)$ it compared 1.5312500000000002 with $49/32$. Using a rational plateau gives equality there and passes all 6,152 pairs, including right endpoints. This fixes the diagnostic, not the theorem. Reproduction of the two finite loops with `python3`:
+
+```python
+from fractions import Fraction as F
+from itertools import product
+traces = 0
+for row in product((0, F(1,64), F(1,16), F(49,16)), repeat=7):
+    v = dict(enumerate(row, 2))  # indices 2 through 8; 9 = absent
+    t = next((i for i in (2,3) if not v[i]), 9)
+    s = next((i for i in range(t,9) if v[i] >= F(1,16)), 9)
+    paid = sum(v[i+1]-v[i] for i in range(2,8) if t <= i < s)
+    y = 0
+    for i in range(2,8):
+        if t <= i < s:
+            y = v[i+1]
+        assert y == (v[min(i+1,s)] if t <= i+1 else 0)
+    assert paid == y and y >= F(1,16)*(s <= 8)
+    traces += 1
+
+def L(i):
+    j = (i.bit_length()-1)//2
+    return 2**j * min(F(i,4**j), F(2))
+
+pairs = 0
+for j in range(11):
+    n = 2**j
+    for i in range(n,4*n+1):
+        assert 1 <= (L(n)/n)/(L(i)/i) <= F(i,n) <= 4
+        pairs += 1
+print(traces, pairs)
+```
+
+Last change: full-scope projection, stopped exit and dyadic coverage checked. Zero consecutive stagnant turns. Blind review not triggered. No separate run for the two lower-ranked options, citation expansion or submission.
