@@ -1,6 +1,6 @@
 # A Sharp Summability Criterion for Almost-Sure Last-Iterate Convergence of Projected SGD
 
-Working manuscript · theorem and proof for review · 30 December 2026. Written derivation, not an originality claim, formal verification or independent sign-off.
+Working manuscript · theorem and proof for review · 30 December 2026. Written derivation, not an originality claim, formal verification or independent sign-off. **Export hold.** The [integrated candidate](integrated-candidate.tex) retains both witness orders, proofs and dated credits. [Render audit](export-audit.md): main text ends on page 5, but the references rely on a substitute italic face. Do not promote that PDF or replace the [control](icml2027.tex).
 
 ## Abstract for specialist review
 

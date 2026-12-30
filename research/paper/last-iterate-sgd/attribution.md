@@ -127,3 +127,7 @@ For each bounded decision record access date, query, version, primary locator, c
 [146] https://arxiv.org/pdf/2609.34303v1
 [147] https://arxiv.org/pdf/2607.02053v1
 [148] https://proceedings.mlr.press/v238/eldowa24a/eldowa24a.pdf
+
+## Integrated rendering · 30 December 2026
+
+[Destination-by-destination check](export-audit.md#credit-routing): the five works, including both Zhou copies and the Bennett endpoint, survive the combination. The interval application and one-index shift above are separate from copy 20. The [edition ledger](edition-ledger.md) dates publications, not files. No change in attribution class; hold the PDF for the unembedded italic face on p. 5.

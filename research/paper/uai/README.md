@@ -189,6 +189,40 @@ Indeed $p>k\ge j_0$, $p\le a+s$ and $p-a\le j_0+T-t<k+M<y_H$. Thus $j\le\min(s,p
 
 This is a sufficient range, not a critical fraction. The placement describes the truth, not extra constraints on the completions. The argument neither conditions the scalar tests on success nor establishes a conditional risk comparison or a result for every maximizer.
 
+### The first possible shortening on success
+
+The small-fraction exclusion can be sharpened to a limit. Use the same uniform audit of $h$ among $2h$ people, two groups of size $h$ overlapping in $n=h/2$, all scores zero and labels initially missing. Fix the smallest maximizer $t$ of the separate expected count width above. For each $0\le k\le t$ put $k$ positives in the intersection, $t-k$ in **each** exclusive cell and none outside. Each placement still maximizes separate risk. Let $K_h$ be the first $k$ for which **some** labeled audit retains both true totals separately but the joint projection strictly shortens at least one interval. Use infinity if none exists.
+
+**Theorem.** For every even $h\ge10^{44}$, with $q=t/h$ and $D=\sqrt{20h}$,
+$$
+ t/2-(1+16/q)D<K_h\le\lfloor t/2\rfloor .
+$$
+In particular $K_h/t\to1/2$ along even sizes. This concerns existence, not the probability of a shorter report given success.
+
+**Proof.** The [coloring average and variance bounds](#a-worst-truth-where-shortening-requires-a-miss) depend only on the marginal design. Thus $10^{-6}<q\le1/2$, without assuming a unique or central maximizer. At own sample size $r$, observed count $x$, every separately retained total $T$ satisfies $|x-rT/h|<D$: both inclusive tails must exceed $1/80$ strictly [7, §§6.1–2]. This includes $r=0,h$.
+
+Order the groups as $G,H$ with $G$ shortened. Let $a,d,s,b$ be the unsampled capacities in $G$ only, $H$ only, both and neither. Each is at most $n$ and their sum is $h$. For separately feasible residuals $p,z$ (totals minus observed counts), an integer shared residual exists precisely when
+$$
+ \max(0,p-a,z-d)\le\min(s,p,z),\qquad\text{equivalently}\qquad -d\le p-z\le a.
+$$
+Indeed take the right endpoint for the shared count and fill the two differences in the exclusives. Individual support gives $0\le p\le a+s$, $0\le z\le d+s$. The truth placement is not imposed on other completions. If $H$ retains residuals $[l_H,u_H]$, intersect the separate $G$ residual interval with $[l_H-d,u_H+a]$; no rounding is needed. On success the true residuals $y_G=t-x_G,y_H=t-x_H$ extend jointly, so fallback is impossible.
+
+Write $r=h-a-s=d+b$, $e=a+d$, $g=t/2-k$. Success in $H$ gives $q(d+s)-D<y_H\le k+d$, hence
+$$
+ g<D+(1-q)d+q(n-s)\le D+\min(r,e).
+$$
+Both $d$ and $n-s$ are at most $r$ and $e$, using $a,b\le n$. This controls even a nearly empty own sample, where the scalar interval could be very wide.
+
+Some retained $p=T-x_G$ was lost, so it cannot pair even with $y_H$. At the true pair the two slacks $a-y_G+y_H$ and $d-y_H+y_G$ exceed $qe-2D$: substitute $y_G=q(a+s)+E_G$, $y_H=q(d+s)+E_H$ with both errors below $D$ in absolute value and use $1-q\ge q$. Thus $|T-t|>qe-2D$. Yet applying the scalar bound twice in $G$ gives $r|T-t|<2Dh$. It follows that $qre<4Dh$, without dividing by either count. Since $r+e=h-s+d\ge n$, the larger is at least $h/4$ and the smaller is below $16D/q$. This proves the strict lower bracket, including zero capacities and either ordering of the groups.
+
+For the upper bracket take $k=\lfloor t/2\rfloor$ and audit the complement of group $B$: all of $A$ only and all outsiders. This particular draw has probability $1/\binom{2h}{h}$. Group $B$ sees nobody and retains $[0,h]$. Group $A$ sees $x=\lceil t/2\rceil$ positives out of $n$. At truth $t$, complement symmetry within $A$ puts both inclusive tails at this upper middle integer at least at $1/2$, also for odd $t$. But at total $x$ the upper tail equals
+$$
+ \binom{n}{x}/\binom{h}{x}\le2^{-x}\le1/128<1/80,
+$$
+since $x\ge7$. Smaller totals are impossible. The remaining positives in $A$ therefore include at least one, and all are shared. Group $B$ loses zero while the truth still extends. This proves finiteness and the upper bound. Finally $(1+16/q)D/t\le(1+16\cdot10^6)10^6\sqrt{20/h}\to0$, giving both eventual brackets for every fixed tolerance. $\square$
+
+No monotonicity in $k$, exact finite threshold, practically large gain or optimal conditional procedure follows. The [review](../../experiments/square-integrated-export-equivalence.md#review-uai) separates the inherited scalar inversion from this joint argument.
+
 ## Sources
 
 [3] https://userweb.ucs.louisiana.edu/~kxk4695/2022-LV-CS-2.pdf

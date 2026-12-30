@@ -321,3 +321,7 @@ For example, deliver only the multiples of $m$ at $T$, all other labels immediat
 [13] https://raw.githubusercontent.com/mlresearch/v267/main/assets/bernasconi25b/bernasconi25b.pdf
 [14] https://arxiv.org/pdf/2404.17197v1
 [15] https://proceedings.mlr.press/v195/hoeven23a/hoeven23a.pdf
+
+## Main manuscript
+
+Read the [stand-alone theorem and proof](main-proof.md) for the cap result and its square corollary. The longer development above retains the failed reductions and alternative bounds. The cap proof needs neither the partition objective nor the variation estimate.
