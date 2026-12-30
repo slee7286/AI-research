@@ -1,0 +1,159 @@
+{
+  "date_utc": "2026-12-30",
+  "plan_sha256": "ab5154effc26ee3478b0e9e92113b62a781953285abadd8951f50cd66fcd3c96",
+  "registration": "65017eccefbc02f003b3d82b0012d29d8a834e10",
+  "scope": "COLT matching upper bound only. First three local PMLR FTS, then web_search with limit 5. Discovery only; not an exhaustive priority review. No new citation hop.",
+  "searches": [
+    {
+      "command": "python3 -m research.tools.literature search '\"delayed feedback\" AND (graph OR reduction)' --limit 5",
+      "exit": 0,
+      "matches": [
+        "ICML 2026 | Parameter-free Dynamic Regret: Time-varying Movement Costs, Delayed Feedback, and Memory | https://proceedings.mlr.press/v306/qiu26k.html",
+        "ALT 2025 | Generalization bounds for mixing processes via delayed {online-to-PAC} conversions | https://proceedings.mlr.press/v272/abeles25a.html",
+        "COLT 2026 | Near-Optimal Regret for Distributed Adversarial Bandits: A Black-Box Approach | https://proceedings.mlr.press/v336/qiu26a.html"
+      ],
+      "screen": "Dynamic regret, generalization and distributed bandits are not the specified isolated-copy bound."
+    },
+    {
+      "command": "python3 -m research.tools.literature search '\"non-chronological\" OR \"temporal feedback\"' --limit 5",
+      "exit": 0,
+      "matches": [
+        "COLT 2024 | Adversarial Online Learning with Temporal Feedback Graphs | https://proceedings.mlr.press/v247/gatmiry24b.html"
+      ],
+      "screen": "Take the published graph program."
+    },
+    {
+      "command": "python3 -m research.tools.literature search '\"interval coloring\"' --limit 5",
+      "exit": 0,
+      "matches": [
+        "No local matches; check live literature before inferring a gap."
+      ],
+      "screen": "No local matches."
+    },
+    {
+      "query": "\"Online Learning under Delayed Feedback\" BOLD regret outstanding feedback",
+      "urls": [
+        "https://sites.ualberta.ca/~szepesva/papers/DelayedOnlineLearning.pdf",
+        "https://arxiv.org/pdf/1306.0686",
+        "https://arxiv.org/html/1306.0686v2",
+        "https://lacuna.tiptreesystems.com/work/online-learning-under-delayed-feedback/wrk_bbefa1b42d7be120339f32f8f3f4fbe8",
+        "https://proceedings.mlr.press/v28/joulani13.pdf"
+      ],
+      "screen": "Group copies and index hits under Joulani et al.; use the proceedings PDF."
+    },
+    {
+      "query": "\"temporal feedback\" regret Gatmiry Schneider graph directed chains 2026 online learning",
+      "urls": [
+        "https://arxiv.org/abs/2407.00571",
+        "https://arxiv.org/abs/2612.33697",
+        "https://ar5iv.labs.arxiv.org/html/2407.00571",
+        "https://arxiv.org/html/2407.00571",
+        "https://proceedings.mlr.press/v247/gatmiry24b.html"
+      ],
+      "screen": "Group graph editions; also check Li and Li for the distinct information model."
+    },
+    {
+      "query": "delay online learning maximum outstanding feedback regret reduction experts independent copies 2026",
+      "urls": [
+        "https://www.kentquanrud.com/papers/delayed_learning.pdf",
+        "https://awesomepapers.io/machine-learning/papers/2602.02634",
+        "https://arxiv.org/abs/2602.02634",
+        "https://arxiv.org/pdf/2602.02634",
+        "https://hypepaper.app/analyses/bc394b1c-6525-45d8-af39-9c3835271cd1"
+      ],
+      "screen": "Keep Ryabchenko et al., grouping index and version hits. Quanrud–Khashabi already compared as a pooled control in the reduction interface audit; no new check of that work."
+    },
+    {
+      "query": "online interval coloring variants Epstein Levy concave coloring cost arrival order",
+      "urls": [
+        "https://math.haifa.ac.il/lea/cibbsr.pdf",
+        "https://scispace.com/pdf/online-interval-coloring-and-variants-f7la097auj.pdf",
+        "https://math.haifa.ac.il/lea/cibb.pdf",
+        "https://www.semanticscholar.org/paper/Online-Interval-Coloring-and-Variants-Epstein-Levy/33b2249141ca0ef0c8d348215ec6f43b474c7042",
+        "https://link.springer.com/chapter/10.1007/11523468_49"
+      ],
+      "screen": "Check nominated Epstein–Levy author text. Do not count mirrors, chapter or other manuscript hits as independent corroboration."
+    }
+  ],
+  "method": "curl, pdftotext -raw and -layout; checked rendered PDF pages BOLD 4–5, graph 6 and 8, reduction 8. Font warnings on both recent arXiv papers; no reliance on extracted mathematical glyphs there. Page numbers count from the front. No failed primary fetch. Prior hash matches identify the same edition only.",
+  "primary": [
+    {
+      "work": "Joulani, György and Szepesvári, ICML 2013",
+      "url": "https://proceedings.mlr.press/v28/joulani13.pdf",
+      "http_type_bytes_effective": "200 application/pdf 378885 https://proceedings.mlr.press/v28/joulani13.pdf",
+      "sha256": "0f2317fdd858aaa2d9c7f7a34f8420882593693bc353f9a2caf9c1078f94b284",
+      "pages": 9,
+      "same_pdf_as": [
+        "experiments/colt-selected-view-hazard-sources.json"
+      ],
+      "check": "PDF pp. 2–5, §2, Table 1 caption, Algorithm 1, (1), Theorem 1 and footnote 2: end-of-round reports, static comparator, free before new, delay-determined lists. Use the running peak per caption and recurrence, not the repeated t in the maximand on p. 5. No stochastic peak estimate needed."
+    },
+    {
+      "work": "Gatmiry and Schneider, COLT 2024",
+      "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "http_type_bytes_effective": "200 application/pdf 346514 https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "sha256": "6f71b09648b26db31f06c7781661eadba7ba40e7add64ebbe3a38ea39978f232",
+      "pages": 25,
+      "same_pdf_as": [
+        "experiments/colt-selected-view-hazard-sources.json",
+        "experiments/colt-hidden-departure-priority-sources.json"
+      ],
+      "check": "PDF pp. 5–8, §§3.2–3.3 (3), (7), Theorems 3–4, Appendix D.1 p. 21. Maximal orders require every earlier member visible. Use the program, not the graph-informed learner. Weak duality suffices."
+    },
+    {
+      "work": "Epstein and Levy, Online Interval Coloring and Variants, author manuscript",
+      "url": "https://math.haifa.ac.il/lea/cibbsr.pdf",
+      "http_type_bytes_effective": "200 application/pdf 257347 https://math.haifa.ac.il/lea/cibbsr.pdf",
+      "sha256": "8df7b916980027d8f9c2b0b32a0c8b15f791d5092b66e16739e92197f46a16d8",
+      "pages": 19,
+      "same_pdf_as": [
+        "experiments/colt-hidden-departure-priority-sources.json"
+      ],
+      "check": "PDF pp. 1–2 and Theorem 5 pp. 8–9: interval inputs and color count versus offline optimum, not unknown-release regret. Initial identical requests do not model one new left endpoint at each time."
+    },
+    {
+      "work": "Ryabchenko, Attias and Roy, arXiv:2602.02634v2",
+      "url": "https://arxiv.org/pdf/2602.02634",
+      "http_type_bytes_effective": "200 application/pdf 494015 https://arxiv.org/pdf/2602.02634",
+      "sha256": "0ed34cc966f5aa15d98820364a552c62bcc5eeaebf7e251abc8d3d7e4dbb0422",
+      "pages": 32,
+      "same_pdf_as": [],
+      "check": "§5.1 p. 8, Algorithm 1 and Corollary 5.3. Observation-order updates to one common learner, not independent local predictions."
+    },
+    {
+      "work": "Li and Li, arXiv:2612.33697v1",
+      "url": "https://arxiv.org/pdf/2612.33697v1",
+      "http_type_bytes_effective": "200 application/pdf 532683 https://arxiv.org/pdf/2612.33697v1",
+      "sha256": "afcf9dbb6a34cdef2abf72d9d8a3045830c366ef6a9eb0b8f65086d8d23ee9b1",
+      "pages": 32,
+      "same_pdf_as": [
+        "experiments/colt-selected-view-hazard-sources.json"
+      ],
+      "check": "pp. 1–2, model and (1): prescribed known graph and fixed information sets, not online irrevocable routing."
+    }
+  ],
+  "version_check": {
+    "transport": "200 application/pdf 494015 https://arxiv.org/pdf/2602.02634v2",
+    "sha256": "0ed34cc966f5aa15d98820364a552c62bcc5eeaebf7e251abc8d3d7e4dbb0422"
+  },
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
