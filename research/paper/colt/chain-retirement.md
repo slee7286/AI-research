@@ -4,7 +4,7 @@ Suppose a learner assigns each round to a copy of an immediate-feedback algorith
 
 $$ F(P)=\sum_{D\in P}\sqrt{|D|}, $$
 
-where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. With two experts, binary losses, loss-blind routing and no feedback sharing, minimax expected regret is of order $T^{3/4}$ on square horizons under $UB(S)\le2\sqrt T$. Randomizing assignments does not lower this order. Yet with the same timing and no advance knowledge of delays, pooling all returned losses reduces the minimax order to $\sqrt T$. Between these extremes, if the timing and choice of public reports are loss-blind, the budget threshold is sharp: little-o improvement over isolation is possible exactly when the number of distinct labels allowed over the run grows faster than $\sqrt T$.
+where $P$ partitions rounds into the copies' histories. Can a clever rule for reusing copies keep this sum small whenever a good partition exists? With no advance notice of delays the answer is negative, even if the rule knows the horizon and sees exactly which reports are missing. Consider two experts, binary losses, an unknown fixed table, $T=m^2$ and physical chain cost $UB(S)\le2m$. Arrival labels are public; routing and publication are loss-blind. If at most $B$ distinct returned loss pairs can be made public per run, minimax expected regret is of order $T/\sqrt{m+B}$ uniformly from isolation to full sharing. Thus random routing alone cannot improve the $T^{3/4}$ order, pooling achieves order $\sqrt T$, and improving on isolation by a vanishing factor requires and suffices that $B/\sqrt T$ diverge. Our upper guarantee is existential.
 
 ## Setup
 
@@ -256,11 +256,10 @@ This is an existence result. It gives no efficient implementation; the converse 
 Write $v_B$ for the minimax expected regret in the same two-expert model with a hard cap of $B$ distinct public labels. In particular, the publisher is loss-blind: even its timing and silence cannot encode the values of private pairs. For integer $m\ge16$, $T=m^2$ and $0\le B\le T$ integer,
 
 $$
- \frac{T}{80\sqrt{16m+B}}\ \le\ v_B\ \le\
- O\!\left(\min\left\{T^{3/4},\sqrt{T\log T}+\frac{T}{\sqrt{\max(1,B)}}\right\}\right).
+ \frac{T}{320\sqrt{m+B}}\ \le\ \frac{T}{80\sqrt{16m+B}}\ \le\ v_B\ \le\ \frac{7T}{\sqrt{m+B}}.
 $$
 
-Thus at $B=\lfloor m^{3/2}\rfloor$ the rate is exactly $\Theta(T^{5/8})$. More generally, uniformly up to $B\le T/\log_2 T$ the order is $T/\sqrt{m+B}$. A budget sequence gives $o(T^{3/4})$ if and only if $B/m\to\infty$. At $B=T$ publishing everything permits the sharp pooled policy. The displayed bounds alone need not match in the intervening range.
+Thus at $B=\lfloor m^{3/2}\rfloor$ the rate is exactly $\Theta(T^{5/8})$. A budget sequence gives $o(T^{3/4})$ if and only if $B/m\to\infty$. The upper bound uses one randomized policy per parameter pair, not a response chosen after seeing the table.
 
 **Proof.** Retain the uniform set of $m$ delayed labels in the randomized-routing lower bound. Change the hidden-sign bias to $\delta=1/(4\sqrt{16m+B})$. The losses and held set are independent, with the same conditional sign laws and binary encoding as before except for this bias. The choice is made before any learner coins. One order of unheld labels and $m$ singletons certify the physical cap on every table by (3) of Gatmiry and Schneider.[2] Publication changes information, not that graph.
 
@@ -268,9 +267,29 @@ The short-history calculation counts only assignments, so it still gives at leas
 
 Conditional on the fixed metadata and tape, the hidden sign is still fair and these $k$ signs are independent given it. The second moment under fair signs of either likelihood ratio is $(1+\delta^2)^k\le e^{1/16}$. The two-way test (19) of Li and Li[9] thus bounds the chance of guessing correctly by $\sqrt{e^{1/16}/2}<3/4$. Compare throughout to the one expert favored by the hidden sign. Each short decision costs at least $\delta/4$ in conditional expectation, and every other decision costs at least zero. Averaging yields $T\delta/20$, also a lower bound against hindsight. Some fixed joint input attains at least this expectation over the learner's tape.
 
-For the upper bound ignore the channel or, for $B\ge1$, use the preceding marked policy at $p=B/(2T)$. The same proof works since it uses only $0<p\le 1/2$, $Tp=B/2$ and the pathwise cutoff. Its variance and overflow terms are $O(T/\sqrt B)$, since $2T/B\le 2T/\sqrt B$. Below $m$ use isolation, and from $m$ to $T/\log_2 T$ the variation term is absorbed. At larger budgets the displayed upper bound still gives the little-o implication. If $B/m$ fails to diverge, a subsequence with bounded ratio prevents little-o by the lower bound. $\square$
+**Upper bound.** Put $R_B=T/\sqrt{m+B}$ and $L=\log_2 T$; $8\le L\le m$. Below $m$ use isolation at cost at most $2R_B$. From $m$ through $T/L$ use the preceding sampled estimate with $p=B/(2T)$. The variation term is at most $2\sqrt{3TL}\le2\sqrt6 R_B$ since $1+4\lceil L/2\rceil\le3L$. The variance and overflow terms are each at most $R_B$ for $B\ge m\ge16$, by $m+B\le2B$. At $B=T$ publish everything and use the pooled policy at cost at most $3m$.
 
-This is a recalibration of the selected-view test, not a new testing inequality or a guarantee for arbitrary encoders. The upper policy is existential. [Proof audit](../../experiments/square-manuscript-source-concordance.md#review-colt).
+It remains to handle $T/L<B<T$. We show the upper bound
+$$
+ 3m+\tfrac12\sqrt{T(1-p)/p}+2T/B.
+$$
+The first term is at most $3\sqrt2 R_B$, so both comparisons fit the stated constant. Choose a new copy every time. Fix the independent marks and the rule for exposing them **in distribution**, before introducing any prior: each $X_s$ is Bernoulli with parameter $p$, independent of the table and prediction coins, unused until delivery. First analyze printing all marked arrivals, ordered by label within each batch. The actual publisher stops at the $B$th printed pair.
+
+Use the preceding sign convention $d_s=\ell_{s1}-\ell_{s2}$, $I=1_{\{\sum_s d_s\le0\}}$. Under any supported joint law let $M_t$ be the posterior mean of $I$ on the uncapped public record before action $t$ and play expert one with that probability. This record contains the timed sets $A_k=\{s:b_s=k\}$, including empties, and the labeled printed pairs for $k<t$. Assignments are deterministic. On an atom with returned union $A$ and printed union $J$, each compatible table has weight equal to its prior mass times $p^{|J|}(1-p)^{|A|-|J|}$; compatibility checks the exact arrivals and just the printed values. Unreturned marks and unprinted losses are not observed. The record extends through $T$ for analysis, but $M_{T+1}$ need not equal $I$.
+
+Write $D_k=M_{k+1}-M_k$ and $Z_k=\sum_{s\in A_k}(1-X_s/p)d_s$, here normalizing the innovation by $p$. Then the uncapped expected regret is
+$$
+ \mathbb E\sum_s d_s(M_s-I)
+ =\mathbb E\sum_s (X_s/p)d_s(M_s-M_{b_s+1})
+ =\mathbb E\sum_s d_s(M_s-M_{b_s+1})+\mathbb E\sum_k D_k Z_k.
+$$
+The mark is fresh at prediction given the table and earlier delivered marks. On each return slice $X_sd_s1_{\{b_s=k\}}$ is observable after batch $k$, permitting projection of $I$. Subtract the centered term against $M_s$ by freshness and against $M_k$ by conditioning on the table and strictly earlier marks. Do **not** cancel it against $M_{k+1}$. Under this last conditioning the centered factors within a batch have zero cross moments and each has variance $(1-p)/p$. Consequently $\mathbb E\sum_k Z_k^2\le T(1-p)/p$. Orthogonality and conditional Jensen give $\mathbb E Q^2=\mathbb E\sum_k D_k^2\le\operatorname{Var}(I)\le1/4$. Cauchy–Schwarz on rounds and outcomes gives the displayed variance cost.
+
+The remaining charge uses the physical clock, not publication times. Even for an unprinted label $s$, before batch $k$ the event $s\le k\le b_s$ means precisely that $s$ has started and has not appeared in earlier physical batches. Thus the pooled square-function proof applies to this **smaller** filtration: for each fixed label, bound the expected absolute displacement by $3\mathbb E Q_s$ with $Q_s^2=\sum_{k=s}^{b_s}D_k^2$. Only now use a realized fractional optimizer. The step sets are disjoint on each chain, so $\sum_s Q_s\le UB(S)Q$ pathwise by row Cauchy–Schwarz and unit column sums. The expected charge is at most $3(2m)/2$. A future chain weight never multiplies a centered transform.
+
+Couple the two processes on the same tape and response choices until exhaustion. The exhausting action precedes the batch; suppress later successes even within that batch and play expert two from the next action on. Every seed respects the cap, without loss-dependent silence. As above the additional cost is at most $T\Pr(\sum X_s\ge B)\le2T/B$, including equality. Fix this route and publisher and average that tape **inside** each payoff of a finite game of complete public response maps against legal tables. For each prior, presample the responses at all nonexhausted records independently of the publisher tape, arbitrarily at null records; records are action-independent. The resulting mixture meets the bound in prior expectation. Finite minimax gives one mixture against every table. This proves the upper bound. The lower bound precludes little-o on any subsequence with bounded $B/m$. $\square$
+
+This recalibrates the selected-view test; it supplies neither a new testing inequality nor a guarantee for arbitrary encoders. BOLD's Theorem 1 uses outstanding feedback, not this budget.[10] Hold multiples of $m$ to $T$, returning others immediately: one immediate chain and $m$ singletons certify the cap, yet forced reuse gives $m$ lists of length $m$. Even before Jensen, summing square-root guarantees costs $m\sqrt m$ in place of order $m$ at $B=T-1$. This separates certificates, not regrets. A publications-only clock, efficient computation and adaptation to each graph remain outside the result. [Lower control](../../experiments/square-manuscript-source-concordance.md#review-colt) · [atom and stopping audit](../../experiments/sparse-public-stopped-innovations.md#review-colt).
 
 ## What is inherited from packing and coloring?
 

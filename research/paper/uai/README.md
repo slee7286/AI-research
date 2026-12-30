@@ -111,7 +111,23 @@ Any two such counts $p,q$ differ by less than $10eh$, and each exclusive capacit
 
 On the exceptional set at most two summed width units can be lost, with zero loss on fallback. Since $R_J$ dominates the joint expectation at $y_*$, $R_S-R_J\le20\exp(-h/1152)$. Divide by $R_S\ge1/h$. At $h=46080$ we have $20h<2^{20}<\exp(h/2304)$ and $h/2304-\log(20h)$ increases thereafter. $\square$
 
-This does not establish strictly positive savings, fill the gap between size ranges, or cover other overlaps, budgets or conditional widths. [Extremum and feasibility audit](../../experiments/square-confidence-transfer-audit.md#review-uai).
+### When the worst-case improvement is strict
+
+The upper bound uses one carefully chosen truth. To prove strictness in the other direction we use two particular audits that work **at every truth**. For every even $h\ge26$, in exactly the preceding design,
+$$
+ R_S-R_J\ \ge\ \frac{2}{h\binom{2h}{h}}>0.
+$$
+In particular, since $R_S\le2$, for even $h\ge46080$ the relative improvement is at least $1/(h\binom{2h}{h})$ but at most $\exp(-h/2304)$.
+
+**Proof.** Put $n=h/2$ and take the audit equal to the complement of group $B$. Its separate total interval is $[0,2n]$: none of $B$ is observed. In $A$ we observe all $n$ exclusive members, say $x$ positives. The procedure still tests a candidate using the law at its **own** sample size, not conditional on avoiding $B$. Write $P$ for the retained numbers of positives among the $n$ unaudited members of $A$. We have $x\in P$: at total $2x$ complementing a half-sample within $A$ interchanges the counts $X$ and $2x-X$, so both inclusive tails at $x$ are at least half.
+
+For $0\in P$ the upper tail at total $x$ must pass, requiring all $x$ positives to be sampled. For $n\in P$ the lower tail at total $x+n$ must pass, requiring all $n-x$ negatives to be sampled. The probability of including $j$ specified individuals is $\binom nj/\binom{2n}j\le 2^{-j}$ by the successive factors. Since at least one of $x,n-x$ is at least seven, one of those tails is at most $1/128$, below $1/80$. Thus $u-l\le n-1$ for $l=\min P$, $u=\max P$.
+
+All unaudited members of $A$ are shared. The possible pairs of totals are precisely $(x+p,p+z)$, $p\in P$, $z\in\{0,\ldots,n\}$: place $p$ positives in the intersection and $z$ in the unaudited exclusive cell of $B$. The outside labels are already fixed. There is no fallback. The hull for $A$ is unchanged and the one for $B$ becomes $[l,u+n]$, losing at least one count.
+
+The complement of $A$ gives the reverse shortening. These distinct labeled subsets each occur once among $\binom{2h}{h}$ draws. Other draws cannot increase width, including fallback. For each truth subtract the same two contributions, each worth at least $1/h$ times its probability, **before** maximizing the joint expectation. This proves the bound without identifying the maximizing truths. $\square$
+
+The two audits need not retain the true totals. This proves neither a useful magnitude of improvement nor shortening on successful reports, a first strict size, or a result for other overlaps or budgets. [Earlier upper-bound audit](../../experiments/square-confidence-transfer-audit.md#review-uai) · [strictness and equal-maxima control](../../experiments/sparse-public-stopped-innovations.md#review-uai).
 
 ## Sources
 

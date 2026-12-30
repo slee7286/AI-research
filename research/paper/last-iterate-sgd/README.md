@@ -8,6 +8,8 @@ Which rates can one guarantee almost surely for the last objective gap $\Delta_n
 
 **Main text for review.** The [anonymous manuscript](manuscript.md) preserves the abstract above. Its [sentence concordance](concordance.md) traces both promises and distinguishes printed results from deductions. Use this version for the square submission review, not the wider development below. [Audit, scope and remaining risks](../../experiments/square-manuscript-source-concordance.md#review-last-iterate-sgd).
 
+**Anonymous layout for review.** The [ICML source](icml2027.tex) carries both proofs, I5 and the six edition links. In the [paired build](../../experiments/sparse-public-stopped-innovations.md#review-last-iterate-sgd) the last main sentence ends on page 5 with I5 and page 4 without it. Keep I5. This is a fit check, not a submission file. The nine-sentence abstract, bibliographic dates marked n.d., impact and AI statements, specialist review and final export remain to be addressed. Do not substitute publication dates from a different edition.
+
 **Proof for the square.** Use the [standalone proof](square-proof.md) for the two deterministic statements above. One weighted prefix bound handles both lower arguments: for the second, change the weight at a finite-mass pilot before choosing a new target. The proof uses marked shocks or one loss built from translated Huber slopes. It needs neither smoothing nor enlargement. The [comparison](../../proofs/square-proof-cut.md) keeps the [earlier proof](main-proof.md) as a control. The longer development below retains the wider upper result, the alternative proof by enlargement and a separate private-law argument at the original scale.
 
 ## Question
