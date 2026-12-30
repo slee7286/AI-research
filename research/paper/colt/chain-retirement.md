@@ -86,15 +86,17 @@ Fix $c>0$. At $T=m^2$ it therefore suffices to find one law making the differenc
 
 **Proof.** Choose a uniform $m$-subset of the $T$ labels. Hold the selected labels until the end of $T$ and return all others immediately at the end of their rounds. The latter form one chain; adding the $m$ held singletons gives $UB(S)\le\sqrt{T-m}+m$ even if the final label is marked. Independently draw a fair sign $H$. Given $H$, draw independent signs $d_t$ of mean $\delta H$ with $\delta=1/(16\sqrt m)$, independently of the table. Give losses $((1+d_t)/2,(1-d_t)/2)$.
 
-Fix the private tape. Let $n=\lfloor T/2\rfloor$. Just before each prediction $t\le n$, let $K_t$ be the number of earlier observations on the chosen copy. If the current label is marked, that copy cannot be used again. Charge its $K_t$ observations to this mark. These charges are disjoint even if copies were saved and reused, so $\sum_{t\le n}X_tK_t\le n$ for mark indicators $X_t$.
+Fix the independent tape and put $n=\lfloor T/2\rfloor$. Write $X_t$ for the mark indicator and $A_t$ for the indicator that the selected copy has seen at most $16m$ earlier pairs. Count **marked** decisions of this short kind first. Each mark on a longer history retires a distinct copy with more than $16m$ prior uses. These uses are disjoint, so there are at most $n/(16m)$ such long-history marks by $n$, whereas the expected number of all marks by $n$ is $n/m$.
 
-Given the preceding marks, the assignments and $K_t$ are fixed. The conditional chance of a mark is the remaining number of marks divided by $T-t+1$. On the event $G_t$ that at least $m/4$ remain, this is at least $1/(4m)$. Hence
+Since assignments use only past timing and the tape, $A_t$ is fixed by the preceding marks. For $t\le n$ the conditional chance of a mark is at most $2/m$, even if none remain. Thus
 
 $$
- \sum_{t\le n}\mathbb E[1_{G_t}K_t]\le4m\,\mathbb E\sum_{t\le n}X_t K_t\le4mn.
+ \frac{15n}{16m}\le\mathbb E\sum_{t\le n}X_t A_t
+ =\sum_{t\le n}\mathbb E\left[A_t\frac{m-\sum_{i<t}X_i}{T-t+1}\right]
+ \le\frac2m\,\mathbb E\sum_{t\le n} A_t.
 $$
 
-If any $G_t$ fails, the first $n$ labels contain more than $3m/4$ marks. Their hypergeometric count has mean $mn/T\le m/2$ and variance at most $m/4$ by negative pairwise covariance. Thus the exception has probability at most $4/m\le1/4$. On good prefixes the expected count of rounds with $K_t>16m$ is at most $n/4$ by the display. So at least $n/2\ge T/5$ decisions in expectation see at most $16m$ local pairs. No bound on the final chain lengths is needed.
+This gives at least $15n/32\ge T/5$ short decisions in expectation.
 
 Conditional on the timing, the observed indices are fixed independently of the signs. Each local pair reveals precisely one sign. Use the two-expert test of Li and Li, Appendix D.1, (19), p. 22, with query cap $d=16m$ **only at those short decisions**.[9]
 Indeed, for $k\le d$ observations the likelihood ratios $\Lambda_\pm$ against fair independent signs have second moments $(1+\delta^2)^k$. Under the equal prior a guess of $H$ therefore succeeds with probability at most
@@ -106,7 +108,7 @@ $$
 
 where the first expression integrates the better likelihood under the equal prior. Use expert two as the guess $+1$ and expert one as $-1$, sampling from a mixture if needed. The current sign is fresh given $H$, so a wrong guess costs $\delta$ in expectation relative to the fixed expert for $H$. A correct guess costs zero. Even long histories have nonnegative expected excess. Hindsight can only improve on this **one** comparator. Averaging also over the tape gives at least $(T/5)\delta/4=T^{3/4}/320$. The input law does not depend on the tape or the learner, so averaging over its finite support proves the fixed-input assertion. $\square$
 
-The testing argument is inherited. The step here is forcing enough short histories under one delay law without knowing the route. This argument does not cover learners that pool returned losses. For instance, Quanrud and Khashabi's delayed gradient update, Theorem 2.1, p. 3, uses a single projected point and all delivered gradients.[11]
+This is a short synthesis. Mellou, Molinaro and Zhou's random durations motivate the law, but their simultaneous placement estimate (Appendix A, (5)) fails for serial reuse.[7] The [marked-decision count](../../proofs/serial-implication.md) replaces that estimate and lets us apply Li and Li's test locally.[9] The result does not cover pooling. For instance, Quanrud and Khashabi's delayed gradient update, Theorem 2.1, p. 3, uses a single projected point and all delivered gradients.[11]
 See the [posterior calculation, controls and source comparison](../../proofs/selected-view-hazard.md).
 
 ## Matching the lower bound
