@@ -60,3 +60,4 @@
 - 2026-12-30 · [colt-causal-proof-credit](colt-causal-proof-credit/next.md) · [fail](../colt-causal-proof-credit-result.json) · [search](colt-causal-proof-credit/decision.json) → d-one-tail-capacity-attribution
 - 2026-12-30 · [d-one-tail-capacity-attribution](d-one-tail-capacity-attribution/next.md) · [pass](../d-one-tail-capacity-attribution-result.json) · [search](d-one-tail-capacity-attribution/decision.json) → d1-discrete-slow-convergence-credit
 - 2026-12-30 · [d1-discrete-slow-convergence-credit](d1-discrete-slow-convergence-credit/next.md) · [pass](../d1-discrete-slow-convergence-credit-result.json) · [search](d1-discrete-slow-convergence-credit/decision.json) → square-stochastic-predecessor-audit
+- 2026-12-30 · [square-stochastic-predecessor-audit](square-stochastic-predecessor-audit/next.md) · [blocked](../square-stochastic-predecessor-audit-result.json) · [search](square-stochastic-predecessor-audit/decision.json) → square-theorem-standalone-audit
