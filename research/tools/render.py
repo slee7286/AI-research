@@ -6,6 +6,7 @@ from . import committee, publication
 from .common import need
 from .models import FIELDS, Record
 from .portfolio import update_turns
+from .resources import OPEN_BUDGET
 
 SLOTS = ("Control", "Claim", "Venue", "Lead", "Blocker", "Counterevidence")
 
@@ -124,7 +125,7 @@ def render(result: Record, proposal: Record) -> bytes:
     for field in FIELDS:
         value = proposal[field]
         if field == "budget":
-            value = (
+            value = OPEN_BUDGET if value == "unlimited" else (
                 f"{value} min total, local only, 5 GB scratch, CPU by default. "
                 "Use the registered resource limits. Stop if any step requires more."
             )
@@ -134,6 +135,9 @@ def render(result: Record, proposal: Record) -> bytes:
     if "assessment" in proposal:
         lines.append("## Independent planning advice (not evidence)")
         lines.extend(f"- **{role.title()}:** {proposal['assessment'][role]}" for role in committee.ROLES)
+    if "redirections" in proposal:
+        lines.append("## Council redirections (advice only; no restart or reset)")
+        lines.extend(f"- {paper}: {route}" for paper, route in sorted(proposal["redirections"].items()))
     lines.append(
         f"**Search lead, not verified evidence:** <{proposal['lead']}> — {proposal['relevance']}"
     )

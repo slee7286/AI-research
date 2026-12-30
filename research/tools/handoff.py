@@ -264,7 +264,7 @@ def select(tx: Transition, search: Invocation | None) -> Record:
         stage = previous
     if search is None:
         response = committee.select(journal, stage + "\n" + context, frozen, list(result["next_papers"]),
-                                    lambda row: candidate(dict(row, **inputs)))
+                                    lambda row: candidate(dict(row, **inputs)), stalled=committee.redirects(result))
     else:
         # Offline integration fixtures exercise the legacy single-planner contract.
         response = journal.run("planner", context, lambda _: search(context),

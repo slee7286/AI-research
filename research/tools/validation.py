@@ -49,13 +49,17 @@ def validate_decision(decision: Record, result: Record | None = None) -> str:
         fields(decision, {'committee', 'lens', 'plan_sha256', 'model', 'usage'}, 'committee')
         if result is None or not isinstance(result.get("next_papers"), dict):
             raise ValueError("missing committee paper IDs")
-        committee.validate(decision, list(result["next_papers"]))
+        # Historic numeric proposals predate the council's redirection field.
+        proposal = fields(decision["proposal"], {"budget"}, "proposal")
+        stalled = committee.redirects(result) if proposal["budget"] == "unlimited" else ()
+        committee.validate(decision, list(result["next_papers"]), stalled)
     else:
         need("committee" not in decision, "missing committee routing version")
     proposal = fields(decision["proposal"], {*FIELDS, "study", "ranked", "lead", "relevance"}, "proposal")
     need(re.fullmatch(SLUG, text(proposal["study"])), "unsafe successor name")
     minutes = proposal.get("budget")
-    need(type(minutes) is int and 1 <= minutes <= 30, "budget must be 1–30 minutes")
+    need(minutes == "unlimited" or (type(minutes) is int and 1 <= minutes <= 30),
+         "expected unlimited or a legacy 1–30 minute budget")
     for field in (*FIELDS, "relevance"):
         if field != "budget":
             text(proposal[field])

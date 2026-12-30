@@ -10,7 +10,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from . import checkpoint, handoff, next_search, parallel, planning, publication, study
+from . import checkpoint, handoff, next_search, parallel, planning, publication, resources, study
 from .common import need, sha
 from .evidence import (
     folder as folder,
@@ -37,6 +37,8 @@ question for its paper, select the highest-value eligible decision for each othe
 preregister all four and launch four simultaneous Hermes researchers with make four-run using
 the literal intake KEY. Use make four-review and independently reconstruct each result. Preserve
 negatives and costs, update manuscripts, claim maps and backlog, then make four-preview and make four-grade.
+No resource timer for new plans or the approved amendment. Preserve all scientific stops.
+After 3 stagnant turns stop the route; require a council redirection at planning. Park by 6.
 Run make plan and review the committee. Commit, push and verify via the checkpoint workflow,
 make four-finish and make four-verify. Leave every successor unstarted. Never nest make four-auto.
 Complete the workflow autonomously; do not stop at worker reports or ask me to relay prompts.'''
@@ -78,9 +80,7 @@ def run(key: str, lab: Path) -> None:
     need(not parallel.folder(lab, key).exists(), 'candidate round already reserved')
     raw = trial.read_bytes()
     spec = parallel.specification(lab, key, registration(raw, key))
-    budget = re.search(r'(?m)^\*\*Budget:\*\* (\d+) min\b', (lab / 'next.md').read_text())
-    minutes = int(budget[1]) if budget else 30
-    need(1 <= minutes <= 30, 'unsupported time budget')
+    minutes = resources.minutes((lab / 'next.md').read_text(), key, raw)
     spec.update(registration=sha(raw), minutes=minutes, preflight=preflight)
     spec['sources'] = {paper: local_sources(root, paper) for paper in PAPERS}
     need(shutil.which('hermes'), 'Hermes CLI not installed')
@@ -182,7 +182,7 @@ def finish(key: str, reviewed: str, lab: Path) -> str:
 
 def launch_integrator(lab: Path, instructions: str) -> None:
     subprocess.run(['hermes', 'chat', '--oneshot', '--provider', 'openai-codex', '-m',
-                    next_search.MODEL, '--reasoning', 'high', '--max-turns', '250',
+                    next_search.MODEL, '--reasoning', 'xhigh', '--max-turns', '0',
                     '--query-file', '-'], cwd=lab.parent, input=instructions, text=True, check=True)
 
 

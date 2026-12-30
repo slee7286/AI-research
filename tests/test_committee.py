@@ -6,7 +6,7 @@ from collections.abc import Callable
 from pathlib import Path
 from unittest.mock import patch
 
-from research.tools import common, next_search
+from research.tools import common, next_search, render, validation
 from research.tools.models import Record, decode_object
 from tests.handoff_fixture import HandoffFixture
 
@@ -39,7 +39,7 @@ class Committee(unittest.TestCase):
             self.assertIn('Preferred question?', prompt)
             for member in self.roles:
                 self.assertIn('unique-' + member, prompt)
-            proposal = dict(self.fx.proposal, papers=['icalp'],
+            proposal = dict(self.fx.proposal, papers=['icalp'], budget='unlimited',
                             assessment={r: 'Defer: different question.' for r in self.roles})
         else:
             self.assertIn(role, self.roles)
@@ -60,6 +60,32 @@ class Committee(unittest.TestCase):
         self.assertEqual(self.fx.plan.read_bytes(), self.fx.original)
         self.assertFalse((self.fx.archive / 'control').exists())
         return decode_object(self.pending.read_bytes())
+
+    def test_new_director_cannot_reintroduce_a_timer(self) -> None:
+        self.change = lambda r, p: dict(p, budget=30) if r == 'director' else p
+        with self.assertRaisesRegex(ValueError, 'unlimited'):
+            self.plan()
+        self.assertFalse(self.pending.exists())
+
+    def test_council_must_redirect_stalled_nonfocus_without_unblinding_seats(self) -> None:
+        self.fx.result['stalled_turns'] = {'last-iterate-sgd': 3}
+        self.fx.receipt.write_text(json.dumps(self.fx.result))
+        self.raw = self.fx.receipt.read_bytes()
+        routes = {'last-iterate-sgd': 'Check a different hypothesis against the primary proof.'}
+        self.change = lambda r, p: dict(p, redirections=routes) if len(self.calls) == 6 else p
+        decision = self.plan()
+        self.assertEqual([r for r, _ in self.calls], [*self.roles, 'director', 'director'])
+        for _, prompt in self.calls[:4]:
+            self.assertNotIn('last-iterate-sgd', prompt)
+        self.assertIn('redirections', self.calls[4][1])
+        self.assertIn('materially different', self.calls[4][1])
+        self.assertEqual(self.plan(), decision)
+        self.assertEqual(len(self.calls), 6)
+        proposal = decision['proposal']
+        self.assertIn(routes['last-iterate-sgd'], render.render(self.fx.result, proposal).decode())
+        proposal['redirections'] = {'icalp': 'Wrong paper.'}
+        with self.assertRaisesRegex(ValueError, 'redirections'):
+            validation.validate_decision(decision, self.fx.result)
 
     def test_preview_retries_only_director_with_exact_control_correction(self) -> None:
         from research.tools import handoff
@@ -178,9 +204,9 @@ class Committee(unittest.TestCase):
         validate = committee.validate_row
         director_prompts = []
 
-        def verify(role: str, row: Record, papers: list[str]) -> object:
+        def verify(role: str, row: Record, papers: list[str], stalled: tuple[str, ...] = ()) -> object:
             self.assertEqual(get_ident(), owner)
-            report = validate(role, row, papers)
+            report = validate(role, row, papers, stalled)
             if role in self.roles:
                 validated.append(role)
                 if role == 'literature':

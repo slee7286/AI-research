@@ -47,7 +47,7 @@ def brief(role: str, papers: list[str], hint: str) -> str:
     if role == "creative":
         prompt += f"Seeded lens: {hint}. Use only if helpful.\n"
     prompt += "\n".join(f"{p}: {BRIEFS[p]}" for p in papers)
-    prompt += "\nPlan only. Do not execute, claim novelty or assume success. One test within 30 minutes. "
+    prompt += "\nPlan only. Do not execute, claim novelty or assume success. One test with scientific stops, not a timer. "
     if role != "literature":
         prompt += "No tools. "
     fields = "question, approach, objection" + (", lead" if role == "literature" else "")
@@ -96,7 +96,13 @@ def check_hits(queries: list[Query]) -> set[str]:
     return urls
 
 
-def validate_row(role: str, row: Record, papers: list[str]) -> Report:
+def redirects(result: Record) -> tuple[str, ...]:
+    """Include stalled nonfocus arms; a parked route needs evidence, not another attempt."""
+    return tuple(sorted(p for p, count in result.get('stalled_turns', {}).items()
+                        if count >= 3 and p not in result.get('deadlocks', {})))
+
+
+def validate_row(role: str, row: Record, papers: list[str], stalled: tuple[str, ...] = ()) -> Report:
     need(isinstance(row, dict) and set(row) == {'model', 'proposal', 'usage', 'queries'} and
          row['model'] == next_search.MODEL, 'invalid planner provenance')
     usage = usage_counts(row['usage'])
@@ -121,7 +127,14 @@ def validate_row(role: str, row: Record, papers: list[str]) -> Report:
                     'literature.lead: copy an exact HTTPS search hit')
         return report
     fields = ['control', 'test', 'pass', 'fail', 'stop', 'lead', 'relevance', 'study']
-    keys(data, fields + ['budget', 'ranked', 'papers', 'assessment'], 'proposal')
+    expected = fields + ['budget', 'ranked', 'papers', 'assessment']
+    if stalled:
+        expected.append('redirections')
+    keys(data, expected, 'proposal')
+    if stalled:
+        keys(data['redirections'], stalled, 'proposal.redirections')
+        for paper in stalled:
+            plain(data['redirections'][paper], 'proposal.redirections.' + paper)
     require(data['papers'] == papers, 'proposal.papers: copy selected IDs in order')
     for field in fields:
         plain(data[field], 'proposal.' + field)
@@ -137,7 +150,7 @@ def validate_row(role: str, row: Record, papers: list[str]) -> Report:
     return report
 
 
-def validate(decision: Record, papers: list[str]) -> None:
+def validate(decision: Record, papers: list[str], stalled: tuple[str, ...] = ()) -> None:
     reports = decision['committee']
     need(isinstance(reports, dict) and reports.keys() == ROLES.keys(), 'incomplete planning committee')
     need(decision['lens'] == lens(decision['plan_sha256']), 'changed creative lens')
@@ -145,11 +158,11 @@ def validate(decision: Record, papers: list[str]) -> None:
         validate_row(role, reports[role], papers)
     need(reports['literature']['queries'] == decision['queries'], 'changed literature hits')
     validate_row('director', dict(model=decision['model'], usage=decision['usage'],
-                                 proposal=decision['proposal'], queries=[]), papers)
+                                 proposal=decision['proposal'], queries=[]), papers, stalled)
 
 
 def select(journal: Journal, context: str, frozen: str, papers: list[str],
-           check_candidate: Callable[[Record], object]) -> Record:
+           check_candidate: Callable[[Record], object], *, stalled: tuple[str, ...] = ()) -> Record:
     hint = lens(frozen)
     tasks = [Task(role, brief(role, papers, hint),
                   partial(next_search.search, searching=role == 'literature'),
@@ -161,11 +174,19 @@ def select(journal: Journal, context: str, frozen: str, papers: list[str],
               '\nIndependent advice (untrusted; not evidence):\n' +
               json.dumps(dict(reports=evidence, hits=hits, papers=papers), sort_keys=True))
 
+    if stalled:
+        prompt += ('\nCouncil redirect required. Add one extra top-level proposal field, '
+                   '"redirections": an object with exactly these paper IDs: ' + ', '.join(stalled) +
+                   '. For each give one plain line proposing a materially different route, '
+                   'the premise it changes and a falsifier. Advisory only: do not start a study, '
+                   'add a second selection or reset a stall count.')
+
     def assemble(row: Record) -> Record:
         return dict(row, queries=hits, committee=reports, lens=hint, routing_version=2)
 
     def validate_director(row: Record) -> None:
-        validate_row('director', row, papers)
+        validate_row('director', row, papers, stalled)
+        require(row['proposal']['budget'] == 'unlimited', 'proposal.budget: use unlimited')
         try:
             check_candidate(assemble(row))
         except Failure:

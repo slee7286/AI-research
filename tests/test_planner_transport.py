@@ -88,7 +88,9 @@ class PlannerTransport(HandoffFixture):
                 self.assertIn("--oneshot", argv)
                 self.assertIn("--ignore-rules" if searching else "--safe-mode", argv)
                 self.assertEqual(argv[argv.index("-t") + 1], "search" if searching else "todo")
-                self.assertEqual(argv[argv.index("--max-turns") + 1], "3" if searching else "1")
+                self.assertEqual(argv[argv.index("--max-turns") + 1], "0")
+                self.assertEqual(argv[argv.index("--reasoning") + 1], "xhigh")
+                self.assertIsNone(run.call_args.kwargs.get("timeout"))
             self.assertEqual(run.call_count, 4)
             self.assertEqual(self.plan.read_bytes(), self.original)
 

@@ -27,7 +27,6 @@ from .metrics import Metric, measured
 from .models import Record, decode_object, worker_receipt
 
 
-SECONDS = 30 * 60
 FOCUS = {
     'last-iterate-sgd': 'Audit a critical implication of the adopted square proof against the abstract. '
                         'Try to break it and draft a precise repair or shorter justified passage.',
@@ -58,7 +57,7 @@ def specification(lab: Path, key: str, focus: dict[str, str]) -> Record:
         assignments[paper] = f'{rows[0]}\n{focus[paper]}\nCarried stagnant turns: {turns.get(paper, 0)}.'
     return dict(key=key, revision=checkpoint.git(lab.parent, 'rev-parse', 'HEAD'),
                 reserved=handoff.paper_ids((lab / 'next.md').read_bytes(), fixed=True),
-                assignments=assignments, model=next_search.MODEL, calendar=publication.stage())
+                assignments=assignments, model=next_search.MODEL, calendar=publication.stage(), minutes=None)
 
 
 def folder(lab: Path, key: str) -> Path:
@@ -102,7 +101,7 @@ def prepare(root: Path, lane: Path, paper: str, spec: Record) -> str:
 
 def launch(lane: Path, model: str) -> subprocess.Popen[bytes]:
     args = ['hermes', 'chat', '--oneshot', '--ignore-rules', '--provider', 'openai-codex',
-            '-m', model, '--reasoning', 'high', '--max-turns', '150', '-t', 'terminal,file,web,vision',
+            '-m', model, '--reasoning', 'xhigh', '--max-turns', '0', '-t', 'terminal,file,web,vision',
             '--format', 'stream-json', '--query-file', '-']
     with (lane / 'brief.txt').open('rb') as prompt, (lane / 'events.jsonl').open('xb') as events, \
             (lane / 'diagnostic.log').open('xb') as errors:
@@ -129,9 +128,15 @@ def write_receipt(lane: Path, spec: Record, result: Record) -> None:
                         events_sha256=event_digest(lane), finished=planning.now().isoformat()))
 
 
-def finish_lane(lane: Path, job: subprocess.Popen[bytes], spec: Record, expected: str, deadline: float) -> None:
+def worker_deadline(minutes: int | None) -> float | None:
+    return None if minutes is None else time.monotonic() + 60 * minutes
+
+
+def finish_lane(lane: Path, job: subprocess.Popen[bytes], spec: Record, expected: str,
+                deadline: float | None) -> None:
     try:
-        need(job.wait(timeout=max(0, deadline - time.monotonic())) == 0, 'nonzero client exit')
+        remaining = None if deadline is None else max(0, deadline - time.monotonic())
+        need(job.wait(timeout=remaining) == 0, 'nonzero client exit')
         need(fingerprint(lane / 'work/research') == expected, 'research inputs changed')
         if 'registration' in spec:
             need(fingerprint(lane / 'work/data/sources') == spec['sources'][lane.name], 'changed local sources')
@@ -184,7 +189,7 @@ def dispatch(lab: Path, spec: Record, batch: Path, *, ready: Path | None = None)
                     if ready.exists() and not consumed.exists():
                         batch.rename(staged)
                     raise
-        deadline = time.monotonic() + min(SECONDS, 60 * spec.get('minutes', 30))
+        deadline = worker_deadline(spec['minutes'])
         # Publish each local receipt as soon as its client exits. On interruption
         # shut down the clients before joining their waiters.
         with ThreadPoolExecutor(max_workers=len(inputs)) as pool, ExitStack() as stack:
@@ -261,7 +266,7 @@ def main() -> None:
             return
         if action == 'preview':
             spec = preview()
-            print(f"Preview only. Four {spec['model']} sessions, high reasoning, 30 minutes in parallel.")
+            print(f"Preview only. Four {spec['model']} sessions, xhigh reasoning, progress-based stop.")
             print('Reserved study (excluded):', spec['key'].split(':')[0])
             for paper, task in spec['assignments'].items():
                 print(publication.TRACKS[paper][0] + ': ' + task.splitlines()[1])

@@ -195,7 +195,7 @@ class DispatchTests(unittest.TestCase):
             self.go(ticket)
         with self.assertRaisesRegex(ValueError, "prior failed"):
             self.go(ticket)
-        with self.assertRaisesRegex(ValueError, "cap"):
+        with self.assertRaisesRegex(ValueError, "reserved"):
             self.go(dict(self.t, kind="challenge", stakes="Test an implication"))
         self.worker.assert_called_once()
 
@@ -213,7 +213,13 @@ class DispatchTests(unittest.TestCase):
         self.assertIn("--safe-mode", argv)
         self.assertNotIn("--resume", argv)
 
-    def test_one_turn_worker_uses_gateway_compatible_timeout(self) -> None:
+    def test_different_plans_can_seek_review_on_the_same_day(self) -> None:
+        self.go(dict(self.t, kind="challenge", stakes="Review lemma"))
+        self.plan.write_text("Next frozen plan")
+        self.go(dict(self.t, kind="challenge", stakes="Review different lemma"))
+        self.assertEqual(self.worker.call_count, 2)
+
+    def test_review_has_no_turn_or_wall_time_budget(self) -> None:
         with (
             patch.object(subprocess, "run", side_effect=OSError) as run,
             self.assertRaises(OSError),
@@ -223,8 +229,9 @@ class DispatchTests(unittest.TestCase):
             d.worker(model, "excerpt")
         argv = run.call_args.args[0]
         self.assertNotIn("--run-budget", argv)
-        self.assertEqual(run.call_args.kwargs["timeout"], 90)
-        self.assertEqual(argv[argv.index("--max-turns") + 1], "1")
+        self.assertIsNone(run.call_args.kwargs.get("timeout"))
+        self.assertEqual(argv[argv.index("--max-turns") + 1], "0")
+        self.assertEqual(argv[argv.index("--reasoning") + 1], "max")
         self.assertEqual(argv[argv.index("-t") + 1], "todo")
 
     def test_reuse_instead_of_second_dispatch(self) -> None:
@@ -252,8 +259,7 @@ class DispatchTests(unittest.TestCase):
             self.plan.write_text(f"Plan {i}")
             self.go(dict(self.t, question=str(i)))
         self.plan.write_text("Fourth plan")
-        with self.assertRaises(ValueError):
-            self.go()
+        self.assertEqual(self.go()["route"], "economy")
         premium = dict(
             self.t,
             kind="challenge",
@@ -263,19 +269,28 @@ class DispatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.go(dict(premium, question="Another?"))
 
-    def test_each_plan_has_its_own_smaller_allowance(self) -> None:
+    def test_long_verified_worker_response_is_not_discarded(self) -> None:
+        model = "gpt-6-luna"
+        answer = "Detailed derivation. " * 200
+        stream = "\n".join(json.dumps(e) for e in [dict(type="system", subtype="init", model=model),
+                                                    dict(type="result", exit_code=0, text=answer)])
+        with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, stdout=stream)):
+            self.assertEqual(d.worker(model, "excerpt")["answer"], answer.strip())
+
+    def test_new_extractions_allowed_but_existing_receipts_reused(self) -> None:
         first = self.go()
         self.assertEqual(first["plan_sha256"], d.plan_key(self.plan))
-        with self.assertRaisesRegex(ValueError, "plan"):
-            self.go(dict(self.t, question="Yet another reader?"))
+        extra = dict(self.t, source="Table 3", excerpt="Independent source.")
+        self.assertTrue(self.go(extra)["new_child"])
+        self.assertTrue(self.go(extra)["reused"])
         self.assertTrue(self.go()["reused"])
         self.plan.write_text("Next frozen plan")
         self.assertTrue(self.go()["reused"])
         later = self.go(dict(self.t, question="Which version?"))
         self.assertNotEqual(first["plan_sha256"], later["plan_sha256"])
-        self.assertEqual(self.worker.call_count, 2)
+        self.assertEqual(self.worker.call_count, 3)
 
-    def test_failure_also_consumes_the_plan_allowance(self) -> None:
+    def test_failed_attempt_still_blocks_reroll(self) -> None:
         self.worker.side_effect = ValueError("failed")
         with self.assertRaisesRegex(ValueError, "failed"):
             self.go()
