@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [anytime-stopped-crossing-transfer](anytime-stopped-crossing-transfer.md) — ICML D1: [anytime residual](../proofs/anytime-stopped-crossing.md) transfers via an entry-activated distance maximum, not by stopping the average. [Sources](anytime-stopped-crossing-transfer-sources.json).
+- [anytime-stopped-crossing-transfer](anytime-stopped-crossing-transfer.md) — ICML D1: [anytime proof transfer](../proofs/anytime-stopped-crossing.md), written 2. Credit the residual and weighted maximum; add the sublevel test after entry. [Sources](anytime-stopped-crossing-transfer-sources.json).
 - [d1-common-schedule-implication-audit](d1-common-schedule-implication-audit.md) — ICML D1: [averaging recovers a prefix bound, fixed coins lose the obstruction](../proofs/common-schedule-credit.md). Written 2. Keep the diagonal as a short consequence; priority open. [Sources](d1-common-schedule-implication-audit-sources.json). [Grade](d1-common-schedule-implication-audit-result.json).
 - [colt-pooled-posterior-variation](colt-pooled-posterior-variation.md) — COLT: with full UB ≤ 2√T, one pooled policy per square horizon gives O(√(T log T)) vs isolated order T^(3/4). Written 2; priority open. [Proof](../proofs/pooled-variation.md) · [Sources](colt-pooled-posterior-variation-sources.json). [Grade](colt-pooled-posterior-variation-result.json).
 - [square-proof-dependency-cut](square-proof-dependency-cut.md) — ICML D1: adopt [shorter square proof](../paper/last-iterate-sgd/square-proof.md), written 2. [Reverse checks and typeset comparison](../proofs/square-proof-cut.md): 4.81% and 5.52% less height including references. [Source checks](square-proof-dependency-cut-sources.json). [Grade](square-proof-dependency-cut-result.json).
@@ -65,6 +65,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML D1: [a stopped average is not confinement](anytime-stopped-crossing-transfer.md). The full exponential bound can fail after projection, yet the grid can survive on a square. Neither fact settles last iterates by itself. Reopen on matched post-entry control, a changed source or a proof defect.
 - ICML D1: [averages and testing](d1-common-schedule-implication-audit.md) do not settle schedule dependence. An averaging identity recovers a known prefix estimate with added steps. Fixing the translated coin bias admits one successful power. Do not quote the author PDF’s binary constant or repeat these screens without changed evidence.
 - COLT: [pooled guarantee](colt-pooled-posterior-variation.md) settles separation on the cap. The posterior substitution is false pathwise; use the signed expectation and take variation before averaging. Do not sample at a future-selected chain, repeat the random-order comparison or infer efficient constant-factor adaptation. Reopen on aligned prior work or a specific proof defect.
 - ICML D1: [joint proof cut](square-proof-dependency-cut.md) removes smoothing and enlargement on the square. Finite pilot mass alone does not force small normalized prefixes; change the weight. No repeat comparison without a proof defect, missing cost or different layout. Not evidence of page fit, significance or priority.
