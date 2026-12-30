@@ -1,0 +1,145 @@
+{
+  "study": "colt-serial-implication-audit",
+  "plan_sha256": "0054ba236d8a57ce825ff8394efa90a3ac5da2b8e8618cc9d06d1296832f725f",
+  "control": "dd5ec7be2c9bd692fc0a3ba5228035d99d8174fc",
+  "registration": "eb3c0b13f2dbf90fa98c17216affbf7a17cb76af",
+  "checked_utc": "2026-12-30",
+  "scope": "Two proof inputs, one benchmark and one discovery lead. Cached bytes checked by sha256sum against prior edition receipts. Only unversioned arXiv endpoints refreshed; no drift in bytes returned. Versions counted once. No priority inference.",
+  "sources": [
+    {
+      "id": 7,
+      "url": "https://arxiv.org/pdf/2408.13178v1",
+      "cached": "build/colt-hidden-departure-priority/mgpin.pdf",
+      "matched_receipt": "experiments/colt-hidden-departure-priority-sources.json",
+      "sha256": "cc7cf427d61d460bb99edf2b5ac1278926c27631b3aa1f6c76fc552f028d1d82",
+      "pages": 26,
+      "checked": "Mellou, Molinaro and Zhou, arXiv:2408.13178v1, 23 Aug 2024. PDF pp. 2 (Figure 2), 26 (D, Lemma 9), 22 (A, Theorem 3 proof, (4)–(6)); printed 1, 25, 21. Initial assignments precede all departures.",
+      "version_drift_check": {
+        "command": "curl -sS -L --connect-timeout 5 --max-time 20 --max-redirs 4 --max-filesize 22000000 --proto '=https' -w '%{http_code} %{content_type} %{size_download} %{url_effective}' -o build/colt-serial-implication-audit/mm-latest.pdf https://arxiv.org/pdf/2408.13178",
+        "response": "200 application/pdf 418768 https://arxiv.org/pdf/2408.13178",
+        "sha256": "cc7cf427d61d460bb99edf2b5ac1278926c27631b3aa1f6c76fc552f028d1d82"
+      }
+    },
+    {
+      "id": 9,
+      "url": "https://arxiv.org/pdf/2612.33697v1",
+      "cached": "build/colt-pending-width-certificate/ll.pdf",
+      "matched_receipt": "experiments/colt-pending-width-certificate-sources.json",
+      "sha256": "afcf9dbb6a34cdef2abf72d9d8a3045830c366ef6a9eb0b8f65086d8d23ee9b1",
+      "pages": 32,
+      "checked": "Li and Li, arXiv:2612.33697v1, 20 Dec 2026. PDF pp. 1–2 (1), 5–6 (3)–(5), 15 (10), 22 (D.1, (19) and Two experts). Per-decision test, not the global degree corollary.",
+      "version_drift_check": {
+        "command": "curl -sS -L --connect-timeout 5 --max-time 20 --max-redirs 4 --max-filesize 22000000 --proto '=https' -w '%{http_code} %{content_type} %{size_download} %{url_effective}' -o build/colt-serial-implication-audit/li-latest.pdf https://arxiv.org/pdf/2612.33697",
+        "response": "200 application/pdf 532683 https://arxiv.org/pdf/2612.33697",
+        "sha256": "afcf9dbb6a34cdef2abf72d9d8a3045830c366ef6a9eb0b8f65086d8d23ee9b1"
+      }
+    },
+    {
+      "id": 2,
+      "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "cached": "build/colt-pending-width-certificate/gs.pdf",
+      "matched_receipt": "experiments/colt-pending-width-certificate-sources.json",
+      "sha256": "6f71b09648b26db31f06c7781661eadba7ba40e7add64ebbe3a38ea39978f232",
+      "pages": 25,
+      "checked": "Gatmiry and Schneider, PMLR 247, COLT 2024. PDF p. 6, §3.2 order definition and (3), benchmark interface only."
+    },
+    {
+      "id": 11,
+      "url": "https://www.kentquanrud.com/papers/delayed_learning.pdf",
+      "cached": "build/colt-selected-view-hazard/qk.pdf",
+      "matched_receipt": "experiments/colt-selected-view-hazard-sources.json",
+      "sha256": "9396d63873fa51e2b4bc3d209e1ff1400de46fb1c2bb62a42623a55f1f836630",
+      "checked": "Discovery only. Quanrud and Khashabi, PDF pp. 2–3, Theorem 2.1: pooled update, not either proof input."
+    }
+  ],
+  "local_queries": [
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 '\"dynamic bin packing\" OR \"hidden departures\"'",
+      "output": "No local matches; check live literature before inferring a gap.",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 '\"delayed feedback\" AND (\"regret\" OR \"experts\")'",
+      "output": "ICML 2026 | Parameter-free Dynamic Regret: Time-varying Movement Costs, Delayed Feedback, and Memory | https://proceedings.mlr.press/v306/qiu26k.html\nCOLT 2025 | Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs | https://proceedings.mlr.press/v291/ryabchenko25a.html\nALT 2025 | Generalization bounds for mixing processes via delayed {online-to-PAC} conversions | https://proceedings.mlr.press/v272/abeles25a.html\nCOLT 2026 | Near-Optimal Regret for Distributed Adversarial Bandits: A Black-Box Approach | https://proceedings.mlr.press/v336/qiu26a.html",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 '\"feedback graphs\" AND (\"lower bounds\" OR \"full information\")'",
+      "output": "No local matches; check live literature before inferring a gap.",
+      "exit_code": 0,
+      "error": null
+    }
+  ],
+  "exclusions": "Adjacent PMLR titles not read into this two-proof comparison. Local misses are not absence. No citation expansion.",
+  "pdf_checks": [
+    {
+      "command": "pdftotext -raw build/colt-hidden-departure-priority/mgpin.pdf build/colt-serial-implication-audit/mm.raw",
+      "exit_code": 0,
+      "message": ""
+    },
+    {
+      "command": "pdftotext -layout build/colt-hidden-departure-priority/mgpin.pdf build/colt-serial-implication-audit/mm.layout",
+      "exit_code": 0,
+      "message": ""
+    },
+    {
+      "command": "pdftotext -raw build/colt-pending-width-certificate/ll.pdf build/colt-serial-implication-audit/li.raw",
+      "exit_code": 0,
+      "message": "Syntax Warning: Mismatch between font type and embedded font file"
+    },
+    {
+      "command": "pdftotext -layout build/colt-pending-width-certificate/ll.pdf build/colt-serial-implication-audit/li.layout",
+      "exit_code": 0,
+      "message": "Syntax Warning: Mismatch between font type and embedded font file"
+    },
+    {
+      "command": "pdftotext -raw build/colt-pending-width-certificate/gs.pdf build/colt-serial-implication-audit/gs.raw",
+      "exit_code": 0,
+      "message": ""
+    },
+    {
+      "command": "pdftotext -layout build/colt-pending-width-certificate/gs.pdf build/colt-serial-implication-audit/gs.layout",
+      "exit_code": 0,
+      "message": ""
+    },
+    {
+      "command": "pdftotext -raw build/colt-selected-view-hazard/qk.pdf build/colt-serial-implication-audit/qk.raw",
+      "exit_code": 0,
+      "message": ""
+    },
+    {
+      "command": "pdftotext -layout build/colt-selected-view-hazard/qk.pdf build/colt-serial-implication-audit/qk.layout",
+      "exit_code": 0,
+      "message": ""
+    }
+  ],
+  "page_inspection": [
+    "pdftoppm -f 2 -l 2 -singlefile -scale-to 1140 -png build/colt-hidden-departure-priority/mgpin.pdf build/colt-serial-implication-audit/mm2",
+    "pdftoppm -f 22 -l 22 -singlefile -scale-to 1140 -png build/colt-pending-width-certificate/ll.pdf build/colt-serial-implication-audit/li22",
+    "pdftoppm -f 22 -l 22 -singlefile -scale-to 1140 -png build/colt-hidden-departure-priority/mgpin.pdf build/colt-serial-implication-audit/mm22",
+    "pdftoppm -f 6 -l 6 -singlefile -scale-to 1140 -png build/colt-pending-width-certificate/gs.pdf build/colt-serial-implication-audit/gs6"
+  ],
+  "inspection": "Compared both extractions and checked rendered Figure 2, (4)–(6), (19) and (3) visually. Li font warning in both modes did not obscure the rendered test. These checks are not independent sources.",
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
