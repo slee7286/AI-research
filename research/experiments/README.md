@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [icml-abstract-claim-reconstruction](icml-abstract-claim-reconstruction.md) — ICML D1: registered a manuscript-only reconstruction and credit check for the working abstract.
 - [universal-schedule-profile-diagonal](universal-schedule-profile-diagonal.md) — ICML D3: [no common deterministic schedule](../proofs/universal-schedule.md), written 2. One attainable profile and one fixed instance per schedule. [Sources and exact checks](universal-schedule-profile-diagonal-sources.json). [Grade](universal-schedule-profile-diagonal-result.json).
 - [projected-envelope-proof-credit](projected-envelope-proof-credit.md) — ICML D1: [decreasing smoothing](../proofs/projected-envelope-credit.md), written 2. Short reduction for the projected step, not the same noise coefficient. [Sources and exact checks](projected-envelope-proof-credit-sources.json). [Grade](projected-envelope-proof-credit-result.json).
 - [uai-audit-coverage-implication](uai-audit-coverage-implication.md) — UAI: [audit inversion](../proofs/audit-coverage.md), written 2. Coverage inherited. At fixed sample size, sharp for monotone count functions with separate budgets; audit identities can help. [Sources](uai-audit-coverage-implication-sources.json). [Grade](uai-audit-coverage-implication-result.json).
