@@ -38,7 +38,14 @@ Non-search roles have one turn in safe mode; any observed tool event fails
 validation. Literature disables injected rules and memory, requests only the
 search toolset and rejects other tools. No planning seat receives a study worker
 slot or authority to write the lab. Queries go to external search. Never include
-identifying details, unpublished proof content or private notes.
+credentials, identifying details, unpublished proof content or private notes.
+
+For fresh planning the integrator covers applicable local PMLR checks before
+`make plan` under the [discovery policy](literature.md#discovery-policy-for-future-cycles).
+Do not feed those findings to isolated reviewers. The literature seat spends
+only its two papersearch calls; use public synonyms for the adjacent query
+while `semantic:` is unconfigured. No local tools, verification or fallback
+calls in that seat. Recovery reuses bound receipts as below, not a new sweep.
 
 ## Review before publishing
 

@@ -67,6 +67,11 @@ def check_manuscripts(lab):
 
 def validate_portfolio(result, before, *, required=False):
     frozen = paper_ids(before, fixed=required)
+    if 'four' in result:
+        from .four import compose
+
+        need(compose(before, result['four']) == result, 'four-paper grade or routing changed')
+        frozen = list(publication.TRACKS)
     fields = ("stalled_turns", "next_papers", "deadlocks", "reopened")
     if not required and not frozen and not any(k in result for k in fields):
         return
@@ -106,6 +111,11 @@ def validate_result(result, before, *, require_level=False, require_portfolio=Fa
     need(isinstance(result, dict) and result.get("verdict") in VERDICTS, "not final")
     need(result.get("plan_sha256") == sha(before), "result for a different plan")
     validate_portfolio(result, before, required=require_portfolio)
+    validate_finding(result, require_level=require_level)
+
+
+def validate_finding(result, *, require_level=True):
+    need(result.get('verdict') in VERDICTS, 'not final')
     finding = text(result.get("finding"))
     need(len(finding.encode()) <= 4000, "summarize the finding in 4000 UTF-8 bytes")
     if require_level or "evidence_level" in result:
@@ -174,6 +184,17 @@ def packet(snapshot, ledger, before, prior, result, prior_turns=None):
             g.partition(": ")[2].startswith(f"blocked [{fact}] ") for g in prior
         ):
             grade += f"\nREPEAT BLOCK: {fact}. Require a new source or instrument; otherwise park."
+    if 'four' in result:
+        record = result['four']
+        grade += '\nSeparate outcomes (the headline covers only the original primary paper):'
+        for paper in publication.TRACKS:
+            row = record['arms'][paper]['grade']
+            grade += f'\n{paper}: {grade_label(row)}: {excerpt(row["finding"], 300)}'
+        focus = record['focus']
+        arm = record['arms'][focus]
+        grade += f'\nSelected arm: {focus}. Limit: {excerpt(arm["grade"]["limitation"], 300)}'
+        for field in ('control', 'test', 'pass', 'fail', 'stop'):
+            grade += f'\nProposed {field}: {excerpt(arm["next"][field], 300)}'
     if "next_papers" in result:
         carried = dict(prior_turns or {})
         update_turns(carried, result)
@@ -244,11 +265,15 @@ def read_grade(raw):
 
 def render(result, proposal):
     choices = proposal["ranked"]
+    previous = result
+    if 'four' in result:
+        record = result['four']
+        previous = record['arms'][record['focus']]['grade']
     lines = [
         "# Next decision: " + choices[0]["title"],
         "<!-- study: " + proposal["study"] + " -->",
         "**Proposed, not run.** Leave this for the next cycle.",
-        f"**Last result ({result['verdict']}):** {result['finding']}",
+        f"**Last result ({previous['verdict']}):** {previous['finding']}",
     ]
     if "next_papers" in result:
         lines.append("**Papers:** " + ", ".join(result["next_papers"]))
@@ -311,6 +336,10 @@ def read_archive(folder):
     production = folder.parent.parent.parent == ROOT / "research"
     tracked = production and isinstance(result, dict) and "next_papers" in result
     validate_result(result, original, require_portfolio=tracked)
+    if 'four' in result:
+        from .four import check_trial
+
+        check_trial(folder.parent.parent.parent, original, result, live=False)
     if production:
         publication.audit(result)
         need(decision["plan_sha256"] == sha(original), "changed archived plan")
@@ -386,7 +415,7 @@ def workers_for(store, frozen):
     return workers
 
 
-def complete(result=None, *, lab=LAB, search=None, preview=False):
+def complete(result=None, *, lab=LAB, search=None, preview=False, reviewed=None):
     need(lab.resolve() != common.ROOT / "research" or search is None, "injected search is for disposable fixtures only")
     directory = os.open(lab, os.O_DIRECTORY)
     try:
@@ -410,7 +439,7 @@ def complete(result=None, *, lab=LAB, search=None, preview=False):
                 local(lab / "experiments" / f"{name}-result.json").read_bytes())
             publication.audit(grade)
         with tempfile.TemporaryDirectory(dir=lab) as temporary:
-            successor = advance(lab, Path(temporary), result, search, preview=preview)
+            successor = advance(lab, Path(temporary), result, search, preview=preview, reviewed=reviewed)
         # Only the integrator's checkout publishes. A scratch lab never touches Git.
         if lab == LAB and not preview:
             from . import checkpoint
@@ -512,6 +541,9 @@ def review_grade(lab, before, raw, state, *, submitted=None):
     result = read_grade(raw)
     need(submitted is None or submitted == result, "different result already saved")
     check_result(result)
+    from .four import check_trial
+
+    check_trial(lab, before, result, live=True)
     context = packet(snapshot, ledger, before, prior, result, turns)
     inputs = {
         "result_sha256": sha(raw),
@@ -537,7 +569,7 @@ def review_grade(lab, before, raw, state, *, submitted=None):
     return raw, result, context, inputs, decision
 
 
-def advance(lab, staging, result, search, *, preview=False):
+def advance(lab, staging, result, search, *, preview=False, reviewed=None):
     plan = local(lab / "next.md")
     before = plan.read_bytes()
     name = study(before)
@@ -554,6 +586,11 @@ def advance(lab, staging, result, search, *, preview=False):
     need(not fresh or result is not None, f"no graded result: {receipt}")
     raw, result, context, inputs, decision = review_grade(
         lab, before, None if fresh else receipt.read_bytes(), state, submitted=result)
+    if 'four' in result and not preview:
+        staged = cached
+        if staged is None and saved.exists():
+            staged = local(saved / 'decision.json').read_bytes()
+        need(staged and reviewed == sha(staged), 'review the exact committee decision before make four-finish')
     if fresh:
         candidate = staging / "result.json"
         candidate.write_bytes(raw)

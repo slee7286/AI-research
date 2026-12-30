@@ -91,13 +91,29 @@ def cycle(lab=handoff.LAB):
         note = routing_note(archive, predecessors, plan)
         receipt = handoff.local(studies / f"{name}-result.json")
         if receipt.exists():
-            handoff.review_grade(lab, plan, receipt.read_bytes(), handoff.closeout_state(lab))
+            _, grade, _, _, decision = handoff.review_grade(lab, plan, receipt.read_bytes(), handoff.closeout_state(lab))
+            if 'four' in grade:
+                finish = 'Run make plan, review the committee and use make four-finish per research/four.md.'
+                if decision:
+                    staged = handoff.local(lab / '.handoff-pending.json')
+                    if not staged.exists():
+                        staged = handoff.local(archive / name / 'decision.json')
+                    finish = f'After independent review: make four-finish KEY={token} REVIEWED={sha(staged.read_bytes())}'
+                return f'RECOVER grade only: {token}\n{finish}\nNo remeasurement or new cycle.'
             return (f"RECOVER grade only: {token}\nReview evidence and planner receipts. "
                     "Run make plan, inspect the decision, then make finish without confirmation. Never remeasure. Verify and stop.")
         active(token, lab=lab)
         trial = handoff.local(studies / f"{name}.md")
         if trial.exists():
             need(trial_matches(trial.read_text(), token), "existing trial has a different or missing key")
+            from .four import MARKER, reservation
+
+            if MARKER in trial.read_text().splitlines():
+                path = str(trial.relative_to(root))
+                registered = checkpoint.git(root, 'ls-files', '--', path)
+                step = 'four-review' if registered and not reservation(lab, token).exists() else 'four-run'
+                return (f"RESUME: four-paper trial. Follow research/four.md; never duplicate a launch.\n"
+                        f"KEY: {token}\nAfter review: make {step} KEY={token}")
             action = "RESUME: inspect registration, receipts, job state and remaining budget. No restart or redesign."
         else:
             need(not checkpoint.git(root, "ls-files", "--", str(trial.relative_to(root))),
@@ -145,7 +161,10 @@ def verify(token, *, lab=handoff.LAB):
         successor == f"{proposal['study']}:{sha(handoff.render(result, proposal))}",
         "active plan is not the exact successor; stop",
     )
-    return f"Closed {name}: {result['verdict']}. Successor: {proposal['study']}. Stop."
+    outcome = result['verdict']
+    if 'four' in result:
+        outcome = '; '.join(f"{paper}: {arm['grade']['verdict']}" for paper, arm in result['four']['arms'].items())
+    return f"Closed {name}: {outcome}. Successor: {proposal['study']}. Stop."
 
 
 if __name__ == "__main__":
