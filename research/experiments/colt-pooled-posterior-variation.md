@@ -49,3 +49,7 @@ Minutes 28 to 30: Record proof status and prior-work uncertainty for the COLT ev
 - `martingale strong 2 variation finite length logarithmic bound greedy jump counts inequality`
 
 **Verification and budget.** Write the proof and reverse audit in `proofs/pooled-variation.md` and update `paper/colt/chain-retirement.md`. Check the identity by delivery-date expansion, pathwise interval accounting separately from the martingale expectation, and minimax by converting the quantifiers on complete strategy tables. Boundary cases: immediate reports, terminal batches, shared endpoints, posterior jumps and ties. No simulation substitutes for proof. One integrator; 30 minutes including failures, advance when a step is settled, CPU only and 5 GB scratch. Reserve the single seeded blind review at the first eligible three-turn stall, no redraw. Stop at practical deadlock or six stagnant turns. No submission.
+
+## Game and first step
+
+[Search and edition log](colt-pooled-posterior-variation-sources.json) · [Game and conditioning](../proofs/pooled-variation.md). The lead's proof still uses random ordering; the fractional algorithm takes the graph as input. Neither comparison licenses an aligned transfer. Charge the signed comparator term at each label's own return, not when an offline chain finishes. For any joint prior the posterior response now costs at most the expected sum of absolute changes over the report intervals. This does not yet remove the prior. Last change: delivery-time identity, zero stagnant turns.

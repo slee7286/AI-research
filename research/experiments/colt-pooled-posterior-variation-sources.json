@@ -1,0 +1,178 @@
+{
+  "study": "colt-pooled-posterior-variation",
+  "plan_sha256": "11175070a703482d0c535bb5aaf56971c1e9a3f73721b50838743431cd4f6bb0",
+  "control": "56f9d6296a97f7725b524e60f44e30de3ab4b9a6",
+  "registration": "beb5d839d37114314bddf6934151219e8e816039",
+  "control_sha256": {
+    "paper/colt/chain-retirement.md": "ee8e3699b2a821cb98a95eef5371a36d3c38564ff4fc5ff0ba6b370a022204e3",
+    "experiments/colt-serial-implication-audit-result.json": "957bfaee88c557f1f657befb51c38ff1c91336a2f88b8d67c807ad1d43772296",
+    "proofs/arrival-only.md": "2d39095ff0261bbb7965303d24c647e70a48e6d992a99398b5425371eab6b5af",
+    "proofs/reduction-interfaces.md": "ff357cf731197fd12b4efddd02ec25771c3582c09655fc8924eca4f3067fa116",
+    "proofs/pending-width.md": "12f39a24d0ccf360d2eec028f151271481591b4835130a8181b17a0b34e23f1c",
+    "proofs/serial-implication.md": "b870c1fc64134e4dfb8a8ac41936eb912a50f06ed2cf761159927a2104668f8b",
+    "proofs/oblivious-routing-dual.md": "5e551bbdd4f015829337b60cb7470b8e119dab20dc703c1d33c10c4bf92f2c2e",
+    "experiments/colt-reduction-interface-audit-sources.json": "bfb549d073a0e64343c33e3554e17544c387324f4a5133f2530e659cf53007ce",
+    "experiments/colt-pending-width-certificate-sources.json": "82c02a75a7f7c69f6f6076a53f71dd34f625fdad8d74d33204b8980b7186af7d"
+  },
+  "checked_utc": "2026-12-30",
+  "lead": "https://arxiv.org/html/2510.02820v1",
+  "scope": "Focused screen, not clearance. Six works counting editions together. Local FTS first; web_search limit 5 each. Results in search order; mirrors and summaries not evidence. Selected the martingale lecture notes over paraproduct, harmonic-analysis, slide and multiparameter leads. No further snowballing. Other delay works are triage, not negative implication proofs.",
+  "local": [
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 '\"delayed feedback\" AND \"regret\" AND \"graph\"'",
+      "result": "No local matches; check live literature before inferring a gap."
+    },
+    {
+      "command": "python3 -m research.tools.literature search --limit 4 '\"martingale\" AND \"variation\"'",
+      "result": "No local matches; check live literature before inferring a gap."
+    }
+  ],
+  "web": [
+    {
+      "query": "\"delayed feedback\" \"Gatmiry\" unknown delays online learning regret feedback graph 2026",
+      "hits": [
+        {
+          "title": "Proceedings of Machine Learning Research vol 247:1–25, 2024",
+          "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf"
+        },
+        {
+          "title": "arXiv:2407.00571v1 [cs.LG] 30 Jun 2024",
+          "url": "https://arxiv.org/pdf/2407.00571"
+        },
+        {
+          "title": "Adversarial Online Learning with Temporal Feedback Graphs",
+          "url": "https://arxiv.org/html/2407.00571"
+        },
+        {
+          "title": "The Direction of Feedback Can Determine Online Learnability | Read Paper on Bytez",
+          "url": "https://bytez.com/docs/arxiv/2612.33697/paper"
+        },
+        {
+          "title": "[2407.00571] Adversarial Online Learning with Temporal Feedback Graphs",
+          "url": "https://ar5iv.labs.arxiv.org/html/2407.00571"
+        }
+      ]
+    },
+    {
+      "query": "online learning delayed feedback arbitrary delays minimax regret unknown graph transitive chain experts 2026",
+      "hits": [
+        {
+          "title": "The Direction of Feedback Can Determine Online Learnability",
+          "url": "https://arxiv.org/html/2612.33697"
+        },
+        {
+          "title": "The Direction of Feedback Can Determine Online Learnability",
+          "url": "https://arxiv.org/pdf/2612.33697"
+        },
+        {
+          "title": "Optimal Learning in Games with Arbitrary Delays: Best-of-Both-Worlds for Self-Play and Adversarial Opponents",
+          "url": "https://arxiv.org/pdf/2611.07773"
+        },
+        {
+          "title": "arXiv:2503.19856v2 [cs.LG] 26 Jun 2025",
+          "url": "https://arxiv.org/pdf/2503.19856"
+        },
+        {
+          "title": "Regret Bounds for Online Learning with Feedback Graphs — Lacuna",
+          "url": "https://lacuna.tiptreesystems.com/direction/regret-bounds-for-online-learning-with-feedback-graphs/txn_436c9f8f0c3c49048bfc76fd88e2f20a"
+        }
+      ]
+    },
+    {
+      "query": "martingale strong 2 variation finite length logarithmic bound greedy jump counts inequality",
+      "hits": [
+        {
+          "title": "Variational and jump estimates for martingale paraproducts Pavel Zorin-Kranich",
+          "url": "https://www.math.uni-bonn.de/~pzorin/slides/2019-05-23_WIAS_Berlin_jumps.pdf"
+        },
+        {
+          "title": "STRONG VARIATIONAL AND JUMP INEQUALITIES IN HARMONIC ANALYSIS ROGER L. JONES |",
+          "url": "https://people.math.wisc.edu/~aseeger/papers/jsw.pdf"
+        },
+        {
+          "title": "Variational and jump inequalities Pavel Zorin-Kranich University of Bonn",
+          "url": "https://www.math.uni-bonn.de/~pzorin/slides/2019-05-10_HIM_Bonn_jumps.pdf"
+        },
+        {
+          "title": "On inequalities for two-parameter martingales",
+          "url": "https://artefacts-discovery.researcher.life/full_text/DA-2/e9/e9a0e6a4718a3ec3ae9a900762e35a17/full_text/d233f81da5f53a179b167ef8c6c52e94.pdf"
+        },
+        {
+          "title": "Martingale inequalities",
+          "url": "https://arxiv.org/pdf/2404.17197"
+        }
+      ]
+    }
+  ],
+  "verification": "Lead HTML plus pdftotext -raw and -layout on PDFs (PDF page numbers). Cross-checked decisive locators, not independent sources. Font mismatch warnings for li and games in both modes; no dependence on those formulas. Hash matches for bern and icml against experiments/colt-reduction-interface-audit-sources.json, gs and li against experiments/colt-pending-width-certificate-sources.json.",
+  "documents": {
+    "lead": {
+      "url": "https://arxiv.org/html/2510.02820v1",
+      "transport": "200 text/html; charset=utf-8 649608 https://arxiv.org/html/2510.02820v1",
+      "sha256": "49dea9f4774710fbee3f812975c813f39a0616e881b99b5e9a89741741a6ccf0",
+      "locator": "Bernasconi et al., Online Learning in the Random Order Model, 2510.02820v1 HTML: §2.1 and Corollary 4.4. See bern for proof."
+    },
+    "bern": {
+      "url": "https://arxiv.org/pdf/2510.02820v1",
+      "transport": "200 application/pdf 674255 https://arxiv.org/pdf/2510.02820v1",
+      "sha256": "f14a2bda8f6203d23ffe55f72d0f125b48e3a2daa45dc4608139932a2dfa26eb",
+      "locator": "Same v1 PDF pp.4–5, 9–11: uniform permutation of adversarial multiset, single hindsight comparator, delay d; simulation uses block samples and d buffers, not an arbitrary table under full UB. Footnote suggests extensions but does not supply the missing adversarial-order quantifier."
+    },
+    "icml": {
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/bernasconi25b/bernasconi25b.pdf",
+      "transport": "200 application/octet-stream 395268 https://raw.githubusercontent.com/mlresearch/v267/main/assets/bernasconi25b/bernasconi25b.pdf",
+      "sha256": "9c890bb64f072ae4b1beda7f52650a23013cf3fc77ddf96eca5af93738b5097a",
+      "locator": "Same work, ICML 2025 v267, pp.3 and 6: model and note on unknown delay, simulation proof ending and Corollary 4.4 match in scope. One work, not replication."
+    },
+    "gs": {
+      "url": "https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "transport": "200 application/pdf 346514 https://proceedings.mlr.press/v247/gatmiry24b/gatmiry24b.pdf",
+      "sha256": "6f71b09648b26db31f06c7781661eadba7ba40e7add64ebbe3a38ea39978f232",
+      "locator": "Gatmiry and Schneider COLT 2024 pp.1,6–7: graph known a priori, maximal orders, (3) row norms, unit columns and support, Algorithm 1 inputs. Use the objective, not the strategy."
+    },
+    "li": {
+      "url": "https://arxiv.org/pdf/2612.33697",
+      "transport": "200 application/pdf 532683 https://arxiv.org/pdf/2612.33697",
+      "sha256": "afcf9dbb6a34cdef2abf72d9d8a3045830c366ef6a9eb0b8f65086d8d23ee9b1",
+      "locator": "Li and Li 2612.33697v1 pp.1,4,28: prescribed observations and direction reversal, fixed graph comparison. Not used as a theorem on hidden schedules."
+    },
+    "games": {
+      "url": "https://arxiv.org/pdf/2611.07773",
+      "transport": "200 application/pdf 626221 https://arxiv.org/pdf/2611.07773",
+      "sha256": "bfa088ca88f97f4fcc0cb39d1e288e98e2cdbedde2dee7a7ad85bd29fa27b304",
+      "locator": "2611.07773 pp.1,10,27–28: self-play versus arbitrary opponents, total delay in the latter comparison. No conversion to the cap imported."
+    },
+    "delay": {
+      "url": "https://arxiv.org/pdf/2503.19856",
+      "transport": "200 application/pdf 642004 https://arxiv.org/pdf/2503.19856",
+      "sha256": "2d19ae2a7ef8a479ea26f6184580097b5ca3407c5f17c7115003c934bae86f07",
+      "locator": "Ryabchenko et al. 2503.19856v2 pp.1,4: tracking capacity and total-delay regimes; not evidence about this cap."
+    },
+    "var": {
+      "url": "https://arxiv.org/pdf/2404.17197",
+      "transport": "200 application/pdf 470070 https://arxiv.org/pdf/2404.17197",
+      "sha256": "8f61444a7af61f0b24f408a27bd3cf7b815c1cb7ed8b2be93653330b09d373e0",
+      "locator": "Pavel Zorin-Kranich, Martingale inequalities, 2404.17197v1 p.13, Theorem 2.1 and start of proof: greedy stopping at multiple scales for nonadapted partitions; theorem requires r greater than two. Method credit only. Prove the finite r equal to two estimate directly."
+    }
+  },
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
