@@ -1,0 +1,246 @@
+{
+  "study": "d1-discrete-slow-convergence-credit",
+  "plan_sha256": "6dc5c19d38718162f906016d8b11de1faf1303e2ee20ba61840aab79571fceb9",
+  "control": "8acfe7ad9d36a31f23984b5579ba730085c04dfb",
+  "registration": "c902e8d57167f83cdfa13a7f3b7fc48437325504",
+  "control_sha256": {
+    "paper/last-iterate-sgd/square-proof.md": "d8204f8fbc08744eea07b5253b3ac9c3abbd2bb7cff4e275ea1529e1dfeeff4f",
+    "paper/last-iterate-sgd/attribution.md": "e9ff553858751ff3ab6bbcc1e9c75bcf402910a02d22358bf16d94e307709dd1",
+    "paper/last-iterate-sgd/README.md": "0a867f6d99a287b7466d4ca23622f3aee0a82bf243cc9c6fb1dfcd475a2fa6e5"
+  },
+  "checked_utc": "2026-12-30",
+  "paper": "last-iterate-sgd",
+  "scope": "D1. Search for one discrete trajectory, not a lower bound on a sequence of suprema. Local PMLR and public web_search (limit 8; first four planned, last four focused), OPW references one hop. Discovery order retained. Dedupe by work, not URL. Five additional primary works screened; two used jointly. Not exhaustive.",
+  "local": [
+    {
+      "command": "python3 -m research.tools.literature search --limit 5 '\"arbitrarily slow\" AND (gradient OR convex)'",
+      "results": [
+        "No local matches; check live literature before inferring a gap."
+      ]
+    },
+    {
+      "command": "python3 -m research.tools.literature search --limit 5 '\"gradient descent\" AND \"lower bounds\" AND \"step sizes\"'",
+      "results": [
+        "No local matches; check live literature before inferring a gap."
+      ]
+    },
+    {
+      "command": "python3 -m research.tools.literature search --limit 5 '\"slow convergence\" AND \"gradient descent\"'",
+      "results": [
+        "ICML 2026 | Muon in Associative Memory Learning: Training Dynamics and Scaling Laws | https://proceedings.mlr.press/v306/wang26dx.html"
+      ]
+    }
+  ],
+  "web_discovery": [
+    {
+      "query": "\"gradient descent\" \"arbitrarily slow\" objective values convex smooth dimension one lower bounds convergence rates",
+      "urls": [
+        "https://arxiv.org/pdf/2310.17610",
+        "https://rkganti.wordpress.com/2015/08/21/convergence-rate-of-gradient-descent-algorithm/",
+        "https://www.mit.edu/~gfarina/2025/67220s25_L12_gradient_descent/L12.pdf",
+        "https://arxiv.org/abs/2310.17610",
+        "https://www.mit.edu/~gfarina/2024/67220s24_L07_gradient_descent/L07.pdf",
+        "https://fermi.ai/wiki/cs-ml-learning-rates-and-convergence",
+        "https://arxiv.org/html/2508.08413v1",
+        "https://raw.githubusercontent.com/mlresearch/v235/main/assets/neu24a/neu24a.pdf"
+      ]
+    },
+    {
+      "query": "\"gradient descent\" \"arbitrarily slowly\" convex function optimality gap sharp o(1/k) discrete",
+      "urls": [
+        "https://ar5iv.labs.arxiv.org/html/2310.17610",
+        "https://arxiv.org/pdf/2310.17610",
+        "https://d2l.smola.org/chapter_mdl-optimization/mdl-convexity.html",
+        "https://d2l.ai/chapter_mdl-optimization/mdl-convexity.html",
+        "https://arxiv.org/pdf/2505.17965",
+        "https://arxiv.org/html/2505.17965",
+        "https://arxiv.org/pdf/1406.4834",
+        "https://arxiv.org/html/2605.13242"
+      ]
+    },
+    {
+      "query": "\"arbitrarily slow\" \"gradient method\" convex minimization variable step sizes relaxation proximal point convergence",
+      "urls": [
+        "https://francisbach.com/gradient-flows/",
+        "https://optimization-online.org/wp-content/uploads/2025/11/Preconditioned_subgradient_method_for_composite_optimization__overparameterization_and_fast_convergence.pdf",
+        "https://ww3.math.ucla.edu/camreport/cam13-17.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7907055/",
+        "https://arxiv.org/pdf/1612.02352",
+        "https://arxiv.org/html/2509.11486",
+        "https://arxiv.org/html/2001.01329.pdf",
+        "https://www.researchgate.net/publication/256464784_Gradient_methods_for_convex_minimization_better_rates_under_weaker_conditions"
+      ]
+    },
+    {
+      "query": "prescribed convergence sequences gradient descent convex functions one dimension slow lower bound discrete 2026",
+      "urls": [
+        "https://www.alphaxiv.org/abs/2609.02855",
+        "https://arxiv.org/pdf/2608.10418",
+        "https://bytez.com/docs/arxiv/2608.10418/paper",
+        "https://research.draconitic.com/paper/bmw866j4x1we2",
+        "https://pith.science/paper/2608.10418",
+        "https://arxiv.org/html/2406.17506v2",
+        "https://xenospectrum.com/en/adaptive-gradient-descent-silver-rate/",
+        "https://arxiv.org/pdf/2607.02053"
+      ]
+    },
+    {
+      "query": "\"Asymptotic Lower Bounds for Continuous Optimization\" smooth gradient descent one dimensional construction arxiv",
+      "urls": [
+        "https://arxiv.org/abs/2609.34303",
+        "https://arxiv.org/html/2609.34303",
+        "https://arxiv.org/pdf/2609.34303",
+        "https://research.draconitic.com/paper/bmw866j4x1we2",
+        "https://arxiv.org/list/math.OC/recent?skip=110&show=250"
+      ]
+    },
+    {
+      "query": "convex \"arbitrarily slow\" \"proximal point algorithm\" convergence one-dimensional Güler convex function lower bound objective values",
+      "urls": [
+        "https://www.arxiv.org/pdf/2506.22428",
+        "https://ww3.math.ucla.edu/camreport/cam14-51.pdf",
+        "https://www.researchgate.net/publication/271532733_Proximal_Point_Algorithm_Douglas-Rachford_Algorithm_and_Alternating_Projections_A_Case_Study",
+        "https://arxiv.org/html/1810.05633v2",
+        "https://arxiv.org/html/1501.06603",
+        "https://arxiv.org/html/1703.09477.pdf",
+        "https://arxiv.org/pdf/2505.10800",
+        "https://www.researchgate.net/publication/2254185_Proximal_Minimization_Methods_with_Generalized_Bregman_Functions"
+      ]
+    },
+    {
+      "query": "\"convergence rates\" Siegel Wojtowytsch gradient descent \"arbitrarily\" gradient descent sharp rates lower bound discrete convex iteration 2026",
+      "urls": [
+        "https://ar5iv.labs.arxiv.org/html/2310.17610",
+        "https://arxiv.org/html/2310.17610",
+        "https://arxiv.org/pdf/2310.17610",
+        "https://arxiv.org/html/2406.17506v2",
+        "https://arxiv.org/html/2607.02053",
+        "https://arxiv.org/pdf/2609.04032",
+        "https://arxiv.org/pdf/2105.01650",
+        "https://arxiv.org/html/2106.15000"
+      ]
+    },
+    {
+      "query": "\"gradient descent\" \"asymptotic lower bounds\" one-dimensional slow convergence convex functions worst-case function values fixed instance smooth fixed stepsize 2026",
+      "urls": [
+        "https://arxiv.org/pdf/2609.26873",
+        "https://arxiv.org/html/2609.26873",
+        "https://arxiv.org/html/2609.34303v1",
+        "https://arxiv.org/abs/2609.34303",
+        "https://arxiv.org/pdf/2609.34303",
+        "https://research.draconitic.com/paper/bmw866j4x1we2"
+      ]
+    }
+  ],
+  "transport": {
+    "opw.abs": {
+      "url": "https://arxiv.org/abs/2611.24151",
+      "output": "200 text/html; charset=utf-8 38936 https://arxiv.org/abs/2611.24151",
+      "exit_code": 0,
+      "error": null
+    },
+    "asym.pdf": {
+      "url": "https://arxiv.org/pdf/2609.34303",
+      "output": "200 application/pdf 4101617 https://arxiv.org/pdf/2609.34303",
+      "exit_code": 0,
+      "error": null
+    },
+    "any.pdf": {
+      "url": "https://arxiv.org/pdf/2607.02053",
+      "output": "200 application/pdf 931051 https://arxiv.org/pdf/2607.02053",
+      "exit_code": 0,
+      "error": null
+    },
+    "strong.pdf": {
+      "url": "https://arxiv.org/pdf/2609.04032",
+      "output": "200 application/pdf 684073 https://arxiv.org/pdf/2609.04032",
+      "exit_code": 0,
+      "error": null
+    },
+    "case.pdf": {
+      "url": "https://arxiv.org/pdf/1501.06603",
+      "output": "200 application/pdf 592187 https://arxiv.org/pdf/1501.06603",
+      "exit_code": 0,
+      "error": null
+    },
+    "yin.pdf": {
+      "url": "https://arxiv.org/pdf/1406.4834",
+      "output": "200 application/pdf 566050 https://arxiv.org/pdf/1406.4834",
+      "exit_code": 0,
+      "error": null
+    },
+    "asym.abs": {
+      "url": "https://arxiv.org/abs/2609.34303",
+      "output": "200 text/html; charset=utf-8 39579 https://arxiv.org/abs/2609.34303",
+      "exit_code": 0,
+      "error": null
+    },
+    "hj.pdf": {
+      "url": "https://arxiv.org/pdf/2609.34303v1",
+      "output": "200 application/pdf 4101617 https://arxiv.org/pdf/2609.34303v1",
+      "exit_code": 0,
+      "error": null
+    },
+    "tsai.pdf": {
+      "url": "https://arxiv.org/pdf/2607.02053v1",
+      "output": "200 application/pdf 931051 https://arxiv.org/pdf/2607.02053v1",
+      "exit_code": 0,
+      "error": null
+    },
+    "tsai.abs": {
+      "url": "https://arxiv.org/abs/2607.02053",
+      "output": "200 text/html; charset=utf-8 41099 https://arxiv.org/abs/2607.02053",
+      "exit_code": 0,
+      "error": null
+    }
+  },
+  "sha256": {
+    "any.pdf": "213a192f311fd2f834d105d9373a699ba7aae400b910afc6228c2c2bb84183a2",
+    "asym.pdf": "2870ab1f11a4b2e44c985b534cfe2094db2d95772bc2abe9138d4f332d13acd9",
+    "case.pdf": "ab1d54e3be4479af042e07bca2e090aa2c2c08ed2d5a01c1104883e2d341a71d",
+    "hj.pdf": "2870ab1f11a4b2e44c985b534cfe2094db2d95772bc2abe9138d4f332d13acd9",
+    "opw.pdf": "5993026255fe6d8140f9cd9419d2d12b8ba31a395fc5cc46aa30d61aa002b104",
+    "strong.pdf": "8a50a77db172a3decf8755b768d2425b473d519be46640332d5404f45bc8c24a",
+    "tsai.pdf": "213a192f311fd2f834d105d9373a699ba7aae400b910afc6228c2c2bb84183a2",
+    "yin.pdf": "1c6e5f8dbf4c536d7af537690286d82cc424f8e28ae57f6fbc0785a86a10f9e2",
+    "asym.abs": "3a52470275f376c9eb829bfab7bd4c8d0ef2730fdeb51b3a0b6d09842d631927",
+    "opw.abs": "146b97f86a6ba1d40ccd16f9f7f6768bc35099f32b973a907e2af7586b76e1ef",
+    "tsai.abs": "3c1ad5c000a622eefb98b56a80185ad92c8249b5943abe81a45bb6162303bb95"
+  },
+  "access_notes": [
+    "opw.pdf: https://arxiv.org/pdf/2611.24151v1 cached under build/d-one-tail-capacity-attribution; rechecked against experiments/d-one-tail-capacity-attribution-sources.json and current arXiv history. Not a fresh PDF download.",
+    "asym/hj and any/tsai are respectively unversioned and pinned PDFs with identical bytes within each pair. Both histories list v1. Rights retained by sources. Only public metadata and locators here.",
+    "pdfinfo then pdftotext -raw and -layout, both exits 0. Font type warnings on OPW and Hinder–Jiang. Checked rendered pp. 20–22 of Hinder–Jiang and p. 9 of Tsai et al. against both extractions. Raw history and source files local only."
+  ],
+  "checks": {
+    "opw.pdf": "Ou, Paudice and Wang 2611.24151v1 (18 Nov), Theorem 4.1 p. 10, Lemma B.9 p. 21 and Appendix E p. 35. A discrete clock estimate but a different lower bound with a calibrated oracle and absolute value. Bibliography pp. 14–16 includes Jain et al. and Li–Chen–Wang, already covered. No new deterministic construction identified via this list.",
+    "hj.pdf": "Hinder and Jiang, Asymptotic Lower Bounds for Continuous Optimization 2609.34303v1 (28 Sep). Discovered by the asymptotic title hit and focused search. Section 4, pp. 19–23: (25) nesting, (26) sample slopes, (27)–(30) weights and infinite sum, Lemma 6 (31)–(32) and proof. Check v_i = -1 by hand: for epsilon one half the conditional nonzero weights on samples minus and plus are 3/4 and 1/4. Hence slopes divided by w_i are -1, 0, 1/2, 2/3, 1. Left quarter minimizes, agreeing with (32) and the graph, opposite to the last sentence of the Figure 2 caption. Use formulas, not caption. Theorem 4 and (33) concern sampled information, not the deterministic recursion. Use the profiles only, not its distribution over instances.",
+    "tsai.pdf": "Tsai, Fatkhullin, Zhang and He, Lower Bounds for Anytime Acceleration of Gradient Descent 2607.02053v1 (2 Jul). Ratio (1) p. 2 takes a supremum at each horizon. Use the quadratic product (3) and proof of Lemma 2.1(i) pp. 8–9, with curvature chosen from each prefix. Not the Huber remark (4). Nonnegative steps require a separate zero-step check (zero step gives factor one)."
+  },
+  "screen_only": {
+    "strong.pdf": "Jung, Cho and Yun 2609.04032v2, (1) p. 1, Theorem 4.2 pp. 8–9: even the bounded case takes a limsup of per-horizon worst cases. Not a fixed-loss inference.",
+    "case.pdf": "Bauschke et al. 1501.06603v1, Example 3.10 (59) p. 12: proximal iteration with power loss gives position asymptotics for one power, not the required objective thresholds.",
+    "yin.pdf": "Davis and Yin 1406.4834v3, Theorem 9 pp. 25–26: slow norm convergence in splitting. Theorem 12 pp. 33–34 uses an infinite diagonal Hilbert space for proximal objective bounds. No two-coordinate transfer assumed.",
+    "other_hits": "No other hit used as evidence. Exclude the checked flow, teaching materials, mirrors, aggregation, nonconvex and unrelated stochastic or acceleration results at discovery; the local Muon hit did not identify an aligned proof. No negatives inferred for unexamined texts. Hinder–Jiang supply nesting on one real line; Tsai et al. supply an actual variable-step GD comparison. Neither is treated as a citation of the other."
+  },
+  "price_basis": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "as_of": "2026-12-30",
+    "model": "gpt-6.3-astra",
+    "standard_usd_per_million_input_output_read_30m_write": {
+      "short": [
+        8,
+        40,
+        0.4,
+        10
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20
+      ]
+    },
+    "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+  }
+}
