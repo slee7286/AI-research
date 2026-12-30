@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [d-one-tail-capacity-attribution](d-one-tail-capacity-attribution.md) — ICML D1: [level-function application](../proofs/tail-capacity-attribution.md) · [editions](d-one-tail-capacity-attribution-sources.json) · [credit](../paper/last-iterate-sgd/attribution.md).
+- [d-one-tail-capacity-attribution](d-one-tail-capacity-attribution.md) — ICML D1 pass, written 2. [Simultaneous prefix feasibility](../proofs/tail-capacity-attribution.md) is a short application of [Sinnamon](d-one-tail-capacity-attribution-sources.json), not a new stochastic inference. [Credit](../paper/last-iterate-sgd/attribution.md).
 - [colt-causal-proof-credit](colt-causal-proof-credit.md) — COLT: fail direct coverage. [Fixed-update obstruction](../proofs/causal-proof-credit.md) under the cap, written 2. Pooled bound retained; priority open. [Sources](colt-causal-proof-credit-sources.json). [Grade](colt-causal-proof-credit-result.json).
 - [anytime-stopped-crossing-transfer](anytime-stopped-crossing-transfer.md) — ICML D1: [anytime proof transfer](../proofs/anytime-stopped-crossing.md), written 2. Credit the residual and weighted maximum; add the sublevel test after entry. [Sources](anytime-stopped-crossing-transfer-sources.json). [Grade](anytime-stopped-crossing-transfer-result.json).
 - [d1-common-schedule-implication-audit](d1-common-schedule-implication-audit.md) — ICML D1: [averaging recovers a prefix bound, fixed coins lose the obstruction](../proofs/common-schedule-credit.md). Written 2. Keep the diagonal as a short consequence; priority open. [Sources](d1-common-schedule-implication-audit-sources.json). [Grade](d1-common-schedule-implication-audit-result.json).
@@ -67,6 +67,7 @@ Add a forward link per registration; append outcome and links to receipts on clo
 
 ## What not to repeat without new evidence
 
+- ICML D1: [unequal atoms](../proofs/tail-capacity-attribution.md) are not permitted in the checked level-function theorem. Use intervals and a one-index shift. Reopen for a corrected hypothesis, failed implication or closer predecessor, not an all-input Hardy bound.
 - COLT: [fixed updates](../proofs/causal-proof-credit.md#one-clock-that-separates-the-proofs) can incur excess regret even before bounding drift by pending counts. Do not infer a pooled lower bound. Reopen on a different causal implication valid on every capped table or every joint prior.
 - ICML D1: [a stopped average is not confinement](anytime-stopped-crossing-transfer.md). The full exponential bound can fail after projection, yet the grid can survive on a square. Neither fact settles last iterates by itself. Reopen on matched post-entry control, a changed source or a proof defect.
 - ICML D1: [averages and testing](d1-common-schedule-implication-audit.md) do not settle schedule dependence. An averaging identity recovers a known prefix estimate with added steps. Fixing the translated coin bias admits one successful power. Do not quote the author PDF’s binary constant or repeat these screens without changed evidence.
