@@ -2,6 +2,8 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [paid-endpoint-first-print-audit](paid-endpoint-first-print-audit.md) — First paid print, uniform service, joint seals, typical audits, exposure slope, growing watches and tangential diffusion.
+
 - [anonymous-paid-destination-crosswalk](anonymous-paid-destination-crosswalk.md) — Anonymous paid proof, full service, single-stamp layers, small core, critical risk, short watches and a boundary segment. Six passes; doubling-watch conjecture refuted. [Reviews](anonymous-paid-destination-crosswalk.md#integration) and [grades](anonymous-paid-destination-crosswalk-result.json).
 
 - [paid-endpoint-redundancy-audit](paid-endpoint-redundancy-audit.md) — Standalone paid endpoint, serial publication, interleaved runs, balanced audits, shrinking risk, watch density and interior localization. [Reviews](paid-endpoint-redundancy-audit.md#integration--31-december-2026) and [grades](paid-endpoint-redundancy-audit-result.json).
