@@ -4,7 +4,7 @@ import os
 import re
 from pathlib import Path
 
-from . import publication
+from . import publication, roster
 from .common import ROOT, HistoryError, local, need, sha
 from .evidence import check_trial
 from .metrics import Metric, measured, record
@@ -37,7 +37,7 @@ def read_archive(folder: Path, *, root: Path = ROOT) -> tuple[Record, Record]:
     production = folder.parent.parent.parent == root / "research"
     tracked = production and isinstance(result, dict) and "next_papers" in result
     validate_result(result, original, require_portfolio=tracked)
-    if 'four' in result:
+    if roster.mode(result):
         check_trial(folder.parent.parent.parent, original, result, live=False)
     if production:
         publication.audit(result)
@@ -139,6 +139,6 @@ def verify(token: str, *, lab: Path = LAB, root: Path = ROOT) -> str:
         "active plan is not the exact successor; stop",
     )
     outcome = result['verdict']
-    if 'four' in result:
-        outcome = '; '.join(f"{paper}: {arm['grade']['verdict']}" for paper, arm in result['four']['arms'].items())
+    if mode := roster.mode(result):
+        outcome = '; '.join(f"{paper}: {arm['grade']['verdict']}" for paper, arm in result[mode]['arms'].items())
     return f"Closed {name}: {outcome}. Successor: {proposal['study']}. Stop."

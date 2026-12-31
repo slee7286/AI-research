@@ -31,6 +31,8 @@ class Committee(unittest.TestCase):
             item.start()
             self.addCleanup(item.stop)
 
+    focus = 'icalp'
+
     def answer(self, prompt: str, *, searching: bool = False) -> Record:
         role = prompt.splitlines()[0].removeprefix('Role: ')
         self.assertEqual(searching, role == 'literature')
@@ -39,11 +41,11 @@ class Committee(unittest.TestCase):
             self.assertIn('Preferred question?', prompt)
             for member in self.roles:
                 self.assertIn('unique-' + member, prompt)
-            proposal = dict(self.fx.proposal, papers=['icalp'], budget='unlimited',
+            proposal = dict(self.fx.proposal, papers=[self.focus], budget='unlimited',
                             assessment={r: 'Defer: different question.' for r in self.roles})
         else:
             self.assertIn(role, self.roles)
-            self.assertIn('icalp', prompt)
+            self.assertIn(self.focus, prompt)
             for hidden in ['Preferred question?', 'unique-', self.fx.result['finding'], 'midpoint tables']:
                 self.assertNotIn(hidden, prompt)
             self.assertEqual('Seeded lens:' in prompt, role == 'creative')

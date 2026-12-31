@@ -27,10 +27,16 @@ parallel:
 parallel-run parallel-status parallel-review:
 	@python3 -m research.tools.parallel $(@:parallel-%=%)
 
-FOUR := four-prompt four-cycle four-auto four-run four-review four-preview four-grade four-finish four-verify
-.PHONY: $(FOUR)
-$(FOUR):
-	@python3 -m research.tools.four $(@:four-%=%)
+TEAM_ACTIONS := prompt cycle auto run review preview grade finish verify
+TEAM := team-roster $(addprefix team-,$(TEAM_ACTIONS))
+LEGACY := $(addprefix four-,$(TEAM_ACTIONS))
+.PHONY: $(TEAM) $(LEGACY)
+$(TEAM):
+	@python3 -m research.tools.team $(@:team-%=%)
+
+# Old recovery instructions must never silently dispatch an expanded roster.
+$(LEGACY):
+	@python3 -m research.tools.team --legacy $(@:four-%=%)
 
 plan:
 	@python3 -m research.tools.handoff plan

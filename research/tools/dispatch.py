@@ -134,7 +134,7 @@ def fresh_prompt(ticket: Record, plan: Path) -> str:
     """Keep the routing data and the integrator's proof attempt out of the prompt."""
     if not __package__:
         raise ValueError("run fresh reviews via python3 -m research.tools.dispatch")
-    from . import handoff
+    from . import evidence, handoff, roster
 
     limits = {"claim": 1200, "assumptions": 1600, "facts": 1200}
     if set(ticket) != {"kind", "key", "paper", "stalled_turns", *limits}:
@@ -148,6 +148,12 @@ def fresh_prompt(ticket: Record, plan: Path) -> str:
         raise ValueError("not the frozen plan")
     paper = ticket["paper"]
     papers = handoff.active_papers(plan.parent, before)
+    trial = evidence.trial_path(plan.parent, ticket['key'])
+    if trial.is_file() and roster.protocol(raw := trial.read_bytes()) == 'team':
+        prefix, marker, _ = raw.partition(evidence.BOUNDARY.encode())
+        papers = list(evidence.registration(prefix + marker, ticket['key']))
+        if set(papers) != roster.load(plan.parent).keys():
+            raise ValueError('unregistered review roster')
     if not isinstance(paper, str) or not re.fullmatch(handoff.SLUG, paper) or (papers and paper not in papers):
         raise ValueError("invalid or out-of-scope paper")
     problem = {}
@@ -160,7 +166,7 @@ def fresh_prompt(ticket: Record, plan: Path) -> str:
 
 
 def check_fresh_trial(ticket: Record, plan: Path, frozen: str) -> None:
-    from . import checkpoint, handoff, study
+    from . import checkpoint, evidence, handoff, roster, study
     from .common import trial_matches
 
     lab = plan.parent
@@ -174,6 +180,11 @@ def check_fresh_trial(ticket: Record, plan: Path, frozen: str) -> None:
         if not study.cycle(lab).startswith("RESUME:"):
             raise ValueError("recover first; no active trial")
         registered = checkpoint.git(ROOT, "show", f"HEAD:research/experiments/{name}.md")
+        if roster.protocol(trial.read_bytes()) == 'team' or roster.protocol(registered.encode()) == 'team':
+            prefix = (registered + '\n').partition(evidence.BOUNDARY)[0] + evidence.BOUNDARY
+            if not trial.read_text().startswith(prefix) or ticket['paper'] not in evidence.registration(
+                    prefix.encode(), ticket['key']):
+                raise ValueError('review must match the committed registration')
         if not trial_matches(registered, ticket["key"]):
             raise ValueError("register before dispatching")
 

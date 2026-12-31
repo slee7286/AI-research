@@ -2,7 +2,7 @@
 
 import re
 
-from . import committee, publication
+from . import committee, publication, roster
 from .common import need
 from .models import FIELDS, Record
 from .portfolio import update_turns
@@ -69,10 +69,10 @@ def packet(snapshot: str, ledger: str, before: bytes, prior: list[str],
             g.partition(": ")[2].startswith(f"blocked [{fact}] ") for g in prior
         ):
             grade += f"\nREPEAT BLOCK: {fact}. Require a new source or instrument; otherwise park."
-    if 'four' in result:
-        record = result['four']
+    if mode := roster.mode(result):
+        record = result[mode]
         grade += '\nSeparate outcomes (the headline covers only the original primary paper):'
-        for paper in publication.TRACKS:
+        for paper in (publication.TRACKS if mode == 'four' else record['arms']):
             row = record['arms'][paper]['grade']
             grade += f'\n{paper}: {grade_label(row)}: {excerpt(row["finding"], 300)}'
         focus = record['focus']
@@ -109,8 +109,8 @@ def packet(snapshot: str, ledger: str, before: bytes, prior: list[str],
 def render(result: Record, proposal: Record) -> bytes:
     choices = proposal["ranked"]
     previous = result
-    if 'four' in result:
-        record = result['four']
+    if mode := roster.mode(result):
+        record = result[mode]
         previous = record['arms'][record['focus']]['grade']
     lines = [
         "# Next decision: " + choices[0]["title"],

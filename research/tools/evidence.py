@@ -1,4 +1,4 @@
-"""Verify four-arm registration, isolated worker streams and evidence bindings.
+"""Verify team registration, isolated worker streams and evidence bindings.
 
 No launch or publication operations belong in this layer. Archive replay
 requires the tracked trial only; live closeout also checks the local streams.
@@ -8,15 +8,15 @@ import hashlib
 import re
 from pathlib import Path
 
-from . import next_search, planning, publication
+from . import next_search, planning, publication, roster
 from .common import local, need, sha, trial_matches
 from .gitops import LEDGER, git
 from .models import DESIGN, Record, decode_object, study, worker_receipt
+from .portfolio import paper_ids
 from .resources import minutes as registered_minutes
 
 SECTIONS = ('Claim', 'Evidence', 'Independent check', 'Limitations', 'Manuscript', 'Handoff')
-PAPERS = publication.TRACKS
-MARKER = '<!-- four-paper:v1 -->'
+MARKER = roster.MARKER
 BOUNDARY = '\n## Outcomes\n'
 
 
@@ -47,7 +47,13 @@ control, test, pass, fail and stop. Label it as a proposal, not evidence.'''
         resources = (f"Use the full time needed within {minutes} minutes including failures (reserve time to write),\n"
                      "CPU only, 1 GB scratch.")
         stop = "Stop at 3 stagnant turns (including carried), deadlock, missing access or budget. Report the gap."
-    return f'''You are the dedicated {publication.TRACKS[paper][0]} manuscript researcher for {paper}.
+    if paper in publication.TRACKS:
+        role = publication.TRACKS[paper][0] + ' manuscript researcher'
+        reading = f'manuscript file in paper/{paper}/ with read_file, its claim map in README.md'
+    else:
+        role = 'venue-unassigned researcher'
+        reading = f'project dossier {roster.material(paper)} with read_file, its claims and controls'
+    return f'''You are the dedicated {role} for {paper}.
 Source revision: {spec['revision']}. Key: {spec['key']}. {scope}
 Do not use cycle controls, grade, publish, contact anyone, delegate, or run Git or Make.
 {spec['calendar']}
@@ -59,7 +65,7 @@ Only read research/ and data/. Write under out/ for deliverables and build/ for 
 {resources} No background jobs, unattended code from papers, paid compute or submissions.
 
 Start with read_file and search_files only, in small chunks. Under research/, read a
-manuscript file in paper/{paper}/ with read_file, its claim map in README.md, publication.md,
+{reading}, publication.md,
 experiments/README.md, relevant proof, prior trial, negative and reopening criteria. Check
 next.md for exclusions and icml-backlog.md for ICML. Follow the scientific standards in
 agent-lab.md, literature.md, examples/trial.md and proofs/README.md; lifecycle belongs to the integrator.
@@ -140,7 +146,7 @@ def collect(lane: Path, model: str, *, registered: str | None = None) -> Record:
                     continue
                 if name == 'read_file' and target in required and read_succeeded(event['output']):
                     required.remove(target)
-                if name == 'read_file' and target.is_relative_to(work / 'research/paper' / lane.name):
+                if name == 'read_file' and target.is_relative_to(work / 'research' / roster.material(lane.name)):
                     if target.is_file() and read_succeeded(event['output']):
                         read_draft = True
                 if name == 'write_file' and target in (plan, report):
@@ -181,7 +187,9 @@ def events_match(lane: Path, row: Record) -> bool:
 
 
 def folder(lab: Path, key: str) -> Path:
-    return local(lab.parent / 'build/four' / key.split(':')[1])
+    trial = trial_path(lab, key)
+    mode = roster.protocol(trial.read_bytes()) if trial.exists() else None
+    return local(lab.parent / 'build' / (mode or 'team') / key.split(':')[1])
 
 
 def reservation(lab: Path, key: str) -> Path:
@@ -194,11 +202,14 @@ def trial_path(lab: Path, key: str) -> Path:
 
 def registration(raw: bytes, key: str) -> dict[str, str]:
     text = raw.decode()
-    need(trial_matches(text, key) and text.splitlines().count(MARKER) == 1, 'missing four-paper key or marker')
+    mode = roster.protocol(raw)
+    need(trial_matches(text, key) and mode, 'missing team key or marker')
     need(text.count(BOUNDARY) == 1 and text.endswith(BOUNDARY), 'end registration with ## Outcomes')
     blocks = re.split(r'(?m)^## Arm: ', text[:-len(BOUNDARY)])[1:]
     arms = {block.partition('\n')[0]: block.partition('\n')[2].strip() for block in blocks}
-    need(len(blocks) == 4 and arms.keys() == PAPERS.keys(), 'register exactly the four paper IDs once')
+    roster.ids([block.partition('\n')[0] for block in blocks])
+    if mode == 'four':
+        need(arms.keys() == publication.TRACKS.keys(), 'register exactly the four legacy IDs once')
     questions = set()
     for paper, block in arms.items():
         values = {}
@@ -208,7 +219,7 @@ def registration(raw: bytes, key: str) -> dict[str, str]:
             values[name] = rows[0].strip().casefold()
         need(values['pass'] != values['fail'], f'{paper}: identical pass and fail')
         questions.add(values['question'])
-    need(len(questions) == 4, 'four distinct decisions required')
+    need(len(questions) == len(arms), 'distinct decisions required')
     return arms
 
 
@@ -217,7 +228,7 @@ def read(path: Path) -> Record:
 
 
 def evidence(key: str, lab: Path) -> Record:
-    """Reconcile the four local streams with the exact published registration."""
+    """Reconcile all local streams with the exact published registration."""
     batch = folder(lab, key)
     manifest = read(batch / 'manifest.json')
     revision = manifest['revision']
@@ -233,10 +244,23 @@ def evidence(key: str, lab: Path) -> Record:
          git(root, 'rev-parse', f'{revision}:{trial.relative_to(root)}') ==
          git(root, 'hash-object', '--stdin', stdin=raw), 'registration changed')
     plan = git(root, 'show', f'{revision}:research/next.md')
+    frozen = paper_ids(plan.encode(), fixed=True, known=set(arms))
+    need(manifest.get('reserved') == frozen, 'changed frozen assignment')
     need('minutes' in manifest and manifest['minutes'] == registered_minutes(plan, key, raw, review=True),
          'worker resource policy differs from registration')
+    for field in ('assignments', 'inputs', 'sources'):
+        need(isinstance(manifest.get(field), dict) and manifest[field].keys() == arms.keys(),
+             f'changed {field} roster')
+    projects = None
+    if roster.protocol(raw) == 'team':
+        config = 'research/' + roster.CONFIG
+        need(not git(root, 'diff', '--name-only', revision, '--', config), 'restore the registered roster')
+        projects = roster.selected(git(root, 'show', f'{revision}:{config}').encode())
+        need(manifest.get('projects') == projects and projects.keys() == arms.keys(), 'changed project roster')
+    else:
+        need('projects' not in manifest, 'unexpected legacy roster')
     sessions, receipts = set(), {}
-    for paper in PAPERS:
+    for paper in arms:
         lane = batch / paper
         need(arms[paper] in manifest['assignments'][paper] and
              local(lane / 'brief.txt').read_text() == brief(manifest, paper), 'changed brief')
@@ -254,30 +278,36 @@ def evidence(key: str, lab: Path) -> Record:
             need(row['session'] not in sessions, 'expected distinct sessions')
             sessions.add(row['session'])
         receipts[paper] = dict(state=state, receipt_sha256=sha(path.read_bytes()))
-    return dict(key=key, revision=revision, registration=sha(raw), receipts=receipts,
-                manifest_sha256=sha((batch / 'manifest.json').read_bytes()))
+    result: Record = dict(key=key, revision=revision, registration=sha(raw), receipts=receipts,
+                          manifest_sha256=sha((batch / 'manifest.json').read_bytes()))
+    if projects is not None:
+        result['projects'] = projects
+    return result
 
 
 def check_trial(lab: Path, before: bytes, result: Record, *, live: bool) -> None:
     key = f'{study(before)}:{sha(before)}'
     trial = trial_path(lab, key)
     raw = trial.read_bytes() if trial.exists() else b''
-    need((MARKER.encode() in raw.splitlines()) == ('four' in result), 'four-paper trial requires four grades')
-    if 'four' not in result:
+    mode = roster.protocol(raw)
+    need(mode == roster.mode(result), 'registration requires one matching team grade per project')
+    if not mode:
         return
-    record = result['four']
-    need(record['trial_sha256'] == sha(raw), 'changed four-paper trial')
+    record = result[mode]
+    need(record['trial_sha256'] == sha(raw), 'changed team trial')
     prefix, marker, reviews = raw.partition(BOUNDARY.encode())
-    registration(prefix + marker, key)
-    need(sha(prefix + marker) == record['evidence']['registration'], 'changed four-paper registration')
+    arms = registration(prefix + marker, key)
+    need(record['arms'].keys() == arms.keys(), 'grade roster differs from registration')
+    need(sha(prefix + marker) == record['evidence']['registration'], 'changed team registration')
     blocks = re.split(r'(?m)^## Review: ', reviews.decode())[1:]
-    need(len(blocks) == 4 and {b.partition('\n')[0] for b in blocks if b.partition('\n')[2].strip()} == PAPERS.keys(),
+    need(len(blocks) == len(arms) and {b.partition('\n')[0] for b in blocks if b.partition('\n')[2].strip()} == arms.keys(),
          'write one independent review per paper in the trial')
     if live:
-        need(record['evidence'] == evidence(key, lab), 'changed four-paper evidence')
+        need(record['evidence'] == evidence(key, lab), 'changed team evidence')
         root = lab.parent
         need(git(root, 'rev-parse', 'HEAD') == record['integrated'] and not
-             git(root, 'diff', 'HEAD', '--name-only', '--', 'research/paper', 'research/proofs',
+             git(root, 'diff', 'HEAD', '--name-only', '--', 'research/paper', 'research/proofs', 'research/unassigned',
+                            'research/' + roster.CONFIG,
                             'research/README.md', LEDGER, str(trial.relative_to(root))),
              'restore the reviewed evidence checkpoint before planning or closing')
         draft = read(folder(lab, key) / 'grade.json')

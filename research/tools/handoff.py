@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import checkpoint, committee, common, history as archive_chain, planning, portfolio, publication
+from . import checkpoint, committee, common, history as archive_chain, planning, portfolio, publication, roster
 from . import next_search as next_search
 from .common import ROOT as ROOT, local as local, need, sha as sha, trial_matches
 from .evidence import check_trial
@@ -263,8 +263,10 @@ def select(tx: Transition, search: Invocation | None) -> Record:
             raise ValueError('missing sealed calendar')
         stage = previous
     if search is None:
+        briefs = result['team']['evidence']['projects'] if 'team' in result else None
         response = committee.select(journal, stage + "\n" + context, frozen, list(result["next_papers"]),
-                                    lambda row: candidate(dict(row, **inputs)), stalled=committee.redirects(result))
+                                    lambda row: candidate(dict(row, **inputs)), stalled=committee.redirects(result),
+                                    briefs=briefs)
     else:
         # Offline integration fixtures exercise the legacy single-planner contract.
         response = journal.run("planner", context, lambda _: search(context),
@@ -351,11 +353,11 @@ def advance(lab: Path, staging: Path, result: Record | None, search: Invocation 
     need(not fresh or result is not None, f'no graded result: {receipt}')
     review = review_grade(lab, plan.raw, None if fresh else receipt.read_bytes(), state, submitted=result)
     tx = Transition(lab, plan, review, state, index)
-    if 'four' in review.result and not preview:
+    if roster.mode(review.result) and not preview:
         staged = state.pending
         if staged is None and tx.saved.exists():
             staged = local(tx.saved / 'decision.json').read_bytes()
-        need(staged and reviewed == sha(staged), 'review the exact committee decision before make four-finish')
+        need(staged and reviewed == sha(staged), 'review the exact committee decision before make team-finish')
     if fresh:
         grade_file = staging / 'result.json'
         common.stage_bytes(grade_file, review.raw)

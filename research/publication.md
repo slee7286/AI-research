@@ -2,6 +2,8 @@
 
 One original paper per [track](README.md#paper-portfolio), including the current ICML work. All dates use Anywhere on Earth (AoE, UTC−12). Calls checked 25 December 2026. These are reminders, not scheduled jobs or evidence of submission. Confirm the live call and portal before any human handoff.
 
+This calendar controls submissions, not execution concurrency. The [team roster](team.json) can include any number of independent projects. [Venue-free work](unassigned/README.md) has no calendar slot or automatic promotion. Audit overlap with those projects as well as other manuscripts before release.
+
 ## Official deadlines and author actions
 
 |Track|Submission gate|Other items to verify with the authors|

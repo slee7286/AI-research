@@ -18,12 +18,15 @@ TRACKS = {
     'icalp': ('ICALP Track A', '2027-02-10'),
     'uai': ('UAI', '2027-02-26'),
 }
-GOAL = (
+CONFERENCE_GOAL = (
     'Across cycles, produce exactly four distinct submission-ready manuscripts, one per track. Paper deadlines (AoE): '
     + '; '.join(f'{venue} ({paper}) {due}' for paper, (venue, due) in TRACKS.items())
     + f'. ICML abstract and authors: {ICML_ABSTRACT} AoE. '
-    'Extra topics must support one of these papers; never start a fifth.'
 )
+# Preserve the exact legacy Director prefix for sealed planner journal replay.
+GOAL = CONFERENCE_GOAL + 'Extra topics must support one of these papers; never start a fifth.'
+TEAM_GOAL = (CONFERENCE_GOAL + 'Independent research projects are venue-free. '
+             'Keep them separate; never infer a submission or deadline from a team assignment.')
 
 
 def stage(now: datetime | None = None) -> str:

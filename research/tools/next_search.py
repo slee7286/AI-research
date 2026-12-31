@@ -10,7 +10,7 @@ from typing import Never
 from .common import SchemaError, need
 from .models import Record, Usage, Query, decode_object, usage_counts
 from .planning import Failure, diagnose, transport
-from .publication import GOAL
+from .publication import GOAL, TEAM_GOAL
 
 MODEL = "gpt-6.3-astra"
 MODES = ("benchmark", "bound", "diagnose", "instrument", "review", "derive", "reproduce", "test")
@@ -82,6 +82,12 @@ write less than or at most, never the ASCII comparison operators. Reorder the ra
 "fail":"falsifying result and consequence", "stop":"when to block as inconclusive"}
 
 Evidence packet follows:\n"""
+
+
+# Unchanged single-study/legacy prompts remain reproducible across recovery.
+TEAM_PROMPT = (PROMPT.replace(GOAL, TEAM_GOAL)
+               .replace('switch within the four', 'switch to an eligible project')
+               .replace('the manuscript and claim', 'the manuscript or dossier and claim'))
 
 
 def normalized(value: str) -> str:
