@@ -1,0 +1,40 @@
+# The notice control works; the complete edition does not build
+
+31 December 2026 · [Registered test, independent review and AI credit](../../experiments/notice-safe-paid-proof-recovery.md#review-adaptive-sgd) · Source b83bd390112ac93107b1565b01204c3a90f7bd78. Readiness comparison only.
+
+The new source is rejected. No complete review PDF exists for this edition. This is a different failure from the [first print](first-print.md), not a second reading of it. Neither article may be repaired and rescored. No printed proof recovery, page count, disclosure, anonymity or readiness claim follows. All full proofs and the independent dependency ledger stayed out of the scored comparison.
+
+## What the review copy must do
+
+Official public inputs retrieved on the date above (HTML line numbers are snapshot locators; dynamic site chrome can change the byte digest). SHA-256:
+
+- call.html: <https://icml.cc/Conferences/2027/CallForPapers> · 15ea99bd97bc912b798d914b489b74c7e0aef599cd33dbdb4c7f2e9ad2007d28
+- instructions.html: <https://icml.cc/Conferences/2027/AuthorInstructions> · 4da40d809161d744c332dacb4d55b7b1241d2b08e3690bd81a00ea3dba6b96aa
+- policy.html: <https://icml.cc/Conferences/2027/UseOfGenerativeAIByAuthors> · 8aaee1eedfddd285836b1f140c2c38ec2e91b8e82fd03db70197fe52c5405cd4
+- style.zip: <https://icml.cc/media/icml-2027/styles/icml2027.zip> · c0e73471172b87e63511fb402efa7aa705fe485942c206648d670304a63d8f31
+- icml2027.zip: <https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip> · c0e73471172b87e63511fb402efa7aa705fe485942c206648d670304a63d8f31
+- example_paper.pdf: <https://media.icml.cc/Conferences/ICML2027/styles/example_paper.pdf> · b52b7c78c05eed1c27ec8e58277813a3c3a323765fcee4520e678083488cc207
+
+Both kit downloads match byte-for-byte. Checked the linked example PDF against the archive and the actual example TeX, styles and bibliography style against its members. Call 1632, 1653, 1657, 1739–47, 1770; Instructions 1645–47, 1659–65, 1671–73; AI policy 1631–43, 1669–71, 1690–94. The submission instructions incorporate the example. Requirements for a camera-ready copy do not determine review format.
+
+- Example 141–187, 253–303, 334–395, 526–562, 594–627, 640–653. At most eight main pages; one anonymous submission PDF up to 50 MB containing references and appendices after the body. Put all critical inferences in the counted pages. No reliance on a separate upload. Anonymous supplementary material has the same deadline. Use stock two-column body, Times 10/11 nominal, embedded fonts, no compression of the layout, a short self-contained abstract, content capitals and author–year citations. No identifying text, links, metadata or acknowledgements.
+- Unnumbered Impact and AI Disclosure Statement together **before** References; both excluded from body count. AI policy 1633 permits either side but Instructions 1645 and the example require the earlier placement. Disclose substantive work, methods and verification, including limitations of AI checks; retain material methodological information in the body. No author certification inferred.
+- Example 82–122, style 462, 488, 492–502, 507–538. The correspondence command sets a review sentinel, even though its arguments are not printed. Use the supplied placeholder Anonymous Author and the exact stock dummy address, anonymous institution and anonymous author block. The empty notice command is still mandatory. Do not silence it.
+
+## Dependency screen before any rendering
+
+The [main source](anonymous.md) uses the public square model, not the separate schedule comparison. Li and Orabona (AISTATS 2019, PMLR 89, [official paper](https://proceedings.mlr.press/v89/li19c.html), PDF pp.1, 3–7) exclude the current sample in (2). Theorem 1 uses smoothness, Lipschitzness and bounded noise for almost-sure gradient convergence and a scaled liminf; Theorem 3 uses convexity and exponential squared-noise control for an average-point moment. Neither proof supplies projected all-late gaps. Even a centered noise with mass $2^{-3j}$ split equally at $\pm 2^j$ for $j\ge1$ and the rest at zero has second moment one but no exponential square moment.
+
+Daniilidis et al. (1211.3227v1, pp.9–12, Thm 3.3 proof (3.6), (3.22)) already charge exact suffix loss; they do not couple different random starts. Ou, Paudice and Wang (2611.24151v1, pp.10–12, 20, 22, 35–38) already use a proximal competitor, deterministic logarithmic upper schedule and step-visible shock with the weighted energy dichotomy. In their Lemma B.11 scales, dropping the logs leaves constant bias bound and harmonic noise charge. This rejects that substitution, not their approach. Their Appendix E gives more than a negated little-o, but the fixed log powers do not by themselves handle slower null factors. Ou and Wang (2609.32729v1, pp.7, 16–17, Thm 3.1 and (A.4)) already space the first pulse for an arbitrary prescribed rate in expectation for two AdaGrad updates. Do not claim pulse spacing or predictability. Neither an expectation obstruction for two updates nor an almost-sure obstruction for all policies implies the other by a change of index. Candidate contributions remain the joint motion/progress charge and the all-policy, paid factor transfer; novelty and anonymous verification remain separate questions.
+
+## Instrument and stop
+
+The fresh isolated notice control used a stock review title, author, affiliation, correspondence and required empty notice, with a bibliography. All four scheduled passes completed. Page 1, lines 006 and 049–053 in layout extraction and a separate raster show anonymous values and the review warning, not an author error. A nonprinting empty-anchor warning from hyperref at the footnote is recorded; it was not an omitted field or a missing visible notice. This fixture did **not** test tagged displays.
+
+- Control source 32a8e3c88793783731dc328fde4a53e3220ec70f5b9b834ecc3e524d39dcd949; control PDF 0dad6e90d72027cc09fe485ea85c4f028cf7a0bcff56f183615fb70f36f5a24b.
+- New source 5fab2c8446baccbc0347588c760639eda3df4b7a9569e6524063966c5b285021; bibliography 9452bf800def224f5606d68fcc5a2f9612067c42509e0d5192acc71aed679b59; full input manifest 6708832454088b9db7c8d3b23a6f3f1bb41dc5e1f12429dc5d1f0d01d3226773; renderer 307cd2b83065f55384a7f61726f1faf8cf996285b96226354425aba7d8d15e02. Source, manifest, logs and control are local only. One main-first source, mechanical appendix, unmodified stock style, isolated local CPU, no shell escape or network. Rechecked the input hashes after the fixed sequence.
+- First LaTeX log b4a93bf60d8ab6d607ff6bde0c3204de80ff80373b5ec736f22209c95ca1beda; final log dda35725362b2976dceb41b21b1ec942fd4b73736e2776568cf413e62c82c95e. The predeclared sequence returned 1, 0, 1, 1 (pdfLaTeX, BibTeX, two resolution passes). No change of input between passes. The first fatal diagnostic is the same on every TeX pass, before any PDF is emitted.
+
+At source 229–230 a raw `$$` enters display math, followed by `\tag{A1}`. The local amsmath.sty:1207–09 assigns the invalid-tag handler by default. Lines 2796–99 install the display handler on environment entry, which raw delimiters bypass. The actual error is `Package amsmath Error: \tag not allowed here.` The renderer subsequently cannot find the appendix label. A packaging fix alone cannot create a PDF. The defect belongs to the integrator's assembly, not the venue, the mathematics or the worker. No extra build, proof opening or downstream scoring.
+
+The original theorem remains written 2 only. To reconsider this verdict show that the diagnostic does not belong to the pinned source or that the registered build already emitted the required file. A separate instrument would need to exercise the complete display grammar and anonymity branches before a new edition is risked. Keep Jan 5 evidence, Jan 10 dependencies, Jan 12 artifact, Jan 14 23:59 AoE title/abstract/authors and Jan 22 AoE paper gates. Human verification of profiles, contributions, overlap, disclosures and exact title/abstract consistency is outstanding. No upload or release.

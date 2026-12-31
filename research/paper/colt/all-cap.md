@@ -4,7 +4,7 @@
 
 A delayed loss vector can free the predictor that issued it without informing any other predictor. We study binary losses on $d$ experts when return labels are public but only $B$ returned vectors may be shared on any run. Routing and publication cannot encode values. For a cap $C$ on the fractional chain cost of physical returns, put $Q=T/(1+C-\sqrt T)$. The minimax expected regret against one fixed expert in hindsight is of order
 $$\min\{T,\sqrt{\ln d}\,(C+T/\sqrt{Q+B})\}.$$
-One polynomial-bit mixture policy knows only $T,d,B$. It counts private assignments that bring a predictor's list length to a square. When the count warrants paying for sampling, it starts a public predictor from scratch. Its movement penalty accounts for both delayed reports and the dependence of the next prediction on the sampled batch. Two separate input laws give matching obstructions even to policies told the cap. The result concerns cap classes, not optimality on each return graph. For two experts at twice the minimum physical cap, even printing only one selected return per end preserves that order at every allowance. The sender samples a completed block rather than serving each return in order.
+One polynomial-bit mixture policy knows only $T,d,B$. It counts private assignments that bring a predictor's list length to a square. When the count warrants paying for sampling, it starts a public predictor from scratch. Its movement penalty accounts for both delayed reports and the dependence of the next prediction on the sampled batch. Two separate input laws give matching obstructions even to policies told the cap. The result concerns cap classes, not optimality on each return graph. At twice the minimum physical cap, allowing only one selected return to be published per end preserves this order for every number of experts and every allowance. Sampling one report from each completed block lets the same entropy penalty cover both waiting and the effect of the sample on the next prediction.
 
 ## Model and theorem
 
@@ -399,9 +399,84 @@ The last quadratic peaks at $Q=1/2$. Taking expectation, $2+15L\le17\sqrt{TK}\le
 
 **Scope and related service models.** Jia, [One Slot for Delayed Expert Feedback](https://arxiv.org/abs/2612.47656v1), §§2–5 and Theorems 1 and 7, studies a slot reserved at request and loss of declined observations. Stability under admission there must handle dependent blockers. Here the slot is at publication, deliveries still reach their issuers, and sample choices affect neither queue nor availability. The result is about a cap class, not individual schedules.
 
-[Review and AI credit](../../experiments/paid-endpoint-first-print-audit.md#review-colt). Proposed, unstarted: Does blind selectable unit service preserve the unrestricted order at the physical cap for arbitrarily many experts and every allowance?
+[Review and AI credit](../../experiments/paid-endpoint-first-print-audit.md#review-colt).
+
+### Selectable service with arbitrarily many experts
+
+**Proposition.** In the blind selectable protocol, for integers $T\ge256$, $d\ge2$, $0\le B\le T$, take the same physical class $U\le2\sqrt T$, now with binary $d$-vectors. Write $V_{\rm sel}(T,d,B)$ for its minimax expected regret against one fixed expert in hindsight. With $R=R(2\sqrt T)$ from the main theorem,
+$$
+ R/2800\le V_d(T,2\sqrt T,B)\le V_{\rm sel}(T,d,B)\le520R.
+$$
+One polynomial-bit-time policy for each $(T,d,B)$ suffices. It uses at most $\lfloor T/2\rfloor$ independent fair bits. No physical allocation or future dates are supplied.
+
+**Proof.** The first two inequalities follow from the main converse and inclusion. Fix the whole table and its least-index best expert $u$, as a unit vector, for analysis. Write $x=\ln d$, $D=\lceil\log_2 d\rceil$, $Q=T/(1+\sqrt T)$; $x\le D<3x$.
+
+**1. Regimes and service.** If $B<\sqrt T$, use the private lists of Step 1 of the main proof throughout, making no prints. At the last creation, the new and earlier busy intervals all meet that tick. Each physical row contains at most one of these labels, so there are at most $U$ lists. Summing $12\sqrt{D n_i}$ against the same $u$ costs at most $12\sqrt{2D}\,T^{3/4}$ by Cauchy–Schwarz. Together with the trivial bound $T$ this suffices since $Q+B\le2\sqrt T$. For $B\ge\sqrt T$ and $D>B$, even silent uniform play suffices: $Q+B\le2B$ and $R\ge T/\sqrt6$.
+
+Otherwise $B\ge\sqrt T$ and $D\le B$. Take the least power of two $K\ge\max(2,T/B)$ and set
+$$
+ H=\left\lceil40\sqrt{TK/D}\right\rceil .
+$$
+Use the block policy of (S5). Open a fresh issuer every tick. After private delivery append the public labels in increasing order within the end batch. Each consecutive complete block of $K$ returns makes one job. After admissions, even on an empty end or at $T$, serve the first waiting job if any. Copy one uniform member using that block's fixed-address independent word, first used at service. Discard its peers from service. No value is inspected to make a choice. There are $\lfloor T/K\rfloor\le B$ jobs, with no cutoff even at equality, and $\lfloor T/K\rfloor\log_2 K\le\lfloor T/2\rfloor$ bits since $k\le2^{k-1}$ for integers $k\ge1$.
+
+Let $d_i$ be the service end of the block containing $i$, or $T$ for unserved and incomplete blocks. These dates depend only on physical dates. Set $Y_t$ to $K$ times the printed vector, or zero on silence, and $G_t=\sum_{r<t}Y_r$. At play $t$ the pending centers are all $i<t$ except members of already served blocks, that is, $i<t\le d_i$. Remove a whole block for each previous print, in stream order. A physically delivered but unmatched label still contributes a center. This determines the set and $G_t$ without knowing future dates or values of any unprinted members.
+
+**2. The public response.** Use Step 3 of the main proof from the first play with these centers, this $G_t$ and **constant** entropy coefficient $H$. Explicitly, let $o=\mathbf1/d$, $z(p)=(p+o)/2$, $z_i=z(p_i)$, $f(p)=\mathrm{KL}(z(p)\|o)$, and
+$$
+ h_t^2=\sum_j\frac{(z_{t+1,j}-z_{t,j})^2}{z_{t+1,j}+z_{t,j}},\qquad
+ v_{i,r}^2=T^{-2}+\sum_{i\le l\le\min(r,d_i)}h_l^2.
+$$
+With $\Psi_v(z,c)=\sum_j\sqrt{(z_j-c_j)^2+v^2(z_j+c_j)^2}$ put
+$$
+ A_t(p)=\sum_{i<t\le d_i}\Psi_{v_{i,t-2}}(z(p),z_i),\qquad
+ F_t(p)=A_t(p)-\langle G_t,p\rangle-H f(p).
+$$
+Play $p_t$, not its lift, satisfying (1): $\langle\nabla F_t(p_t),y-p_t\rangle\le1/T$ for all simplex points $y$. Replay the deterministic Step 6 procedure from the start using only the preceding public prefix at each solve. For a pending center the radius uses exactly movements $i$ through $t-2$, available from earlier reconstructed plays. Induction therefore gives the actual earlier predictions without reading actions, private values or future words. Since $K\le2T/B\le2\sqrt T$, $H\le16T$ and $\|G_t\|_\infty\le T$, the same bit bounds apply, omitting approximation of a variable entropy coefficient. No optimization over a future graph is involved.
+
+**3. Charge true waits.** Append $p_{T+1}=u$ only for analysis and write $\Delta_t=p_{t+1}-p_t$, $M^2=\sum_t h_t^2$, $V=\sum_i(v_{i,T}-1/T)$. By (S5), applied pathwise to this scalar sequence of lifted movements,
+$$
+ V\le\sum_i\left(\sum_{t=i}^{d_i}h_t^2\right)^{1/2}
+ \le (3U+\sqrt{T(K-1)})M\le5\sqrt{TK}\,M.
+$$
+Indeed $(6+r)/\sqrt{1+r^2}$ decreases for $r=\sqrt{K-1}\ge1$, starting at $7/\sqrt2<5$. There is no assumption on the allocation cost of the effective graph.
+
+The true waits obey
+$$
+ \sum_i\langle\ell_i,p_i-p_{d_i+1}\rangle
+ \le 2+18V+\sum_t\langle\nabla A_t(p_t),\Delta_t\rangle . \tag{S6}
+$$
+To see this, each wait is at most $\|z_i-z_{d_i+1}\|_1$ by the unit loss range. Keep the two tangent estimates of Step 4 separate. For lifted coordinates $a,b$ and center $c$, writing $w_a=(a-c)/(a+c)$, the perspective of $g(w)=\sqrt{w^2+v^2}$ has remainder $(b+c)[g(w_b)-g(w_a)-g'(w_a)(w_b-w_a)]$. From $|g'|\le1$, $g''\le1/v$ and $w_b-w_a=2c(b-a)/((a+c)(b+c))$, this is at most both $4|b-a|$ and $2(b-a)^2/[v(a+b)]$. Thus at $v=v_{i,t-2}$ the summed remainder is at most
+$$
+ \min(4\sqrt2 h_t,2h_t^2/v)\le8(\sqrt{v^2+h_t^2}-v)\le8(v_{i,t}-v_{i,t-2}).
+$$
+For the middle inequality rationalize and split at $h_t/v=2\sqrt2$: the quadratic ratio increases to eight and the linear ratio decreases from eight. Telescope from $i$ through $d_i$. Each radius increment is counted at most twice, and changing the frozen parameter costs at most twice total growth since $0\le\partial_v\Psi_v\le2$. The initial potential is $2/T$, the terminal potential dominates the distance, and the initial gradient is constant across coordinates and pairs to zero. This gives (S6), including immediate and terminal labels.
+
+**4. One price for motion and sampling.** For $t<T$ put $Z_t=\sum_{i:d_i=t}\ell_i-Y_t$ and set $Z_T=0$. Telescoping the released sum gives
+$$
+ \mathcal R=-\sum_t\langle G_t,\Delta_t\rangle
+ +\sum_i\langle\ell_i,p_i-p_{d_i+1}\rangle
+ +\sum_t\langle Z_t,p_{t+1}-u\rangle .
+$$
+Indeed each $Y_t$ multiplies $p_{t+1}-u$ in the first sum; all labels dated $T$ contribute only waits, without a flush. Conditional on the fixed table and words served strictly earlier, $p_t$ is fixed. Before $T$ a nonempty release consists of one complete block sampled by a fresh word. Hence $\mathbb E\langle Z_t,p_t-u\rangle=0$. This need not hold with $p_{t+1}$. Instead, on every tape,
+$$
+ \sum_t\|Z_t\|_\infty^2\le K^2\lfloor T/K\rfloor\le KT,\qquad
+ \sum_t\langle Z_t,\Delta_t\rangle\le2\sqrt{2KT}\,M,
+$$
+using $\|\Delta_t\|_1=2\|z_{t+1}-z_t\|_1\le2\sqrt2 h_t$. This allows arbitrary dependence among the coordinates of a printed vector.
+
+Apply (1) at $p_t$ with $y=p_{t+1}$ and use $\langle\nabla f(p_t),\Delta_t\rangle=f(p_{t+1})-f(p_t)-k_t$, where $k_t=\mathrm{KL}(z_{t+1}\|z_t)\ge h_t^2/2$ by the curvature of $a\ln a$ on each coordinate segment. Since $0\le f\le x$, combining (S6) with the last display yields
+$$
+ \mathcal R-\sum_t\langle Z_t,p_t-u\rangle
+ \le3+Hx+93\sqrt{TK}\,M-\tfrac H2 M^2
+ \le3+Hx+\frac{93^2TK}{2H}.
+$$
+The entropy debit is used just once. Taking expectations gives at most $150\sqrt{TKD}$: $Hx\le41\sqrt{TKD}$ since $D\le B\le TK$, and $3/\sqrt{TKD}\le3/16$. Finally $K\le2T/B$, $Q+B\le2B$ and $D<3x$ imply $150\sqrt{TKD}\le150\sqrt{12}\,T\sqrt{x/(Q+B)}$. Intersect with the pathwise bound $T$ to obtain $520R$, including saturation. $\square$
+
+[Review and AI credit](../../experiments/notice-safe-paid-proof-recovery.md#review-colt). Proposed, unstarted: Can uniform polynomial-time blind selectable service retain the all-d rate at twice the minimum cap with only logarithmically many random bits and no advice?
 
 ## AI usage (draft for author review)
+
+For the arbitrary-dimension extension Hermes (gpt-6.3-astra) developed the joint service and entropy proof, ran consistency checks and drafted the proposition. The AI integrator reconstructed the run, replay, dependence and lower-bound arguments, independently enumerated small services and checked primary sources. No human validation implied.
 
 For the uniform allowance comparison Hermes (gpt-6.3-astra) derived the block policy, run charge, release decomposition and draft. The AI integrator checked physical and information bounds independently, compared the service model with primary texts and edited the proof. Human review pending.
 

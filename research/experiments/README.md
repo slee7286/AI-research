@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [notice-safe-paid-proof-recovery](notice-safe-paid-proof-recovery.md) — Registered: counted proof recovery and six independent decisions.
+- [notice-safe-paid-proof-recovery](notice-safe-paid-proof-recovery.md) — D8 source rejected. Arbitrary-dimension selectable service, growing paid contact and watch converse proved; pooled path budgets only. Packing criterion and noisy cube obstruction refuted. [Seven grades](notice-safe-paid-proof-recovery-result.json).
 
 - [paid-endpoint-first-print-audit](paid-endpoint-first-print-audit.md) — First print rejected; selectable service, typical audit and scalar slope pass. Single-level obstruction only. Growing-watch and noisy-segment conjectures refuted.
 
