@@ -2,6 +2,8 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [notice-safe-paid-proof-recovery](notice-safe-paid-proof-recovery.md) — Registered: counted proof recovery and six independent decisions.
+
 - [paid-endpoint-first-print-audit](paid-endpoint-first-print-audit.md) — First print rejected; selectable service, typical audit and scalar slope pass. Single-level obstruction only. Growing-watch and noisy-segment conjectures refuted.
 
 - [anonymous-paid-destination-crosswalk](anonymous-paid-destination-crosswalk.md) — Anonymous paid proof, full service, single-stamp layers, small core, critical risk, short watches and a boundary segment. Six passes; doubling-watch conjecture refuted. [Reviews](anonymous-paid-destination-crosswalk.md#integration) and [grades](anonymous-paid-destination-crosswalk-result.json).
