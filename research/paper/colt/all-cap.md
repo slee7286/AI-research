@@ -157,7 +157,17 @@ For each policy the expectation under each finite law averages that policy's fix
 
 Use the bounded-query test of Li and Li (Appendix D.1), with the following constants. Given a fair sign $h$, take independent post-burst signs $Y_s$ of mean $h\delta$, $\delta=1/(2\sqrt B)$, and losses $((1+Y_s)/2,(1-Y_s)/2)$. For an independent uniform post-burst decision, the likelihoods relative to fair answers on the $q$ distinct queries are $L_\pm=\prod_r(1\pm\delta Y_{s_r})$. Their product is $(1-\delta^2)^q\ge3/4$. Since $E_0\max(L_+,L_-)\le2$, Cauchy–Schwarz gives $E_0\min(L_+,L_-)\ge3/8$. The two wrong-expert masses for a common transcript sum to one, so their sign-averaged expectation is at least $3/16$. The current sign is fresh conditional on $h$ and the past. The expected excess over the expert favored by $h$ is therefore at least $3\delta/16$ per post-burst decision on average. Hindsight can only improve on that expert. Averaging over the table law gives a fixed table with the claimed regret over the learner's tape. This is a failure of the specified peak policy, not a lower bound for all policies using a switch. $\square$
 
+## Appendix: silence can convey a prediction
+
+The restriction on publication timing is substantive. Keep routing blind. Let a publisher see returns and, at tick end, print the oldest unprinted returned vector once or remain silent. With two experts, $C=2\sqrt T$ and $B=\lfloor T^{3/5}\rfloor$, the direct result gives order $T^{7/10}$ under the original restriction. The informed publisher can attain $O(T^{2/3})$ even under this FIFO constraint.
+
+Here is the mechanism. Ignore waits above a dyadic $H$ of order $T^{2/3}$. Clip $1/2$ minus the retained returned loss difference divided by $2H$ to the unit interval. The physical charge bounds the sum of square roots of waits by $2T$, so omissions and delay together cost at most $2T/\sqrt H$ beyond the undelayed quadratic regularizer cost. Round the resulting probability against a common uniform threshold refreshed every $\lceil\sqrt T\rceil$ nonempty batches. A fresh issuer reads the parity of the public print count (play half before the first delivery). Each new batch supplies stock to toggle parity if needed. Silence during a stall preserves the bit.
+
+Count frame boundaries separately. Without a cutoff, the independent within-frame counts have summed mean at most $T/(2H)$ and summed variance at most that mean times frame length. Enforcing the hard budget by stopping therefore costs at most $O(T^{19/30})$ additional expected regret. The [complete calculation and suffix lower bound](../../proofs/fifo-timing.md) leave the optimal informed order open. This is a change to the information model, not an improvement to the main rate.
+
 ## AI usage (draft for author review)
+
+Hermes (gpt-6.3-astra) developed the FIFO appendix argument. The AI integrator independently checked its charge, timing and hard cutoff and edited the text. Human verification is pending.
 
 For the direct proof Hermes (gpt-6.3-astra) was asked to eliminate the existence proof and peak switch from the main argument. It traced dependencies, checked cases and drafted the reduction. The AI integrator reconstructed routing, lagged updates, arithmetic and both lower laws and separated the earlier burst comparison. The following history covers development, including approaches no longer used as proof dependencies.
 
