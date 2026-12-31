@@ -1,0 +1,170 @@
+# How many returned reports must be shared?
+
+## Abstract
+
+A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. For a known horizon $T$ and cap $C$ on the physical fractional chain cost, the loss and return table is fixed but unknown. We prove that minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. One randomized policy per known triple attains the upper bound without a prior or advance knowledge of the delays. The guarantee is for the cap class, not for each graph separately, and is an existence result.
+
+## Introduction
+
+Consider a round in which many reports arrive together. Their arrival frees the predictors that issued them. It need not tell the next predictor any of their values. Conversely, even a publisher with room for every report cannot help a decision made before the reports arrive. To separate these effects we keep the measure of physical delay fixed as we vary the number of reports that can be shared.
+
+Before play an adversary fixes a table of loss pairs $\ell_s\in\{0,1\}^2$ and integer dates $s\le b_s\le T$. Losses and dates may be related. The pair labeled $s$ goes to its issuer at the end of round $b_s$, never earlier. Everyone sees the labels in every arrival batch, including the fact that a batch is empty. Thus decision $t$ sees batches only through $t-1$, even when $b_t=t$. Before predicting, the learner irrevocably assigns the round to a free copy (its last report has returned) or opens a new one, even if a free copy exists. The copy plays an expert or a mixture with linear loss; play does not affect reports.
+
+The publisher may disclose already returned labeled pairs, with at most $B$ distinct round labels over the entire run on every random tape. Repeating a label costs no additional slot. Routing and all publication choices, including indices, order, timing, repetitions and silence, may use only time, assignments, available arrival metadata and input-independent randomness. They cannot use predictions or loss values. The selected copy has only its own returned pairs, the possibly shared random tape and the public record of timed arrivals, assignments including the current one, and publications to date. No private information may pass between copies through actions, shared state or a tape cursor.
+
+We measure delay on $S_t=\{s:b_s<t\}$, whether or not $s$ is published. In the order program of Gatmiry and Schneider (arXiv:2407.00571v1, §3.2, (3)), a chain here is an increasing sequence in which every earlier $s$ satisfies $b_s<t$ for every later $t$. Split one unit per round among maximal chains containing it, using nonnegative weights. The minimum sum, over chains, of the Euclidean norms of their weight vectors is $UB(S)$. We require $UB(S)\le C$ on each table, not just on average. Publishing every pair on return makes all values in $S_t$ available at $t$. It does not give the learner the graph and allocation taken as input by their Algorithm 1.
+
+**The tradeoff.** The learner knows $(T,C,B)$ in the range above, not the table. Let $V$ be the infimum over legal policies of the maximum over these tables of expected cumulative loss minus $\min_{i=1,2}\sum_{s=1}^T\ell_{si}$, with expectation over the policy's randomness. Write $q=T/C$ and $L=T/\sqrt{q+B}$. We show that
+$$
+\frac{C+L}{500}\le V\le 2(C+L).
+$$
+At zero sharing the expression $C+L$ is $C+\sqrt{TC}$; at full sharing it is of order $C$. The scale $B=q$ at which public reports match the other term in the denominator is distinct in meaning from the crossover $q+B=q^2$ at which $L=C$. Once $L\le C$, further sharing cannot improve the order.
+
+**Why two lower bounds?** Holding back the last $\lfloor C/2\rfloor$ reports until the end hides a single fair bit repeated throughout that suffix, even under full sharing. This is the independent-set argument described by Li and Li (arXiv:2612.33697v1, p. 3). For a different obstruction, hold a uniformly chosen subset of the same size and bias independent signs conditional on a hidden favorite. The hidden durations are inspired by Mellou, Molinaro and Zhou (arXiv:2408.13178v1, Appendix D, Lemma 9). Here reuse itself reveals a previous return, so we count short private histories when the copy is selected, before learning whether its new report will be held. On these decisions we apply Li and Li's single-decision test (Appendix D.1, (19)) to the union of private and published labels. Each law respects the physical cap on every realization and yields, for each policy, a fixed hard table in expectation over its coins. We take the larger bound, not the sum of regrets on different tables.
+
+**How the upper bound uses sharing.** For $B\le3q$ we publish nothing. The BOLD reduction of Joulani, György and Szepesvári (ICML 2013, Algorithm 1 and Theorem 1) reuses a free copy whenever possible and sends feedback to its issuer. Pending rounds together with the current one meet any chain at most once. This bounds the number of copies by $C$ and gives the isolation bound $\sqrt{TC}$. That calculation counts outstanding reports, not public disclosures. A different communication model, that of van der Hoeven, Hadiji and van Erven (arXiv:2102.07521v2, pp. 2, 5), also allows a common comparator but gives the active agent its gradient before it sends a bit-limited message. Here even the issuer may still be waiting.
+
+For $3q<B<T$ we use new copies and mark labels independently with probability $B/(2T)$. Publish the first $B$ marked returns, or all if fewer arrive, breaking delivery ties by increasing label. Below capacity the record is exactly what it would have been without a cutoff. Once the visible count reaches $B$, play expert two starting at the next decision, even on an exact fill. For $B=T$ publish everything on return and never switch.
+
+The probability of a hindsight win for expert one, counting ties, provides a response to each prior on tables in the experiment without a cutoff. We condition only on the public history. We bound the effect of delay by stopping the changes in this probability at each physical return, using a square-function estimate in the spirit of the Davis inequalities (Zorin-Kranich, arXiv:2404.17197v1, Theorem 1.10). The realized chain allocation enters only after these estimates. A separate term accounts for values not printed. We then charge the cutoff and use finite minimax with the same publisher for every prior. The result is a single lottery over legal responses for the triple, not a requirement that the learner know a distribution on inputs. We do not obtain an efficient implementation of this public policy or a comparison with the optimum for each individual graph.
+
+## The physical cap and regret
+
+Write $J_k=\{s:b_s=k\}$ for the public set of labels arriving at the end of round $k$, including those whose values are not published. Before decision $t$ only $J_1,\ldots,J_{t-1}$ have arrived. If $x_s$ is the weight played on expert one at round $s$ (zero or one for a pure action), regret is
+$$
+ R_T=\sum_{s=1}^T\bigl(x_s\ell_{s1}+(1-x_s)\ell_{s2}\bigr)-\min_{i=1,2}\sum_{s=1}^T\ell_{si}.
+$$
+
+The physical graph has $S_t=\{s:b_s<t\}$, even for unpublished values. Write $\mathcal D$ for its maximal chains: increasing sequences maximal under insertion with $b_s<t$ for every earlier and later pair $s,t$ in the sequence. Use Gatmiry and Schneider (arXiv:2407.00571v1, §3.2, (3), p. 5):
+$$
+ UB(S)=\min_{\lambda\ge0}\sum_{D\in\mathcal D}\|\lambda_D\|_2,
+ \qquad \sum_D\lambda_{Ds}=1,\qquad \lambda_{Ds}=0\ \text{if }s\notin D.
+$$
+Every singleton extends to a maximal chain, so the feasible set is nonempty and compact. Summing the rows gives the all-ones vector, hence $UB(S)\ge\sqrt T$. Their Algorithm 1 (p. 6) takes the graph and an allocation as input. Here neither is supplied.
+
+**Theorem (uniform physical cap).** For each known integer $T\ge256$, real $2\sqrt T\le C\le T$ and integer $0\le B\le T$, let $V=V(T,C,B)$ be the infimum over legal policies of the maximum, over fixed tables satisfying $UB(S)\le C$, of $\mathbb E R_T$ over the policy's coins. Put
+$$
+ h=\lfloor C/2\rfloor,\qquad q=T/C,\qquad L=T/\sqrt{q+B}.
+$$
+Then
+$$
+ \frac{C+L}{500}\ \le\ \max\left\{\frac h2,\frac{T}{80\sqrt{16T/h+B}}\right\}
+ \ \le\ V\ \le\ 2(C+L).
+$$
+The upper guarantee is attained by a single policy for each triple. The terms cross at $q+B=q^2$: beyond this point the physical delay alone determines the order.
+
+**Proof: two different lower laws.** In each law hold $h$ labels until the end of $T$ and return the rest immediately. Put weight one on all unheld labels in a row extending their chain, and for each held label put one unit in its column in any row containing it. If rows coincide add the contributions. By the triangle inequality this costs at most $\sqrt{T-h}+h\le C$ on every realization, even if $T$ is held.
+
+First hold the last $h$ labels. Give the earlier labels zero pairs and repeat one fair choice of $(1,0)$ or $(0,1)$ throughout the suffix. Even the last action misses this bit. Hindsight pays zero, giving expected regret $h/2$ even with full sharing.
+
+For the second law choose a uniform $h$-subset. We credit Mellou, Molinaro and Zhou (arXiv:2408.13178v1, Appendix D, Lemma 9, PDF p. 26) for the hidden-duration idea, not this fixed-size law or the selection bound. Here the assignments are sequential: a copy's reuse already discloses that its previous report was not held. We count decisions at the moment of selection.
+
+Fix the learner's tape. Put $n=\lfloor T/2\rfloor$, $d=16T/h$, let $U_t$ indicate a held label, and let $A_t$ indicate that the selected copy has at most $d$ previous assignments. For $t\le n$, $A_t$ is determined by earlier hold indicators, **before** seeing $U_t$. Given these indicators the hold probability is $(h-\sum_{s<t}U_s)/(T-t+1)\le 2h/T$. Each held decision with $A_t=0$ retires a different copy and uses up more than $d$ disjoint earlier assignments. Hence
+$$
+ \frac{2h}{T}\,\mathbb E\sum_{t\le n} A_t
+ \ \ge\ \mathbb E\sum_{t\le n}U_t A_t
+ \ \ge\ \frac{nh}{T}-\frac nd=\frac{15nh}{16T}.
+$$
+Thus there are at least $15n/32\ge15(T-1)/64\ge T/5$ short decisions in expectation. Public observations are not charged in this retirement count. They enter the following test separately.
+
+Independently of the holds take a fair sign $H$ and, given $H$, independent signs $g_s$ with mean $\delta H$, where $\delta=1/(4\sqrt{d+B})$. Give losses $((1+g_s)/2,(1-g_s)/2)$. This entire law is chosen before learner coins. Now fix the delivery dates and tape, not the losses. They fix the assignment and publication indices, including all silences. Replay the selected copy from its own earlier labels and all labels published so far: earlier local actions can be reconstructed from prefixes of this record and the tape. Repetitions and overlap reveal the same sign. On a short decision the union contains $k\le d+B$ distinct earlier signs, with $H$ still fair before seeing their values.
+
+Apply the single-decision test of Li and Li (arXiv:2612.33697v1, Appendix D.1, (19) and “Two experts”, p. 22; gains $1-\ell$). For completeness, against independent fair signs the two likelihoods are $\Lambda_a=\prod_{i=1}^k(1+a\delta g_{s_i})$, $a=\pm1$. Their second moments are $(1+\delta^2)^k$. Any guess of $H$ therefore succeeds with probability at most
+$$
+ \tfrac12\mathbb E_0\max_a\Lambda_a
+ \le \tfrac12\sqrt{\mathbb E_0\sum_a\Lambda_a^2}
+ \le \sqrt{e^{1/16}/2}<3/4,
+$$
+using $e^x\le1/(1-x)$ for $0\le x<1$. This is an average over values, not a bound on every posterior. Guess $+1$ by playing expert two and $-1$ by playing one (sample a mixture for this comparison). Given $H$ the current sign is fresh, so a mistake costs $\delta$ in expectation relative to the **one** expert favored by $H$, and a correct guess costs zero. Long decisions also have nonnegative expected excess. Hindsight can only increase regret. Thus the second law gives at least $T\delta/20$ after averaging over dates and tape.
+
+Each law works against all policies, so for each policy a fixed input in its support achieves at least its bound in expectation over the tape. Take the maximum $K$ of the two bounds, not their sum. Since $h\ge C/2-1\ge4C/9$, we have $d\le36q$, $C\le9K/2$ and $L\le480K$. This proves the lower inequalities.
+
+**Upper bound without publication.** Let $P_t=\{t\}\cup\{s<t:b_s\ge t\}$ and $W=\max_t|P_t|$. If $r<s$ belong to $P_t$, then $b_r\ge t\ge s$, so each chain meets this antichain at most once. For every feasible allocation,
+$$
+ |P_t|=\sum_D\sum_{s\in P_t}\lambda_{Ds}\le\sum_D\|\lambda_D\|_2,
+ \qquad W\le UB(S).
+$$
+Use BOLD with constant context and first-created free copy, creating only if all are busy, forwarding each return to its issuer after prediction. This is the reduction of Joulani, György and Szepesvári (ICML 2013, vol. 28, Algorithm 1 and Theorem 1, PDF pp. 4–5), with rewards $1-\ell$, fixed delays $b_s-s$ and the delay-determined lists of proof note 2. Busy copies correspond bijectively to pending earlier labels: each assignment adds one and the batch frees exactly its issuers. Thus the number created through $t$ is the maximum of the previous count and $|P_t|$, starting at zero. The final count is $W$, one plus the running peak of outstanding feedback, not a public-report budget.
+
+On use $j$ of a copy let $z_j$ be that round's first minus second loss, $a_j=\sum_{i\le j}z_i$, $a_0=0$, $F_j=\sqrt{a_j^2+j+1}$. Play one with probability $(1-a_{j-1}/F_{j-1})/2$. All earlier pairs have returned; the last update may be purely for analysis. Concavity of the square root gives
+$$
+ F_j-F_{j-1}\le\frac{a_{j-1}z_j}{F_{j-1}}+\frac{1+z_j^2}{2F_{j-1}}
+ \le\frac{a_{j-1}z_j}{F_{j-1}}+j^{-1/2}.
+$$
+Subtracting the better local total from expected loss cancels the pair midpoints. For a list of length $r\ge1$ this gives
+$$
+ \frac12\left(|a_r|-\sum_{j=1}^r\frac{a_{j-1}z_j}{F_{j-1}}\right)
+ \le\frac12\left(F_0+\sum_{j=1}^r j^{-1/2}\right)\le\sqrt r,
+$$
+since $F_r\ge|a_r|$, the initial term is **plus** $F_0=1$, and the sum is at most $1+\int_1^r x^{-1/2}dx=2\sqrt r-1$. Against the same global expert on all lists the regret is no larger. Summing and applying Cauchy–Schwarz gives $\sqrt{TW}\le\sqrt{TC}$. This is the square-root base case of the BOLD bound, not a new allocation rule.
+
+**Upper bound using public returns.** Use a fresh copy each time. For $B>0$ we prove the bound
+$$
+ \frac{3C}{2}+\frac12\sqrt{T(1-p)/p}+\frac{2T}{B},\qquad p=B/(2T),
+ \tag{1}
+$$
+and for $B=T$ also $3C/2$ by taking $p=1$ with no cutoff. Fix the publisher law first: independent Bernoulli flags $X_s$ of parameter $p$, independent of the table and response coins. Initially ignore the budget and print each flagged pair on return.
+
+Take any prior on admissible joint tables. Let $\mathcal F_t$ be the public record before $t$ in this uncapped experiment: all $J_k$ and labeled prints for $k<t$, including absences. Assignments are deterministic. Include batch $T$ for analysis. For $p<1$ a record with $a$ returned labels and $j$ prints weights each compatible table by its prior mass times $p^j(1-p)^{a-j}$: match dates so far and only printed values. No future flags, private values or response coins enter. For $p=1$ all returned values are public.
+
+Write $g_s=\ell_{s1}-\ell_{s2}$, $I=1_{\{\sum_s g_s\le0\}}$, $M_t=\mathbb E[I\mid\mathcal F_t]$, $D_k=M_{k+1}-M_k$ and $Q^2=\sum_{k=1}^T D_k^2$. Respond to this prior by playing one with probability $M_t$. As $\mathbb E[D_k\mid\mathcal F_k]=0$, distinct increments are orthogonal. Conditional Jensen gives
+$$
+ \mathbb E Q^2=\mathbb E(M_{T+1}-M_1)^2\le\operatorname{Var}(I)\le1/4.
+$$
+We need not have $M_{T+1}=I$.
+
+**What the unprinted pairs cost.** Put $\tau_s=b_s+1$ and $Z_k=\sum_{s\in J_k}(1-X_s/p)g_s$. Then
+$$
+ \mathbb E R_T=\mathbb E\sum_s g_s(M_s-I)
+ =\mathbb E\sum_s g_s(M_s-M_{\tau_s})+\mathbb E\sum_k Z_kD_k. \tag{2}
+$$
+Indeed, after subtracting the first term on the right, the residual is $\mathbb E\sum_k\sum_{s\in J_k}g_s(M_{k+1}-I)$. For each $s,k$, $1_{\{b_s=k\}}X_sg_s$ is $\mathcal F_{k+1}$-measurable, zero for an unprinted return. Its product with $M_{k+1}-I$ has mean zero. Subtracting these products divided by $p$ leaves $\mathbb E\sum_k Z_k(M_{k+1}-I)$.
+
+Now condition instead on the entire table and flags delivered strictly before batch $k$. This fixes $M_k,I,J_k$, while batch flags are independent and fresh. Thus $Z_k(M_k-I)$ has mean zero, giving the **plus** sign in (2). We cannot cancel against $M_{k+1}$, nor assert a posterior martingale under this enlarged conditioning. The same freshness kills cross terms within a batch, so
+$$
+ \mathbb E\sum_k Z_k^2=\frac{1-p}{p}\mathbb E\sum_s g_s^2\le T(1-p)/p.
+$$
+By Cauchy–Schwarz over batches and outcomes the last term of (2) costs at most $\tfrac12\sqrt{T(1-p)/p}$. It vanishes for $p=1$.
+
+**Stopping on the physical clock.** For each fixed label $s$, $1_{\{s\le k\le b_s\}}$ is known before batch $k$: the label has started and has not appeared in any earlier batch. This uses physical identities even for returns never printed. Hence $y_k=1_{\{s\le k\le b_s\}}D_k$ are martingale differences on the public record. They sum to $M_{\tau_s}-M_s$ and have square function $Q_s=(\sum_{k=s}^{b_s}D_k^2)^{1/2}$. An immediate return contributes one step.
+
+We prove $\mathbb E|\sum_k y_k|\le3\mathbb E Q_s$. Compare the Davis inequalities in Zorin-Kranich (arXiv:2404.17197v1, Theorem 1.10, pp. 8–9), which compare expected maximal and square functions for a zero-initial martingale; we need an explicit constant. Just before an increment $y$, let $x$ be the running sum, $v$ the running square function, $r=\sqrt{x^2+v^2}$ and $a=x/r$ (zero at $r=0$). Put $v'=\sqrt{v^2+y^2}$, $r'=\sqrt{(x+y)^2+(v')^2}$, $u=\sqrt{r^2+y^2}$. For $u>0$, $(r')^2=u^2+2xy+y^2$, so the tangent at $u^2$ gives
+$$
+ r'-r-ay\le (u-r)(1-ay/u)+y^2/(2u)\le3(v'-v).
+$$
+Indeed $|ay|\le u$, $u-r\le v'-v$ since $r\ge v$, and $y^2=(v'-v)(v'+v)\le2u(v'-v)$. At $u=0$ nothing changes. Telescope from zero: the final $r$ dominates the absolute sum, and $ay$ has mean zero because $a$ is known before the increment. This proves the estimate.
+
+Only **after** summing these fixed-label expectations do we use a realized allocation. The first term of (2) is bounded by $\sum_s\mathbb E|M_{\tau_s}-M_s|\le3\mathbb E\sum_s Q_s$. On every path the closed intervals $[s,b_s]$ for $s$ on any one chain are disjoint. Thus $\sum_{s\in D}Q_s^2\le Q^2$ for every chain simultaneously, and
+$$
+ \sum_s Q_s=\sum_D\sum_{s\in D}\lambda_{Ds}Q_s\le Q\sum_D\|\lambda_D\|_2.
+$$
+Minimizing pathwise gives a cost at most $3\mathbb E[UB(S)Q]\le3C/2$. No future chain weight multiplies a martingale cancellation.
+
+**A hard budget and a single policy.** For $p=B/(2T)$ print only the first $B$ successes in delivery order, ties by increasing label. Before decision $t$ the visible print count is $j_t=\min(B,\sum_{k<t}\sum_{s\in J_k}X_s)$. Indeed, after that action, a batch with $f$ successes prints its first $\min(f,B-j_t)$ and suppresses the rest. If $j_t<B$ nothing could have been suppressed yet: use the uncapped response on this identical record. If $j_t=B$ play two, even after an exact fill. No copy needs to infer hidden excess or update a censored posterior. This rule counts only prints and never uses losses to select them. Coupled with the same flags and response coins, all actions agree with the uncapped ones if $N=\sum_s X_s<B$. Since $\mathbb E N=B/2$ and $\operatorname{Var}N\le B/2$, Chebyshev gives $\Pr(N\ge B)\le2/B$, including equality. The comparator is unchanged and the extra loss is at most $T$ on this event, proving (1) for the prior. With $B=T,p=1$ print everything and never switch.
+
+To remove the prior, make a finite matrix with columns the admissible tables and rows the complete deterministic expert choices on public records, with the prescribed fallback. Average the **fixed publisher law inside each entry**. For each prior, independently of that tape, presample choices at every nonexhausted record with the uncapped probabilities, arbitrarily at null records. Records before exhaustion coincide, and choices cannot affect records. This mixture of rows therefore has prior-average regret at most the asserted bound $c$.
+
+Here is the finite minimax step. On the compact convex hull of row vectors minimize $\|(x-c\mathbf1)_+\|_2^2$, taking the positive part coordinatewise. At a minimizer $x$, if $z=(x-c\mathbf1)_+\ne0$, differentiation toward each row $w$ gives $z\cdot w\ge z\cdot x=c\|z\|_1+\|z\|_2^2$. The prior $z/\|z\|_1$ would defeat every mixture, a contradiction. Hence one mixture works on all tables, without receiving the prior, table or future flags.
+
+**Combining the bounds.** If $B\le3q$, isolation gives $\sqrt{TC}=T/\sqrt q\le2L$. If $3q<B<T$, then $B\ge4$ since $q\ge1$, and the two sampling costs in (1) satisfy
+$$
+ \tfrac12\sqrt{T(1-p)/p}+2T/B
+ \le(1/\sqrt2+1)T/\sqrt B\le(1/\sqrt2+1)\sqrt{4/3}\,L<2L.
+$$
+At $B=T$ use full publication. This proves the theorem. $\square$
+
+The result is minimax over a cap class. It provides neither an efficient implementation of the public policy nor a comparison to the optimum on each graph. It does not cover a publisher that can encode private values, even by staying silent.
+
+## References
+
+Khashayar Gatmiry and Jon Schneider. Adversarial Online Learning with Temporal Feedback Graphs. arXiv:2407.00571v1 [cs.LG], 30 June 2024.
+
+Pooria Joulani, András György and Csaba Szepesvári. Online Learning under Delayed Feedback. In Proceedings of the 30th International Conference on Machine Learning, Atlanta, Georgia, USA, 2013. JMLR: W&CP, volume 28, 9 pp. https://proceedings.mlr.press/v28/joulani13.pdf
+
+Shaoang Li and Jian Li. The Direction of Feedback Can Determine Online Learnability. arXiv:2612.33697v1 [cs.LG], 20 December 2026.
+
+Konstantina Mellou, Marco Molinaro and Rudy Zhou. The Power of Migrations in Dynamic Bin Packing. arXiv:2408.13178v1 [cs.DS], 23 August 2024.
+
+Dirk van der Hoeven, Hédi Hadiji and Tim van Erven. Distributed Online Learning for Joint Regret with Communication Constraints. arXiv:2102.07521v2 [cs.LG], 25 October 2021.
+
+Pavel Zorin-Kranich. Martingale inequalities. Lecture notes, University of Bonn, winter term 2021/22. arXiv:2404.17197v1 [math.PR], 26 April 2024.

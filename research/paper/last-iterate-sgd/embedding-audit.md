@@ -4,6 +4,8 @@ Refer **only** the local PDF with SHA-256 `140033bd2201cf0f8069088c7e8e1a8ba8675
 
 **T2 in print.** The [two-way reconstruction](../../proofs/referral-order.md) recovers the pre-draw order from these bytes alone. The pilot subsequence selects a target; the witness may thin that subsequence again. Refer the same PDF, not a composite with the separate I4 addendum. This audit of the second promise does not certify the upper proof in print.
 
+**T1, finite mass in print.** In [U1–U5 on pp. 2–3](../../proofs/printed-retention.md), the first admissible hit activates its outgoing update. The active mask is known before the response and includes the last edge into the first exit, even at the right endpoint. A query at that endpoint uses the next window for coverage. The scale changes and countable intersection give all late queries almost surely per instance. Retain this half of T1 on the same bytes; neither audit settles the printed divergent case with profile fixed first.
+
 ## What was fixed before the build
 
 The [registered comparison](../../experiments/square-italic-embedding-invariance.md) permits a map change, not new TeX. The reader should be able to render the titles even without any fonts installed. The old PDF has 14 programs for 15 Type 1 faces: page 5 uses Times-Italic, object 64 0, with only reencoding in the map. A normal viewer could already draw these titles using a local substitute. We preserved that control without rescoring it.

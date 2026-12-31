@@ -4,6 +4,8 @@
 
 **Admission budget.** In [P.2's first-excess argument](../../proofs/admission-budget.md), charge the original position in the current call, not a rank in a child that resets. Even the last disappearing cover accounts for every preceding tie. The pre-deletion estimate and stable bound serve different purposes. Retain pp. 5–7 unchanged.
 
+**Tied expiration.** The [P.4 carry proof](../../proofs/tied-carries.md) counts positions, not distinct end stamps. When the oldest survivor has size $C>1$, even a cascade at a single stamp leaves at least $32(C-1)$ newer live units. The positional proof also runs backwards through creation, without assuming current bucket boundaries survived. This retains the ordered factor on p. 9, not a check of the split between open and closed periods.
+
 **Nested bank reuse.** The [printed-proof trace](../../proofs/nested-flush.md) separates a full 65-scale tail batch from a one-item batch in the preceding full-width group. Finish the recursive insertion, read every old-coordinate difference and only then retire the owner. A waiting sibling outside that subtree must survive. This checks the peak charge, not update time or a larger delay range.
 
 ## When a delay costs no extra order of space

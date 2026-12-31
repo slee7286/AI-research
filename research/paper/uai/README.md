@@ -263,6 +263,10 @@ The [proof](../../proofs/half-share-coefficient.md) first shows $t/h\to1/2$ by c
 $$-\infty<\liminf D_h<\limsup D_h=z[2-\log(2z^2)].$$
 The [lattice proof](../../proofs/half-share-lattice.md) shows why a continuous approximation alone misses the gap. Maximizing the number of labeled choices requires balancing the exclusive removals and splitting the insertions evenly between intersection and outside. When the fractional part of $zR/2$ tends to $1/4$, comparison of unconditional mean widths keeps $t$ within $O(R)$ of $h/2$. Near that balanced split the two integer offsets agree, precluding either cut. At even sizes with $zR/2$ approaching an integer from below at a suitable rate, a vanishing relative imbalance forces a whole integer cut while retaining both truths. This is a refinement of an exponentially rare count, not a practical gain or a formula for the exact lower limit.
 
+**Why the center beats divergent drift on the quarter sequence.** For even $h$ nearest $4(j+1/4)^2/z^2$ (ties down), take any candidate $t'$ with $\beta=(n-t')/R\to+\infty$ and $\beta=O(\sqrt R)$. Let $W$ be unconditional mean separate count width. For independent centered normals $Y_0,V_0$ of variances $1/8,1/4$,
+$$ W(n)-W(t')=2z\beta^2/R+\Pr\{\operatorname{dist}((z+2V_0)Y_0,\mathbb Z)<1/4\}-1/2+o(1). $$
+The probability strictly exceeds one half. The [direct count](../../proofs/quarter-indicators.md) sums accepted candidate totals before taking limits, retaining the half-unit corrections for both strict tests. Together with the coarse bound on maximizing drift this excludes unbounded drift by subsequences. It does not establish that the center itself maximizes width, an effective onset or a useful size of joint improvement.
+
 ## Sources
 
 [3] https://userweb.ucs.louisiana.edu/~kxk4695/2022-LV-CS-2.pdf
