@@ -1,5 +1,7 @@
 # Group calibration with a fixed audit budget · UAI
 
+**31 December · [Precision and allocation](../../proofs/audit-precision.md), written 2.** On the shared Walsh core with $n=2^r-1$ private blocks, $d=r^2$ and no padding, let $T$ be twice the target signed-gap width. Require 90% simultaneous coverage for every completion and charge expected maximum length including failures. For $1/r\le T\le17/16$, the optimal precommitted budget divided by the adaptive budget has order $\min\{r,\max\{1,n(T-0.9)_+^2/r\}\}$. At and below 0.9, estimating many blocks costs both the same order. Uniform allocation has a distinct threshold at 0.45. These are minimax comparisons, not claims for arbitrary incidences or pathwise width. Reopen if a lower test uses hidden labels or an upper exceeds the hard cap. [Next scope test](agenda.md): how many groups are needed for a separation?
+
 **31 December · [Screened blocks](../../proofs/screened-blocks.md), written 2.**
 
 Which group needs a second round? Label-dependent purchases can save an unbounded factor even against the best randomized design chosen in advance. Let n=2^r−1, P=2^(r+d−1), d≥0 an integer. Give each nonzero r-bit prefix j its own P-person block. For every d-bit suffix t add to that block the half of a shared 2P-person cube on which j·x+t·z is even, and include the same LP people in all groups, 0≤L≤⌊√r⌋. All labels are missing and scores zero. At 90% joint coverage for every completion and worst expected maximum width at most 17/[16(L+2)], including failures, the hard distinct-label budgets as r grows satisfy

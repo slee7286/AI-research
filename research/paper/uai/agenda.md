@@ -29,6 +29,8 @@ where $|I_g|$ is endpoint distance and $b$ ranges from zero to $M$. The widest i
 
 ## Three open objectives
 
+**Precision now changes the optimal allocation.** [Matched budget theorem](../../proofs/audit-precision.md), written 2, 31 December. In the shared-core family (no padding, $d=r^2$, $n=2^r-1$), measure target width in block units $T=2\epsilon$. With 90% simultaneous coverage, $1/r\le T\le17/16$, set $g=T-0.9$. For $g\ge0$ the adaptive and optimized precommitted prices have orders $\min(n,r/g^2)$ and $\min(n,r^2/g^2)$, respectively, taking the common cap term at zero. Below that boundary both cost order $nr/[T^2\min\{r,\log(e/(-g))\}]$. Uniform purchases cost order $n\min\{r^2,r/(T-0.45)^2\}$ above 0.45 and $nr^2/T^2$ at or below it. The thresholds reflect expected maximum width including failure. They need not persist under another risk. Prioritize an incidence test: can polynomially many reports still support a diverging advantage? Retain all honest simultaneous reports as competitors and the same hard budget.
+
 ### 1. Minimax optimality — what is unavoidable?
 
 Seek matching bounds on $R_C$ or $B_C$ in terms of the missing-label incidence matrix, group sizes, budget and confidence. Start with a lower bound against **all adaptive policies and all valid reports**; pair it with a constructive guarantee on the same family. Give the dependence on growing $K$ and state any logarithmic gap. Distinguish a rate result from exact optimality. A worst completion for one interval rule is not a minimax lower bound.

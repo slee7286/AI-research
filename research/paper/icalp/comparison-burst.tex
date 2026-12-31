@@ -61,3 +61,35 @@ Allow every vector of $kM$ payloads and run the construction separately for each
  2^{pkM}\le M\,2^{2kM^2}\,2^{S+1}\,2^{p(kM-q)}.
 \]
 Each coordinate uses $M$ bits, so this pays for the adaptive geometry, rather than assuming that it is independent of the payloads. Hence $S\ge pq-2kM^2-h-1=\Omega(N^2\log N)$ since $M^2\le N/4$ and $h=\Theta(\log N)$. \hfill$\square$
+
+\subsection*{Why canonical population caps do not suffice}
+
+Consider the following proposed invariant for a numeric refinement scheme. Within a single burst, at each record boundary the joint state determines a logical summary $C_B$ for each dyadic population $B$. It has three properties:
+\begin{enumerate}
+\item Equal summaries at equal input lengths stay equal under a common continuation in the burst.
+\item Keep the first $2B$ records by stamp (breaking ties by arrival index), or all if fewer, in their original arrival order. Running on this subsequence alone gives exactly the same $C_B$.
+\item If arrivals stop here, $C_B$ suffices for rank one at every later query with $B\le m<2B$, with rank one requested whenever nonempty. It need not detect this band.
+\end{enumerate}
+These are restrictions on an attempted construction, not on the selection problem. They allow arbitrary integer operations, shared encodings and unfinished updates provided the logical summaries remain recoverable. The second property is equality of summaries, not merely validity of their answers.
+
+\textbf{Proposition.} Put $N=\lfloor\log_2 W\rfloor$, $d=\lfloor\sqrt N\rfloor$, $L=2^d$. For all sufficiently large $W$, the invariant requires $\Omega(N^{5/2})$ peak bits, already in a single burst.
+
+\emph{Proof.} Let $h$ be the largest power of two at most $d/2$, $R=2^h$, $p=\lfloor N/2\rfloor$, $k=\lfloor N/12\rfloor$, and $B_i=2^{\lceil N/4\rceil+3i}$ for $0\le i<k$. Every arrival is at $W+L-1$. We extend each history of the preceding stage, of length $P=2B_{i-1}$ (initially zero), in the stamp block $[W+iR,W+(i+1)R-1]$. Write $B=B_i$, $b=B/h$. First append $2B$ padding records of key $W$ at the last stamp of the block.
+
+Use the $R-1$ vertices of a full binary tree on $h$ levels. Visit an ancestor-closed subsequence of preorder (root, left, right). Let $x$ be the zero-based index in the opposite child order (root, right, left), and $y$ the zero-based index in inorder (left, root, right). Visiting a vertex sends $b$ copies with stamp and key
+\[
+ W+iR+x,\qquad 1+((k-1-i)R+y)2^p+z,\qquad 0\le z<2^p.
+\]
+The payload $z$ is separate for each vertex. Eventually $kR<L<W$, $kR2^p<W$, and $P+2B+(R-1)b<W$. Thus even the unshortened histories are legal. Earlier blocks have larger keys.
+
+Fix the incoming history. After $j$ visits ending at $v$, consider \emph{all} such histories with the same $j,v,C_B$, allowing different visited sets. Every one contains the path through $v$. Call a path payload fixed if constant on this class. Any actual continuation in the tree is possible after every alternative: an already visited ancestor needed by a later vertex is an ancestor of $v$ or $v$ itself, since subtrees are contiguous in preorder. Thus nonfixation persists for labels remaining on the path, by the first property.
+
+Visit the root. Record a left turn at a fixed vertex and a right turn at a nonfixed one. After each visit, if an earlier left turn on the path has lost fixation, change the shallowest such turn to right, discard the path below it and visit its right child. Otherwise take the indicated turn at the new vertex, stopping if it is a leaf. The changed turn goes to a fresh subtree strictly later in preorder. No right turn needs changing. Hence the process terminates and the final path has $h$ labels whose final statuses agree with their turns (including the leaf status).
+
+For its last vertex $v$, query at $W+L+u$, $u=iR+x(v)$. The window is $(u,W+u]$. Every visited vertex off the path comes from an earlier left subtree at a right turn, hence has larger $x$ than $v$. Exactly the path and the incoming history are present; the padding is absent. This holds throughout the final class, even at earlier cuts in the sense that the same records by position on the path are visible. We have $m=P+B\le5B/4$. By inorder, every nonfixed path key is below every fixed one: a nonfixed ancestor turns right and a fixed ancestor turns left. By the third property a common occurring answer is required, and disjoint cells exclude a nonfixed payload. Thus if there are $a$ nonfixed labels, $ab\le\lfloor m/8\rfloor$. At least $q=3h/4$ payloads are fixed.
+
+Assign payloads even to unvisited vertices. For each of the $2^{p(R-1)}$ vectors run this traversal. Each triple $(j,v,C_B)$ determines at least $q$ payloads, so accounts for at most $2^{p(R-1-q)}$ vectors. There are fewer than $2^{2h}$ choices of $j,v$. For each incoming history we therefore obtain at least $2^{pq-2h}$ distinct $C_B$ values. This single-stage count uses no canonical cap: with the complete machine state in place of $C_B$ it also holds without any of the proposed design restrictions.
+
+Now shorten each extension to its first $2B$ records by stamp, preserving arrival order. This is a choice of a new input, not an operation requested of the machine. The second property preserves $C_B$. The incoming history survives intact, and the same property preserves all preceding summaries since their caps are already full and the new stamps are later. Keep one shortened extension for each distinct $C_B$ per parent. At the last stage, different branches still differ at their first differing summary. All histories have the same length. Consequently a single boundary has at least $2^{k(pq-2h)}$ possible joint states, giving $S\ge k(pq-2h)-1$ bits even with variable-length coding. \hfill$\square$
+
+Without the second property, deleting off-path traffic can change the information available at a later scale. Keeping that traffic instead can put the next population outside its band. The product argument therefore does not rule out a matching unrestricted construction.
