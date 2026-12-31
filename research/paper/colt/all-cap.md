@@ -4,7 +4,7 @@
 
 A delayed loss vector can free the predictor that issued it without informing any other predictor. We study binary losses on $d$ experts when return labels are public but only $B$ returned vectors may be shared on any run. Routing and publication cannot encode values. For a cap $C$ on the fractional chain cost of physical returns, put $Q=T/(1+C-\sqrt T)$. The minimax expected regret against one fixed expert in hindsight is of order
 $$\min\{T,\sqrt{\ln d}\,(C+T/\sqrt{Q+B})\}.$$
-One polynomial-bit mixture policy knows only $T,d,B$. It counts private assignments that bring a predictor's list length to a square. When the count warrants paying for sampling, it starts a public predictor from scratch. Its movement penalty accounts for both delayed reports and the dependence of the next prediction on the sampled batch. Two separate input laws give matching obstructions even to policies told the cap. The result concerns cap classes, not optimality on each return graph. At twice the minimum physical cap, allowing only one selected return to be published per end preserves this order for every number of experts and every allowance. Sampling one report from each completed block lets the same entropy penalty cover both waiting and the effect of the sample on the next prediction.
+One polynomial-bit mixture policy knows only $T,d,B$. It counts private assignments that bring a predictor's list length to a square. When the count warrants paying for sampling, it starts a public predictor from scratch. Its movement penalty accounts for both delayed reports and the dependence of the next prediction on the sampled batch. Two separate input laws give matching obstructions even to policies told the cap. The result concerns cap classes, not optimality on each return graph. At twice the minimum physical cap, allowing only one selected return to be published per end preserves this order for every number of experts and every allowance. Sampling one report from each completed block lets the same entropy penalty cover both waiting and the effect of the sample on the next prediction. This all-dimension guarantee has a randomness cost: with only logarithmically many bits in the horizon, even a perfect expert can be hidden long enough to force nearly maximal regret while the benchmark is sublinear.
 
 ## Model and theorem
 
@@ -472,9 +472,54 @@ $$
 $$
 The entropy debit is used just once. Taking expectations gives at most $150\sqrt{TKD}$: $Hx\le41\sqrt{TKD}$ since $D\le B\le TK$, and $3/\sqrt{TKD}\le3/16$. Finally $K\le2T/B$, $Q+B\le2B$ and $D<3x$ imply $150\sqrt{TKD}\le150\sqrt{12}\,T\sqrt{x/(Q+B)}$. Intersect with the pathwise bound $T$ to obtain $520R$, including saturation. $\square$
 
-[Review and AI credit](../../experiments/notice-safe-paid-proof-recovery.md#review-colt). Proposed, unstarted: Can uniform polynomial-time blind selectable service retain the all-d rate at twice the minimum cap with only logarithmically many random bits and no advice?
+[Review and AI credit](../../experiments/notice-safe-paid-proof-recovery.md#review-colt).
+
+### Why a logarithmic tape cannot suffice uniformly in the number of experts
+
+**Proposition.** Let $n=2^m$, $T=2^n$, $B=T^{3/4}$, $d=2^{B/n}$ and $L=\lfloor n/(256m)\rfloor$, for sufficiently large integers $m$. Against any blind selectable policy using at most $nL/8$ fair bits, some fixed table with $U\le2\sqrt T$ and a perfect expert gives expected regret $(1-o(1))T$, uniformly over such policies. Yet $R(2\sqrt T)=O(T/\sqrt n)$. In particular no constant times $\log_2(T+1)$ bits suffices for the preceding proposition, even without a computation bound.
+
+**Proof.** We use only a bound $2^{nL/8}$ on the number of possible blind schedules for any fixed dates. This follows by padding a bounded-bit tape. A schedule includes all assignments and print choices but not the payloads. We construct the dates first, then a single multiset of expert columns against all schedules on those dates.
+
+**Short histories.** Put $r=T^{5/8}$ and $\alpha=T^{-1/8}$. Call a selection long if the current issuer has more than $r$ previous assignments. Starting with the empty calendar, compute the probability of a long selection at each tick over the policy's tape law. This is determined before the current deliveries and without losses. If the probability exceeds $\alpha$, hold the current report until end $T$; otherwise return it immediately. These choices are made off line, not by watching the learner. Each held long selection retires a distinct issuer through the last decision and consumes more than $r$ disjoint previous assignments. Thus $h$ holds imply $h\alpha\le T/r$ by expectation. This bound applies also when counting a proposed hold: the current issuer cannot be any previously held one. Hence $h\le\sqrt T$ and each prefix has a feasible immediate continuation. One row for the immediate labels and a singleton per hold give $U\le\sqrt{T-h}+h\le2\sqrt T$, extending and merging rows as before. The expected number of long selections is at most $\alpha T+\sqrt T$.
+
+Index the possible schedules on these dates by $a\in[M]$, $M\le2^{nL/8}$. Write $P_a$ for all labels ever printed on schedule $a$, so $|P_a|\le B$. At a short decision $q=(a,t)$ let $E_q$ be the union of labels printed strictly before $t$ and all previous assignments of the acting issuer. Then $E_q\subseteq[t-1]$ and $|E_q\setminus P_a|\le r$. Fixing the entire tape, the play depends on the losses only through these vectors: replay this issuer's calls with their corresponding public prefixes and its returned reports. Other issuers' actions and private histories have no channel to it. The final $P_a$ is used for counting, not supplied to the player.
+
+**Pruning the views.** For a set $X$ of times let $N(X)=|\{a:X\subseteq P_a\}|$. If $N(X)>0$, put
+$$
+ C(X)=\{t:N(X\cup\{t\})\ge\alpha N(X)\};
+$$
+otherwise take $C(X)=\varnothing$. Counting incidences with the rows containing $X$ gives $|C(X)|\le B/\alpha$. Put $k=\lceil B/n^4\rceil$. Remove from row $a$ every target $t$ with
+$$
+ \sum_{X\subseteq P_a,\ |X|<3L}k^{-|X|}\mathbf1\{t\in C(X)\}\ \ge\ 1/4.
+$$
+By summing scores over $t$, the number removed in any row is at most
+$$
+ 4(B/\alpha)\sum_{i<3L}\binom Bi k^{-i}
+ \le 4(B/\alpha)(1+n^4)^{3L}\le4T^{239/256},
+$$
+since $1+n^4\le 2^{5m}$. Keep the short, nonremoved decisions.
+
+We claim that an increasing sequence of kept targets, each with a chosen row, in which every later view contains all earlier targets has length less than $3Lk$. The rows need not agree. Otherwise split its first $3Lk$ targets into $3L$ consecutive blocks of $k$ and independently choose one uniformly from each block. Before adding each choice to the set $X$ of earlier choices, count a decrease if $N(X)>0$ and the new choice is outside $C(X)$. There can be at most $L$ decreases: each multiplies the count by strictly less than $\alpha$, counts never increase and $M\alpha^L\le1$.
+
+On the other hand, condition only on the current block's chosen target $t$ with its designated row $a$. Of all targets in earlier blocks at most $r$ lie outside $P_a$, since they all belong to the current view. Thus $\Pr(X\not\subseteq P_a)\le r/k\le1/4$ for large $m$. Each possible earlier set $X$ has probability $k^{-|X|}$: its elements determine the choices in their disjoint blocks. The probability of $X\subseteq P_a$ and $t\in C(X)$ is therefore less than $1/4$ by the removal rule. In the remaining case $N(X)\ge1$ and a decrease occurs. Expected decreases are at least $3L/2$, a contradiction.
+
+**Columns closed under the views.** Each node of a tree denotes a separate expert, with loss zero exactly on the node's set $Z$ and one elsewhere. Start at $Z=[T]$. At every node, for every kept $q=(a,t)$ with $t\in Z$, attach $T$ distinct children each with set $Z\cap E_q$. Do not merge equal columns. Along a branch each later edge's target belongs to every earlier edge's view, hence is strictly earlier in time. Reversing the edges gives a sequence as in the claim. Depth is therefore less than $3Lk$. There are at most $MT^2$ children per node, so the base-two logarithm of the number of nodes is at most
+$$
+ 3Lk\log_2(1+MT^2)\le 3Lk(1+2n+nL/8)\le B/n
+$$
+for large $m$, using $k\le2B/n^4$, $L\le n/(256m)$ and the parenthesis at most $n^2$. Thus the tree fits the already fixed dimension. Fill unused positions with all-one loss columns.
+
+Uniformly permute all named columns once, independently of the tape. Fix any tape and kept decision $q=(a,t)$. Partition the columns by their entire restriction to $E_q$. In each class every zero at $t$ has $T$ children in the same class with a one at $t$, since $t\notin E_q$. These children are distinct for distinct parents. Conditional on the observed matrix on $E_q$, the names within each pattern are uniformly permuted. Thus every coordinate has conditional expected loss at least $T/(T+1)$, as does the actual mixture. The root pays zero and every other loss is nonnegative. Averaging over tapes and permutations gives expected regret at least
+$$
+ \frac{T}{T+1}\left(T-\alpha T-\sqrt T-4T^{239/256}\right).
+$$
+Some one permutation attains this in expectation over the tape. This produces a fixed joint table for the policy. Finally $Q+B\ge B$ and $\ln d=(B/n)\ln2$ give the stated benchmark. The argument used the number of distinct prints, not the one-per-end restriction. $\square$
+
+The proof only requires blindness of assignment and publication, not of predictions. A value-dependent choice that relays information through the public schedule is outside this result. [Review and AI credit](../../experiments/paid-square-structural-preflight.md#review-colt). Proposed, unstarted: For two experts, can a uniform blind selectable policy attain the full-budget curve with only logarithmically many fair bits?
 
 ## AI usage (draft for author review)
+
+For the randomness lower bound Hermes (gpt-6.3-astra) developed the calendar, weighted pruning, tree construction and draft. The AI integrator independently checked the physical cover, cross-schedule chain argument, dimension cost and symmetrization against fixed tables and compared the primary controls. Written proof only; author and priority review outstanding.
 
 For the arbitrary-dimension extension Hermes (gpt-6.3-astra) developed the joint service and entropy proof, ran consistency checks and drafted the proposition. The AI integrator reconstructed the run, replay, dependence and lower-bound arguments, independently enumerated small services and checked primary sources. No human validation implied.
 

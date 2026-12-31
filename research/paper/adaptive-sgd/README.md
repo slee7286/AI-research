@@ -46,6 +46,7 @@ Both conclusions hold together for the fixed instance in 2 and the rule in 1. Th
 
 | Claim | Evidence and contribution | Reversal or limit |
 |---|---|---|
+| Structural preflight, D8 | [Active math prime](active-prime.md), rejected at reconciliation | A real implicit script is absent from the primary projection. No fixture verdict or mathematical change. |
 | Distinct edition, D8 | [Notice works; assembly fails](notice-build.md). No PDF from the fixed sequence. | Separate style sentinel from display grammar. Neither source defect refutes the theorem. |
 | Factor lineage | Ou–Wang, 2609.32729v1, Thm 3.1 and (A.4) pulse spacing in expectation. OPW, 2611.24151v1, Thm 4.1 and App. E for step-visible shocks. | Do not claim arbitrary-rate spacing or a new dichotomy. The paid all-policy transfer must stand separately. |
 | First physical copy, D8 | [Rejected](first-print.md) on p.1 before proof reconciliation. Body length alone is insufficient. | New anonymous edition and full review required; no inference about later checks. |
@@ -62,7 +63,9 @@ Both conclusions hold together for the fixed instance in 2 and the rule in 1. Th
 
 ## Readiness
 
-**31 December · [New D8 build rejected](notice-build.md).** A fresh stock control prints the required notice. The integrator’s distinct main-first assembly fails on a tagged raw display in the mechanically attached appendix, before the complete PDF exists. This is a source failure, not evidence against either paid implication. Do not repair or rescore either edition. No page, reconstruction, disclosure or author clearance. [Review and AI credit](../../experiments/notice-safe-paid-proof-recovery.md#review-adaptive-sgd). Proposed, unstarted: D8: Can a proof-free stock preflight cover every interface used by the anonymous pair and reject both known defect classes before risking another edition?
+**31 December · [Structural preflight rejected](active-prime.md).** The frozen projection erases a real active character at 14 math sites, including its implicit script and lookahead. Agreement on explicit scripts and all tagged owners is insufficient. Stop before a fixture or mutations. The researcher's trace exposed the integrator's omission; no article reading, build, D9 test, proof downgrade or clearance. [Review and AI credit](../../experiments/paid-square-structural-preflight.md#review-adaptive-sgd). Proposed, unstarted: D8: Can one closed, typed intermediate representation account for every public structure and binding in both directions without consulting payloads or producing an edition?
+
+**31 December · [New D8 build rejected](notice-build.md).** A fresh stock control prints the required notice. The integrator’s distinct main-first assembly fails on a tagged raw display in the mechanically attached appendix, before the complete PDF exists. This is a source failure, not evidence against either paid implication. Do not repair or rescore either edition. No page, reconstruction, disclosure or author clearance. [Review and AI credit](../../experiments/notice-safe-paid-proof-recovery.md#review-adaptive-sgd).
 
 **31 December · [First physical edition rejected](first-print.md).** The stock review notice visibly prints a missing corresponding-author diagnostic on p.1, lines 050–051. Review mode hides the value, not the missing-marker error. Stop there: neither paid clause was refuted and neither was independently recovered from print. No clearance or repair. [Review and AI credit](../../experiments/paid-endpoint-first-print-audit.md#review-adaptive-sgd).
 
