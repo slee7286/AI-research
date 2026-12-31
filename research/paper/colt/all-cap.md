@@ -183,7 +183,7 @@ For the explicit constants, hide $h=\lfloor\sqrt n\rfloor$ uniform suffix labels
 
 **Proof.** Reserve capacity when the blind batched rule selects a label. Enqueue only these labels and print one whenever possible. Its routing and admissions depend on metadata and the tape, so keep them unchanged. Before the switch retain the private algorithm. Afterwards, if behind, play the half mixture; otherwise replay the *virtual* public solves chronologically, restoring prints to their original batches. Use only the public prefix available to each virtual solve, never actual past suffix actions. Fresh suffix issuers and an oblivious table make the recovered prediction exact. Each prediction made while behind is bracketed by two consecutive prints: the previous end left positive stock, and the current end can serve it. Charge to the second print injectively, losing at most $B-1=o(T^{7/10})$ in total. The main lower bound transfers by inclusion. The [direct proof](../../proofs/selected-service.md) also establishes the constants $1/(96\sqrt 5)$ and $23/2$ by a private-view test and a clipped scalar policy. The additive charge need not be sharp when the budget is large.
 
-[Review and AI credit](../../experiments/paid-endpoint-redundancy-audit.md#review-colt). Proposed, unstarted: Can a blind publisher preserve square-root regret with selectable unit service when B equals T?
+[Review and AI credit](../../experiments/paid-endpoint-redundancy-audit.md#review-colt).
 
 **Proof of the upper bound.** Write $g_s=\ell_{s1}-\ell_{s2}$. The publisher computes a deterministic target probability of expert one. It neither observes nor needs the actions used to realize that target.
 
@@ -264,7 +264,87 @@ On $N\le B$ the two runs coincide, including exact fill. Otherwise all later cha
 
 The [earlier two-thirds bound](../../proofs/fifo-timing.md) and the [existential derivation](https://github.com/slee7286/AI-research/blob/994e5daba79a94c6ecb91d6763917f24b8f3b5fc/research/paper/colt/all-cap.md#L164-L219) used this same informed publication convention. Here a deterministic online score replaces the posterior and only its threshold crossing is communicated. We use the order program of Gatmiry and Schneider for analysis, not their offline allocation. Unlike gradient coding, the bit describes a prediction. [Review and AI credit](../../experiments/square-oracle-multiplier-audit.md#review-colt). See the [matched replay and counterfactual checks](../../proofs/fifo-transcripts.md) for the information comparison. [Review and AI credit](../../experiments/paid-feedback-quantifier-bridge.md#review-colt).
 
+### Selectable service with full allowance
+
+**Proposition.** Keep the blind selectable protocol above, now with $B=T$, two experts, $T\ge256$ and physical $U\le2\sqrt T$. Write $V_{\rm sel}$ for its minimax expected regret and $V_{\rm full}$ for the value with simultaneous publication allowed. Then
+$$
+\frac{\lfloor\sqrt T\rfloor}{2}\le V_{\rm full}\le V_{\rm sel}\le 4+56\lceil\sqrt T\rceil.
+$$
+One policy per horizon suffices on every fixed joint table of binary pairs and dates; it uses at most $\lfloor T/2\rfloor$ prints on every tape. The conclusion compares worst-case orders, not losses on each graph.
+
+**Proof.** Pair consecutive *returns*, not consecutive issues. The second return in a pair makes one publication job ready. This creates service slack without requiring an issuer to predict a future delay. We first bound the motion lost to waiting for the partner and then to waiting for the print. We use the physical order program of Gatmiry and Schneider (2407.00571v1, §3.2, (3)), not advance knowledge of its solution. The prediction argument specializes the scalar field and motion estimate in the informed FIFO proof above, but here **only the acting issuer** computes the field, from public data.
+
+**1. Publication and effective observations.** Use a fresh issuer at every play, leaving every private delivery intact. After prediction and the private deliveries at end $t$, append the public arrival labels in increasing order to the stream. Group consecutive labels of the stream in pairs, carrying at most one unmatched label across ends. Enqueue each newly completed pair in stream order. After these admissions, even at an empty arrival end or at $T$, serve the oldest waiting pair if any. Print exactly one member, selected by an independent fair bit at the fixed address of that pair's ordinal; discard the other from service. Otherwise remain silent. This uses opaque records, not values, predictions, issuer states or a variable tape position. It never serves a label twice. If $T$ is odd the final singleton is label $T$ itself and is not printed.
+
+For a pair $j$ let $c_j$ be its completion end. Give both members the same effective date $d_s$: the service end if served, $T$ otherwise. Give a singleton date $T$. These dates are only notation for analysis. Before play $t\le T$, the already served pairs are exactly those with $d_s<t$; the public timed labels and previous prints identify these pairs and both their members. All other previously issued labels are treated as pending, including any unmatched return. No future pair, terminal stock size or date is needed.
+
+Put $g_s=\ell_{s1}-\ell_{s2}$. For the proof assign bits also to unserved pairs. Set $y_s=g_s$ for the chosen member of each pair, $y_s=0$ for its partner, and $y_T=g_T/2$ for an odd singleton. Thus $|y_s|\le1$. Whenever $d_s<t$, the chosen difference and the other member's **assigned zero** are known; this does not assert that the other true difference vanishes. No play needs $y_s$ with $d_s=T$. There is no terminal flush.
+
+Fix the whole table and one hindsight-best mass $u\in\{0,1\}$ on expert one. Let $x_s$ be the played mass, computed below using only preceding public observations and ignoring unused bits. Pair membership and service times are then fixed by dates. The bit of the pair containing $s$ has not been used by decision $s$, since its completion is no earlier than $b_s\ge s$. Holding all other bits fixed leaves $x_s$ unchanged. Hence
+$$
+\mathbb E\mathcal R=\mathbb E\sum_s g_s(x_s-u)=2\mathbb E\sum_s y_s(x_s-u). \tag{S1}
+$$
+No independence of the two marks within a pair, or of losses and dates, is required. It would not suffice to center the estimate at a prediction made after service.
+
+**2. The price of repeated bursts.** For any real sequence $h_1,\ldots,h_T$ denote its Euclidean norm on an index set $I$ by $q(I)$ and its full norm by $Q$. We claim
+$$
+\sum_s q([s,d_s])\le (3U+\sqrt{\lfloor T/2\rfloor})Q\le 7\sqrt T\,Q. \tag{S2}
+$$
+All intervals here are on integer ticks. Split a paired member's interval at $b_s$ and $c_j$ into $[s,b_s]$, $(b_s,c_j]$, $(c_j,d_s]$ and add the three norms as an upper bound. The singleton has only the physical part. For the first parts, take an optimal physical allocation $\lambda$. Summing $\lambda_{Ps}q([s,b_s])$ over labels on row $P$ costs at most $\|\lambda_P\|_2 Q$ by disjointness and Cauchy–Schwarz. This uses all physical columns, including unprinted ones. For the second parts only the first member can wait, and these half-open waits are disjoint across pairs even at ties. Their total is at most $\sqrt{\lfloor T/2\rfloor}Q$.
+
+Partition the actual print ends into maximal runs $R=[a,e]$ of consecutive prints. Let $m_R=e-a+1$ and let $n_R$ count pairs **completed** during this run, not just those served. No stock enters from a preceding silent end, though one unmatched label may do so. Thus $n_R\ge m_R$. Every completion belongs to a run, and each service tail $(c_j,d_s]$ lies in its completion run: the policy cannot be silent with a waiting pair. This includes pairs still waiting at $T$.
+
+Let $W_R=\{s:s\le a,\ b_s\in R\}$. At least $2n_R-1$ labels arrive in $R$, since at most one of the paired arrivals can precede $a$. At most $m_R-1$ of these labels can have been issued **after** $a$. Therefore
+$$
+|W_R|\ge 2n_R-m_R\ge n_R. \tag{S3}
+$$
+Each physical interval in $W_R$ contains $a$; the sets are disjoint across runs by return date. For each row $P$ the vector $(\sum_{s\in W_R}\lambda_{Ps})_R$ has norm at most $\|\lambda_P\|_2$, since at most one of the columns in each set can occur on that row. Summing vectors and using the unit columns gives $\|(n_R)_R\|_2\le\|(|W_R|)_R\|_2\le U$. Thus the service tails cost at most
+$$
+2\sum_R n_R q(R)\le 2UQ,
+$$
+which proves (S2). The squared sizes of entire runs are paid by distinct physical columns, not by a separate unit of regret at every backlogged prediction.
+
+**3. Public scalar prediction.** Set $L=\lceil\sqrt T\rceil$, $H=112L$, and $G_t=\sum_{d_s<t} y_s$. Write $h_i=x_{i+1}-x_i$ and, for $s\le t\le d_s$, define
+$$
+v_{s,t-1}^2=T^{-2}+\sum_{i=s}^{t-1}h_i^2,\qquad
+D_{s,t}=\frac{x_t-x_s}{\sqrt{(x_t-x_s)^2+v_{s,t-1}^2}}.
+$$
+Play $x_t\in[0,1]$ satisfying
+$$
+F_t(z-x_t)\le 1/T\quad(0\le z\le 1),\qquad
+F_t=\sum_{s<t\le d_s}D_{s,t}-G_t-H(x_t-1/2). \tag{S4}
+$$
+The current label would contribute zero. To try $p$ at $t$, replace $x_t$ by $p$ throughout, including in the last squared movement $(p-x_{t-1})^2$ for each older pending label. At $t=1$ the sum is empty. Previous masses are recovered by chronological replay of this deterministic rule using only the public prefixes available at the respective decisions. No other issuer's action is read. Inductively these computed masses equal the actual masses, since every issuer is fresh and uses exactly this procedure.
+
+For completeness take a dyadic denominator $D$, the smallest power of two at least $16T^3$. Truncate each normalized summand toward zero to a multiple of $1/D$, leaving the linear terms exact. Choose zero if its computed field is nonpositive, else one if its computed field is nonnegative there. Otherwise bisect to adjacent grid points with positive left and nonpositive right field and return the left. No monotonicity is needed. Normalizing nonzero vectors $a,b$ changes them by distance at most $2\|a-b\|/\|a\|$ between their unit vectors, by adding and subtracting $b/\|a\|$. Apply this to $(p-x_s,\sqrt{T^{-2}+\sum_{i=s}^{t-2}h_i^2},p-x_{t-1})$ to get Lipschitz constant $3T$ per summand. Thus the field error is at most $T/D$ at the grid points, and the endpoint test or bracket gives (S4) since $(T+3T^2+H)/D\le1/T$. Squared radii have common denominator $T^2 D^2$ on the grid; integer comparisons of squares suffice for truncation. Replay takes polynomial bit time and needs no extra random bits.
+
+**4. Regret.** Append $x_{T+1}=u$ only for analysis, so $Q^2=\sum_{t=1}^T h_t^2$ includes the comparator edge. For one active interval put $w=x_t-x_s$, $v=v_{s,t-1}$, $h=h_t$, $v'=\sqrt{v^2+h^2}$. For $b=(w,v,0)$, $a=(w+h,v,h)$ let $D_{s,t}$ and $D'$ be their respective first normalized coordinates (old and new). Project $a-b$ on $a/\|a\|$ and use the normalization bound to get
+$$
+\|a\|-\|b\|\le D'h+h^2/\|a\|\le D_{s,t}h+4h^2/v'\le D_{s,t}h+8(v'-v).
+$$
+Indeed $\|a-b\|=\sqrt2|h|$, $\|a\|\ge v'$ and $h^2=(v'-v)(v'+v)$. Telescoping from $s$ through $d_s$ gives
+$$
+|x_s-x_{d_s+1}|\le 1/T+\sum_{t=s}^{d_s}D_{s,t}h_t+8q([s,d_s]).
+$$
+This includes immediate labels and all terminal stock. The released part starts strictly after service, so
+$$
+\begin{aligned}
+\sum_s y_s(x_s-u)
+&=-\sum_t G_t h_t+\sum_s y_s(x_s-x_{d_s+1})\\
+&\le 1+56\sqrt T\,Q+\sum_t(F_t+H(x_t-1/2))h_t\\
+&\le 2+56 L Q+H/8-HQ^2/2\\
+&\le 2+28L .
+\end{aligned}
+$$
+The second line uses (S2); the next uses (S4) with $z=x_{t+1}$ and $2(x_t-1/2)h_t=(x_{t+1}-1/2)^2-(x_t-1/2)^2-h_t^2$. The last line completes the square. Now (S1) proves the upper bound without conditioning on the queue or on a future sampled value.
+
+**5. Comparison.** Simultaneous publication can simulate unit service, or reveal every return and let issuers ignore the extra values. For the other direction, specialize the delay lower bound to a zero immediate prefix followed by $w=\lfloor\sqrt T\rfloor$ labels all due at end $T$. A prefix chain and $w$ singleton rows cost at most $\sqrt{T-w}+w\le2\sqrt T$ (zero-pad and merge if necessary). Use a fair bit to choose between repeating $(1,0)$ and repeating $(0,1)$ in the last block. No public or private history through its last prediction can see the bit; even play $T$ precedes those deliveries. Hindsight pays zero. Averaging gives expected regret $w/2$ and hence one fixed table for each policy before its tape is drawn. This lower bound holds even with full publication. $\square$
+
+[Review and AI credit](../../experiments/anonymous-paid-destination-crosswalk.md#review-colt). Proposed, unstarted: Does blind selectable unit service match the unrestricted minimax order uniformly in the sharing budget at the two-expert physical cap?
+
 ## AI usage (draft for author review)
+
+For the full allowance proposition, Hermes (gpt-6.3-astra) developed the pairing policy, motion bound and proof and ran finite queue checks. The AI integrator checked conditional unbiasedness, derived the physical crossing count and terminal-stock charge independently, checked the scalar calculation and edited the text. The allocation and earlier scalar method are not claimed anew.
 
 Hermes (gpt-6.3-astra) was asked to separate the unit-service restriction from FIFO order. It developed the admission rule, replay, alternative scalar policy and lower-bound checks. The AI integrator independently checked the queue charge, information sets and regret derivation and edited the proposition. Human verification and approval remain outstanding.
 
