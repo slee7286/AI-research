@@ -432,7 +432,17 @@ Let $D=\lceil\log_2 d\rceil$, and lift each mixture halfway to uniform for the p
 
 The delay Taylor remainder costs at most a constant times $V$ by using the smaller of a linear and a quadratic estimate. The lag leaves two uncharged diagonals, but the physical chains still give $\sum_t V_{t-2}h_t^2\ge V^3/(3U^2)-4V$. This absorbs the linear cost at order $U\sqrt D$. The remaining entropy penalty pays for the latest batch by a conditional log moment, not by assuming the next play independent of the batch. Couple to the censored run only after the expectation estimate. The [full proof](../../proofs/lagged-entropy.md), steps 1–8, includes the label-by-label telescope, the hard-budget coupling, public replay, integer precision and bit lengths. The algorithm is polynomial, not claimed practical. $\square$
 
+### What can a fresh predictor reconstruct?
+
+The private prefix is not a public algorithm. Two runs can agree on all assignments, release times and published vectors yet disagree on a private weight. This does not change when the switch occurs: the number pending is the number issued through the current decision less the number returned strictly earlier. After the switch the suffix uses no private prefix weight or loss. Reconstruct from the first crossing even if congestion subsequently falls.
+
+Here is the order of operations for suffix decision $i$. Use printed suffix losses returned strictly before $i$, with their inverse sampling weights. Use pending centers other than $i$ and radii updated only through motion $i-2$. Solve with the fixed rational tie rule. Now add the motion from $i-1$ to $i$ to the labels that were pending **at** $i-1$, not just those still outstanding. In particular, a label returned immediately after $i-1$ can affect the new loss sum at $i$ but first contributes this motion to the penalty at $i+1$. A fresh predictor can therefore replay by induction. At intermediate budgets, publication within a release batch proceeds by label until the cap is reached. Even an exact fill triggers the fixed fallback on the next play. No suppressed loss or future mark is needed to detect that event.
+
+This argument uses equality of public histories for suffix play only. The [decoder proof](../../proofs/decoder-replay.md) charges the arithmetic of replay from scratch, including all release batches. For the regret calculation only the **current** play in the uncensored run precedes the returning marks. Factoring the next play out of a conditional expectation would not be valid.
+
 ## AI usage (draft for author review)
+
+For the lagged many-expert theorem, Hermes using gpt-6.3-astra was asked to break local replay and the bit and regret bounds. It reconstructed the decoder, proposed stress tests and drafted analysis. The AI integrator checked the private prefix exception, timing of old pending sets, batch dependence, rounding and hard cutoff and edited this account. This is not independent human verification.
 
 Hermes using gpt-6.3-astra was prompted to replace the many-expert minimax array by a computable policy under the same information and publication restrictions. It proposed the lagged lifted potential, derived the delay, sampling and bit bounds, wrote finite checks and drafted the argument. An AI integrator reconstructed the signs, lag, sample dependence, local replay and precision argument and edited the proof. Human review is outstanding.
 
