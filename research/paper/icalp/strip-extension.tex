@@ -1,0 +1,110 @@
+% Reviewed, not typeset. Separate fragment for insertion in root-track-a.tex immediately after P.4, before \end{document}.
+% Keep P.1--P.4 as the baseline proof and the source of the nonroot primitive.
+\subsection*{P.5 A second batching step at the root}
+\textbf{Strengthening.} The theorem of Appendix P holds, with the same accuracy and peak space, for every known integer
+\[
+  1\le L\le 2^{(\log_2 W)^{2/3}}.
+\]
+Indeed $d\le(\log_2 W)^{2/3}+1$, so $d^3\le8N^2$ and $L\le D<W$ for all sufficiently large $W$. We no longer use $d^2=O(N)$. We change only the large scales of the unordered period root; the ordered part is P.4.
+
+All unmarked logarithms for the coding parameters are binary. At each call, counters and error floors are in the input units of that call until conversion back to mass. A predecessor or successor used below is a live leaf end, not an end from a retired map.
+
+\paragraph{Why use two batches?}
+The old large banks allow $O(d)$ masses of $O(d)$ bits at each of $O(N)$ scales. Shortening a group alone still leaves the cost of rounding over a history that can sweep through $D$ positions. We first turn the input into coarser units using P.1's original batches, without storing their increments permanently at the leaves. We then batch these units separately in intervals of a shrinking prefix. Only a limited number of intervals can affect a given boundary before it disappears. This permits a second, much coarser rounding. The first rounding also ensures that counters inside the second set of children need not count up to $W$ in units of one.
+
+\paragraph{Calls used as subroutines.}
+Use the exact period root for $d\le128$. Otherwise let $p=\lceil\log d\rceil$, $G=2^{p+8}$, $e=6p$, $c=\lceil\sqrt d\rceil$ and $R=2^c$. Then $c\ge12$ and $d\ge10c$ by $d\ge(c-1)^2+1$. Keep P.1's $G$ smallest positions with multiplicity, all direct scales from $G$ through $D/2$, and the split, freeze and deletion rules at every scale. In particular a newly split pair starts at zero, frozen masses stay at the former right end, and the first leaf reaching cumulative $2B$ and all later leaves are removed after splitting. Aggregate coincident ends for this test. The tests never gate insertions. We write $E_B(x)$ for the stored mass through a live cut $x$ as before.
+
+Both kinds of batch below use \emph{nonroot} calls of P.1--P.3, starting at dimension $e$, with the nonroot parameters thereafter. The sum of their error increments along any one path is at most
+\[
+ \eta=16/(3\cdot129^2)<1/1024
+\]
+by P.2, without a root increment. More explicitly, for batch mass $M$, input unit $w$ and output quantum $q$, all powers of two with $w\le q\le M$, call $(e,\log(M/w),\log(q/w))$ on one rank per input unit. Freeze a sorted distinct list of coordinates and send each input to the rank of the first coordinate not smaller than its position, admitting only positions covered by the list. At any listed coordinate this preserves the true cumulative count of admitted units. Finish the last insertion including all descendant flushes. Clip cumulative replies to $[0,M/w]$, take running maxima and round down to multiples of $q/w$; convert to mass by multiplying by $w$. Starting from zero, this gives a nondecreasing vector $Y$ of total at most $M$. For true batch mass $C$ through any listed coordinate,
+\[
+ (1-\eta)C-\rho\le Y\le (1+\eta)C+\rho,
+ \qquad \rho=\begin{cases}0&q=w,\\2q&q>w.\end{cases}                 \tag{2}
+\]
+This is P.2's monotone-envelope argument in units of $w$; at $q=w$ integrality forces zero at a true zero. Consecutive differences place nonnegative mass at the listed coordinates. We never require relative accuracy of a difference.
+
+\paragraph{Outer batches.}
+Group exponents $d,\ldots,N$ in consecutive chunks of width $d$, shortening the last if needed. For a chunk $[a_0,h_0]$ set
+\[
+ A_0=2^{a_0},\quad H_0=2^{h_0},\quad K_0=A_0/D,\quad
+ u_0=\max(0,a_0-3d-(h_0-a_0)),\qquad q_0=2^{u_0}.
+\]
+Every chunk independently sees every original input. Use $(M,w,q)=(K_0,1,q_0)$ with the union of all live leaf ends in the chunk. Reject positions beyond the last end, including all positions if empty. From batch start until the child is read no partition in that chunk changes. Instead of adding its differences directly to the banks, offer them as individual atoms of mass $q_0$ at their coordinates in increasing order to \emph{each} subgroup below. Keep the old list and vector through the last use even while processing an atom changes a partition. Finish this transfer before the next original input. Only then reset and remap. An incomplete outer batch produces no atoms.
+
+\paragraph{Strips and inner batches.}
+Partition each chunk into consecutive subgroups $[a,h]$ of width at most $c$, shortening only the last. Write $A=2^a$, $H=2^h$, so $H\le 2^c A$. Set
+\[
+ K=A2^{-4c},\qquad q=A2^{-10c},\qquad \lambda=a-u_0.
+\]
+Here $d\le\lambda<5d$ since $a_0\le a\le h_0<a_0+d$ and $u_0\ge a_0-3d-(h_0-a_0)$. Thus $q_0\le q\le K$. An inner batch uses $(M,w,q)=(K,q_0,q)$, with call exponents $n=\lambda-4c$ and $f=\lambda-10c$.
+
+Let $F$ be the maximum live end in this subgroup, zero if empty. It never increases. Decompose $[1,F]$ into at most $c+1$ disjoint intervals, called strips, by reading $F$ in base $R$ from the highest digit down, including place $c$ since $D\le R^c$. At place $i$ with nonzero digit $z_i$, put
+\[
+ t_i=R^{i+1}\lfloor F/R^{i+1}\rfloor,\qquad I_i=(t_i,t_i+z_i R^i].
+\]
+A strip lasts as long as $(i,t_i,z_i)$ is unchanged, regardless of changes to lower digits or to individual partitions. When it disappears, discard its incomplete batch without a flush. Never restart an unchanged strip merely because another strip changes.
+
+Reject atoms beyond $F$; route each other atom to its unique strip. One child per strip serves all scales of this subgroup. On the first atom of a batch, freeze the union of subgroup leaf ends lying in the strip, adjoining the strip's right end. Keep that list until completion or discard, even if other strips change the partitions. Both kinds of list fit dimension $e$: with $C_d=1+2G+d\le3G$ as in P.1, there are at most $d C_d+1\le3\cdot2^{5p}+1\le2^e$ coordinates. Indeed the capacity argument uses only the split threshold $\tau=B/G$, the stable mass bound and the single frontier, not the batch distribution.
+
+At inner completion use (2) on this \emph{old} list. For each scale in the subgroup, send each difference at coordinate $z$ to the \emph{current} live leaf containing $z$, ignoring it if $z$ is past that scale's frontier. Use the same vector throughout. Accumulate all increments before splitting or pruning; they sum to at most $K$ per scale. Complete splits and deletions, update the strips, and only reuse a map after the last read. In particular another strip can retain an older map. An active nonsingleton receives less than $\tau+K$ over its lifetime, including the last addition. Do not flush partial batches on queries or closure.
+
+\subsection*{P.6 Moving cuts across both transfers}
+\paragraph{A strip count for one right boundary.}
+During any interval of time with $F\ge y\ge1$, at most $T=(c+1)2^c$ strip lifetimes intersect $[1,y]$. In fact at place $i$ intersection implies $t_i<y\le F<t_i+R^{i+1}$, fixing $t_i$ uniquely. Each nonzero digit gives a contiguous range of possible $F$ and cannot recur after being left. This argument counts all strips meeting the prefix, not just the one containing $y$.
+
+\paragraph{Inner estimate.}
+First regard the offered atoms of a subgroup as an arbitrary stream, including those rejected. Work up to a hypothetical first strip lifetime receiving mass $4H$, counting across child resets, or the end if earlier. Fix a positive cut $x$ still live at scale $B$; allow the instant after splitting just before pruning. At each atom offer take the predecessor $l$ and successor $v$ of $x$ among that scale's leaf ends \emph{before} the offer, with equality allowed and predecessor zero available. Let $Z_-$ and $Z_+$ sum the masses of offered atoms whose positions are respectively at most their then $l$ and at most their then $v$. The actual offered prefix at $x$ lies between these sums. Since $v\le F$, no atom counted in either sum was rejected.
+
+There are at most $d+1$ phases in which $(l,v)$ is constant: if $l<v$, only a split of the leaf strictly crossing the cut can change the pair while $x$ stays live, at most once at each nonsingleton depth. Once $x$ is an end it remains one. Use the pre-split pair for the batch that causes a split. Put $J_*=(d+1)T$. We claim
+\[
+ (1-\eta) Z_+-\Delta_B\le E_B(x)\le(1+\eta) Z_-+\Delta_B,             \tag{3}
+\]
+where
+\[
+ \Delta_B=d(\tau+K)+\bigl[J_*+d(c+1)\bigr]K+8J_* H 2^{-6c}.
+\]
+To see this, account for the following disjoint types of contributions.
+\begin{enumerate}
+\item For a completed inner batch entirely within one phase, the two boundaries are the same at snapshot and application. Within the strip they are listed if needed; to its left use zero and at or beyond its right end use the total. Thus the mass added through $x$ is the estimate through $l$. The estimate through $v$ differs only by the increment of the current crossing leaf, or by zero at equality. No mass through $x$ was subsequently erased. Across all such batches the gap is at most $d(\tau+K)$ by the crossing lifetimes, even if some of their ends vanished. Batches wholly to the right of $v$ contribute nothing on either side. By the strip count with $y=v$ in each phase there are at most $J_*$ relevant strip--phase pairs. Each has at most $4H/K$ completed batches, so the cumulative rounding allowance on either side of (2) is at most $J_*(4H/K)2q=8J_*H2^{-6c}$.
+\item A completed batch spanning a change of pair need not preserve the two cuts. At each change at most $c+1$ batches are outstanding. Hence at most $d(c+1)$ such batches can finish. Charge $K$ each on either side: its added mass is at most $K$ and its input mass is $K$. Do not use (2) at a new boundary for such a batch.
+\item A strip lifetime leaves at most one discarded or still pending partial batch. If it contributes to $Z_+$, it met $[1,v]$ in some phase. Hence at most $J_*K$ mass need be allowed for these omissions. This includes strips shortened by a retreat, but not a reset of an unchanged strip on every retreat.
+\end{enumerate}
+These charges give (3). In particular, writing $P'$ for the true offered prefix, $|E_B-P'|\le\eta P'+\Delta_B$. Since $d\le c^2$, $H\le 2^cA$ and $B\ge A$,
+\[
+ \Delta_B/B\le 1/256+4(c^2+1)(c+1)2^{-3c}<1/256+1/1024.
+\]
+Indeed $d+d(c+1)\le2J_*$ and $3+8\cdot2^{-c}\le4$; the final extra term is below $1/1024$ at twelve and decreases thereafter.
+
+This also removes the hypothetical cutoff. Before each accepted atom, the right end $y$ of its strip is covered by a scale $B'\le H$. Stability gives $E_{B'}(y)<2B'$, hence $P'(y)<3B'$. All earlier admissions of this strip lifetime were through this same $y$, even if the covering scale changed. Adding $q_0\le K<H$ cannot reach $4H$. Use the preceding stable state even for an atom that destroys its own strip.
+
+\paragraph{Returning to the original input.}
+Now work through a hypothetical first $4DH_0$ original admissions of one outer chunk. By P.2's rounding calculation, (2) for the outer batches costs at most $8K_0$ on either side: when $q_0>1$ use $q_0=K_0 A_0/(D^2H_0)$ and at most $4DH_0/K_0$ completions. For the same still-live cut let $P=P(x)$ count the original inputs. In each completed outer transfer with no change of pair, the old list includes both positive boundaries. The corresponding contributions to $Z_-,Z_+$ telescope to the outer estimates through $l,v$. Their underlying true counts bracket the original batch prefix at $x$, since all original inputs through $x$ were admitted. At most $d$ outer transfers see a pair change. Allow also one partial batch or transfer in progress, including the triggering input in $P$ at a pre-deletion instant. Each exceptional batch costs at most $K_0$ on either side by clipping and its input cap. Therefore
+\[
+ Z_-\le (1+\eta)P+(d+9)K_0,\qquad Z_+\ge(1-\eta)P-(d+9)K_0.
+\]
+Substitute in (3). Since $(1+\eta)(d+9)K_0/B\le2(d+9)2^{-d}<1/1024$ for $d\ge129$, we get
+\[
+ |E_B(x)-P(x)|\le\beta P(x)+\alpha B,
+ \qquad \beta=(1+\eta)^2-1<1/256,\qquad \alpha=1/128.                 \tag{4}
+\]
+The direct scales obey this too by P.2. A stable live cut has $P<3B$. Immediately before each original admission at $j$, a scale in this chunk covers $j$, so fewer than $3H_0$ earlier inputs were at $j$. Thus there are at most $3DH_0$ admissions, ruling out first excess without depending on a persistent child rank.
+
+At deletion triggered by $[u,v]$, a singleton sees at least $2B$ through $u$. For a nonsingleton only it and ancestors ending at $v$ can charge $(u,v]$; their lifetime total is at most $d(\tau+K)\le\alpha B$ (use $d\tau$ directly on unit scales). Thus $E_B(u)\ge(2-\alpha)B$ before deletion, so $P(u)>B$ by (4). Every dropped cut remains above $B$ and the top scale cannot drop a required cut. As in P.2, after failure of the exact test $P\ge G$, and at any later first live scale $P>B/2$ by the preceding deletion, including the switch to $D$. Returning the first live estimate therefore costs at most $\beta+2\alpha<1/32$ relatively. The zero cut and zero count are exact.
+
+\subsection*{P.7 All simultaneous residents}
+\paragraph{Banks and coordinate snapshots.}
+Store the shape of a scale by the tree spanned by its live leaves. Its internal vertices either have a surviving frozen entry (fewer than $2G$) or cross the unique frontier (at most $d$). Use a traversal with constant-bit tags for absent children, internal vertices and leaves, with an empty-tree flag. Dyadic halving recovers all coordinates by scans. Thus a shape costs $O(d)$ bits, even for a long unary path. Store active masses at leaves and surviving frozen masses separately at their vertices, including repeated ends. Old, split and rebuilt shapes have the same order of size. On a large scale, masses are multiples of the subgroup's $q$ and transient totals are below $2B+K$; $B/q\le 2^{11c}$, so $O(c)$ bits per mass suffice. The large banks cost $O(Ndc)$ bits. The exact test and direct scales still cost $O(d^2+d^3)$ bits.
+
+A frozen list needs only copies of the corresponding \emph{shapes}, not their masses. For a strip also keep its two limits. Reconstruct the restricted distinct union by scanning. All outer snapshots cost $O(Nd)$ bits. Even copying all subgroup shapes for each of its at most $c+1$ simultaneous inner snapshots costs $O(Ndc)$ bits overall, with no assumption that a stale boundary is still live. Only the flushing chunk needs an expanded outer list and vector: $O(d^2)$ entries of $O(d)$ bits by P.3's bound on $h_0-u_0+2$. Keep this scratch through all its inner updates. One expanded inner map and vector fit another $O(d^3)$ bits, since they have $O(cd)$ entries and use at most $O(d)$ bits each. Descendant flushes use their own blocks. No atom sequence or copy of a whole child subtree is needed.
+
+\paragraph{Children.}
+Count every block of P.3, even if dormant. A nonroot subtree with parameters $(r,n,f)$ has at most $(1-36/r)(n-f+1)+r^2$ blocks by the nonroot induction there. For the $O(N/d)$ outer children, the exponent range is at most $3d$ even for a short chunk and $e^2\le32d$. Hence $O(N)$ blocks of $O(N)$ bits suffice apart from their first clipped lists. As in P.3 the latter cost $O(Nd\log d)$ bits altogether: the input ranks of each such child belong to its one frozen map through its last read.
+
+There are $O(N/c+N/d)$ subgroups including all tails, hence $O(N)$ strip children. Each has exponent range $6c+1$ and $e^2=O((\log d)^2)=O(c)$, so has $O(c)$ blocks, not $O(d)$ blocks. Moreover it counts in units of $q_0$, with $n<5d$. If this first strip call is nonterminal, $e=6p>128$ implies $d>2^{21}$, hence $d\ge20c$ and $f\ge d-10c\ge d/2\ge e$. \emph{Omit its clipped test and list}: the first scale is $2^f$, already paid for by $\max(2^f,P)$ in the call's own units, and tests never gate updates. Exact terminals still use their exact counters. Below the first strip call the padded clipped universe is at most $(2e)^8$ and only decreases, so even with field widths the list costs a polynomial in $\log d$, thus $O(d)$ bits. The same bound covers the nonroot group banks of P.3. Exact calls use at most $2^{128}(5d+1)$ counter bits each in these trees.
+
+Reserve $O(d+\log(N+1))$ bits per strip-subtree block for its local words and addresses, including suspended cursors, raw replies and carries. These computations use the scaled units, not a separate $N$-bit mass per descendant. The interface can keep a constant number of full $O(N)$-bit words per strip and per outer group for exponent shifts, iteration and progress. Use fixed capacities and scans, with depth-first updates and resets only after last use; the polynomial layout needs only $O(\log(N+1))$ address bits with absolute constants. Thus the strip subtrees cost $O(Nc(d+\log(N+1)))$. Since $d^3=O(N^2)$, $dc=O(N)$ and $c=O(N^{1/3})$, all charges together fit $O(N^2)$ peak bits.
+
+Finally P.4 uses only $L\le D<W$, the two prefix orientations and their error bound. Process ties before closure and expire through equality even on silent ticks. The closed suffixes telescope after taking running minima; only the oldest surviving ordered bucket can straddle expiry. With the unfinished forward prefix counted only off closure, the factors remain at least $31/32$ and at most $(33/32)^2=1+65/1024$. Sum over the qualifying keys. Both orders for both keys in at most two open periods, the ordered buckets and emission scratch preserve the peak. No terminal flush, output readback or time bound is required. \hfill$\square$

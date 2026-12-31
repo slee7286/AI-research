@@ -1,5 +1,7 @@
 # A Sharp Summability Criterion for Almost-Sure Last-Iterate Convergence of Projected SGD
 
+**31 December · [anonymous candidate rejected](anonymous-audit.md).** Last main word on p. 5, both quantifier orders retained, but disclosure after references violates the example paper's stricter rule. Use the intersection of the call, author policy and template, not the permissive placement in the earlier credit note alone. No corrected print. Do not use the rejected file as the referral. Source order and author approval remain open.
+
 **31 December · human review required.** [Public passage and AI-use record](public-contribution.md). The joint source lacks the final disclosure and impact sections. Keep it separate from the referral. Check contributions personally before approving any wording.
 
 **31 December · separate preparation text.** [Joint I4 source](joint-credit.tex) and [two-way print audit](../../proofs/joint-credit.md). The proof credits an additional short sufficiency deduction; no change to the abstract or theorems. The referral below remains the only designated referral. The stand-alone addition below describes that older control, not a missing passage in the joint text.

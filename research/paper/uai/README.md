@@ -1,5 +1,11 @@
 # Group calibration with a fixed audit budget · UAI
 
+**31 December · [Sharp cost of uniform allocation](../../proofs/uniform-audit-penalty.md), written 2.** Optimize over all reports in both designs. For three groups, missing cell sizes $x<y<z$ on pairs 12,13,23 and full sizes $i m_i$, let $s=x+y$, $M=x+y+z$, $t=\epsilon^{-2}$ with $0<\epsilon\le1/24$. At simultaneous 90% coverage, paying for distinct people, the budgets for worst expected maximum width at most $\epsilon$ are
+
+$$B_N\asymp\min(M,t),\qquad B_U\asymp M\min(1,t/s).$$
+
+Uniform auditing reaches census order at the size of the smallest missing group; targeting does not until the full population scale. No private missing labels, rare-group no-hit premise or parametric missingness model is needed. A fixed-total comparison requires enough purchases locally even when a report uses the entire shared sample. This resolves the allocation separation, not a general adaptivity question. Reopen for an uncounted information channel or depletion error. Next test how simultaneous confidence costs interact with actual group counts as the number of groups grows.
+
 ## Which groups need the next label?
 
 The main question is how small the **worst-completion expected maximum interval width** can be at fixed simultaneous coverage. Require coverage for every binary completion, include failed reports in the expectation and count each distinct audit once under a hard budget. Compare uniform sampling, the best randomized design chosen in advance and adaptive allocation under the same information. Seek matching minimax bounds, locate the transitions as private and shared missing counts vary, and determine when targeting the next label changes the order. Private missing members already force a simultaneous precision penalty even for adaptive policies. Historical summed-width results below use a different loss. The fixed-rule examples are controls, not solutions to this optimization problem.
@@ -30,7 +36,7 @@ Why can joint reporting not remove this cost? Hide two separated totals in each 
 
 The same two order comparisons and explicit design hold if **each missing label belongs to at most two groups**. Known labels can overlap freely. In particular the first infimum above, $F$, satisfies $F/2560000\le B_A\le B_N\le3F$. The proof uses two distributions on completions, not two audit rounds. Assign each doubly held label an edge between its groups and maximize the number of edges crossing a cut. Each group retains at least half its missing labels as singletons or crossing edges. On either side these blocks are disjoint. Test the same policy separately on each side with the original denominators, paying a factor two in total budget. Because a retained block can be smaller, one must change the testing separation and stop comparing before either hidden count is depleted.
 
-[Full converse and construction](../../proofs/two-incidences.md). No private labels are required even in a dense graph. With unrestricted multiplicity, identical copies of a group can share a single estimate, so the sum cannot be universal. Next compare targeted precommitment with the best uniform-subset report under this same risk. Reopen on a shared-information or census-charge defect.
+[Full converse and construction](../../proofs/two-incidences.md). No private labels are required even in a dense graph. With unrestricted multiplicity, identical copies of a group can share a single estimate, so the sum cannot be universal. See the uniform penalty above for a strict separation under this same risk. Reopen on a shared-information or census-charge defect.
 
 ## A finite-cohort baseline
 

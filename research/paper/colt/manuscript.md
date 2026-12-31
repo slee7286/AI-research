@@ -326,7 +326,26 @@ Inductively every trial uses the same prior numerators, pending flags and printe
 
 Use label-ordered scans for each trial and one scan to commit. Keep the two pending flags while merging each batch and its prints. Even ordering batches by repeated scans costs at most $O(T^2)$ record visits per replay, since their sizes sum to at most $T$. Decision $i$ is evaluated at most $T-i+1$ times over all fresh copies. Each evaluation uses $O(\log T)$ trials of $O(T)$ terms, with schoolbook arithmetic and binary search for integer roots costing $O(\log^3 T)$ bit operations per term. Scanning assignments, private lists, addressed blocks and distributing the public record fit this $O(T^3\log^4 T)$ total. At most $T\log_2 K$ mark bits and $T\log_2 M$ additional pure bits suffice. Rereading is not resampling. $\square$
 
+## What changes with many experts?
+
+Let a label carry one full vector in $\{0,1\}^d$, with $d\ge2$ known. Use the same physical cap, transcript restrictions, parameter ranges and best fixed expert comparator. The following argument allows knowledge of $C$. It does not assume that the future return graph is revealed.
+
+**Proposition (lower bound).** Writing $x=\ln d$, $q=T/C$ and $L=T/\sqrt{q+B}$, every legal policy has a fixed input of expected regret at least
+$$
+ \frac{1}{612}\min\{T,\sqrt{x}(C+L)\}.
+$$
+
+**Proof.** First let $m=\lfloor\min(\log_2 d,q^2)\rfloor$ and $w=\lfloor C/(2\sqrt m)\rfloor$. After $T-mw$ immediate zero losses, use $m$ batches of length $w$, each returning together after its last prediction. The prefix and chains in equal positions across batches cost at most $\sqrt T+w\sqrt m\le C$. Here $mw\le T/2$, $m\ge\min(x,q^2)/2$ and $C/(2\sqrt m)\ge2$, so $w\ge C/(4\sqrt m)$. Assign experts every binary string of length $m$, duplicating as needed. In each batch charge disagreement with an independent fair bit at the corresponding position. One expert matches the entire string, but even fully shared predictions cost half in expectation. Thus regret is at least $mw/2\ge\min(T,C\sqrt x)/12$.
+
+Separately use the uniform $h=\lfloor C/2\rfloor$ terminal holds above. The same predictable count gives at least $T/5$ selections in expectation with at most $16T/h$ previous assignments. Conditional on holds and tape each such prediction is a function of at most $a=16T/h+B$ distinct earlier vectors: replay the selected copy with the public record, counting each repeated label once. This conditioning fixes the indices without conditioning on any losses.
+
+Apply Li and Li (v1, Appendix D.1 (19) and the final lower-bound argument of D.2, pp. 22–23). For a uniform favorite $H$, take independent entries conditional on $H$, fair except for mean $1/2-\delta$ in column $H$, where $\delta=\min(1,\sqrt{x/a})/4$. Against the all-fair law $Q$, each favorite likelihood on $k\le a$ full vectors has second moment $(1+4\delta^2)^k\le d^{1/4}$: only that column changes. Thus the expected mass on $H$ is at most $d^{-1}\mathbb E_Q\max_i\Lambda_i\le d^{-1}(\sum_i\mathbb E_Q\Lambda_i^2)^{1/2}\le d^{-3/8}<4/5$. The current loss is fresh conditional on the favorite and past, giving nonnegative expected excess over that same expert even on the other rounds. Hindsight pays no more. Hence expected regret is at least $T\delta/25\ge\min(T,L\sqrt x)/600$ since $a\le36(q+B)$.
+
+Each law is supported on feasible fixed tables. The worst expectation dominates both averages. The sum of the two truncated numerators dominates the joint truncation, proving the proposition. See the [full argument](../../proofs/many-experts.md). The favorite test is prior work. The physical certificates and transcript count are essential here. We have not established an optimal causal policy for growing $d$.
+
 ## AI usage (draft for author review)
+
+For the many-expert extension, Hermes with gpt-6.3-astra was asked to test the saturated lower bound in the same transcript model. It drafted the batch construction and adapted a published likelihood argument. AI review reconstructed the cap, predictable counting and comparator bounds and checked the original full-vector test. The extension is a lower bound only.
 
 AI assistance extended to the research and proofs, not just prose. In the local replay audit, Hermes using gpt-6.3-astra was prompted to work from the fixed policy, reconstruct each predictor from its timed observations, seek indistinguishable histories requiring different decisions, and check the batch, budget and computation bounds. This produced candidate derivations, a finite stress test and manuscript text. An AI integrator separately traced dependencies, rederived the regret charges by issuing label, compared the primary sources and edited the proof. Neither the test nor agreement between these readings verifies the theorem. Before submission the authors must reconcile earlier and later uses, prompting, substantive human guidance, verification and responsibility. This is not an attestation that these checks are complete.
 

@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [square-integrated-anonymous-proof-audit](square-integrated-anonymous-proof-audit.md) — Registered: anonymous D1 proof audit, many experts, delay range, uniform audits, metric transfer, sparse memory and AS04.
+- [square-integrated-anonymous-proof-audit](square-integrated-anonymous-proof-audit.md) — ICML placement and memory liminf fail; many experts, strip delay, audit penalty, metric frontier and AS04 pass. [Grades](square-integrated-anonymous-proof-audit-result.json).
 
 - [colt-transcript-local-replay](colt-transcript-local-replay.md) — Pass: legal COLT replay, public ICML credit, wider Track A print, two-incidence minimax budgets, the slack frontier and AS03 conditional recurrence. Fail: sublinear anytime peak states are impossible. [Grades](colt-transcript-local-replay-result.json).
 
