@@ -24,17 +24,18 @@ from .evidence import (
     BOUNDARY as BOUNDARY,
 )
 from .metrics import Metric, measured
-from .models import DESIGN as DESIGN
+from .models import DESIGN as DESIGN, Record
 from .validation import compose as compose
 
 
 def describe(lab: Path) -> str:
     """Inspect configured work, never authorization or a replacement for intake."""
-    projects = roster.load(lab)
+    owner, projects = roster.configured(lab)
+    tracks = publication.tracks(owner)
     rows = [f'Configured: {len(projects)} independent researchers (not a launch).']
     for project, topic in projects.items():
-        venue = publication.TRACKS[project][0] if project in publication.TRACKS else 'unassigned'
-        rows.append(f'{project}: {venue} | {roster.material(project)} | {topic}')
+        venue = tracks[project][0] if project in tracks else 'unassigned'
+        rows.append(f'{project}: {venue} | {roster.material(project, owner)} | {topic}')
     return '\n'.join(rows)
 
 
@@ -43,7 +44,10 @@ def prompt(lab: Path) -> str:
 and make team-cycle. Follow research/agent-lab.md, research/team.md, research/planning.md
 and research/literature.md. You are the independent integrator. Recover unfinished work
 first using its original key and roster, then stop. Otherwise preserve the frozen design,
-read research/team.json and the project agendas. Choose the highest-value eligible question
+read research/team.json and the project agendas. For fresh cycles use make team-roster:
+{publication.ICML_ID} owns ICML and {publication.PREVIOUS_ICML_ID} is independent venue-free ideation.
+When active, each gets one independent decision per cycle, not a numbered allocation.
+Keep claim maps and credit separate. No retrospective changes. Choose the highest-value eligible question
 per remaining active project. Preregister the exact team and launch one simultaneous,
 independent Hermes researcher per project with make team-run using the literal intake KEY.
 Use make team-review and independently reconstruct each result. Prioritize correctness,
@@ -137,13 +141,14 @@ def grade(key: str, lab: Path, *, preview: bool = False) -> str | None:
     draft = read(batch / 'grade.json')
     need(draft['reviewed'] == digest, 'review the exact evidence first')
     source = evidence(key, lab)
-    record = dict(evidence=source, integrated=checkpoint.git(lab.parent, 'rev-parse', 'HEAD'),
+    record: Record = dict(evidence=source, integrated=checkpoint.git(lab.parent, 'rev-parse', 'HEAD'),
                   trial_sha256=sha(trial_path(lab, key).read_bytes()),
                   arms=draft['arms'], focus=draft['focus'])
     before = (lab / 'next.md').read_bytes()
     result = compose(before, record)
-    if publication.ICML_ID in record['arms']:
-        icml = record['arms'][publication.ICML_ID].get('next')
+    owner = roster.owner(source)
+    if owner in record['arms']:
+        icml = record['arms'][owner].get('next')
         question = handoff.backlog_question((lab / handoff.BACKLOG).read_text())
         need(question == (icml['question'] if icml else 'hold'), 'align the ICML backlog with its next proposal')
     root = lab.parent
@@ -156,7 +161,7 @@ def grade(key: str, lab: Path, *, preview: bool = False) -> str | None:
         need({checkpoint.LEDGER, 'research/README.md', str(trial_path(lab, key).relative_to(root))} <= set(changes),
              'checkpoint the trial, ledger and portfolio')
         for paper, arm in record['arms'].items():
-            material = 'research/' + roster.material(paper)
+            material = 'research/' + roster.material(paper, owner)
             if not any(path == material or path.startswith(material + '/') for path in changes):
                 need(arm.get('no_change') and handoff.text(arm['no_change']), f'{paper}: explain no manuscript or dossier edit')
         raw = planning.canonical(result) + b'\n'

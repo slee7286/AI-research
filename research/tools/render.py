@@ -72,7 +72,7 @@ def packet(snapshot: str, ledger: str, before: bytes, prior: list[str],
     if mode := roster.mode(result):
         record = result[mode]
         grade += '\nSeparate outcomes (the headline covers only the original primary paper):'
-        for paper in (publication.TRACKS if mode == 'four' else record['arms']):
+        for paper in (publication.LEGACY_TRACKS if mode == 'four' else record['arms']):
             row = record['arms'][paper]['grade']
             grade += f'\n{paper}: {grade_label(row)}: {excerpt(row["finding"], 300)}'
         focus = record['focus']

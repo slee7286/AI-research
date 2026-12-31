@@ -2,11 +2,11 @@
 
 ## Paper portfolio
 
-Produce **exactly four distinct, submission-ready manuscripts** for 2027, one per row. The existing ICML paper counts. Keep these IDs even when a direction fails or a paper finishes; neither frees a fifth slot. These are conference slots, not a researcher limit. The [execution roster](team.json) also supports independent [venue-free projects](unassigned/README.md) with their own dossiers. The decision context covers the next selected paper(s), not the whole portfolio. See the [deadline calendar](publication.md) and [switching rules](agent-lab.md#choose-papers-and-stop-dead-ends).
+Produce **exactly four distinct, submission-ready manuscripts** for 2027, one per row. Adaptive step-size SGD occupies the ICML slot; the [original project](unassigned/last-iterate-sgd.md) remains active without a venue. Keep these IDs even when a direction fails or a paper finishes; neither frees a fifth slot. These are conference slots, not a researcher limit. The [execution roster](team.json) also supports independent [venue-free projects](unassigned/README.md) with their own dossiers. The decision context covers the next selected paper(s), not the whole portfolio. See the [deadline calendar](publication.md) and [switching rules](agent-lab.md#choose-papers-and-stop-dead-ends).
 
 |Paper ID and claim map|Status and venue|Last progress|Next internal milestone (AoE) or reopening trigger|
 |---|---|---|---|
-|[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Disclosure](paper/last-iterate-sgd/disclosure-reconciliation.md): material proof work represented; no human clearance.|[Dec 31 profile and contributions](publication.md#icml-administrative-readiness) pending. Jan 5 evidence, Jan 10 dependencies and specialist, Jan 12 final layout, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
+|[adaptive-sgd](#adaptive-sgd)|Active · ICML 2027, pre-abstract, at risk|[Feedback separation](proofs/adaptive-separation-review.md) written; priority and human verification open.|[Check authors and contributions](publication.md#icml-administrative-readiness). Jan 5 motion-charge evidence, Jan 10 dependencies, Jan 12 readiness, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
 |[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[Burst regret](proofs/burst-regret.md): the peak policy loses more than the minimax order near the minimum cap.|Dec 31 human scope and credit review. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
 |[icalp](#icalp)|Draft review · ICALP 2027 Track A|[Pooled histories](proofs/pooled-recourse.md): cheap summaries must change earlier answers; unrestricted gap remains.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
 |[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Report count](proofs/polynomial-audits.md): polynomial common suffix sets remove the adaptive gain at one block of expected width.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
@@ -14,6 +14,11 @@ Produce **exactly four distinct, submission-ready manuscripts** for 2027, one pe
 Count a paper only after the [promotion checks](publication.md#promotion-criteria) and a complete, independently audited manuscript with a dated handoff. A scoped question, negative study, checked lemma, abstract or empty directory is not a paper. Never count the same central result twice.
 
 ## ICML priorities
+
+Can feedback change the almost-sure rate of the actual last iterate? Audit the [observed-motion argument](proofs/shadow-excursions.md) against prior geometry before claiming originality. Verify predictability, the [endpoint](proofs/adaptive-endpoint.md) and the order of the lower-bound quantifiers. Protect the [current backlog](icml-backlog.md#what-to-work-on). The earlier manuscript's pre-play obstruction is a cited control, not a second contribution. Neither its print review nor its abstract applies to this paper.
+
+<details>
+<summary>Earlier last-iterate-sgd priorities, retained for provenance only. No longer the ICML agenda.</summary>
 
 Which rates are possible for the actual last iterate? The [criterion](paper/last-iterate-sgd/README.md) gives the same answer for deterministic schedules and for [private laws chosen before play](proofs/randomized-schedules.md). The sharp reviewer objection is now concrete. The [joint comparison](proofs/fixed-law-frontier.md) obtains the upper bound by retaining descent, and the lower bound by applying a prefix estimate to weighted mean steps, then retuning one two-coordinate instance. No instance depends on the realized seed. The time-uniform confidence theorem is different, but a short combination of earlier proof arguments suffices. Claim the synthesis, not independent mechanisms. See the [attribution matrix](paper/last-iterate-sgd/attribution.md) and [ranked backlog](icml-backlog.md#what-to-work-on).
 
@@ -29,6 +34,8 @@ The [smoothing proof](proofs/projected-envelope-credit.md) works on an affine su
 
 The [map-only check](paper/last-iterate-sgd/embedding-audit.md) clears that barrier for one new PDF. Keep the earlier hold. The [aProx comparison](proofs/proposition-one-retention.md) narrows the proposed I4 credit; the normalized distance is a substitution, not a reported rate. Neither referral bytes nor the converses have changed.
 
+</details>
+
 ## Decision context
 
 - Claim: COLT. Can one direct proof of the all-cap minimax theorem eliminate the prior-dependent existence argument and the peak switch without losing any regime or polynomial guarantee?
@@ -42,7 +49,18 @@ The [map-only check](paper/last-iterate-sgd/embedding-audit.md) clears that barr
 
 Maintain one row per claim, including failures, with a link to its trial, evidence, contrary result and paper section. Never promote a pilot by editing its label.
 
+### adaptive-sgd
+
+Maintain the [manuscript and credit map](paper/adaptive-sgd/README.md). The exploratory allocation and its three reassessments are complete; new decisions use the standard team process.
+
+|Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
+|---|---|---|---|---|
+|Feedback separation on the square|Pre-play laws are controls. Compare the observed-motion charge to geometric length bounds and prior proximal arguments.|[AS12 trial](experiments/burst-suffix-prediction-separation.md#review-adaptive-sgd) and [reconstruction](proofs/adaptive-separation-review.md), written only.|Does the excursion comparison already follow, or assume the tracking it must prove?|[Working result](paper/adaptive-sgd/README.md#working-result-not-a-priority-claim); challenge priority and validity before expanding.|
+|No prescribed vanishing multiplier|Adaptation of Ou–Paudice–Wang, Appendix E.|[Endpoint](proofs/adaptive-endpoint.md); fixed factor first, probability one per policy.|Not one hard instance for all multipliers.|Converse supporting the same result, not independent credit.|
+
 ### last-iterate-sgd
+
+Independent [venue-free ideation and claim map](unassigned/last-iterate-sgd.md). The following table preserves historical claims and paper references, not live venue instructions. Use the dossier for new work.
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|

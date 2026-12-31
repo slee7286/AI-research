@@ -12,19 +12,19 @@ VERDICTS = get_args(Verdict)
 LEVELS = ("none", "mechanism", "comparative", "replication-ready", "measured", *publication.THEORY)
 
 
-def validate_portfolio(result: Record, before: bytes, *, required: bool = False) -> None:
+def validate_portfolio(result: Record, before: bytes, *, required: bool = False, archived: bool = False) -> None:
     if mode := roster.mode(result):
         need(compose(before, result[mode]) == result, 'team grade or routing changed')
-    check_maps(result, before, required=required)
+    check_maps(result, before, required=required, archived=archived)
 
 
 def validate_result(result: Record, before: bytes, *, require_level: bool = False,
-                    require_portfolio: bool = False) -> None:
+                    require_portfolio: bool = False, archived: bool = False) -> None:
     need(isinstance(result, dict) and result.get("verdict") in VERDICTS, "not final")
     header = Grade(verdict=result["verdict"], finding=text(result.get("finding")),
                    plan_sha256=result.get("plan_sha256", ""))
     need(header["plan_sha256"] == sha(before), "result for a different plan")
-    validate_portfolio(result, before, required=require_portfolio)
+    validate_portfolio(result, before, required=require_portfolio, archived=archived)
     validate_finding(result, require_level=require_level)
 
 
@@ -87,7 +87,9 @@ def compose(before: bytes, record: Record) -> Record:
     proof = fields(record['evidence'], {'key', 'receipts'}, 'team evidence')
     need(proof['key'] == f'{study(before)}:{sha(before)}', 'team key mismatch')
     mode = 'team' if 'projects' in proof else 'four'
-    projects = set(roster.topics(proof['projects'])) if mode == 'team' else set(publication.TRACKS)
+    owner = roster.owner(proof)
+    need(mode == 'team' or owner == publication.PREVIOUS_ICML_ID, 'unexpected legacy ICML assignment')
+    projects = set(roster.topics(proof['projects'])) if mode == 'team' else set(publication.LEGACY_TRACKS)
     frozen = paper_ids(before, fixed=True, known=projects)
     arms, focus = record['arms'], record['focus']
     need(isinstance(arms, dict) and isinstance(proof['receipts'], dict) and

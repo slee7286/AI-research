@@ -14,17 +14,19 @@ from tests import test_committee
 from tests import test_parallel as fixture
 from tests.test_checkpoint import git
 
-PAPERS = publication.TRACKS
+PAPERS = publication.LEGACY_TRACKS
 
 
 class Lifecycle(fixture.PaperLab):
+    tracks = PAPERS
+    owner = publication.PREVIOUS_ICML_ID
     marker = '<!-- four-paper:v1 -->'
     namespace = 'four'
     focus = 'icalp'
 
     def setUp(self) -> None:
         super().setUp()
-        self.active = list(PAPERS)
+        self.active = list(self.tracks)
         self.store = self.root / 'build' / self.namespace / self.key.split(':')[1]
         self.trial = self.studies / 'frozen.md'
         self.ledger = self.studies / 'README.md'
@@ -62,11 +64,11 @@ class Lifecycle(fixture.PaperLab):
         self.overview.write_text(self.overview.read_text().replace('written|', 'reviewed|'))
         for paper in self.active:
             self.trial.write_text(self.trial.read_text() + f'\n## Review: {paper}\nChecked {paper}.\n')
-            path = (f'research/paper/{paper}/draft.md' if paper in PAPERS
+            path = (f'research/paper/{paper}/draft.md' if paper in self.tracks
                     else f'research/unassigned/{paper}.md')
             (self.root / path).write_text(f'Qualified statement for {paper}.\n')
             paths.append(path)
-            question = 'D1: New result?' if paper == publication.ICML_ID else f'New {paper} question?'
+            question = 'D1: New result?' if paper == self.owner else f'New {paper} question?'
             if paper == self.focus:
                 question = 'Preferred question?'
             self.record['arms'][paper] = dict(
@@ -77,7 +79,7 @@ class Lifecycle(fixture.PaperLab):
                 stalled_turns=0, next=dict(question=question, control='Control', test='Check',
                                            **{'pass': 'Holds', 'fail': 'Does not hold', 'stop': 'Missing data'}))
         checkpoint.save(self.key, 'Integrate evidence', paths, lab=self.lab)
-        tag = 'D1' if publication.ICML_ID in self.active else 'deferred'
+        tag = 'D1' if self.owner in self.active else 'deferred'
         self.backlog.write_text(self.backlog.read_text().replace('D1: Original?', 'D1: New result?') +
                                 f'- [frozen](experiments/frozen.md) — {tag}: Check logged.\n')
         self.draft.write_text(json.dumps(self.record))
@@ -442,7 +444,24 @@ class Legacy(Lifecycle):
             study.cycle(self.lab)
 
 
+class PriorTeam(Lifecycle):
+    marker = '<!-- research-team:v1 -->'
+    namespace = 'team'
+
+    def test_old_team_keeps_its_original_material_backlog_and_director(self) -> None:
+        self.active.append('adaptive-sgd')
+        self.select(self.active)
+        committee, reviewed = self.stage_decision()
+        self.assertNotIn('icml', team.read(self.grade)['team']['evidence'])
+        self.assertIn('ICML (last-iterate-sgd)', dict(committee.calls)['director'])
+        self.assertIn('venue-unassigned researcher', (self.store / 'adaptive-sgd/brief.txt').read_text())
+        self.assertIn('ICML manuscript researcher', (self.store / 'last-iterate-sgd/brief.txt').read_text())
+        team.finish(self.key, reviewed, self.lab)
+
+
 class Team(Lifecycle):
+    tracks = publication.TRACKS
+    owner = publication.ICML_ID
     marker = '<!-- research-team:v1 -->'
     namespace = 'team'
     focus = 'rl'
@@ -472,6 +491,25 @@ class Team(Lifecycle):
             (self.store / project / 'brief.txt').write_text(parallel.brief(spec, project))
         with self.assertRaisesRegex(ValueError, 'frozen'):
             team.review(self.key, self.lab)
+
+    def test_owner_is_bound_to_committed_roster_not_editable_manifest(self) -> None:
+        self.choose('colt', 'last-iterate-sgd', 'adaptive-sgd')
+        self.prepare()
+        team.run(self.key, self.lab)
+        manifest = self.store / 'manifest.json'
+        spec = team.read(manifest)
+        del spec['icml']
+        manifest.write_text(json.dumps(spec))
+        with self.assertRaisesRegex(ValueError, 'ICML'):
+            team.review(self.key, self.lab)
+
+    def test_ideation_only_defers_icml_without_requiring_a_direction(self) -> None:
+        self.choose('colt', 'last-iterate-sgd')
+        self.focus = 'last-iterate-sgd'
+        self.integrate()
+        team.grade(self.key, self.lab)
+        self.assertIn('— deferred:', self.backlog.read_text())
+        self.assertEqual(team.read(self.grade)['next_papers'], {'last-iterate-sgd': 'Preferred question?'})
 
     def test_missing_grade_does_not_discard_completed_workers(self) -> None:
         self.choose('colt', 'rl', 'other')
@@ -512,8 +550,12 @@ class Team(Lifecycle):
         self.assertEqual(list(team.read(self.grade)['team']['arms']), ['colt'])
 
     def test_seven_independent_workers_one_verified_closeout_and_replay(self) -> None:
-        self.choose(*PAPERS, 'rl', 'memory', 'adaptive-sgd')
+        self.choose(*self.tracks, 'rl', 'memory', 'last-iterate-sgd')
         committee, reviewed = self.stage_decision()
+        self.assertEqual(team.read(self.grade)['team']['evidence']['icml'], 'adaptive-sgd')
+        self.assertIn('ICML (adaptive-sgd)', dict(committee.calls)['director'])
+        self.assertIn('ICML manuscript researcher', (self.store / 'adaptive-sgd/brief.txt').read_text())
+        self.assertIn('venue-unassigned researcher', (self.store / 'last-iterate-sgd/brief.txt').read_text())
         report = team.finish(self.key, reviewed, self.lab)
         self.assertEqual(len(committee.calls), 5)
         for role, prompt in committee.calls:

@@ -36,7 +36,7 @@ def read_archive(folder: Path, *, root: Path = ROOT) -> tuple[Record, Record]:
     validate_decision(decision, result)
     production = folder.parent.parent.parent == root / "research"
     tracked = production and isinstance(result, dict) and "next_papers" in result
-    validate_result(result, original, require_portfolio=tracked)
+    validate_result(result, original, require_portfolio=tracked, archived=True)
     if roster.mode(result):
         check_trial(folder.parent.parent.parent, original, result, live=False)
     if production:

@@ -86,6 +86,8 @@ emit(type='result', exit_code=0, session_id='session-'+('colt' if fault == 'shar
 
 
 class PaperLab(unittest.TestCase):
+    tracks = publication.TRACKS
+
     def setUp(self) -> None:
         tmp = self.enterContext(tempfile.TemporaryDirectory())
         self.root = Path(tmp).resolve() / 'work'
@@ -99,13 +101,13 @@ class PaperLab(unittest.TestCase):
                              f'**Budget:** {resources.OPEN_BUDGET}\n\nReserved comparison.\n')
         self.key = 'frozen:' + sha(self.plan.read_bytes())
         overview = []
-        for paper in publication.TRACKS:
+        for paper in self.tracks:
             overview.append(f'|[{paper}](#{paper})|active|written|Check {paper} milestone.|')
             folder = self.lab / 'paper' / paper
             folder.mkdir(parents=True)
             (folder / 'draft.md').write_text(f'Text of {paper}.\n')
         (self.lab / 'README.md').write_text('\n'.join(overview) + '\n')
-        self.configure(list(publication.TRACKS))
+        self.configure(list(self.tracks))
         self.remote = repository(self, self.root)
         self.tip = git(self.root, 'rev-parse', 'HEAD')
         self.store = self.root / 'build/parallel' / self.key.split(':')[1]
@@ -114,7 +116,7 @@ class PaperLab(unittest.TestCase):
         self.barrier = self.root.parent / 'barrier'
         self.barrier.mkdir()
         self.enterContext(patch.dict(os.environ, PATH=f"{self.bin}:{os.environ['PATH']}", BARRIER=str(self.barrier),
-                                          LANES=str(len(publication.TRACKS))))
+                                          LANES=str(len(self.tracks))))
         self.cli = self.bin / 'hermes'
         self.cli.write_text(WORKER)
         self.cli.chmod(0o700)
@@ -125,8 +127,11 @@ class PaperLab(unittest.TestCase):
 
     def configure(self, active: list[str]) -> None:
         topics = {p: f'Check {p} milestone.' for p in active}
-        (self.lab / 'team.json').write_text(json.dumps(dict(active=active, projects=topics)))
-        for name in set(active).difference(publication.TRACKS):
+        config: dict[str, object] = dict(active=active, projects=topics)
+        if self.tracks == publication.TRACKS:
+            config['icml'] = publication.ICML_ID
+        (self.lab / 'team.json').write_text(json.dumps(config))
+        for name in set(active).difference(self.tracks):
             draft = self.lab / f'unassigned/{name}.md'
             draft.parent.mkdir(exist_ok=True)
             draft.write_text(f'Agenda for {name}.')
@@ -140,6 +145,36 @@ class PaperLab(unittest.TestCase):
 
 
 class Parallel(PaperLab):
+    def test_sgd_inputs_include_only_their_own_current_and_historical_material(self) -> None:
+        current = 'adaptive-sgd'
+        former = 'last-iterate-sgd'
+        (self.lab / 'unassigned').mkdir(exist_ok=True)
+        historical = self.lab / 'paper' / former
+        historical.mkdir()
+        (historical / 'draft.md').write_text('Previous manuscript.')
+        (self.lab / f'unassigned/{current}.md').write_text('Completed allocation.')
+        self.select(['colt', current, former])
+        spec = parallel.preview(self.lab)
+        for project, other, required in ((current, former, 'paper/adaptive-sgd/'),
+                                         (former, current, 'unassigned/last-iterate-sgd.md')):
+            lane = self.store / project
+            parallel.prepare(self.root, lane, project, spec)
+            inputs = lane / 'work/research'
+            self.assertTrue((inputs / f'paper/{project}/draft.md').is_file())
+            self.assertTrue((inputs / f'unassigned/{project}.md').is_file())
+            self.assertFalse((inputs / 'paper' / other).exists())
+            self.assertFalse((inputs / f'unassigned/{other}.md').exists())
+            self.assertIn(required, (lane / 'brief.txt').read_text())
+
+    def test_former_icml_folder_cannot_be_used_as_an_active_manuscript(self) -> None:
+        from research.tools import portfolio
+
+        former = self.lab / 'paper/last-iterate-sgd'
+        former.mkdir()
+        (former / 'new.md').write_text('Unregistered manuscript.')
+        with self.assertRaisesRegex(ValueError, 'changed historical manuscript'):
+            portfolio.check_manuscripts(self.lab, root=self.root)
+
     def test_custom_team_overlaps_and_keeps_inputs_separate(self) -> None:
         active = ['colt', 'new-idea', 'more']
         self.select(active)
@@ -186,7 +221,7 @@ class Parallel(PaperLab):
         with patch.dict(os.environ, FAULT_colt='partial', FAULT_uai='fallback', FAULT_icalp='no-check'):
             parallel.run(self.lab)
         self.assertEqual(parallel.status(self.lab), {
-            'last-iterate-sgd': 'candidate', 'colt': 'failed', 'uai': 'failed', 'icalp': 'failed'})
+            'adaptive-sgd': 'candidate', 'colt': 'failed', 'uai': 'failed', 'icalp': 'failed'})
         with self.assertRaisesRegex(ValueError, 'reserved'):
             parallel.run(self.lab)
         with self.assertRaisesRegex(ValueError, 'incomplete'):
@@ -195,13 +230,13 @@ class Parallel(PaperLab):
         self.assertEqual(parallel.status(self.lab)['colt'], 'changed')
 
     def test_rejects_missing_context_premature_measurement_and_mutation(self) -> None:
-        with patch.dict(os.environ, {'FAULT_last-iterate-sgd': 'no-read', 'FAULT_colt': 'early',
+        with patch.dict(os.environ, {'FAULT_adaptive-sgd': 'no-read', 'FAULT_colt': 'early',
                                      'FAULT_icalp': 'rewrite', 'FAULT_uai': 'edit'}):
             parallel.run(self.lab)
         self.assertEqual(set(parallel.status(self.lab).values()), {'failed'})
 
     def test_rejects_out_of_bounds_incomplete_or_unverified_final_work(self) -> None:
-        with patch.dict(os.environ, {'FAULT_last-iterate-sgd': 'outside', 'FAULT_colt': 'blank',
+        with patch.dict(os.environ, {'FAULT_adaptive-sgd': 'outside', 'FAULT_colt': 'blank',
                                      'FAULT_icalp': 'unverified', 'FAULT_uai': 'swap'}):
             parallel.run(self.lab)
         self.assertEqual(set(parallel.status(self.lab).values()), {'failed'})
@@ -219,7 +254,7 @@ class Parallel(PaperLab):
         with patch.dict(os.environ, FAULT_icalp='read-error', FAULT_uai='gap'):
             parallel.run(self.lab)
         self.assertEqual(parallel.status(self.lab), {
-            'last-iterate-sgd': 'candidate', 'colt': 'candidate', 'icalp': 'failed', 'uai': 'failed'})
+            'adaptive-sgd': 'candidate', 'colt': 'candidate', 'icalp': 'failed', 'uai': 'failed'})
 
     def test_review_checks_evidence_and_rejects_changed_report(self) -> None:
         parallel.run(self.lab)
@@ -284,11 +319,11 @@ class Parallel(PaperLab):
         self.assertEqual(row['events_sha256'], sha(events.read_bytes()))
 
     def test_timeout_preserves_other_reports(self) -> None:
-        with (patch.dict(os.environ, {'FAULT_last-iterate-sgd': 'hang'}),
+        with (patch.dict(os.environ, {'FAULT_adaptive-sgd': 'hang'}),
               patch.object(parallel, 'worker_deadline', side_effect=lambda _: time.monotonic() + 1)):
             parallel.run(self.lab)
         states = parallel.status(self.lab)
-        self.assertEqual(states.pop('last-iterate-sgd'), 'timeout')
+        self.assertEqual(states.pop('adaptive-sgd'), 'timeout')
         self.assertEqual(set(states.values()), {'candidate'})
-        (self.store / 'last-iterate-sgd/events.jsonl').write_bytes(b'late output')
-        self.assertEqual(parallel.status(self.lab)['last-iterate-sgd'], 'changed')
+        (self.store / 'adaptive-sgd/events.jsonl').write_bytes(b'late output')
+        self.assertEqual(parallel.status(self.lab)['adaptive-sgd'], 'changed')

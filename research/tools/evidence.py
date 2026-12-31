@@ -47,12 +47,14 @@ control, test, pass, fail and stop. Label it as a proposal, not evidence.'''
         resources = (f"Use the full time needed within {minutes} minutes including failures (reserve time to write),\n"
                      "CPU only, 1 GB scratch.")
         stop = "Stop at 3 stagnant turns (including carried), deadlock, missing access or budget. Report the gap."
-    if paper in publication.TRACKS:
-        role = publication.TRACKS[paper][0] + ' manuscript researcher'
+    owner = roster.owner(spec)
+    tracks = publication.tracks(owner)
+    if paper in tracks:
+        role = tracks[paper][0] + ' manuscript researcher'
         reading = f'manuscript file in paper/{paper}/ with read_file, its claim map in README.md'
     else:
         role = 'venue-unassigned researcher'
-        reading = f'project dossier {roster.material(paper)} with read_file, its claims and controls'
+        reading = f'project dossier {roster.material(paper, owner)} with read_file, its claims and controls'
     return f'''You are the dedicated {role} for {paper}.
 Source revision: {spec['revision']}. Key: {spec['key']}. {scope}
 Do not use cycle controls, grade, publish, contact anyone, delegate, or run Git or Make.
@@ -112,7 +114,8 @@ def read_succeeded(output: str) -> bool:
     return bool(data.get('content')) and not data.get('error')
 
 
-def collect(lane: Path, model: str, *, registered: str | None = None) -> Record:
+def collect(lane: Path, model: str, *, registered: str | None = None,
+            icml: str = publication.ICML_ID) -> Record:
     work = lane / 'work'
     starts, ends, calls = [], [], {}
     read_draft = False
@@ -146,7 +149,7 @@ def collect(lane: Path, model: str, *, registered: str | None = None) -> Record:
                     continue
                 if name == 'read_file' and target in required and read_succeeded(event['output']):
                     required.remove(target)
-                if name == 'read_file' and target.is_relative_to(work / 'research' / roster.material(lane.name)):
+                if name == 'read_file' and target.is_relative_to(work / 'research' / roster.material(lane.name, icml)):
                     if target.is_file() and read_succeeded(event['output']):
                         read_draft = True
                 if name == 'write_file' and target in (plan, report):
@@ -209,7 +212,7 @@ def registration(raw: bytes, key: str) -> dict[str, str]:
     arms = {block.partition('\n')[0]: block.partition('\n')[2].strip() for block in blocks}
     roster.ids([block.partition('\n')[0] for block in blocks])
     if mode == 'four':
-        need(arms.keys() == publication.TRACKS.keys(), 'register exactly the four legacy IDs once')
+        need(arms.keys() == publication.LEGACY_TRACKS.keys(), 'register exactly the four legacy IDs once')
     questions = set()
     for paper, block in arms.items():
         values = {}
@@ -255,10 +258,11 @@ def evidence(key: str, lab: Path) -> Record:
     if roster.protocol(raw) == 'team':
         config = 'research/' + roster.CONFIG
         need(not git(root, 'diff', '--name-only', revision, '--', config), 'restore the registered roster')
-        projects = roster.selected(git(root, 'show', f'{revision}:{config}').encode())
+        owner, projects = roster.configuration(git(root, 'show', f'{revision}:{config}').encode())
+        need(roster.owner(manifest) == owner, 'changed ICML assignment')
         need(manifest.get('projects') == projects and projects.keys() == arms.keys(), 'changed project roster')
     else:
-        need('projects' not in manifest, 'unexpected legacy roster')
+        need('projects' not in manifest and 'icml' not in manifest, 'unexpected legacy roster')
     sessions, receipts = set(), {}
     for paper in arms:
         lane = batch / paper
@@ -273,7 +277,7 @@ def evidence(key: str, lab: Path) -> Record:
         if state == 'candidate':
             need(fingerprint(lane / 'work/research') == manifest['inputs'][paper], 'changed inputs')
             need(fingerprint(lane / 'work/data/sources') == manifest['sources'][paper], 'changed sources')
-            actual = collect(lane, manifest['model'], registered=key)
+            actual = collect(lane, manifest['model'], registered=key, icml=roster.owner(manifest))
             need(all(row[k] == v for k, v in actual.items()), 'changed worker evidence')
             need(row['session'] not in sessions, 'expected distinct sessions')
             sessions.add(row['session'])
@@ -282,6 +286,8 @@ def evidence(key: str, lab: Path) -> Record:
                           manifest_sha256=sha((batch / 'manifest.json').read_bytes()))
     if projects is not None:
         result['projects'] = projects
+        if 'icml' in manifest:
+            result['icml'] = manifest['icml']
     return result
 
 

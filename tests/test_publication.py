@@ -63,7 +63,7 @@ class Publication(unittest.TestCase):
         from research.tools import study
 
         calendar = pub.stage(datetime.fromisoformat('2026-12-25T18:00:00+00:00'))
-        expected = {'last-iterate-sgd': ('ICML', '2027-01-22'), 'colt': ('COLT', '2027-01-29'),
+        expected = {'adaptive-sgd': ('ICML', '2027-01-22'), 'colt': ('COLT', '2027-01-29'),
                     'icalp': ('ICALP Track A', '2027-02-10'), 'uai': ('UAI', '2027-02-26')}
         for prompt in (study.PORTFOLIO, next_search.PROMPT, calendar):
             for paper, (venue, due) in expected.items():
