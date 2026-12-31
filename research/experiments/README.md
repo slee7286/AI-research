@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [square-certified-print-fidelity](square-certified-print-fidelity.md) — Seven registered decisions.
+- [square-certified-print-fidelity](square-certified-print-fidelity.md) — D1 print fails citation format; all-budget regret, two-stage source, census deficit and AS06 pass; integer exposure and weak votes refute conjectures. [Grades](square-certified-print-fidelity-result.json).
 
 - [square-proof-preserving-placement-certificate](square-proof-preserving-placement-certificate.md) — Placement, many experts, forward strip audit, minimax allocation and three actions pass; eventual memory divergence and AS05 fail. [Grades](square-proof-preserving-placement-certificate-result.json).
 

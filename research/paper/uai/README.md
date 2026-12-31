@@ -1,5 +1,7 @@
 # Group calibration with a fixed audit budget · UAI
 
+**31 December · [The deficit near census](../../proofs/census-deficit.md), written 2.** It is possible to need nearly every missing label yet still have a growing number one can safely omit. For regular all-missing groups with every label shared twice, write $a=\epsilon m$, $\log K=o(a)$ and $a^2=o(m\log K)$. Uniform audits can leave $\Theta(Ma^2/(m\log K))$ labels unseen at minimax expected maximum width $\epsilon$ and 90% simultaneous coverage. This prices all honest reports, including failures, not one estimator. Next compare optimized nonadaptive and adaptive deficits under heterogeneous overlap on the [same benchmark](agenda.md); do not tune the constants as a substitute.
+
 **31 December · [Minimax allocation for growing groups](../../proofs/uniform-fractions.md), written 2.** On the [common benchmark](agenda.md), require two memberships for each missing label and $0<a_i=\epsilon h_i\le m_i/8$ (here $a_i$ denotes count tolerance). For positive error shares totaling at most .1 set $f_i=\min(1,m_i\log(1/\alpha_i)/a_i^2)$. At 90% joint coverage, worst expected maximum width at most $\epsilon$ in the minimax sense costs, to universal factors,
 
 $$B_U\asymp M\inf_\alpha\max_i f_i,\qquad B_A\asymp B_N\asymp\inf_\alpha\sum_i m_i f_i.$$
