@@ -140,3 +140,135 @@ Fail: Prove no such certificate in the stated class, not just failure of an empi
 Stop: Stop at a certificate, obstruction or first unsupported inference; no AS08 work or ICML credit.
 
 ## Outcomes
+
+## Review: last-iterate-sgd
+
+**PASS · comparative.** One reversible source prescription separates the placement failure from the duplicated narrative at I2. All 21 dated occurrences and the undated alias resolve to six works. Neither rejected artifact is promoted.
+
+Source-only. The independent reverse trace preceded comparison with the forward analysis. The integrated prescription, not a manual reference variant, is authoritative. No second manuscript, print, alternative prescription or isolated referral change. The former disclosure-order negative and duplicated narrative at p. 1 line 021 still fail independently.
+
+**Independent check.** Independently traced primary statements back to calls before reconciling the forward list. Matched pinned source and I2 PDF, both negatives, interval offsets, style rules and the two fixed-witness orders. Required surname expansions and the supplied bibliography style instead of assuming manual output. [Evidence, contrary attempts and primary locators](../paper/last-iterate-sgd/reversible-credit.md).
+
+**Scope and reversal.** Comparative only. No replacement source built or rendered; no new theorem, priority, authorship, visual or submission clearance. Reject on any unresolved citation, changed dependency, noninvertible guard or kit conflict. A print defect separately rejects the print, not T1 or T2.
+
+**Impact.** Added the reversible prescription and updated the ICML claim map; no manuscript or attribution change. Hermes gpt-6.3-astra worker and AI integrator: PDF and source comparison, citation guards, reverse ledger, proof audit and drafting. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 781.498 s; 3093129 input, 33210 output, 2920601 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches: 3. No worker web. No carried or closing stagnation.
+
+**Proposed only.** D1: Does one anonymous artifact from the certified citation prescription preserve every proof, credit and disclosure dependency while satisfying the 2027 kit and eight-main-page limit?
+
+### Five ICML handoff answers
+
+1. **Established under what assumptions?** The protected written square theorem fixes initialization, globally convex 1-Lipschitz loss, deterministic nonnegative steps and subgradient mean and raw squared moment at most two conditionally at every query. For positive nondecreasing L with L_n/n eventually nonincreasing to zero, finite sum of 1/(nL_n) characterizes both attainable little-o and big-O at (L_n/n)^(1/4) almost surely per instance. At divergent mass each schedule has one fixed witness. Conversely fix a schedule first and a finite-mass profile and fixed witness can defeat it. This audit preserves those orders without upgrading proof maturity.
+2. **Demonstrably original?** No new mathematical claim. Defend the exact synthesis and quantifier distinction. OPW's stronger policy quantifier at other scales and the short routes using OPW and Asi–Duchi preclude broad mechanism claims. No priority adjudication.
+3. **Strongest objection?** Combining known upper ingredients, a Hardy prefix estimate and translated finite-list ramps may be viewed as a short corollary. Correct citation format is necessary but not an answer to that objection. Keep the contribution matrix and manuscript fixed together: no new proof credit or attribution claim here.
+4. **Next and why?** Test the prescribed artifact once, under separately frozen inputs. Manual reasoning cannot establish actual bibliography resolution, printed claims, fit, fonts or anonymity. A failed citation can still defeat an otherwise faithful print.
+5. **Beats consolidation?** This is consolidation and dependency review, preferable to an extension before the Jan 5 evidence freeze. Dec 31 profile activation, completeness, publication history, affiliation, contributions and consent remain human gates. Keep Jan 10 specialist review, Jan 12 readiness, Jan 14 23:59 AoE title, abstract and author lock, Jan 17 audit, Jan 20 handoff and Jan 22 AoE manuscript deadline. No release or contact.
+
+## Review: colt
+
+**PASS · proof, written 2.** One policy knowing T,d,B but not C attains the saturated minimax order simultaneously on every cap class. The hard budget holds on each tape.
+
+For every integer T at least 256, d at least two and budget B from zero to T, one policy has expected regret at most min(T,(2U+3 sqrt(2) T/sqrt(T/U+B)) sqrt(ln d)) on every fixed table with physical fractional cost U. Binary vectors, fixed joint losses and returns, public timing, private issuers, value-blind assignment and at most B published returned labels per tape. Compare all real C from twice sqrt(T) to T. Gatmiry and Schneider v1 (3) and Algorithm 1 use a known graph. Joulani et al. Algorithm 1 and Theorem 1 do not price shared slots. The prior slot-entropy proof needed C.
+
+**Independent check.** Reconstructed the projected suffix and predictable cost increments. On the two-date mixture the naive product gives 95.056 versus 76 in normalized units. Conditional entropy tails, Abel summation and columnwise subtraction survive. Checked exact fill, endpoints and global comparator. [Evidence, contrary attempts and primary locators](../proofs/unknown-cap.md).
+
+**Scope and reversal.** No polynomial many-expert implementation, adaptive table or graph-by-graph minimax conclusion. A suffix rule depending on hidden dates, prefix publications or losses, or a failed measurable-increment inequality would break the bound.
+
+**Impact.** Added the cap-free corollary, proof and AI record; retained the known-cap constants. Hermes gpt-6.3-astra worker and AI integrator: Entropy and switch proof, finite falsification checks, primary review and manuscript drafting. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 482.482 s; 1256485 input, 20046 output, 1131298 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches: 5. No worker web. No carried or closing stagnation.
+
+**Proposed only.** Can an explicit polynomial bit-time many-expert policy without the physical cap attain the same saturated regret order for every hard publication budget?
+
+## Review: icalp
+
+**PASS · proof, written 2.** Three batching widths extend deterministic two-key completed-window relative counts from delay exponent two thirds to three quarters with the same quadratic-log peak and relative error.
+
+For all sufficiently large W and known integer L from one to 2^((log2 W)^(3/4)), one deterministic pass uses O(log² W) peak bits and returns integer threshold counts with error at most 65Q/1024 for true count Q at every completed-window query. At most W records with keys 1 or 2; integer stamp s and arrival a with 1≤s≤a≤min(s+L,2W+L). Query (t−L−W,t−L] after arrivals for W+L≤t≤2W+L; arbitrary ties and silence. No readback or population oracle. CKMS p.7 Theorem 3 and (7) give a node allowance, not this peak-bit argument. Two-stage.tex P.5–7 uses a smaller delay range.
+
+**Independent check.** Traced a surviving cut backwards across strip deletion. Old child ranks cannot be compacted. Verified disjoint dyadic destinations, suspended senders, first excess before admission, three relative-error factors, single final crossing debit and simultaneous workspace. [Evidence, contrary attempts and primary locators](../proofs/three-width.md).
+
+**Scope and reversal.** Written forward result only; no inverse guarantee, general alphabet, running time, optimal delay range or rendered layout. An off-strip split in a waiting last-width map, a reused live sender or missing nested reservation would invalidate the claim.
+
+**Impact.** Added a separate three-width theorem source and proof ledger, preserving the two-stage control. Hermes gpt-6.3-astra worker and AI integrator: Construction, proof, storage audit, source comparison and unrendered TeX integration. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 548.224 s; 1113160 input, 24491 output, 997275 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches: 3. No worker web. No carried or closing stagnation.
+
+**Proposed only.** Can a fixed number of nested widths for each fixed exponent below one cover that full delay exponent at quadratic-log peak bits?
+
+## Review: uai
+
+**FAIL · counterexample, written 2.** A common log K denominator underestimates optimized omissions by order log K. Allocating the simultaneous error budget instead matches adaptive and nonadaptive deficits throughout the registered regime and characterizes the gain over uniform.
+
+For every growing read-two sequence in scope, optimal omissions M minus required budget have order P for optimized nonadaptive and adaptive rules and J for uniform. P maximizes total fractional omissions subject to summed exp(−a_g²/load_g) at most .1, zero at zero load; J uses constant edge weights. The common log law fails. Fixed completions, joint coverage .9, worst expected maximum signed-gap interval width at most epsilon including failures, hard distinct purchases. K groups, a_g=epsilon h_g, log K=o(min a_g), max a_g²/(m_g log K) tends to zero; arbitrary loopless multigraph. Waudby-Smith and Ramdas Theorem 2.1 covers a single random-order population; Blais and Brody Lemma 16 is a direct-sum control, not a census deficit. Prior regular case in census-deficit.md.
+
+**Independent check.** Rebuilt the fair-bit posterior on a fixed tape, the read-two inequality and tilt constants. Exact-size withholding in just one large cell refutes the common-share law by a variance bound alone. Crossing the same margins removes the targeting gain. [Evidence, contrary attempts and primary locators](../proofs/omission-packing.md).
+
+**Scope and reversal.** Universal factors for deficits in the specified near-census regime, not exact constants, general incidence, or a proportional saving in purchases. Reopen on an admissible graph violating the error-share comparison or a defect in the conditional mask or transcript argument.
+
+**Impact.** Rejected equal capacities in the UAI claim map and added the variable-share packing theorem, not another special interval procedure. Hermes gpt-6.3-astra worker and AI integrator: Counterfamily, posterior and allocation proofs, comparisons and audit of hard-budget and failure cases. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 419.034 s; 878823 input, 18395 output, 775361 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches: 9. No worker web. No carried or closing stagnation.
+
+**Proposed only.** What minimax allocation law matches required purchases as well as omissions through the transition from near census to sparse sampling for read-two cohorts?
+
+## Review: reward-blind-rl
+
+**PASS · proof, written 2.** At zero targeted budget the sharp worst-case fixed versus unrestricted blind episode ratio on the same geometry is Theta(1+log K/L). It can diverge even with all distances below cutoff.
+
+For each K≥2, epsilon in (0,1/16], delta in (0,.1], L=epsilon^(−2) log(1/delta), the supremum over pseudometrics of the ratio of required fixed to unrestricted blind visits lies between (1+log K/L)/70 and 195(1+log K/L). Unknown Bernoulli means with three actions per branch, action contrasts Lipschitz in known distance, task fixed before randomness and disclosed after all visits, no further samples, epsilon optimality per task with error at most delta. Ridel and Cohen Theorem 5.1 concerns reward-agnostic exploration; Du et al. Appendix B uses representation rounding. Neither comparison gives this integrality gap.
+
+**Independent check.** Rechecked the strict loss event before the null KL limit, simplex margin, simultaneous potential bound and metric triangles. Mark one member per visited subset as well as visited points so diagonal and padding visits cannot repair the lower example. [Evidence, contrary attempts and primary locators](../proofs/blind-overhead.md).
+
+**Scope and reversal.** Three-action branch model only. This does not separate adaptive from randomized open-loop exploration or settle the interior tradeoff. A legal mixed output avoiding the strict testing event or a cheap deterministic list covering all padded subset columns would reverse the result.
+
+**Impact.** Added a sharp worst-geometry comparison to the venue-free RL dossier and proof map. Hermes gpt-6.3-astra worker and AI integrator: Statistical reduction, covering construction, arithmetic and literature checks, dossier writing. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 401.886 s; 1133220 input, 16713 output, 1017366 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches: 9. No worker web. No carried or closing stagnation.
+
+**Proposed only.** Can trajectory-dependent access to informative branches separate adaptive blind exploration from randomized open-loop designs when targeted visits are scarce?
+
+## Review: anytime-memory
+
+**FAIL · counterexample, written 2.** One public-clock machine refutes positive liminf for peak states times L_n^(3/2)/n, with simultaneous coverage above .9 and pathwise width at most 36 w_t.
+
+There exists one horizon-free randomized machine with liminf P_n L_n^(3/2)/n zero. For every Bernoulli mean all reports cover jointly with probability at least 1−639/65024; every path has width at most 36 min(1,sqrt(L_t/t)). Independent observations and fresh fair bits, public time, no auxiliary tape or output readback. P_n counts peak configurations through n including transients; L_t=log(e+log t)+log 10. Wu et al. Appendix A Lemma A.3 uses accurate base votes; Howard et al. Theorem 1 gives time-uniform control, not a state count. Weak-votes.md refutes a smaller exponent.
+
+**Independent check.** Traced the ready and done bits, erasure and reload at a fixed public slot. Conditioning before a row, not on future addresses, leaves fresh votes. Rechecked spending, width, transient-state union and domination of all earlier peaks. [Evidence, contrary attempts and primary locators](../proofs/serial-refinement.md).
+
+**Scope and reversal.** Sparse times only. No matching lower envelope, general all-time space gain, fixed-horizon separation or private-clock counterpart. Reopen on a simultaneous live score and counter, a hidden timing register, a failure of coverage at a refresh or a larger earlier peak.
+
+**Impact.** Recorded the negative and serial refinement construction independently of the fixed-time question. Hermes gpt-6.3-astra worker and AI integrator: Counterexample, probability, clock and state accounting, prior-source checks and dossier writing. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 381.899 s; 1094582 input, 16251 output, 973128 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches: 4. No worker web. No carried or closing stagnation.
+
+**Proposed only.** Can one honest anytime machine attain order n/L_n² peak configurations along an unbounded sequence, or must the normalized peak diverge?
+
+## Review: adaptive-sgd
+
+**PASS · proof, written 2.** AS07 only. A zero-step probe and cumulative projected motion gate handle unbounded replies on horizontal losses, with finite expected normalized energy and eventual almost-sure dyadic endpoint accuracy.
+
+One horizon-free predictable policy works for every fixed horizontal objective and admissible oracle: expected sum a_k²/B_k² is finite and almost surely gap at 2N is at most B_N eventually for dyadic N, B_k=(log(e+k)/k)^(1/4). Euclidean unit square from (1,0), globally convex 1-Lipschitz F(u,v)=f(u); at every query given pre-response history including step, mean a global subgradient and raw squared norm expectation at most two. Ou, Paudice and Wang v1 Theorem 4.1 and Appendix E use a two-coordinate hard instance and faster scale. AS06 used sign replies.
+
+**Independent check.** A shared probe sequence is compatible with zero or unit gap. The proof needs direction only when far. Checked last crossing with its noise, rough absolute error before cost telescoping, then the fine maximum and backward gap implication. [Evidence, contrary attempts and primary locators](../proofs/motion-certificate.md).
+
+**Scope and reversal.** Not a gap estimator, full-square theorem, all-time guarantee, improvement over pre-play laws or ICML result. A missed active-step cost, crossing argument requiring bounded realized replies or horizontal counterinstance breaking dyadic control would reverse AS07.
+
+**Impact.** Added AS07 only to the adaptive dossier. AS08 including reassessment remains unstarted. Hermes gpt-6.3-astra worker and AI integrator: Probe design, martingale and projection audit, primary comparison and dossier writing. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 349.312 s; 695811 input, 15429 output, 603987 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches: 6. No worker web. No carried or closing stagnation.
+
+**Proposed only.** D6: AS08 Can one explicit predictable policy attain the quarter-log endpoint on the entire square at every late iterate?
+
+## Integration and routing
+
+Original seven-arm registration `5587e8dc2be72bac556891546fc2318ceee89df2`, reviewed evidence `00c80a65f2099a5510ccbeb1e82861a7117f99ad97f21304323d48e13842cc59`. All seven gpt-6.3-astra researchers had overlapping execution (349.250 seconds in common by the local event clocks). Each supplied a separate attested plan and report. Continued from those receipts only. Five passes, two falsified targets, no blocked or stagnant project. These are integrator decisions, not a portfolio vote. No extra review slot or second attempt. Each written proof is informal and subject to outside audit.
+
+**Discovery, Dec 31 UTC.** Use the registration for exact queries and edition hashes, linked notes for primary statements, proof locations, assumptions and directional implications, and [previous trial](square-certified-print-fidelity.md) and linked dossiers for bibliographic history. Rechecked critical primary text in two extraction orders, including the two Zhou display sets as one work and OPW across two separate research questions. [Sebbouh, Gower and Defazio](https://hal.science/hal-03135145v1), 8 Feb 2021 HAL preprint, SHA-256 `113080ac9ad928ac760ef63ff639d7e35cb670a1ddf1e2d2e4cc0f5d820c861b`: PDF pp.5–7, condition 1 and Theorem 2.3 (7), C.1 pp.21–23. One recursive average for SGD under their sampling model, not every actual projected last iterate; no converse transfer to their inverse cumulative step rate. The identifier search alone did not verify this. No version or proceedings double count. No fresh primary credit for the missing DGIM edition, the absent Li full version or short-copy appendices.
+
+14 local integrator PMLR searches, then 11 papersearch OpenAlex calls, 31 rows, no provider failures; 39 further local worker searches, 9409745 reported worker tokens. Prior trial 14 plus 30 local, 11 OpenAlex calls for 33 rows, no provider failures, 8563974 worker tokens. No newly verified directly overlapping theorem; completeness and number of previously unseen relevant works unknown. [Asynchronous summaries](https://doi.org/10.1007/978-3-540-70918-3_40) and [covering approximations](https://doi.org/10.1137/s0097539796314240) remain discovery leads only, not evidence. Prefer targeted primary reading to repeated metadata queries. Provider billing, quota, integrator consumption and peak scratch unknown; planning usage is separate. No raw transcripts, copied primary papers or personal attestations published.
+
+**Transfer.** In COLT and adaptive SGD, a terminal random cost can depend on the errors being controlled. First charge observable increments or pay for rough motion; only then bound the stopped error. In UAI and RL, fractional weights have different operational meanings: the audit mask must fit a hard budget on every draw, whereas per-task success lets a randomized blind list avoid simultaneous integer coverage. ICALP and anytime inference save peak space by reusing addresses only when prior state is recoverable. A public clock does not make data-dependent memory free.
+
+**Routing.** Keep ICML first for the Jan 5–14 gates, not as the largest theorem gain. COLT is closest to a broad regret result: preserve the existential proof even if efficient computation fails, check human credit and scope now, evidence and portal Jan 12, draft Jan 19, audit Jan 24, handoff Jan 27, deadline Jan 29. ICALP has a deeper range result but no optimality or inverse direction; resolve scope and competing asynchronous work Jan 6, evidence Jan 21, draft Feb 1, audit Feb 5, handoff Feb 8, deadline Feb 10. UAI has a substantial matched allocation principle despite the negative. Require a general transition and a relevance case before further procedure work; Jan 12 scope, Jan 25 account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline. All dates AoE where applicable. No paper is cleared. Keep RL only if access or disclosure adds more than rounding. Target the remaining endpoint in memory. Credit AS07 once on verified archive, separate from ICML. Preserve AS04 reassessment and require AS08 and AS12 reassessments. No follow-up started.

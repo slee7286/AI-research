@@ -1,0 +1,276 @@
+\documentclass[letterpaper,11pt]{article}
+\usepackage[margin=1in,includefoot]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\Large\bfseries Completed Window Ranks Beyond Every Fixed Polylogarithmic Delay
+\end{center}
+\section*{Abstract}
+A bound on the lateness of records does not bound how many records can be pending: they could all have the same timestamp. We study threshold counts in the last $W$ completed ticks of a stream with keys in $\{1,2\}$ and at most $W$ records. For every sufficiently large integer $W$ and every known integer $1\le L\le 2^{(\log_2 W)^{3/4}}$, a record with integer stamp $s$ may arrive at any integer tick $a$ with $1\le s\le a\le\min(s+L,2W+L)$. After arrivals at every external tick $W+L\le t\le 2W+L$, the query counts keys at most a supplied threshold in $(t-L-W,t-L]$. We give a deterministic one-pass algorithm using $O(\log^2 W)$ peak working bits with absolute constants. Its integer answer differs from the true qualifying count by at most $65/1024$ of that count, including exact zero. Ties, order within a tick and silence are unrestricted. On large count scales we pass batches through up to three groups of decreasing widths. Digit intervals of a retreating frontier bound the number of rounding histories reaching a live cut. At the finest width, surviving boundaries keep their original numeric labels even when other boundaries are forgotten. At period closure we convert suffix estimates into an ordered stream. We control cumulative counts without requiring accurate individual differences. The space bound includes pending records, inactive summaries and temporary storage. No population oracle, output readback or running-time guarantee is assumed.
+\clearpage
+\section*{What can be counted before the next period closes?}
+All logarithms are binary. A rank here counts keys at or below a threshold.
+
+\textbf{Theorem (Appendix P).} For every sufficiently large integer $W$ and every known integer $1\le L\le 2^{(\log_2 W)^{3/4}}$, a deterministic one-pass algorithm uses $O(\log^2 W)$ \textbf{peak working bits}, with absolute constants. There are at most $W$ records, keys in $\{1,2\}$, integer stamps and arrivals $1\le s\le a\le\min(s+L,2W+L)$, arbitrary ties, arrival order within ticks and silence. After arrivals at \textbf{every} external tick $W+L\le t\le2W+L$, put $b=t-L$. For any supplied threshold, let $Q$ count keys at most that threshold in $(b-W,b]$. The integer answer has absolute error at most $(65/1024)Q$, hence is exact at zero. Neither a population oracle nor output readback is needed.
+
+\textbf{Why change the small scales too?} Put $N=\lceil\log W\rceil$, $d=\lceil\log L\rceil$, $D=2^d$. We have $L\le D<W$ and $d^4\le16N^3$. For $W=2^{j^4}$ and $L=2^{j^3}$, even the term $d^3$ is $jN^2$. We avoid both a full direct bank through exponent $d$ and expanded root vectors.
+
+\textbf{Period prefixes (P.1--P.3, P.5).} Through $d=128$ count exactly. Otherwise put $c=\max\{16,\lceil d^{1/3}\rceil\}$ and $G=2^{\lceil\log d\rceil+8}$. Keep the smallest $G$ positions with multiplicity, or all if fewer. At each dyadic scale $G\le B\le2^N$ charge to right ends of dyadic leaves of a shrinking prefix. Split nonsingletons reaching $B/G$, freezing their old mass and starting empty halves. Delete from the first leaf reaching cumulative $2B$ onwards, including coincident charges in the test. Only exponents below $32c$ use direct units.
+
+For larger exponents start at the largest width $w\in\{c,c^2,c^3\}$ with $32w\le\log B$. Group consecutive exponents at that width, subdividing by $c$ down to width $c$. At each group the nonzero base-$2^w$ digits of the maximum live end partition its prefix into strips. Batch inside each strip, keeping its unfinished batch through lower-digit changes. Clip cumulative child estimates, take running maxima and round down. Stream differences at their coordinates to each subgroup or, at the last width, into current containing leaves where still live. Finish deposits before splitting. No query or closure forces a partial batch.
+
+\textbf{Which errors reach a cut? (P.6)} Before each offer bracket the cut by its scale's live ends. The pair changes at most $d$ times. Per constant phase and digit place at most $2^w$ strip lifetimes meet the prefix through the successor. Pass the two signed cumulative bounds down the path; only the last step pays for crossing leaves. Allow separately for discarded tails, batches spanning changes and one in-flight sender per group. Stable coverage at a fixed strip limit bounds all earlier admissions of that lifetime. With $\eta=16/(3\cdot129^2)$, (4) gives $|E_B-P|\le\beta P+B/128$ even before pruning, where $\beta=(1+\eta)^3-1<1/256$. Deleted cuts have $P>B$; after the small-count test the first live scale gives relative error at most $\beta+2/128<1/32$, exact at zero.
+
+\textbf{Peak (P.7).} At the last width no dyadic leaf straddles a digit boundary, so another strip cannot create an end in a waiting unchanged strip. Carry old numeric labels on surviving ends, not a shape copy per final strip. Higher widths retain shape snapshots. With $O(c)$ bits per mass, banks and snapshots cost $O(Ndc)$. In decreasing width order all sleeping and active subtrees use $O(N),O(Nc),O(Nc^2)$ blocks respectively, counting in successively larger input units. With scanned transfers the total peak is $O(N^2+Nc^4+Nc^2\log(N+1))=O(N^2)$.
+
+\textbf{Two edges (P \S4).} Tile from stamp 1 in periods of length $D$. Keep both orders per key in at most two open periods even when $L=D$. After arrivals expire through $b-W$ even on silence. At a positive period end $b$, emit successive differences of running-minimum reverse suffix estimates in stamp order, ending with a zero sentinel. They telescope over the one possible closed suffix and all whole periods. The inherited Datar--Gionis--Indyk--Motwani bucket method~\cite[Secs.~2, 4]{dgim} adds at most $1/32$ relative overcount: merge the oldest two at 34 of one size; only the oldest survivor can straddle expiry. Add only the unfinished forward prefix through $b$ (zero on closure); no horizon flush. Summing qualifying keys preserves factors $31/32$ and $(33/32)^2$.
+
+\textbf{Credit.} Cormode, Korn, Muthukrishnan and Srivastava already supply relative rank~\cite[pp.~2--4, 6--7]{ckms}: use strict rank at the successor, total at the top, reflection for suffixes. Their bounds count nodes or tuples, not packed bits. For $D>1$ their integer bound at fixed precision allows $O(d(N+d))$ nodes; full-width counts alone in that allowance do not certify $O(N^2)$ bits uniformly. This is not an occupancy lower bound. We do not claim a running-time bound, optimal delay range or priority. Whether existing asynchronous summaries give the same guarantee in peak bits remains open.
+
+For this comparison with $D>1$, substitute $U=D$ and at most $W$ insertions in the integer variant of Theorem 3 of~\cite{ckms} (proof sketch, p.~7). At fixed accuracy this permits order $d(N+d)$ nodes, including the ancestry allowance. Multiplying by $N+1$ bits per count does not suffice as an upper-bound argument for growing $d$. We instead count fields by their actual widths. For the ordered part we retain whole buckets and prove the error directly, including ties.
+
+\section*{AI methodology}
+Language models (Hermes Agent with gpt-6.3-astra) assisted with the construction, choice of root parameters, proofs, literature searches, source comparisons and writing. Prompts asked for proof reconstructions and for counterexamples at changes of scale, nested updates and window boundaries. For the delay bound we traced old coordinates to current destinations, separated pending strip batches from an outer transfer in progress and counted simultaneously stored fields. Model assistance also covered the three-width construction, the deletion of old labels without renumbering surviving ranks, and the comparison with the earlier direct-bank and expanded-vector reservations. Python checks used integer and rational arithmetic for boundary cases, tied carries and silent expiry. These finite checks do not prove the result, and model checks are not external peer review.
+
+\begin{thebibliography}{2}
+\bibitem{ckms} G. Cormode, F. Korn, S. Muthukrishnan and D. Srivastava. Space- and time-efficient deterministic algorithms for biased quantiles over data streams. PODS, 2006. Author copy, pp.~2--7. DOI: 10.1145/1142351.1142389.
+\bibitem{dgim} M. Datar, A. Gionis, P. Indyk and R. Motwani. Maintaining stream statistics over sliding windows. SIAM Journal on Computing, 31, 2002. See pp.~1799--1800 and 1803.
+\end{thebibliography}
+\clearpage
+\section*{Appendix P. Full construction and proof}
+\textbf{Theorem.} For all sufficiently large integers $W$ and every known integer
+\[
+  1\le L\le 2^{(\log_2 W)^{3/4}},
+\]
+there is a deterministic one-pass algorithm with peak working storage $O(\log^2 W)$ bits, with absolute constants. There are at most $W$ records, with keys in $\{1,2\}$ and integer stamps and arrival ticks $1\le s\le a\le\min(s+L,2W+L)$. Ties, order within a tick and silence are unrestricted. After arrivals at every external tick $W+L\le t\le 2W+L$, let $b=t-L$. For any supplied threshold, let $Q$ count qualifying keys (at most that threshold) in $(b-W,b]$ and $M$ count the whole window. The returned integer satisfies
+\[
+  |\widehat Q-Q|\le (65/1024)Q\le(65/1024)M.
+\]
+No population oracle, output readback or running-time guarantee is assumed.
+
+Put $N=\lceil\log W\rceil$, $d=\lceil\log L\rceil$ and $D=2^d$. With $z=\log W$ we have $d\le z^{3/4}+1\le2z^{3/4}$, so $d^4\le16N^3$. Also $z^{3/4}+1<z$ eventually, hence $L\le D<W$, including $D=1$ when $L=1$. The algorithm uses the integer ceilings, not a test of the real limit. The limit exceeds $(\log W)^b$ eventually for every fixed $b>0$, since $z^{3/4}-b\log z\to\infty$.
+
+\textbf{Proof structure.} P.1--P.3 describe a single-stage baseline and prove the nonroot subroutine. Their root statements concern the baseline only. P.4 is conditional on period prefixes. For the theorem use P.5--P.7 in both orders: keep the exact case, small-count test and split and deletion rules, but replace the direct cutoff, batched root updates and root storage. No baseline root is kept alongside the new root.
+
+\subsection*{P.1 Baseline root and recursive prefix calls}
+
+A call $(r,n,f)$ receives up to $2^n$ units in arbitrary order on $[1,m]$, $m=2^r$, with $0\le f\le n$. For the true prefix $P(x)$ it returns a nonnegative integer with error at most $\delta\max(2^f,P(x))$, with $\delta<1/32$; at zero cut it returns zero. The period root is $(d,N,0)$. A call with $r\le128$ uses exact counters, so $\delta=0$. In every call, zero counts are allowed and prefix zero has a separate sentinel. For $r>128$ put $p=\lceil\log r\rceil$. Choose the split divisor $G$, group width $w$ and child dimension $e$ by
+\[
+ (G,w,e)=\begin{cases}
+ (2^{p+8},r,6p) & \text{at the root},\\
+ (2^{3p},r^2,8p) & \text{below the root}.
+ \end{cases}
+\]
+Here $p\ge8$ and $p+8\le3p<r$. At the root $256r\le G<512r$; below it $r^3\le G<8r^3$. In both cases $48\le e\le r/2$ and $e^2\le32r$. Indeed $8p\le2^{p-2}$ and $(8p)^2\le32\cdot2^{p-1}$ at eight; then the right sides double while the left sides grow by less. Use $2^{p-1}<r\le2^p$.
+
+At a nonroot nonterminal call maintain each position count clipped at $m$, omitting zeros. If their prefix sum is below $m$, it is exact; otherwise $P(x)\ge m$. If $n<r$ every answer is exact. Instead, at a nonterminal root store the $G$ smallest positions \textbf{with multiplicity}, or all if fewer, in sorted runs. Insert, then evict one largest on overflow. This keeps exactly $\min(G,P(x))$ through every cut, even at ties. Return it if below $G$. These tests affect queries only.
+
+A scale $B=2^i$ has live prefix $[1,r_B]$, initially the whole universe, partitioned into dyadic leaves, initially one. Each active count represents mass at the right endpoint. Keep frozen masses at old endpoints separately, even at repeated ends. Write $E_B(x)$ for their sum together with active masses through a live cut $x$. After an addition, split every nonsingleton leaf with mass at least $\tau=B/G$ into halves with zero counters, freezing its former mass where it was. Next, in the new partition, remove the first leaf whose right end has cumulative mass at least $2B$ and the entire suffix from that leaf, deleting all their masses. If there is no such leaf retain everything. Frontiers never advance. At the root only, run the scales $G,2G,\ldots,m/2$ by direct unit increments in the containing leaf if live. Their nonsingletons accumulate at most $\tau$ each over their lifetimes. Thresholds are integral.
+
+In the nonterminal baseline root and in every nonterminal nonroot call, group the large exponents $\max(f,r),\ldots,n$ in increasing chunks of $w$ (possibly a shorter last chunk or no group). Every group sees every input, independently of every other group and the exact tests. For a group $[a,h]$ of length $g$, write
+\[
+ \begin{gathered} A=2^a,\ H=2^h,\ k=a-r,\ K=2^k=A/m,\\ u=\max(0,k-2r-(h-a)),\ q=2^u.\end{gathered}
+\]
+Its sole child $(e,k,u)$ has $0\le u\le k$ and exponent range
+\[
+ R'=k-u+1=\min(k+1,g+2r).
+\]
+Keep the partitions fixed for a batch. Sort the distinct live leaf ends across these scales. Each position through the last end maps to the rank of the first end at least that position; reject later positions, and reject all if no ends remain. Insert each admitted rank into the child. Unused positions to the right are implicit zeros, not insertions. At every old end $z$, an admission has rank at most the rank of $z$ exactly when its input position is at most $z$.
+
+\textbf{Capacity.} In stable state the live mass is below $2B$, hence fewer than $2G$ frozen entries survive. Restrict the binary split tree to paths leading to live leaves. Any split vertex on these paths whose frozen end was removed straddles the one frontier, at most one per nonsingleton depth. Thus there are at most $C_r=1+2G+r\le3G$ live leaves, also valid when empty. A frozen endpoint still live is an active partition boundary, since refinements preserve such boundaries. The sorted union needs at most
+\[
+  g C_r\le 3\cdot 2^{5p}\le 2^{6p}\le2^e
+\]
+positive ranks, since $g\le w\le r^2\le2^{2p}$ and $G\le2^{3p}$ in both cases. The zero sentinel is local, not a child item. Temporary post-split lists never address the child.
+
+On the $K$th admission in this batch, finish the child insertion including its flushes. Query the stable child at each old rank in order, clip to $[0,K]$, take running maxima, then round down to multiples of $q$, obtaining $Y(z)$ at the corresponding old ends and $Y(0)=0$. In this single-stage update, for every old leaf $[l,v]$ at every scale in the group add $Y(v)-Y(l-1)$. These use old boundaries only: $l-1$ is zero or the preceding right end in that scale. The increments are nonnegative and telescope to $Y$ at that scale's old ends. Apply the split and deletion rule. Reset this child only after the last old-coordinate use. A nonsingleton receives less than $\tau+K$ over its entire life: the last addition is at most $K$ and a previous total at least $\tau$ would already have split it. The group begins a new batch with the new map and zero admissions. Queries never flush a partial batch, even at closure. If the exact test did not return, use $E_B(x)$ at the smallest live scale across the applicable lists.
+
+\subsection*{P.2 Accuracy, deletion and the switch of scales}
+
+Induct on dimension from the exact calls. Take $\eta$ to be the largest child error coefficient in the call, or zero if there are no children. At an old end $z$ of a full batch let $C(z)$ be its true cumulative count. Clipping preserves the bound, as do running maxima: both envelopes $v\pm\eta\max(q,v)$ are nondecreasing in $v$. Consequently
+\[
+ (1-\eta)C(z)-\rho\le Y(z)\le(1+\eta)C(z)+\rho,
+ \qquad \rho=\begin{cases}0&q=1,\\2q&q>1.\end{cases}
+\]
+For $q=1$ a true zero forces integer zero and other counts exceed or equal the floor. Otherwise rounding costs less than $q$ in addition to the floor error. Work through the hypothetical first $4mH$ admissions of this group, or all if fewer. For $J$ completed batches, $J\rho\le 8A/m$: when $q>1$, use $q=KA/(m^2H)$ and $J\le4mH/K$.
+
+Fix a still-live cut $x$, including just before deletion. In each historical full batch take the predecessor and successor ends about $x$ \textbf{in that scale's old partition}, allowing equality and predecessor zero. No mass at or before $x$ has been erased. Thus predecessor estimates sum exactly to $E_B(x)$, and predecessor truths sum to at most $P(x)$. Successor truths cover at least $P(x)-K$: every insertion through $x$ was admitted, and only the partial batch can be absent. The sum of successor-minus-predecessor estimates is at most $r(\tau+K)$, even if a crossing endpoint was later removed. Only one dyadic nonsingleton per depth can strictly cross this cut, and none is recreated. Hence
+\[
+ (1-\eta)(P(x)-K)-J\rho-r(\tau+K)\le E_B(x)\le(1+\eta)P(x)+J\rho .
+\]
+This charges cumulative errors, not errors on individual differences. Since $J\rho\le8K$, the additive cost is at most $rB/G+(r+9)K$. Put $\alpha=1/128$ at the root and $\alpha=2/r^2$ below it. Then
+\[
+ |E_B(x)-P(x)|\le\eta P(x)+\alpha B. \tag{1}
+\]
+Indeed $K\le B/2^r$ and $(r+9)r^2\le2^r$ (at 129, then the polynomial grows by less than two per step). Thus the batch terms cost at most $B/r^2$. At the root $r/G\le1/256$ and $1/r^2<1/256$; below it $r/G\le1/r^2$. On direct scales the crossing argument for actual units gives $0\le P(x)-E_B(x)\le r\tau\le B/256$ without a batch term.
+
+Let $[l,v]$ trigger deletion. For a singleton $E_B(l)\ge2B$. Otherwise this leaf has never split: partitions only refine or lose a suffix. Only it and ancestors ending at $v$ can charge $(l,v]$, at most $r(\tau+K)\le\alpha B$ in total ($r\tau$ on direct scales). Thus just before deletion $E_B(l)\ge(2-\alpha)B$. By (1), $P(l)>B$ since $2-2\alpha>1+1/32$. All removed cuts stay above $B$. Conversely, in a stable state, even during a partial batch, $E_B(x)<2B$ at a live cut implies $P(x)<3B$, since $2+\alpha<3(1-1/32)$.
+
+Before any admission at position $j$ up to the proposed cutoff, use the preceding input prefix of this call. Some scale in the group still covers $j$, so $P(j)<3B\le3H$ on that prefix, even if the admission removes this cover. The number of previous admissions at that same position is then less than $3H$, even if the covering scale changes. At most $3H$ admissions per position contradict a first $4mH$. This justifies the rounding budget without presupposing it.
+
+When a scale is needed the top cannot drop the cut since $P\le2^n$. At the first nonroot scale the failed clipped test gives $B=\max(2^f,m)\le\max(2^f,P)$; for $n<r$ the test was exact. At the root's first scale a failed test gives $P\ge G=B$. At every later selected scale the preceding one was dropped, so $P>B/2$, including across groups and at the root's switch from $m/2$ to $m$. Thus (1) gives coefficient $\eta+2\alpha$. Reading nonterminal descendant dimensions backwards, they at least double. For the baseline, adding the root charge just once bounds the coefficient by
+\[
+ \frac1{64}+\frac4{129^2}\sum_{i\ge0}4^{-i}
+ =\frac1{64}+\frac{16}{3\cdot129^2}<\frac1{32}.
+\]
+At the root a true zero gives integer zero; otherwise the bound is relative.
+
+\subsection*{P.3 Baseline storage and the nonroot block bound}
+
+Use packed, scanned arrays with fixed offsets determined by the parameters. A group has a constant number of local banks for old, split and rebuilt lists, old and new refinement ends and the rounded vector. A split pass at most doubles the active leaf count and adds at most $C_r$ frozen entries per scale before pruning. Keep active and frozen fields distinct; aggregate all masses at an endpoint for the deletion test. The old bank and map persist while \textbf{all} differences of the same vector are read. Then finish splits and pruning, reset the child subtree in place and install the new map. Suspended callers keep cursors and all siblings retain their states. Only the selected child is updated at a time, depth first; a short batch persists. Store only the rounded vector, not a vector of raw replies. No subtree copy, burst buffer or historical log is used.
+
+At one large scale the addition totals at most $K$ by telescoping. Even transiently, masses and subtotals are below $2B+K\le3\cdot 2^h$, and masses and stored $Y$ are multiples of $q$. Quotients fit in
+\[
+ h-u+2\le 2g+3r
+\]
+bits: $u\ge a-3r-(h-a)$ implies $h-u+2\le 2(h-a)+3r+2$. Ends through $2^r$ need $r+1$ bits. Tags, lengths, local indices and the sentinel fit this order of field widths; scan rather than attach full addresses. A group therefore uses $O(g C_r(g+r))$ packed bits besides a constant number of full words. At a nonterminal baseline root, $C_d=O(d)$, $g\le d$ and $\sum g=N-d+1$. Its large banks together use
+\[
+ O\bigl(\sum g C_d(g+d)\bigr)=O(Nd^2).
+\]
+Here the exact test needs at most $G+1$ positions even during insertion, costing $O(d^2)$ bits including multiplicities. Each of fewer than $d$ direct scales has $O(d)$ entries even during splitting, with ends and integer masses (at most $2B$ before deletion) in $O(d)$ bits each. These banks cost $O(d^3)$ bits including copies, an allowance not used for the theorem. No array indexed by $D$ is needed at a nonterminal root.
+
+\textbf{All residents.} Charge one block per call and one per large group, including idle and short ones. First count only a \textbf{nonroot} subtree, with $R=n-f+1$ and $v(r)=1-36/r$. Its block count satisfies $S\le v(r)R+r^2$. Indeed $r\ge48$ even for a terminal, where $S=1$. Otherwise there are at most $R/r^2+1$ groups with total length at most $R$. Induct on dimension, using $R'\le g+2r$ for each child:
+\[
+ \begin{aligned} S&=1+\sum(1+S_j)\le1+v(e)R+(R/r^2+1)(1+2rv(e)+e^2)\\
+ &\le1+v(e)R+35R/r+35r\le v(r)R+r^2.\end{aligned}
+\]
+Here $1+2rv(e)+e^2\le35r$, $v(r)-v(e)\ge36/r$ and $1+35r\le r^2$. This includes no groups and a final $g=1$.
+
+An exact root needs just one block. A nonterminal root has at most $(N+1)/d+1=O(N/d)$ groups, since its width is $d$. Each first child's subtree has at most $v(e)(g+2d)+e^2\le3d+32d=35d$ blocks. Thus including the root and its group blocks there are $O(N)$ blocks. Even a final singleton can have child range $2d+1$ by P.1.
+
+\textbf{Clipped lists and deeper banks.} A nonterminal descendant stores sorted nonzero pairs (position, clipped count) of $2(r+1)$ bits with zeros implicit. Scan into a second bank; a new pair requires a new input position. For a nonterminal first child of the baseline root the only possible inputs throughout one batch are the positive ranks of one frozen root map. Splits in the child do not add input positions. Even the last insertion uses this map, which stays fixed through all reads. Clear the child before installing a new map. Thus for its clipped list reserve $gC_d$ slots and a scan copy, not $2^e$ slots. With $e=6\lceil\log d\rceil$ the total over these children is
+\[
+ O\bigl(\sum g C_d(e+1)\bigr)=O(Nd\log d)=O(N^2).
+\]
+Here $\log d=O(d^{1/3})$, so $d\log d=O(N)$ by $d^4\le16N^3$. Every nonroot group has $r=O(\log N)$, hence $O(r^7)=O(N)$ packed bank bits. From the second child level onward, even $2^r\le(2e)^8$ for first dimension $e$, so a clipped list with its copy and field widths costs only a polynomial in $\log N$, hence $O(N)$ per call. Charge exact terminals separately at every level, including the root if applicable: at most $2^{128}(N+1)$ counter bits each. The constants are not practical.
+
+Reserve a constant number of $O(N+1)$-bit registers per block for parameters, progress through $K$, address arithmetic, suspended indices, a raw reply and running maximum, field operations, comparison and carry. Even sums of clipped counts fit (at most $2^{2r}$); group totals can be scanned one scale at a time. Fixed banks can be laid out by depth-first parameter enumeration with one cursor per frame and block bases, since the recursion strictly shrinks. Their polynomial total bit length, including fixed terminal constants, fits such addresses. Counting all scratch simultaneously gives $O(N^2+Nd^2)$ bits for the baseline tree. The $Nd^2$ term comes from its large root banks, not the nonroot induction. P.7 uses only the nonroot induction, reserving different root banks and sizing each subtree in its own input units.
+
+\subsection*{P.4 Window assembly given period prefixes}
+
+Assume $L\le D<W$. Suppose that in either order a period root handles up to $W$ insertions in arbitrary order, returning nonnegative integer prefix estimates within $1/32$ relatively, exact at zero, without flushing partial batches. Given deterministic one-pass roots using $O(N^2)$ peak bits each, we obtain the stated window guarantee with the same order of peak space. P.5--P.7 supply these roots independently of this reduction.
+
+Tile stamps from 1 in periods of length $D$. For each open period and key keep roots in both orders, mapping position $j$ to $j$ and $D+1-j$. On every tick, even before the first output, process arrivals singly, then expire through $b-W$ even on silence, where $b=t-L$. Before closure every needed open period meets $[\max(1,t-L),t]$. This touches at most two periods even at $L=D$: stamps in nonadjacent periods differ by at least $D+1$. Close at a positive period end $b$; all its ties have arrived and $b-D+1>b-W$. For each key scan suffix starts $s$ in increasing order, replacing reverse estimates by their running minimum $F(s)$, appending zero beyond the end. The current estimate gives the upper envelope; all earlier suffix truths dominate the current one, preserving the lower envelope. Emit $F(s)-F(s+1)$ units at stamp $s$ in order, one at a time. Keep both keys' states until their last reads. These nonnegative differences need not be accurate at individual stamps; they telescope for every suffix and for the whole period. The closed part is at most one partial suffix followed by whole periods. Its live synthetic mass has relative error at most $1/32$ before ordered counting. Lifetime synthetic mass per key is at most $33W/32$.
+
+Use the Datar--Gionis--Indyk--Motwani exponential-bucket method~\cite[Secs.~2, 4]{dgim} for each ordered stream. Keep contiguous power-of-two buckets with newest stamps, sizes nondecreasing from newest to oldest. Insert singletons; on reaching 34 of a size merge its two oldest, keeping the newer end, and finish the carry before the next unit. This preserves contiguity and size order. Delete all oldest buckets ending at or before expiry, including ties. A merge leaves 32 at its size; whenever a larger bucket survives, the smaller sizes each retain at least 32, since expiration removes only an oldest prefix and a new merge restores 32. Only the oldest survivor can straddle expiry: its last unit and every later position are live, even with tied stamps. If its size is $C>1$, at most $C-1$ expired units face at least $32(1+2+\cdots+C/2)=32(C-1)$ newer live units. Empty and singleton-oldest cases are exact. Thus returning the retained total overcounts live synthetic mass by at most $1/32$ relatively.
+
+Add only the forward prefix through $b$ of its unclosed period (zero on closure); it begins after the left cut, and all its qualifying records have arrived. A period still unclosed at the horizon needs no final flush. The closed part has upper factor $(33/32)^2=1+65/1024$, the open part at most $33/32$, and both have lower factor at least $31/32$. Summing over qualifying keys proves the assertion, including empty windows. There are at most 34 buckets per size including carries, $O(N)$ sizes and $O(N)$ bits per bucket. Two adjacent suffix values, a repetition counter, the signed clock and cuts, input, threshold class (neither key, just 1 or both), output and scan temporaries take constantly many more words. Two orders, two keys and at most two periods preserve the assumed peak. This proves the reduction.
+
+\subsection*{P.5 Three widths for a period}
+We supply the period roots of P.4, separately in each orientation. We change even the cutoff for direct updates: neither the old direct reservation nor an expanded vector on a full large group is needed. The input consists of at most $W\le 2^N$ positions in $[1,D]$, in arbitrary order, with repetitions.
+
+\paragraph{Scales and groups.}
+For $d\le128$ use exact counts. Otherwise put
+\[
+ p=\lceil\log d\rceil,\qquad G=2^{p+8},\qquad e=6p,\qquad
+ c=\max\{16,\lceil d^{1/3}\rceil\}.
+\]
+Here $d\le c^3\le32d$, $c^3\le d^2$, $p\le 3\log c+1$, $e\le22c$ and $p+8<32c$. Indeed for $c=16$ use $d\ge129$, and otherwise $c<2d^{1/3}$. The new delay range gives $c^4=O(N)$ and $dc=O(N)$. All ceilings used by the algorithm can be computed by integer comparisons.
+
+Keep the $G$ smallest positions with multiplicity (or all if fewer) as in P.1. Use every dyadic scale $B=2^i$, $p+8\le i\le N$, with P.1's live dyadic partition of an initial interval, initially $[1,D]$. Charge to right ends. After a whole addition, split every nonsingleton reaching $\tau=B/G$, freezing its old mass at its old end and starting the two halves empty. Then remove the first leaf reaching cumulative $2B$ and all later leaves with their masses, aggregating coincident ends in the test. Store active and frozen charges separately. No frontier advances. Write $E_B(x)$ for the mass stored through a live cut $x$. On scales $i<32c$ use unit insertions into the containing leaf if live. On the remaining scales use the following hierarchy, not the baseline root groups. Tests never gate updates.
+
+For each $w\in\{c,c^2,c^3\}$, take exponents $i\ge32w$ with $i<32cw$ if $w<c^3$, always restricting to $i\le N$. Partition this sector in increasing groups of width $w$ (number of exponents), shortening the last if necessary. Each such group starts a hierarchy and sees every original input of mass one, independently. Within a group of width parameter $w>c$, subdivide its exponent interval into consecutive groups with width parameter $w/c$, shortening only the last, and repeat down to $c$. Thus each batched scale has a unique path of one, two or three groups; width means the parameter even on a shortened group. A subgroup receives only its parent's output, not the original stream again.
+
+For a group $[a,h]$ of width parameter $w$, define
+\[
+ A=2^a,\qquad H=2^h\le 2^w A,\qquad K=A2^{-4w},\qquad q=A2^{-10w}.
+\]
+Let $u$ be its input atom mass, one at a starting group and the parent's $q$ otherwise. Put $\lambda=a-\log u$. At a starting group $\lambda=a\ge32w$, and $\lambda<32cw$ if $w<c^3$. With a parent, $10cw\le\lambda<11cw$ since its width parameter is $cw$. Consequently $1\le u\le q\le K$ are powers of two. A batch of mass $K$ takes one rank per atom in a P.1 \emph{nonroot} call
+\[
+ (e,n,f)=(e,\lambda-4w,\lambda-10w),\qquad n-f+1=6w+1,\qquad f\ge22w\ge e.
+\]
+Keep exact terminals. At the head of each such nonterminal subtree omit its clipped test and list: its first scale is $2^f$, already paid by $\max(2^f,P)$ in P.2 in the call's own units, and the test never controls updates. This omission is not made recursively below the head.
+
+\paragraph{Ownership.}
+Let $F$ be the maximum live end among all the scales in this group, zero if empty. It never increases. With $R=2^w$, at place $i$ of digit $z_i>0$ in $F$, take the strip
+\[
+ (t_i,y_i],\qquad t_i=R^{i+1}\lfloor F/R^{i+1}\rfloor,\qquad y_i=t_i+z_i R^i.
+\]
+High to low these partition $[1,F]$ on integer positions. There are at most $S=1+\lfloor d/w\rfloor$ places including a possible leading one at $F=D$. A lifetime is the unchanged triple $(i,t_i,z_i)$; it persists through all lower-digit changes. Reject atoms beyond $F$, and assign each other atom to its unique strip. A strip has at most one accumulating batch. Discard a partial batch on disappearance only, without a flush. Do not discard or restart an unchanged strip on a change elsewhere.
+
+At the first atom of a batch, label in increasing order from one the distinct group leaf ends in the strip together with its right end. There is room: P.1's stable bound $C_d=1+2G+d\le3G$ depends only on freezing, stable mass and one frontier. The number of labels is at most $w C_d+1\le3\cdot 2^{5p}+1\le 2^e$ by $w\le d^2$ and $G\le2^{3p}$. For $w>c$ keep this list fixed throughout the batch and emission. At $w=c$ use the following deletion rule instead.
+
+\paragraph{Deleting coordinates without renumbering.}
+No current dyadic leaf in $[1,F]$ straddles a strip boundary $y_i=R^i\lfloor F/R^i\rfloor$. Lengths at most $R^i$ divide that boundary; for larger lengths a right end strictly beyond the boundary would be at least $y_i+R^i>F$. The left boundaries are zero or preceding right boundaries. Therefore at the last width, while a batch waits in an unchanged strip, deposits from another strip cannot split a leaf in it. Indeed only a last-width completion makes deposits, all in the completing strip, and at stability no other nonsingleton was ripe. Pruning can delete ends but cannot introduce one. Thus until this batch applies, the needed union in its strip can only shrink. Retain labels on the surviving ends, including the strip limit, deleting unused labels \emph{without closing gaps}. Discard all labels of a retired batch after its last use. This thinning is only for the last width.
+
+In all cases send each atom to the label of the first currently listed coordinate at least its position. Each label retained at completion was present for every input of that batch. Hence at each such coordinate $z$, even with gaps, an input label is at most its label if and only if the input position was at most $z$. The child keeps its original numeric universe and all its previous insertions; no historical ranks need to be decoded. This assertion is about cumulative masses, not individual differences.
+
+\paragraph{Transferring.}
+On reaching $K$, finish the last child insertion and all its recursive operations. P.2 gives coefficient $\eta=16/(3\cdot129^2)<1/1024$ for the nonroot call, without a root increment. Query the listed labels in order, clipping replies to $[0,K/u]$, taking running maxima and rounding down to multiples of $q/u$, then multiplying by $u$. For true batch mass $C$ through any such coordinate the resulting cumulative value satisfies
+\[
+ (1-\eta)C-2q\le Y\le(1+\eta)C+2q. \tag{2}
+\]
+Indeed clipping cannot worsen error, both envelopes $C\pm\eta\max(q,C)$ are nondecreasing, and final rounding loses less than $q$. Use zero to the left of the strip and the last value at or beyond its right end. The differences from initial zero are nonnegative, total at most $K$.
+
+For $w>c$, at each listed coordinate offer its difference as atoms of mass $q$ to \emph{each} immediate subgroup, even when some will be rejected. Use the same old coordinates through the last offer, regardless of intervening retreats. For $w=c$, send each difference at its coordinate to the \emph{current} containing leaf in each scale of the group, skipping a coordinate beyond that scale's frontier. Finish all deposits of the vector before any split or deletion. Each scale gains at most $K$, so a nonsingleton over its entire active life gets less than $\tau+K$. On direct scales it gets at most $\tau$.
+
+Use depth-first execution. Finish the entire transfer before accepting another input to this group. Reconcile affected strip lifetimes after each final prune and before new offers, even on a suspended ancestor. A full sender, unlike a partial batch, is pinned to its final read even if its strip has disappeared. It can occupy its old slot until then: no new input of this group can require that slot during emission. Reset only its own nonroot subtree, never a subgroup or a waiting sibling. No deletion or query reads a partly deposited last-width vector. Neither queries nor period closure force partial batches. Use the small-count answer if below $G$ and otherwise the smallest scale still covering the cut. Cut zero has its own zero sentinel.
+
+\subsection*{P.6 Passing a moving pair through the hierarchy}
+Fix a batched scale $B$ and a positive cut $x$ still live there, at a stable stop or immediately after the split pass before pruning. We may also start the analysis at any group on its path, using that group's offered inputs as the source. At every group count an offer on entry, including the one that initiates a transfer, not when it returns. Use the bracketing leaf ends $l\le x\le v$ of this scale just before each offer: allow equality, with left sentinel zero. Denote by $Z^-,Z^+$ at that group the sums of offered mass at positions through the respective then-current $l,v$. These bracket the group's true offered prefix through $x$, counting even rejected offers; no offer through $v\le F$ was rejected. All sums here are for analysis, not stored histories.
+
+As long as $x$ survives, only splitting a strictly crossing leaf can change the pair, at most once per nonsingleton depth. Once $x$ is an end it stays one. Use the pre-split pair for the application causing the split. Thus in the entire execution up to the stop there are at most $d+1$ constant phases. Within a phase, at each place at most $2^w$ strip lifetimes can meet $[1,v]$: intersection gives $t_i<v\le F<t_i+R^{i+1}$, fixing $t_i$, and each nonzero digit with that offset occupies a single range of the decreasing $F$. This counts strips to the left of $v$ too. Set, locally at each group,
+\[
+ J=(d+1)S2^w,\qquad U=[J+d(S+1)+1]K+8JH2^{-6w}.
+\]
+Temporarily suppose every strip lifetime has received at most $4H$ in its group, across all its batches. For a nonfinal group let $V^-,V^+$ be $Z^-,Z^+$ of the next group on this path. At the last group put $V^-=V^+=E_B(x)$. Then
+\[
+ V^-\le(1+\eta) Z^-+U,\qquad
+ V^+\ge(1-\eta) Z^+-U-\mathbf 1_{w=c}\,d(\tau+K). \tag{3}
+\]
+Here $K$ in the last term is the final batch capacity. To see this, partition offers and resulting contributions by their owner batch. Inputs beyond $F$ contribute nothing to either side. At the last width, the through-$x$ increments sum exactly to $E_B(x)$: no earlier suffix erasure removed mass through $x$, and splits freeze it in place.
+
+\begin{enumerate}
+\item For a finished batch whose first input through last output stayed in one phase, both boundaries are known when needed. A positive one internal to the strip was listed at the snapshot and, at the last width, still has its label at application. Outside the strip use zero or the total. At a nonfinal width the two output contributions telescope to $Y(l),Y(v)$, since all offers to this subgroup count at entry. At the final width the actual addition through $x$ is $Y(l)$; $Y(v)-Y(l)$ is precisely an increment to the crossing leaf, zero at equality. Over all these batches that gap costs at most $d(\tau+K)$, by the successive crossing lifetimes, even for endpoints later erased. Strips wholly to the right of $v$ give zero. For the others there are at most $J$ lifetime--phase pairs and at most $4H/K$ completions per pair. The rounding allowance from (2) is at most $J(4H/K)2q=8JH2^{-6w}$ on each side.
+\item For a finished batch spanning a pair change, charge the first change between its first input and last output. A split caused after its last relevant output need not be counted; at the last width output means the whole deposit before splitting. At any change there are at most $S$ partial owners and one transferring owner in this group. Thus at most $d(S+1)$ such finished batches occur. Each costs at most $K$ on either signed side: both input and output contributions lie in $[0,K]$, and only one term can have positive sign in the residual. No estimate at a newly created end on an old map is assumed.
+\item Each lifetime leaves at most one discarded or currently partial tail. Only a tail contributing to $Z^+$ can hurt; it met $[1,v]$ in some phase, so these omissions cost at most $JK$. Count a pending discard before pruning only as pending. Separately, at most one full transfer of this group can still be running. Charge it once, even if the pair has changed or the sender disappeared. Its last input already counts but only actual downstream offers count. Both its input mass and the mass so far offered to this one subgroup are at most $K$.
+\end{enumerate}
+This proves (3). In particular the three levels do not require a single common batch clock.
+
+For every width, $S\le c^2+1$, $d\le c^3$, $H/B\le 2^w$ and $K/B\le 2^{-4w}$. Hence
+\[
+ \frac{U+dK}{B}\le 4(c^3+1)(c^2+1)2^{-3c}<1/2048.
+\]
+Indeed $d(S+1)+1+d\le3(d+1)S$, and the coefficient after factoring $(d+1)S2^{-3w}$ is at most $1+11\cdot2^{-w}$. The displayed majorant passes at $16$ and decreases since $(17/16)^5<8$. The split term $d\tau/B\le1/256$ occurs only at the last width, with no further amplification. Composing (3) over any remaining path gives, for the true input prefix $P$ of its starting group,
+\[
+ |E_B(x)-P(x)|\le\beta P(x)+\alpha B,\qquad
+ \beta=(1+\eta)^3-1<1/256,\qquad \alpha=1/128. \tag{4}
+\]
+Indeed $(1-\eta)^3\ge1-\beta$, each of at most three small debits is multiplied by less than two, and $1/256+6/2048<1/128$.
+
+\paragraph{Removing the temporary assumption.}
+Consider the first admission anywhere that would bring a lifetime to at least $4H$, using its group's own $H$. Just before it, that group and its descendants are stable, though a parent may be emitting. The strip's fixed right end $y$ is covered by some scale $B'\le H$ of this group. Apply (4) starting at this group for that scale and $y$, not starting at its parent. Stability $E_{B'}(y)<2B'$ implies its offered prefix there is below $3B'$ since $2+\alpha<3(1-\beta)$. This includes every earlier admission of this lifetime, even if the covering scale changed. The new atom has mass $u\le K<H$, a contradiction. Thus (4) holds unconditionally and at a starting group compares with the original period prefix, even just before a deletion triggered during a nested transfer. On direct scales the P.2 crossing proof gives $0\le P-E_B\le d\tau$; it uses only unit updates and integral thresholds, not $B<D$.
+
+\paragraph{Deletion and choice.}
+At a first triggering leaf $[s,v]$, $E_B(v)\ge2B$. For a singleton this is already through $s$. Otherwise no descendant of this active leaf has existed and only the leaf and ancestors ending at $v$ can charge $(s,v]$. Even coincident charges total at most $d(\tau+K)\le\alpha B$ there (use $d\tau$ directly). Thus $E_B(s)\ge(2-\alpha)B$ before deletion and $P(s)>B$ by (4), since $2-2\alpha>1+\beta$. This remains true for every deleted cut. The top cannot be lost because $P\le W\le2^N$. Failure of the small-count test gives $P\ge G$; any later first live scale has $P>B/2$ from the preceding deletion, across all sector and group boundaries. The returned integer therefore has relative error at most $\beta+2\alpha<1/32$, with exact zero.
+
+\subsection*{P.7 Peak storage without expanded root vectors}
+All bounds include idle groups, last shortened groups and suspended operations. We use packed banks, fixed capacities and rescans. No time bound is intended.
+
+\paragraph{Scale banks.}
+In a stable partition there are fewer than $2G$ retained frozen vertices, since each holds at least $B/G$. In the tree spanned by live leaves, every remaining internal vertex straddles the frontier, at most one per depth. A traversal with constant-bit tags for internal vertices, absent branches and leaves, including the empty case, thus takes $O(d)$ bits. Coordinates follow by dyadic halving. Allow old, split and rebuilt copies: one pass at most doubles the at most $C_d$ leaves and adds at most $C_d$ frozen charges per scale. Distinguish frozen masses at coincident ends. On batched scales all masses are multiples of the final $q$, $B/q\le 2^{11c}$ and even transient totals are below $2B+K$. Direct scales have $i<32c$, total at most $2B$ before deletion. Hence every mass needs $O(c)$ bits on either kind of scale. The scale banks cost $O(Ndc)$, and the smallest-position list even at overflow costs $O(d^2)$.
+
+\paragraph{Lists and scans.}
+For $w=c^3,c^2$ store one copy of the group's scale shapes per strip snapshot, not the masses. Reconstruct the restricted distinct union by scanning, using the retained strip bounds. With at most $2,c+1$ places respectively and at most $N+1$ scales per level, this costs $O(Ndc)$ bits. At $w=c$ there can be $c^2+1$ places. Do \emph{not} reserve copies of every shape in every place. Each current end belongs to just one strip. Its original label, duplicated at coincident live leaves if convenient, fits in $e+1=O(c)$ bits; also keep a limit label per occupied strip. P.5 proves that carrying these tags on surviving leaves and leaving gaps is sufficient. Rebuild tags by scans after a prune, retaining the old bank until finished. End tags cost $O(Ndc)$.
+
+Never expand a root map or vector. Scan shapes to find the next distinct coordinate and query the stable child there, retaining the running maximum, previous rounded reply and count of atoms left. Regenerate by scans if needed. At final width keep the pre-application shapes and tags unchanged until all differences have been routed into the accumulation bank. A constant number of simultaneous hierarchy frames can each afford $O(N)$-bit working words and even an $O(d)$-deep traversal stack of $O(N)$-bit words. Finished calls and vectors are not archived. Persistent strip descriptors need only $O(d+\log(N+1))$ bits each for limits, labels, flags, parameters and addresses; input progress in local units is charged in the child's block. In particular no idle last-width slot reserves a full $N$-bit mass register.
+
+\paragraph{All child subtrees.}
+Write $\ell=\lceil\log(N+1)\rceil$. At width $w$ there are $O(N/w)$ groups whenever present: each sector starts at a multiple of $w$ if subdivided to that width, and larger widths are multiples of it, so only the sector tail can be short there. A present level has $N\ge32w$. Each slot holds a P.3 nonroot subtree. Counting a block per call and per internal group, including dormant ones, the P.3 bound $(1-36/e)(n-f+1)+e^2$ gives $O(w)$ blocks per slot since $e^2=O((1+\log c)^2)=O(c)$. The simultaneous bounds are
+\[
+\begin{array}{c|c|c|c|c}
+ w & \text{places per group} & \text{slots in all} & \text{blocks in all} & \text{bits per block}\\ \hline
+ c^3 & 2 & O(N/c^3)& O(N) & O(N)\\
+ c^2 & c+1 & O(N/c)& O(Nc) & O(c^3+\ell)\\
+ c & c^2+1 & O(Nc)& O(Nc^2) & O(c^2+\ell)
+\end{array}
+\]
+Here the place entries are upper bounds. For the last column, local count exponents never grow below the head, where $n\le N$ and, for $w<c^3$, $n<32cw$. Use local count units throughout each subtree. The first clipped array was omitted only for nonterminal heads with $f\ge e$. Below them the largest clipped universe is at most $(2e)^8$. The P.3 group banks including copies and vectors cost $O(r^7)$ bits for dimension $r\le e$. These and the deeper clipped lists with field widths are fixed polynomials in $1+\log c$, hence $O(c^2)$ with absolute constants. An exact terminal costs at most $2^{128}(n+1)$ counter bits. The stated block widths cover all local arithmetic, last insertions, carries, suspended indices, running replies and address words. Fixed bank offsets can be generated depth first; the total layout is polynomial in $N$ with absolute constants, so addresses need $O(1+\ell)$ bits. Shifts converting local units to period mass use the active hierarchy frames, not a full period word per descendant.
+
+Summing the table costs $O(N^2+Nc^4+Nc^2\ell)$. The descriptors cost $O(Nc(d+\ell))$; old and new strip descriptions may coexist, and a pinned sender never requires an additional subtree per input. Together with banks, scans and waiting siblings this is $O(N^2)$ since $c^4=O(N)$, $d\le c^3$ and $\ell=O(\sqrt N)$. For $d\le128$ the exact period array uses at most $2^{128}(N+1)$ counter bits. All constants are absolute.
+
+This proves the period contract of P.4. Use both orders for both keys, process all arrivals before closure, expire through equality even on silent ticks, and do not force a final flush. P.4 gives the claimed integer answer with factors at least $31/32$ and at most $(33/32)^2=1+65/1024$ at the stated peak. \hfill$\square$
+\end{document}

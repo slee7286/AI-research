@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. The loss and return table is fixed but unknown. Under a cap $C$ on the physical fractional chain cost, minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. A single randomized policy knowing only $T,B$ attains this order in polynomial bit time simultaneously for every such cap. It uses private copies until the number of outstanding reports, including the current request, exceeds $T/B$ for positive intermediate budgets. It then estimates the sum of returned losses from sampled reports. A penalty for changing the prediction pays for the dependence between a batch's sampling error and the next prediction. When every return is public, a deterministic mixture policy incurs regret at most six times the physical fractional chain cost. For $d\ge2$ experts and a known cap we also determine the minimax order $\min\{T,\sqrt{\ln d}(C+T/\sqrt{T/C+B})\}$ for every budget, without an efficiency guarantee. These guarantees do not assert optimality on each graph.
+A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. The loss and return table is fixed but unknown. Under a cap $C$ on the physical fractional chain cost, minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. A single randomized policy knowing only $T,B$ attains this order in polynomial bit time simultaneously for every such cap. It uses private copies until the number of outstanding reports, including the current request, exceeds $T/B$ for positive intermediate budgets. It then estimates the sum of returned losses from sampled reports. A penalty for changing the prediction pays for the dependence between a batch's sampling error and the next prediction. When every return is public, a deterministic mixture policy incurs regret at most six times the physical fractional chain cost. For $d\ge2$ experts the minimax order is $\min\{T,\sqrt{\ln d}(C+T/\sqrt{T/C+B})\}$. One policy attains this order simultaneously for all caps without knowing $C$; for growing $d$ we do not establish an efficient implementation. These guarantees do not assert optimality on each graph.
 
 ## Introduction
 
@@ -328,7 +328,7 @@ Use label-ordered scans for each trial and one scan to commit. Keep the two pend
 
 ## What changes with many experts?
 
-Let a label carry one full vector in $\{0,1\}^d$, with $d\ge2$ known. Use the same physical cap, transcript restrictions, parameter ranges and best fixed expert comparator. The following argument allows knowledge of $C$. It does not assume that the future return graph is revealed.
+Let a label carry one full vector in $\{0,1\}^d$, with $d\ge2$ known. Use the same physical cap, transcript restrictions, parameter ranges and best fixed expert comparator. We first allow knowledge of $C$ and then remove it from the upper bound. It does not assume that the future return graph is revealed.
 
 **Proposition (lower bound).** Writing $x=\ln d$, $q=T/C$ and $L=T/\sqrt{q+B}$, every legal policy has a fixed input of expected regret at least
 $$
@@ -376,11 +376,11 @@ Only now use the realized allocation. On each chain the closed intervals $[s,b_s
 $$
  \Phi/612\le V_d(T,C,B)\le3\Phi,\qquad \Phi=\min\{T,(C+L)\sqrt{x}\}.
 $$
-The cap restricts physical returns, not the date of a public announcement. The upper bound is an existence statement. We do not inherit the two-expert running time or its adaptation to an unknown cap.
+The cap restricts physical returns, not the date of a public announcement. The upper bound is an existence statement. We next remove the cap input up to universal constants, but not the computational limitation.
 
 **Proof.** The lower proposition and the full-publication endpoint above leave the upper bound for $B<T$. When $B\le3q$, publish nothing and reuse the first free copy as in BOLD. At most $C$ copies are needed: each physical chain intersects the pending set including today's request at most once. With learning rate $\eta=\sqrt{2Cx/T}$, exponential weights on each private list against the same expert gives total regret at most $Cx/\eta+T\eta/2\le2\sqrt2 L\sqrt x$. Indeed each list pays $x/\eta$ initially and at most $\eta/2$ per step beyond its comparator, by bounding $e^{-z}\le1-z+z^2/2$ for $z\ge0$ in the weight potential.
 
-Otherwise open a fresh copy every round. Mark labels independently with probability $\rho=B/(2T)$ and publish marked returns on arrival in label order. First ignore the cap. Under a prior on joint tables let $p_t$ be the posterior of the least-index winner $I$ given public dates and marked payloads strictly before play. Use $p_t$ as the prediction. Refine the record **after** play by first exposing the physical batch, then its individual mark and payload slots. Write $a_s^-,a_s^+$ for the winner posteriors just before and after label $s$'s slot. This is an analysis of the visible record, not play between arrivals.
+Otherwise open a fresh copy every round. Mark labels independently with probability $\rho=B/(2T)$ and publish marked returns on arrival in label order. First ignore the publication cutoff. Under a prior on joint tables let $p_t$ be the posterior of the least-index winner $I$ given public dates and marked payloads strictly before play. Use $p_t$ as the prediction. Refine the record **after** play by first exposing the physical batch, then its individual mark and payload slots. Write $a_s^-,a_s^+$ for the winner posteriors just before and after label $s$'s slot. This is an analysis of the visible record, not play between arrivals.
 
 Split $p_s-e_I$ at $a_s^+$. The expected total cost of reaching those slots is at most $C\sqrt x$: on the event of return at $k$, already known after exposing the batch, $a_s^+$ is the conditional expectation of $p_{k+1}$ at the slot. Convexity bounds expected total variation from $p_s$ by that to the batch end. Apply the preceding predictable entropy calculation to the sampled public record. Its conditional entropy drops still sum in expectation to at most $x$, and the event that a physical return has not occurred before $k$ is still known before the batch. No full-publication regret identity is being invoked here.
 
@@ -395,7 +395,32 @@ Now print only the first $B$ successes. Play a fixed expert after visible fill. 
 
 See the [slot calculation and source comparison](../../proofs/slot-entropy.md).
 
+**Corollary (many experts without the cap).** For each $T,d,B$ in the stated ranges a single policy, given only these parameters, satisfies on every fixed joint table with $U=UB(S)$ and $L_U=T/\sqrt{T/U+B}$
+$$
+ \mathbb E R_T\le\min\{T,(2U+3\sqrt2 L_U)\sqrt{\ln d}\}.
+$$
+Thus advance knowledge of the physical cap does not change the minimax order. The proof gives no running-time guarantee.
+
+**Proof.** Write $x=\ln d$. First prepare a public rule for each remaining length $1\le m\le T$, with local labels $1,\ldots,m$. Use fresh copies and the preceding publisher with $\rho=B/(2T)$ for $0<B<T$, or full publication with $\rho=1$ for $B=T$. Retain the original $T,B$ even for $m<B$. Under any prior on **all** length-$m$ joint tables, use the posterior of the best fixed expert on this segment, breaking ties by least index. Prior to cutoff, the slot argument above costs at most $\sqrt{m(1-\rho)x/(2\rho)}$ beyond $\mathbb E\sum_s Q_s$, where $Q_s^2=\sum_{k=s}^{b_s}a_k$ and $a_k$ is the conditional entropy drop on the sampled record. Neither localization nor the two slot cancellations use a physical ceiling. By the tower property,
+$$
+ \mathbb E\left[\sum_{k=j}^m a_k\mid\mathcal F_j\right]=H(p_j)-\mathbb E[H(p_{m+1})\mid\mathcal F_j]\le x.
+$$
+Let $c_0=0$ and let $c_j$ be the physical cost of the first $j$ local labels. As in the two-expert adaptation proof, $c_j$ is nondecreasing and known before batch $j$. Expanding $c_k$ in increments in $A=\sum_k c_ka_k$ therefore gives $\mathbb E A\le x\mathbb E c_m$. Each chain of the first $h$ labels has disjoint actual intervals, even when the last extends beyond $h$, and $c_s\le c_k$ on $[s,b_s]$. Hence $\sum_{s\in D}c_s Q_s^2\le A$ on such a chain. Pairing with the prefix allocation gives $\sum_{s\le h}\sqrt{c_s}Q_s\le c_h\sqrt A$. Summing by parts with $1/\sqrt{c_s}$ yields
+$$
+ \sum_s Q_s\le\sqrt A\sum_s(c_s-c_{s-1})/\sqrt{c_s}\le2\sqrt{Ac_m},
+ \qquad \mathbb E\sum_s Q_s\le2\sqrt x\,\mathbb E c_m.
+$$
+For $B<T$ print only the first $B$ successes in delivery order, ties by label, and play expert $d$ after visible fill, including exact fill. The count has mean before censoring $m\rho\le B/2$ and variance no greater. As in the hard-budget coupling, the chance of at least $B$ successes is at most $2/(B+2)\le1/\sqrt{2B}$. Sampling and cutoff thus cost at most $2T\sqrt{x/B}$ together; both costs vanish with full publication. Subtract $2c_m\sqrt x$ and the applicable surcharge in each table column. With the fixed publisher averaged inside the entries the prior responses have nonpositive shifted mean for every prior. Finite minimax gives one public-record array per length satisfying the bound table by table.
+
+For $0<B<T$ switch at the first $a$ with $B|P_a|>T$, or take $a=T+1$ if none. Use $a=T+1$ at zero budget and $a=1$ at full budget. Before $a$ publish nothing and use first-free BOLD. On the $j$th use of a private copy play exponential weights on its own past cumulative losses with $\eta_j=2\sqrt{x/j}$. For $F_\eta(S)=-\eta^{-1}\ln(d^{-1}\sum_i e^{-\eta S_i})$, the played loss is at most the increment of $F_{\eta_j}$ at that rate plus $\eta_j/8$, since the second derivative of the log moment generating function is a tilted variance at most $1/4$. Convexity of the log average exponential and its value zero at rate zero make $F_\eta$ nonincreasing in $\eta$. Thus a list of length $r$ pays at most $x/\eta_r+\sum_{j\le r}\eta_j/8\le\sqrt{rx}$ beyond any fixed expert, including a last loss still in transit. With $n=a-1$ and prefix peak $W_n$, this costs at most $\sqrt{nW_n x}\le\sqrt2 L_U\sqrt x$ by $W_n\le U$ and $BW_n\le T$.
+
+At a crossing use the prepared rule for $m=T-a+1$ thereafter. Discard prefix labels even on late returns, both for publication and in the local public record, keeping all suffix ticks including empty ones. The crossing is reconstructed from public counts and the remaining length is known then. For each fixed table this gives exactly the record of the reindexed suffix game. Its cost is at most $U$ by restriction of rows, extension by zeros and merging coincident rows. Excess over the global winner on that suffix is at most excess over the suffix winner. At an intermediate-budget crossing $B>T/U$, so $T/\sqrt B\le\sqrt2 L_U$. Add the bounds against the global winner and truncate at $T$. $\square$
+
+See the [unknown-cap proof, comparisons and failed shortcut](../../proofs/unknown-cap.md).
+
 ## AI usage (draft for author review)
+
+Hermes using gpt-6.3-astra was prompted to test a single observable private-to-public switch without the physical cap, including late returns and dates identifying the winner. It adapted the conditional entropy argument, derived the suffix reduction, drafted the corollary and checked a finite joint law and a failed plug-in estimate. These are AI-assisted derivations and internal checks, not independent human verification.
 
 For intermediate budgets with many experts, Hermes using gpt-6.3-astra derived the slot refinement and drafted the extension. The AI integrator reconstructed both conditional cancellations, tested the identity on a finite correlated table law, checked hard truncation and integrated the proof. Independent human review is pending.
 
