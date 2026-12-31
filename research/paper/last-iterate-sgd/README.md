@@ -1,5 +1,7 @@
 # A Sharp Summability Criterion for Almost-Sure Last-Iterate Convergence of Projected SGD
 
+**31 December · separate preparation text.** [Joint I4 source](joint-credit.tex) and [two-way print audit](../../proofs/joint-credit.md). The proof credits an additional short sufficiency deduction; no change to the abstract or theorems. The referral below remains the only designated referral. The stand-alone addition below describes that older control, not a missing passage in the joint text.
+
 Working manuscript · theorem and proof for review · 30 December 2026. Written derivation, not an originality claim, formal verification or independent sign-off. **Specialist review only.** The [map-only PDF](embedding-audit.md) of the [integrated candidate](integrated-candidate.tex) embeds all 15 Type 1 faces and retains both witness orders, proofs and dated credits through page 5. The [earlier PDF](export-audit.md) still requires substitution and remains on hold. Retain the [control](icml2027.tex).
 
 ## Proposed addition to the upper-bound credit · not in the frozen PDF

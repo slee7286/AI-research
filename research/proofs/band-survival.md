@@ -1,0 +1,49 @@
+# An anytime peak larger than the live-state bound
+
+[Registered decision and independent review](../experiments/square-integrated-sufficiency-credit.md#review-anytime-memory) · Written proof, level 2 · 31 December 2026.
+
+In the [public-clock model](../unassigned/anytime-memory.md) put $L_t=\log(e+\log t)+\log 10$. Let $S_t$ count the available persistent states at time $t$; there is no hidden seed or readback. Count peak update and reporting space as well: a lower bound on the persistent peak remains necessary under that larger accounting. The [previous fixed-time comparison](live-state-bound.md) and its constraints are unchanged.
+
+**A strict peak obstruction.** Let the observations be independent Bernoulli$(p)$, $0\le p\le1$. For one horizon-free public-clock machine with fresh independent randomization, the state is the only record carried between observations. Let $I_t(s)$ be its deterministic report, of length at most $Cw_t$ on every path, where $w_t=\min(1,\sqrt{L_t/t})$. Suppose $\Pr_p(\forall t\ge1:\ p\in I_t)\ge0.9$ for every $p$. Write $P_{n-1}=\max_{1\le t<n}S_t$. Then $P_{n-1}L_n^2/n\to\infty$.
+
+1. **A graph estimate allowing drift.** Consider a finite layered test with $N\ge1$ pre-bit nodes in total, counting time separately. Pad early sinks by absorbing self-loops ignoring future bits; these have zero bit difference and need not be counted. At a node $z$ let $K_i$ average the next value over the fresh transition coins given bit $i$, $K=(1-u)K_0+uK_1$, $\Delta=K_1-K_0$, and $r=u(1-u)$ for $u\in[1/4,3/4]$. Operators act from the next layer to the current one. Fix any start node and let $m_z$ be the resulting visit probabilities under bias $u$.
+
+   For a real field $H$ on the layers let $a=KH-H$ and $D=\Delta H$. Suppose $|H|\le B$ everywhere and $\sum_z m_z|a_z|\le B$ from every start (include padded sinks in the drift condition). Then from every start
+   $$V(H):=\sup_{\text{starts}}\sum_z m_z|D_z|\ \le\ 6N^{1/3}B.$$
+   Indeed, writing $Y_t=H(Z_t)$ along the walk starting at time $s$, conditioning on the current node and then the bit gives
+   $$r\sum m_z |D_z|^2\le E\sum_{t=s}^{n-1}(Y_{t+1}-Y_t)^2=E Y_n^2-Y_s^2-2\sum m_z H(z)a_z\le3B^2.$$
+   The conditional variance between the two bit-conditioned means is $r|D_z|^2$; transition noise cannot reduce it. For two independent runs from the same start, the conditional expected change of $|Y_t-Y'_t|$ at distinct nodes $z,z'$ is at least $-|a_z|-|a_{z'}|$ by Jensen and the triangle inequality. At a collision at $z$ the old distance is zero and the expected new distance is at least $2r|D_z|$ by conditioning on opposite bits. Thus
+   $$2r\sum m_z^2|D_z|\le E|Y_n-Y'_n|+2\sum m_z|a_z|\le4B.$$
+   Three-factor Hölder on the nonabsorbed nodes now yields
+   $$(\sum m_z|D_z|)^3\le N(\sum m_z|D_z|^2)(\sum m_z^2|D_z|)\le 6NB^3/r^2.$$
+   Use $r\ge3/16$. The variance, spread and Hölder mechanism is [Hughes, v2](https://zenodo.org/records/25803644), pp. 2–3, Lemma 4 and Remark 5; the drift losses here allow iteration on fields that are not martingales.
+
+2. **All orders, without a depth factor.** For fixed terminal labels in $[0,1]$ let $h_z(v)$ be the expected final label from $z$ at bit bias $v$. This is a polynomial since each kernel is affine. Write $H_k(z)=[b^k]h_z(u+b)$, with $u$ fixed. The recursion is
+   $$H_0=KH_0,\qquad H_k=KH_k+\Delta H_{k-1}\quad(k\ge1)$$
+   at nonsinks, with $H_k=0$ at sinks for $k\ge1$. Set $R=6N^{1/3}$. Step 1 gives $V(H_0)\le R$. If $V(H_{k-1})\le R^k$, the absolute drift sum for $H_k$ from any start is at most $R^k$. Unrolling to its zero terminal value also gives $H_k(z)=E_{u,z}\sum_{t\ge s}^{n-1}(\Delta H_{k-1})(Z_t)$ for a start at layer $s$, so $|H_k|\le R^k$ everywhere. Step 1 gives $V(H_k)\le R^{k+1}$. Consequently the root probability $F$ of any such indicator test satisfies
+   $$|F^{(k)}(u)|/k!\le (6N^{1/3})^k\qquad(k\ge0). \tag{1}$$
+   The estimate is uniform in real $u$ on the indicated range. Taking the supremum over *all suffix starts* is essential: an estimate only under the root law would not bound the next field everywhere. The proof uses no lower bound on the mass of a branch.
+
+3. **Band test and its cost.** Replacing reports by their closures can only help coverage and preserves lengths; leave empty reports empty. Work with these closed reports. For large $n$ put $d=w_n$, $m=\lfloor d^{-1/2}\rfloor$, $D_*=C+2$, and $J=[1/4,1/2]$. Then $m\to\infty$, $m<n$, $md\to0$ and $x+D_*d\le3/4$ for $x\in J$ eventually. For $B_x=[x,x+d]$ let $T_x$ be the first time the report is disjoint from $B_x$, with value $\infty$ if none. Fix $x,n$ and define
+   $$F_{n,x}(u)=\Pr_u(m<T_x\le n).$$
+   The test stops forever at the first disjoint report, with label zero for a miss through $m$, one for a miss in $(m,n]$, and zero for survival through $n$. It is an analysis device, not feedback or a horizon supplied to the machine. A live node at $t$ needs only the current machine state: time determines the two possible kill labels and the suffix law is independent of all discarded history. Initial randomization can be averaged into the first transition. Hence a node budget is
+   $$N_{n,x}=1+\sum_{1\le t<n}\sum_s {\bf1}\{I_t(s)\cap B_x\ne\varnothing\}.$$
+   For one interval the set of such left endpoints $x$ has length at most $Cw_t+d$. Counting even states that are no longer reachable by the test,
+   $$\int_J N_{n,x}\,dx\le \tfrac14+P_{n-1}(2C+1)\sqrt{nL_n}, \tag{2}$$
+   since $\sum_{t<n}w_t\le\sqrt{L_n}\sum_{t<n}t^{-1/2}\le2\sqrt{nL_n}$ and $nd=\sqrt{nL_n}$ eventually. In particular, on any subsequence with $P_{n-1}L_n^2/n\le A<\infty$, the integral of $d^3N_{n,x}$ is bounded by $d^3/4+(2C+1)A$.
+
+4. **A probability bounded away from zero outside.** Couple biases $x$ and $q=x+D_*d$ using common uniforms for their first $m$ bits and identical transition randomness. The probability of any bit mismatch there is at most $mD_*d$. Under $x$, simultaneous coverage implies $\Pr_x(T_x\le m)\le0.1$. Under $q$, $\Pr_q(T_x>n)\le0.1$ because a final report intersecting $B_x$ cannot cover $q$: the gap is $(C+1)d>Cd$. Thus, uniformly in $x$,
+   $$F_{n,x}(q)\ge0.8-mD_*d. \tag{3}$$
+   Only the short prefix is transferred. There is no change-of-measure claim for the whole stream.
+
+5. **Vanishing average inside.** For each fixed $p$ run the same machine on its infinite stream, and let $\tau_p$ be the first closed report missing $p$. On $\tau_p<\infty$ let $g_p$ be the distance from $p$ to that report (infinite for the empty set), strictly positive by closedness. If $p\in B_x$ and $m<T_x\le n$, then $\tau_p<\infty$, and either $\tau_p>m$ or the first report missing $p$ still met $B_x$, so $g_p\le d$. Therefore
+   $$F_{n,x}(p)\le H_n(p):=\Pr_p\{\tau_p<\infty,\ \tau_p>m\ \text{or}\ g_p\le d\},$$
+   where the disjunction is inside the finite-miss condition. For each fixed $p$, this bound tends to zero by bounded convergence: on any path with a finite first miss, eventually $m\ge\tau_p$ and $d<g_p$. Paths that never miss contribute zero. Finite-time probabilities are measurable in $p$ by the finite state and interval description, and the finite-miss probabilities are countable sums. Substituting $p=x+yd$ at each fixed $y$ gives
+   $$\int_J\int_0^1 F_{n,x}(x+yd)\,dy\,dx\le\int_0^1 H_n(p)\,dp\longrightarrow0. \tag{4}$$
+   This argument needs no uniform tail estimate over means. In particular it does not assert that marginal failure probabilities tend to zero. The band can meet different points in different reports; no common intersection is being inferred.
+
+6. **Propagation and contradiction.** Suppose there were the bounded subsequence in step 3. By (2) and Markov's inequality there is a fixed finite $M>0$ such that for each sufficiently large member, $d^3N_{n,x}\le M$ on a subset of $J$ of length at least $1/8$. By (4) select $x_n$ there with $\int_0^1 f_n(y)\,dy\to0$, where $f_n(y)=F_{n,x_n}(x_n+yd)$, $0\le y\le D_*$. The test and its band are held **fixed** during differentiation. By (1),
+   $$\sup_{[0,D_*]} |f_n^{(k)}|/k!\le K^k,\qquad K=6M^{1/3}.$$
+   Nonnegativity and the common Lipschitz bound give uniform convergence to zero on $[0,1]$ (a positive peak would force an interval of positive area). Choose fixed $0<h\le1$ with $2Kh<1$. If convergence is uniform on $[b-h,b]$, interpolate $f_n$ at any $k$ distinct fixed points of that interval. For each fixed $k$ the interpolating polynomials tend uniformly to zero on $[b,\min(b+h,D_*)]$ since their Lagrange basis is fixed. The remainder there is at most $(2Kh)^k$ by the real interpolation remainder formula: subtract the interpolant and a multiple of the product of the $k$ node factors to create a further zero at the evaluation point, then apply Rolle's theorem $k$ times. Take the limsup in $n$ **first**, then $k\to\infty$. This propagates uniform convergence by one step. Finitely many such steps from $b=1$ give $f_n(D_*)\to0$, contradicting (3). This excludes every bounded subsequence of the nonnegative normalized peak and proves the limit.
+
+**Independent check.** Instead of interpolation, take any putative bounded subsequence as above. Each derivative family is uniformly bounded and equicontinuous by the next derivative bound. Successive compactness on the same compact interval and diagonal extraction produce a limit with all derivatives (integrate each derivative to identify the preceding one). Taylor remainders at distance $h$ are bounded by $(K|h|)^k$ at order $k-1$, so the limit agrees locally with its real Taylor series. It vanishes on the unit segment, hence successively on the whole interval, contradicting (3). The fixed band during differentiation and the single machine across horizons in step 5 are both indispensable. No pointwise-in-time state bound, specified diverging factor, linear necessity or larger order in **bits** follows. The new argument uses drift and repeated derivatives, not a claim that the first-order spread inequality is new.

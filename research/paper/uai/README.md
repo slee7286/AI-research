@@ -12,7 +12,19 @@ $$\frac{k}{40000}\min\{m,(m/a)^2\log(1+k)\}.$$
 
 For exactly $k$ equal groups of size $H$ with disjoint missing sets of size $m$, this order is attained without adaptation. The transition at $a^2=m\log(1+k)$ separates census order from a sampling regime when the latter exists. At the opposite extreme, the same missing set in every equal-size group requires just one total estimate. It is the number of private uncertainties, not the number of reported intervals alone, that drives this example.
 
-[Proof, attribution and matching allocation](../../proofs/private-audit-blocks.md). Decode all private block totals on a joint event. Flipping a hidden block forces the unchanged decoded vector to have its sole error exactly there. Censor just before depletion to keep the likelihood comparison finite. This applies the strong direct-sum principle of Blais and Brody to a finite audit; it does not establish optimal allocation for unequal or overlapping groups.
+[Proof, attribution and matching allocation](../../proofs/private-audit-blocks.md). Decode all private block totals on a joint event. Flipping a hidden block forces the unchanged decoded vector to have its sole error exactly there. Censor just before depletion to keep the likelihood comparison finite. This applies the strong direct-sum principle of Blais and Brody (CCC 2019, Lemma 16). Their distributional result uses repeated copies of one problem. For unequal disjoint missing sets we keep a separate error charge for each coordinate.
+
+### Allocating audits across unequal groups
+
+Suppose the missing sets are disjoint, $0<\epsilon h_i\le m_i/8$ for every group, and simultaneous coverage is 90%. Put $w_i=(m_i/(\epsilon h_i))^2$, $v_i=\min(m_i,w_i)$ and $V_*=\sum_i v_i$. For worst-completion expected maximum signed-gap interval width at most $\epsilon$, including failures, the least hard distinct-label budgets satisfy
+
+$$B_A\asymp B_N\asymp\inf_{\alpha_i>0,\ \sum_i\alpha_i\le1/10}\sum_i\min\{m_i,w_i\log(1/\alpha_i)\}\asymp\sum_i\min\{m_i,w_i\log(10V_*/v_i)\}.$$
+
+All comparisons have universal constants. Give group $i$ error allowance $v_i/(10V_*)$. Take a census if $\lceil2w_i\log(20V_*/v_i)\rceil\ge m_i$; otherwise predraw that many uniform indices independently with replacement. Buy each distinct label once, retaining multiplicities in the mean. Report the corresponding signed estimate with radius $\epsilon/2$, or the exact gap at census. Clipping weights before allocating error avoids spending most of the allowance on groups already cheap to inspect in full.
+
+Why can joint reporting not remove this cost? Hide two separated totals in each block. Narrow, simultaneously correct intervals recover the whole vector. For each lightly inspected block, flip just its hidden bit and stop the likelihood comparison before depletion. Reproducing the nominal vector now requires an error at that block and nowhere else. These error events are disjoint under one common full-run law, even if errors are strongly correlated. Their probabilities supply the reverse allocation. Heavily inspected blocks already pay census order. The crossover in the displayed sum is $(\epsilon h_i)^2=m_i\log(10V_*/v_i)$; this describes total cost up to constants, not a requirement to inspect every label of a particular group. General missing-label overlap remains open.
+
+[Proof, constants and comparison](../../proofs/unequal-audits.md). The signed gap and risk follow the [agenda](agenda.md); do not substitute the historical summed-width criterion below.
 
 ## A finite-cohort baseline
 

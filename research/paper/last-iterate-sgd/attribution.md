@@ -1,5 +1,7 @@
 # Contribution and attribution matrix · ICML 2027
 
+**31 December · I4, joint candidate only.** [Rendered correspondence](../../proofs/joint-credit.md#from-the-source-to-i4), [text](joint-credit.tex). Category 2, short proof deduction, not a printed last-query theorem. Asi and Duchi v2 pp. 5, 8–12, Lemma 3.3 supplies the affine comparison. Condition before the Lemma 3.4 sample-loss step using M, change the set after (11) and apply Lemma 3.1 to two visit-masked normalized processes. Proposition 1 and Corollary 3.3 do not state T1. Keep OPW, Zhou, the necessity and T2 credits and the earlier blocked comparison distinct.
+
 30 December 2026 · [Theorem 1](README.md) · [priority queue](../../icml-backlog.md) · [OPW recheck](../../experiments/last-gap-criterion-prior-implication-sources.json) · [series sources](../../experiments/constrained-divergence-credit-audit-sources.json). This is a working assessment, not a completed novelty review. Numbers below classify **credit**, not proof maturity:
 
 1. Explicit in earlier work (state or proof, distinguished below).

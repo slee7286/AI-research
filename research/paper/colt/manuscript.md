@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. The loss and return table is fixed but unknown. Under a cap $C$ on the physical fractional chain cost, minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. A single randomized policy knowing only $T,B$ attains this order simultaneously for all these caps. It uses the cost of the observed prefix to decide when to rely on shared reports. The general guarantee is existential. When every return is public, a different polynomial-time policy attains at most six times the physical fractional chain cost without knowing future arrival dates. Neither result compares with optimal regret on each graph.
+A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. The loss and return table is fixed but unknown. Under a cap $C$ on the physical fractional chain cost, minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. A single randomized policy knowing only $T,B$ attains this order in polynomial bit time simultaneously for every such cap. It uses private copies until the number of outstanding reports, including the current request, exceeds $T/B$ for positive intermediate budgets. It then estimates the sum of returned losses from sampled reports. A penalty for changing the prediction pays for the dependence between a batch's sampling error and the next prediction. When every return is public, a deterministic mixture policy incurs regret at most six times the physical fractional chain cost. These guarantees do not assert optimality on each graph.
 
 ## Introduction
 
@@ -26,7 +26,7 @@ At zero sharing the expression $C+L$ is $C+\sqrt{TC}$; at full sharing it is of 
 
 For $3q<B<T$ we use new copies and mark labels independently with probability $B/(2T)$. Publish the first $B$ marked returns, or all if fewer arrive, breaking delivery ties by increasing label. Below capacity the record is exactly what it would have been without a cutoff. Once the visible count reaches $B$, play expert two starting at the next decision, even on an exact fill. For $B=T$ publish everything on return and never switch.
 
-The probability of a hindsight win for expert one, counting ties, provides a response to each prior on tables in the experiment without a cutoff. We condition only on the public history. We bound the effect of delay by stopping the changes in this probability at each physical return, using a square-function estimate in the spirit of the Davis inequalities (Zorin-Kranich, arXiv:2404.17197v1, Theorem 1.10). The realized chain allocation enters only after these estimates. A separate term accounts for values not printed. We then charge the cutoff and use finite minimax with the same publisher for every prior. The result is a single lottery over legal responses for the triple, not a requirement that the learner know a distribution on inputs. This argument does not efficiently implement the lottery. At full publication we instead balance the movement terms directly using past batches.
+The probability of a hindsight win for expert one, counting ties, provides a response to each prior on tables in the experiment without a cutoff. We condition only on the public history. We bound the effect of delay by stopping the changes in this probability at each physical return, using a square-function estimate in the spirit of the Davis inequalities (Zorin-Kranich, arXiv:2404.17197v1, Theorem 1.10). The realized chain allocation enters only after these estimates. A separate term accounts for values not printed. We then charge the cutoff and use finite minimax with the same publisher for every prior. The result is a single lottery over legal responses for the triple, not a requirement that the learner know a distribution on inputs. This argument gives sharper constants but does not efficiently implement the lottery. We next give a computational alternative: first balance the movement terms under full publication, then pay separately for the error in the sampled returns.
 
 ## The physical cap and regret
 
@@ -190,7 +190,7 @@ Indeed, for each fixed table replace its first $n$ loss pairs by zeros and keep 
 
 If no crossing occurs then $B\le3T/U$ and $\sqrt{TU}\le2L_U$. Otherwise $B>3T/U\ge3$, so $\sqrt{nc_n}\le\sqrt3 T/\sqrt B\le2L_U$ and $a_B\le(1+1/\sqrt2)T/\sqrt B<2L_U$. Add against the same expert. For $B=0$ use only isolation, giving $\sqrt{TU}$; for $B=T$ use only the all-public policy, giving $3U$. All assignments and disclosures use legal metadata and exogenous randomness, and the cap holds on every tape. $\square$
 
-The lower bound is minimax over a cap class. The general lottery is not an efficient algorithm. Neither bound is a comparison to the optimum on each graph. Neither covers a publisher that can encode private values, even by staying silent.
+The lower bound is minimax over a cap class. The lottery itself has no efficient implementation here; the next two sections attain the order without computing it. Neither bound is a comparison to the optimum on each graph. Neither covers a publisher that can encode private values, even by staying silent.
 
 ## Efficient play at full publication
 
@@ -250,6 +250,62 @@ Here we removed $d_i^2\le1$ and used left rectangles for the decreasing function
 Use $1/2$ if its approximate field is zero. Otherwise use $0$ if $\widehat F_t(0)\le0$, then $1$ if $\widehat F_t(1)\ge0$. In the remaining case bisect, keeping a positive left and nonpositive right approximate field. At adjacent grid points take the left one. No monotonicity is required: there the exact absolute field is at most $(5T^2+2T)/M\le1/T$. The endpoint tests give the required one-sided bounds as well.
 
 All squared movements are integers over $M^2$; squared radii have common denominator $T^2M^2$. Truncating a nonnegative square root $\sqrt{p/q}$ uses $\lfloor\sqrt{\lfloor M^2p/q\rfloor}\rfloor/M$. Thus only $O(\log T)$-bit integers are needed, with no exact comparison of sums of radicals. Maintaining the past squared-movement totals per label during a replay takes one scan per candidate and $O(\log T)$ candidates per decision. Even replaying the public history from scratch for every new copy costs $O(T^3\operatorname{polylog} T)$ bit operations using sequential scans in label order. No actions need be transmitted. For pure play compare an independent uniform integer in $\{0,\ldots,M-1\}$ to $Mx_t$ using $\log_2 M$ bits per round, and replay the weights, never the draws. Since reports do not depend on play, this preserves expected loss. $\square$
+
+## Efficient play with a hard publication budget
+
+**Theorem.** For every integer $T\ge256$ and integer $0<B<T$, a single policy knowing only $T,B$ has, on every fixed table,
+$$
+ \mathbb E R_T\le 6U+4L_U,\qquad U=UB(S),\quad L_U=T/\sqrt{T/U+B}.
+$$
+It uses $O(T^3\log^4 T)$ bit operations and $O(T\log T)$ random bits in total, including replay. It does not optimize over chains.
+
+**Proof.** Use the full-publication grid $M$ and set $q_U=T/U$. Before each decision count the current label and all earlier labels not returned through the preceding tick. Let $a$ be the first $t$ for which $B|P_t|>T$ with this count, or $T+1$ if none. This is an online switch, not a date supplied to the algorithm.
+
+Before $a$ publish nothing and use the first-free BOLD rule and private list predictor above. Round its probability to within $1/M$ on the grid by truncating the signed correction to $1/2$ toward zero. This uses integer square root as above and leaves the list sums unchanged. Write $n=a-1$ and $W_n=\max_{t\le n}|P_t|$ (zero for an empty prefix). By the antichain and list arguments, against either fixed expert the prefix costs at most
+$$
+ \sqrt{nW_n}+T/M\le T/\sqrt{\max(q_U,B)}+T/M\le\sqrt2 L_U+T/M,
+$$
+since $W_n\le\min(U,T/B)$. This includes a final loss on each list still in transit. If the count never crosses, stop here. This same rounded rule with no switch also suffices at $B=0$. If $a\le T$, then $B>q_U$ because $|P_a|\le U$. In particular $T/\sqrt B\le\sqrt2 L_U$.
+
+From $a$ on, open new copies and use only suffix labels, ignoring even late prefix returns for prediction and publication. Let $K$ be the least power of two at least $2T/B$, and $H=\lceil\sqrt{TK}\rceil$. Mark suffix labels independently with probability $1/K$, using a separate block of $\log_2 K$ fair bits indexed by each label. On return publish the first $B$ marked suffix pairs in delivery order, breaking ties by label. Once $B$ prints are visible play expert two thereafter, including on an exact fill. Continue opening a fresh copy each round. The router and publisher select labels without using losses. After a fill, they need not reveal any suppressed marks.
+
+Analyze first the rule without cutoff or fallback. Restrict all indices in the full-publication construction to $a,\ldots,T$, retaining $\epsilon=1/T$ and starting $V_{a-1}=0$. For mark $X_s$ and difference $g_s=\ell_{s1}-\ell_{s2}$, use
+$$
+ \widehat G_t=\sum_{s\ge a:\, b_s<t} K X_s g_s,\qquad
+ F_t(x)=A_t(x)-\widehat G_t-2(H+V_{t-1})(x-1/2).
+$$
+Use (3) with this field. Radii, $A_t$ and $V_{t-1}$ still use **all physical suffix labels**, not just prints. The trial movement $x-x_{t-1}$ is included for $t>a$, even in the radius of a label just delivered at $t-1$. The rule never consults an undelivered mark. It sees batches only through $t-1$.
+
+Fix the table and a comparator $u\in\{0,1\}$, and append $x_{T+1}=u$ only in the analysis. Write $d_t=x_{t+1}-x_t$ and $Z_t=\sum_{s\ge a:\,b_s=t}(1-KX_s)g_s$. The true delivered sum minus $\widehat G_t$ equals $\sum_{k=a}^{t-1}Z_k$. Thus the full-publication telescoping identity becomes
+$$
+ R_{\rm suf}(u)=-\sum_t\widehat G_t d_t-\sum_s g_s\sum_{i=s}^{b_s}d_i
+                  +\sum_t Z_t(x_{t+1}-u).
+$$
+Indeed $-\sum_{t>k}d_t=x_{k+1}-u$. Crucially, the pending term contains $g_s$, not $KX_sg_s$. With $V=V_T$, the same radius tangent therefore bounds it by $1+3V+\sum_t A_t(x_t)d_t$. Apply (3) with $y=x_{t+1}$. Writing $f(x)=(x-1/2)^2$, the field contributes at most
+$$
+ 1+\sum_t(H+V_{t-1})[f(x_{t+1})-f(x_t)-d_t^2]
+ \le 1+(H+V)/4-D-H\sum_t d_t^2,\quad D=\sum_t V_{t-1}d_t^2.
+$$
+Here the coefficient is nondecreasing. In the summation by parts every intermediate coefficient of $f$ is nonpositive, even though $V_{t-1}$ at decision $t$ includes the trial movement. The same disjoint-interval bound $V-V_{i-1}\le U(\sum_{t\ge i}d_t^2)^{1/2}$ uses the **original** allocation with zero demand on prefix labels. Hence, just as above, $D\ge V^3/(3U^2)-V$ (removing the diagonal costs at most $V$), so $2+13V/4-D\le6U$. This leaves
+$$
+ R_{\rm suf}(u)\le6U+H/4+\sum_t\big[Z_t(x_t-u)+Z_td_t-Hd_t^2\big].
+$$
+The switch depends on dates alone. Given the fixed table and marks delivered strictly before $t$, $x_t$ is fixed and the current marks are fresh. Thus the first product has mean zero and independence within each batch gives $\mathbb E\sum_t Z_t^2=(K-1)\sum_s g_s^2\le T(K-1)$. The next weight can depend on the batch. Use $Z_td_t-Hd_t^2\le Z_t^2/(4H)$ rather than canceling this product. The expected excess beyond $6U$ is at most
+$$
+ \frac H4+\frac{T(K-1)}{4H}\le\frac{\sqrt{TK}}2\le\frac{T}{\sqrt B},
+$$
+since $(H-\sqrt{TK})^2\le T$ and $K<4T/B$.
+
+Couple to the hard rule by the same marks. Below capacity the whole public history agrees with the uncensored one. If the total number $N$ of suffix marks is less than $B$, all actions agree. Otherwise charge at most $T$, including equality. With $\mu=\mathbb E N\le B/2$ and $\operatorname{Var}N\le\mu$,
+$$
+ \Pr(N\ge B)\le\frac{\mathbb E(N-\mu+1)^2}{(B-\mu+1)^2}
+ \le \frac2{B+2}\le\frac1{\sqrt{2B}}.
+$$
+This comparison does not condition the uncensored analysis on success. Add the prefix and suffix bounds against the global winner, fixed before the marks. The total is at most $6U+(2\sqrt2+1)L_U+T/M\le6U+4L_U$ since $L_U\ge1$ and $T/M\le1/16$.
+
+**Bit and information accounting.** The switch uses $t-\sum_{k<t}|J_k|$ and is permanent. The predictor knows the switch from public batches, not from another copy's action. The estimate is an integer of magnitude at most $KT$; $K<4T/B$ and $H\le2T$. The extra linear term increases the full-publication Lipschitz bound by $2H$, giving at most $9T^2$. The truncation error is still at most $2T/M$, since the extra terms are exact. The same sign bracket gives (3), as $(9T^2+2T)/M\le1/T$; no monotonicity is assumed. Squared movements have denominator $M^2$ and squared radii denominator $T^2M^2$. In the private rule, for preceding sum $z$ and use number $j$, subtract $\operatorname{sgn}(z)\lfloor\sqrt{\lfloor (Mz/2)^2/(z^2+j)\rfloor}\rfloor/M$ from $1/2$. All integer operands have $O(\log T)$ bits.
+
+For each fresh copy replay the deterministic suffix weights from the timed public record. A scan in label order per candidate suffices (the only records needed are public dates up to that decision and their publications): keep past squared movement totals, include the trial step on labels pending at the previous decision, and omit from $A_t$ those just returned. Sorted batches can be merged by sequential scans. There are $O(T^2)$ replayed decisions over the run, $O(\log T)$ candidates per decision, $O(T)$ terms per candidate and at most $O(\log^3 T)$ bit operations per term by schoolbook arithmetic and binary search for integer roots. Routing and publishing fit within this bound. No previous action, unprinted value, private memory of another issuer or variable tape position is needed. If pure play is desired, use separate independent $\log_2 M$-bit blocks indexed by decision to realize the weights and never replay the draws. Reports are independent of play. $\square$
 
 ## References
 

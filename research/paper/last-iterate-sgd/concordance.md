@@ -1,5 +1,7 @@
 # Source concordance · square manuscript
 
+**Joint version, 31 December.** In [joint-credit.tex](joint-credit.tex), I4 line 22 appends a proof-level attribution to Asi and Duchi v2. The unnumbered text after U5 (lines 59–89) gives the comparison and resets on pp. 3–4. Bibliography line 141 adds the exact edition. [Source and reverse check](../../proofs/joint-credit.md). No identifier or dependency below is renumbered. This is not an edit to the referral.
+
 Identifiers refer to [the anonymous text](manuscript.md). A1–A9 count abstract sentences in order. For the body, the bold run-in identifier followed by .1, .2, … counts sentences within that paragraph or argument, including the display belonging to a sentence, excluding headings. Where several sentences form a calculation, the verbal anchors below specify the exact clauses covered. P = printed at the page indicated (printed page unless marked PDF); D = deduction or specialization, with the calculation identified; S = synthesis here, not an assertion of historical priority. Definitions and elementary operations are internal. Five primary works, six copies including the I5 comparison. The two Zhou copies are not interchangeable.
 
 ## Abstract to body

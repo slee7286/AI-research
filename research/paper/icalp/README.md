@@ -1,5 +1,7 @@
 # Completed event-time ranks · ICALP Track A
 
+**Delay extension · written proof only.** [New theorem and algorithm](../../proofs/root-delay.md) for $1\le L\le2^{\sqrt{\log_2 W}}$, including the fourth-root target. Spend one constant error allowance at the root, shorten its groups and clip first-child storage to the ranks of one frozen map. This replaces $O(Nd^5)$ by $O(Nd^2)$ for large root banks, with $N=\lceil\log_2 W\rceil$ and $d=\lceil\log_2 L\rceil$. Keep P.4 and the two-key forward-rank interpretation. The previous export below is still the fifth-root control. The wider statement needs its own full integration and review. AI assistance covered parameter selection, proof, burst checks and draft prose; no new export or STACS determination.
+
 **Track A draft; one export checked.** The [anonymous source](track-a.tex) is unchanged. A [distinct scalable-font export](layout-audit.md) puts the title and abstract alone on p. 1, merits and both cumulative-count transfers on pp. 2–3, references on p. 4 and the full peak-space proof on pp. 5–9. The [first build](../../experiments/square-italic-embedding-invariance.md#review-icalp) remains a failed control. The new PDF is for review, not release.
 
 **Admission budget.** In [P.2's first-excess argument](../../proofs/admission-budget.md), charge the original position in the current call, not a rank in a child that resets. Even the last disappearing cover accounts for every preceding tie. The pre-deletion estimate and stable bound serve different purposes. Retain pp. 5–7 unchanged.

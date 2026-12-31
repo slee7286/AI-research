@@ -43,7 +43,7 @@ Compare $B_U$, $B_N$ and $B_A$ at the same precision and coverage, optimizing th
 
 ## Private blocks · first decision reviewed
 
-[Written lower bound and disjoint upper bound](../../proofs/private-audit-blocks.md), 31 December 2026. Keep the original test below for scope. The next open allocation question concerns unequal disjoint groups; a general overlap complexity and any adaptive advantage remain unresolved.
+[Written lower bound and disjoint upper bound](../../proofs/private-audit-blocks.md), 31 December 2026. Keep the original test below for scope. [Unequal disjoint sets](../../proofs/unequal-audits.md) now admit matching orders at 90% coverage for $0<\epsilon h_i\le m_i/8$. Allocate error proportional to $\min\{m_i,(m_i/(\epsilon h_i))^2\}$ before rounding and census. A general overlap complexity and any adaptive advantage remain unresolved. Next allow every missing label to serve up to two groups. Does the disjoint formula still predict the order, even without any private labels?
 
 Can a collection of groups with private missing labels force a simultaneous precision cost even against fully adaptive audits?
 
