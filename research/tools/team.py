@@ -10,7 +10,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from . import checkpoint, handoff, next_search, parallel, planning, publication, resources, roster, study
+from . import checkpoint, handoff, intensity, next_search, parallel, planning, publication, resources, roster, study
 from .common import need, sha
 from .evidence import (
     folder as folder,
@@ -109,6 +109,10 @@ def run(key: str, lab: Path) -> None:
     minutes = resources.minutes((lab / 'next.md').read_text(), key, raw)
     spec.update(registration=sha(raw), minutes=minutes, preflight=preflight)
     spec['sources'] = {paper: local_sources(root, paper, mode) for paper in arms}
+    if intensity.registered(raw, arms):
+        intensity.check_policy(spec)
+        spec['support'] = intensity.layout()
+        spec['sources'].update(dict.fromkeys(spec['support'], sha(planning.canonical({}))))
     need(shutil.which('hermes'), 'Hermes CLI not installed')
     need(not checkpoint.git(root, 'diff', '--cached', '--name-only', '--', 'research'), 'staged research inputs')
     dirty = checkpoint.git(root, 'diff', '--name-only', '--', 'research').splitlines()
@@ -277,7 +281,7 @@ def main() -> None:
             digest = review(key, lab)
             batch = folder(lab, key)
             print('Review plans, reports and receipts under', batch)
-            for paper in read(batch / 'manifest.json')['assignments']:
+            for paper in read(batch / 'manifest.json')['inputs']:
                 print(paper + ':', read(batch / paper / 'receipt.json')['state'])
             print('After independent reconstruction use this reviewed digest in grade.json:', digest)
         elif action == 'preview':

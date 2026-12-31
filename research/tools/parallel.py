@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from pathlib import Path
 
-from . import checkpoint, handoff, next_search, planning, publication, roster, study
+from . import checkpoint, handoff, intensity, next_search, planning, publication, roster, study
 from .common import need, sha, sync_directory
 from .evidence import (
     brief as brief,
@@ -84,12 +84,20 @@ def prepare(root: Path, lane: Path, paper: str, spec: Record) -> str:
     owner = roster.owner(spec)
     inputs = ['research/README.md', 'research/next.md', 'research/icml-backlog.md',
               'research/publication.md', 'research/agent-lab.md', 'research/literature.md',
-              'research/examples', 'research/proofs', 'research/experiments', 'research/' + roster.material(paper, owner),
+              'research/examples', 'research/proofs', 'research/experiments',
               'research/__init__.py', 'research/tools/__init__.py', 'research/tools/common.py',
               'research/tools/literature.py', 'research/tools/metrics.py']
-    # Historical sources stay with their own project. Neither replaces the required current read.
-    if owner == publication.ICML_ID and paper in (owner, publication.PREVIOUS_ICML_ID):
-        inputs.append('research/' + roster.material(paper, publication.PREVIOUS_ICML_ID))
+    support = paper in spec.get('support', {})
+    if support:
+        inputs = ['research/next.md', f"research/experiments/{spec['key'].split(':')[0]}.md"]
+        inputs.extend('research/' + roster.material(p, owner) for p in intensity.projects(paper))
+        if paper not in intensity.AUDITS:
+            inputs.append('research/proofs')
+    else:
+        inputs.append('research/' + roster.material(paper, owner))
+        # Historical sources never replace a required current read.
+        if owner == publication.ICML_ID and paper in (owner, publication.PREVIOUS_ICML_ID):
+            inputs.append('research/' + roster.material(paper, publication.PREVIOUS_ICML_ID))
     entries = checkpoint.git(root, 'ls-files', '--stage', '-z', '--', *inputs).split('\0')
     names = []
     for row in filter(None, entries):
@@ -100,14 +108,16 @@ def prepare(root: Path, lane: Path, paper: str, spec: Record) -> str:
     checkpoint.git(root, 'checkout-index', f'--prefix={work}/', '-z', '--stdin',
                    stdin=''.join(names).encode())
     cache = Path('data/literature/index.sqlite3')
-    if handoff.local(root / cache).is_file():
+    if not support and handoff.local(root / cache).is_file():
         (work / cache).parent.mkdir(parents=True)
         shutil.copyfile(root / cache, work / cache)
     if 'sources' in spec:
         sources = work / 'data/sources'
         sources.mkdir(parents=True)
-        for path in handoff.local(root / 'data' / ('team' if 'projects' in spec else 'four') / paper).glob('*.pdf'):
-            shutil.copyfile(handoff.local(path), sources / path.name)
+        if not support:
+            directory = handoff.local(root / 'data' / ('team' if 'projects' in spec else 'four') / paper)
+            for path in directory.glob('*.pdf'):
+                shutil.copyfile(handoff.local(path), sources / path.name)
         need(fingerprint(sources) == spec['sources'][paper], 'local sources changed before launch')
     (work / 'out').mkdir()
     (work / 'build').mkdir()
@@ -116,8 +126,9 @@ def prepare(root: Path, lane: Path, paper: str, spec: Record) -> str:
 
 
 def launch(lane: Path, model: str) -> subprocess.Popen[bytes]:
+    tools = 'file' if lane.name in intensity.layout() else 'terminal,file,web,vision'
     args = ['hermes', 'chat', '--oneshot', '--ignore-rules', '--provider', 'openai-codex',
-            '-m', model, '--reasoning', 'xhigh', '--max-turns', '0', '-t', 'terminal,file,web,vision',
+            '-m', model, '--reasoning', 'xhigh', '--max-turns', '0', '-t', tools,
             '--format', 'stream-json', '--query-file', '-']
     with (lane / 'brief.txt').open('rb') as prompt, (lane / 'events.jsonl').open('xb') as events, \
             (lane / 'diagnostic.log').open('xb') as errors:
@@ -140,6 +151,8 @@ def check_source(lab: Path, spec: Record) -> None:
 
 
 def write_receipt(lane: Path, spec: Record, result: Record) -> None:
+    if 'support' in spec:
+        result['binding'] = intensity.binding(spec, lane.name, spec['inputs'][lane.name], (lane / 'brief.txt').read_bytes())
     planning.write_once(lane / 'receipt.json', dict(result, paper=lane.name, key=spec['key'],
                         events_sha256=event_digest(lane), finished=planning.now().isoformat()))
 
@@ -189,9 +202,10 @@ def dispatch(lab: Path, spec: Record, batch: Path, *, ready: Path | None = None)
         # Keep incomplete work invisible and the one-shot reservation untouched.
         with tempfile.TemporaryDirectory(dir=batch.parent) as tmp:
             staged = Path(tmp)
-            inputs = {p: prepare(root, staged / p, p, spec) for p in spec['assignments']}
+            lanes = [*spec['assignments'], *spec.get('support', {})]
+            inputs = {p: prepare(root, staged / p, p, spec) for p in lanes}
             check_source(lab, spec)
-            manifest = dict(spec, inputs=inputs, started=planning.now().isoformat())
+            manifest: Record = dict(spec, inputs=inputs, started=planning.now().isoformat())
             planning.write_once(staged / 'manifest.json', manifest)
             need(not batch.exists(), 'already reserved; inspect receipts, never reroll')
             staged.rename(batch)
@@ -206,6 +220,7 @@ def dispatch(lab: Path, spec: Record, batch: Path, *, ready: Path | None = None)
                     if ready.exists() and not consumed.exists():
                         batch.rename(staged)
                     raise
+        spec = manifest
         deadline = worker_deadline(spec['minutes'])
         # Publish each local receipt as soon as its client exits. On interruption
         # shut down the clients before joining their waiters.

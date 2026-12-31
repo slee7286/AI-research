@@ -61,6 +61,7 @@ def material(project: str, icml: str = publication.ICML_ID) -> str:
 
 # Never infer the wire format from today's roster or the number of workers.
 MARKER = '<!-- research-team:v1 -->'
+INTENSIVE = '<!-- research-team:v2 -->'
 LEGACY_MARKER = '<!-- four-paper:v1 -->'
 
 
@@ -69,8 +70,8 @@ def protocol(raw: bytes) -> str | None:
                if line.strip().startswith(('<!-- research-team:', '<!-- four-paper:'))]
     if not markers:
         return None
-    need(markers in ([MARKER], [LEGACY_MARKER]), 'invalid or duplicate team marker')
-    return 'team' if markers == [MARKER] else 'four'
+    need(markers in ([MARKER], [INTENSIVE], [LEGACY_MARKER]), 'invalid or duplicate team marker')
+    return 'four' if markers == [LEGACY_MARKER] else 'team'
 
 
 def mode(result: dict[str, object]) -> str | None:

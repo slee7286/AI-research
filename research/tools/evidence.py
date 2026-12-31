@@ -8,7 +8,7 @@ import hashlib
 import re
 from pathlib import Path
 
-from . import next_search, planning, publication, roster
+from . import intensity, next_search, planning, publication, roster
 from .common import local, need, sha, trial_matches
 from .gitops import LEDGER, git
 from .models import DESIGN, Record, decode_object, study, worker_receipt
@@ -22,6 +22,8 @@ BOUNDARY = '\n## Outcomes\n'
 
 def brief(spec: Record, paper: str) -> str:
     headings = '\n'.join('## ' + s for s in SECTIONS)
+    if paper in spec.get('support', {}):
+        return intensity.brief(spec, paper, headings)
     scope = 'Local candidate work only. The normal lab key is RESERVED. Do not execute or repeat its test.'
     task = '''Select ONE distinct unchecked dependency affecting this paper's next gate. The focus above
 is subordinate to the current evidence, frozen exclusions and any locked claims. If overlapping,
@@ -117,8 +119,11 @@ def read_succeeded(output: str) -> bool:
 def collect(lane: Path, model: str, *, registered: str | None = None,
             icml: str = publication.ICML_ID) -> Record:
     work = lane / 'work'
-    starts, ends, calls = [], [], {}
-    read_draft = False
+    starts, ends = [], []
+    calls: dict[str, tuple[str, Path, Record]] = {}
+    support = lane.name in intensity.layout()
+    drafts = {work / 'research' / roster.material(p, icml) for p in
+              (intensity.projects(lane.name) if support else [lane.name])}
     required = set()
     if registered:
         required = {work / 'research/next.md', work / 'research/experiments' / (registered.split(':')[0] + '.md')}
@@ -139,9 +144,15 @@ def collect(lane: Path, model: str, *, registered: str | None = None,
                 name, args = event['name'], event['input']
                 target = (work / (args.get('path') or '')).resolve()
                 need(target.is_relative_to(work), 'file tool outside workspace')
+                if support:
+                    need(event['tool_call_id'] not in calls, 'duplicate support call')
+                    need((name in ('read_file', 'search_files') and target.is_relative_to(work / 'research')) or
+                         (name == 'write_file' and target in (plan, report) and target not in written and
+                          not any(c[0] == 'write_file' for c in calls.values())),
+                         'unauthorized support operation')
                 if plan not in written and name not in ('read_file', 'search_files'):
                     need(not required, 'read frozen plan and registration first')
-                    need(read_draft and name == 'write_file' and target == plan, 'read manuscript and freeze plan first')
+                    need(not drafts and name == 'write_file' and target == plan, 'read manuscript and freeze plan first')
                 calls[event['tool_call_id']] = name, target, args
             elif kind == 'tool_result':
                 name, target, args = calls.pop(event['tool_call_id'])
@@ -149,15 +160,18 @@ def collect(lane: Path, model: str, *, registered: str | None = None,
                     continue
                 if name == 'read_file' and target in required and read_succeeded(event['output']):
                     required.remove(target)
-                if name == 'read_file' and target.is_relative_to(work / 'research' / roster.material(lane.name, icml)):
-                    if target.is_file() and read_succeeded(event['output']):
-                        read_draft = True
+                if name == 'read_file' and target.is_file():
+                    for material in drafts.copy():
+                        if target.is_relative_to(material) and read_succeeded(event['output']):
+                            drafts.remove(material)
                 if name == 'write_file' and target in (plan, report):
                     need(target != plan or plan not in written, 'rewritten preregistration')
                     need(decode_object(event['output']).get('verified') is True and args['content'].strip(),
                          f'unverified write: {target.name}')
                     written[target] = args['content']
     need(written.keys() == {plan, report} and not calls, 'missing plan, report or incomplete tool stream')
+    if support:
+        need(set((work / 'out').iterdir()) == {plan, report}, 'unexpected support output')
     for target, body in written.items():
         need(local(target).read_text() == body, f'changed after write: {target.name}')
     need(len(starts) == 1 and starts[0].get('model') == model, 'model mismatch')
@@ -223,6 +237,7 @@ def registration(raw: bytes, key: str) -> dict[str, str]:
         need(values['pass'] != values['fail'], f'{paper}: identical pass and fail')
         questions.add(values['question'])
     need(len(questions) == len(arms), 'distinct decisions required')
+    intensity.registered(raw, arms)
     return arms
 
 
@@ -251,8 +266,13 @@ def evidence(key: str, lab: Path) -> Record:
     need(manifest.get('reserved') == frozen, 'changed frozen assignment')
     need('minutes' in manifest and manifest['minutes'] == registered_minutes(plan, key, raw, review=True),
          'worker resource policy differs from registration')
+    wide = intensity.registered(raw, arms)
+    support = intensity.layout() if wide else {}
+    need(manifest.get('support') == support if wide else 'support' not in manifest, 'changed support roster')
+    lanes = [*arms, *support]
     for field in ('assignments', 'inputs', 'sources'):
-        need(isinstance(manifest.get(field), dict) and manifest[field].keys() == arms.keys(),
+        expected = arms.keys() if field == 'assignments' else set(lanes)
+        need(isinstance(manifest.get(field), dict) and manifest[field].keys() == expected,
              f'changed {field} roster')
     projects = None
     if roster.protocol(raw) == 'team':
@@ -263,15 +283,21 @@ def evidence(key: str, lab: Path) -> Record:
         need(manifest.get('projects') == projects and projects.keys() == arms.keys(), 'changed project roster')
     else:
         need('projects' not in manifest and 'icml' not in manifest, 'unexpected legacy roster')
+    if wide:
+        intensity.check_policy(manifest)
+        need(all(manifest['sources'][s] == sha(planning.canonical({})) for s in support), 'unexpected support sources')
     sessions, receipts = set(), {}
-    for paper in arms:
+    for paper in lanes:
         lane = batch / paper
-        need(arms[paper] in manifest['assignments'][paper] and
+        need((paper in support or arms[paper] in manifest['assignments'][paper]) and
              local(lane / 'brief.txt').read_text() == brief(manifest, paper), 'changed brief')
         path = local(lane / 'receipt.json')
         need(path.exists(), f'{paper}: unknown completion; investigate without relaunching')
         row = read(path)
         header = worker_receipt(row, key, paper)
+        if wide:
+            need(row.get('binding') == intensity.binding(manifest, paper, manifest['inputs'][paper],
+                 (lane / 'brief.txt').read_bytes()), 'changed role binding')
         need(events_match(lane, row), f'{paper}: changed worker events')
         state = header['state']
         if state == 'candidate':
@@ -284,6 +310,8 @@ def evidence(key: str, lab: Path) -> Record:
         receipts[paper] = dict(state=state, receipt_sha256=sha(path.read_bytes()))
     result: Record = dict(key=key, revision=revision, registration=sha(raw), receipts=receipts,
                           manifest_sha256=sha((batch / 'manifest.json').read_bytes()))
+    if wide:
+        result['support'] = {lane: receipts.pop(lane) for lane in support}
     if projects is not None:
         result['projects'] = projects
         if 'icml' in manifest:
@@ -305,7 +333,15 @@ def check_trial(lab: Path, before: bytes, result: Record, *, live: bool) -> None
     arms = registration(prefix + marker, key)
     need(record['arms'].keys() == arms.keys(), 'grade roster differs from registration')
     need(sha(prefix + marker) == record['evidence']['registration'], 'changed team registration')
-    blocks = re.split(r'(?m)^## Review: ', reviews.decode())[1:]
+    scientific = reviews.decode()
+    if intensity.registered(prefix + marker, arms):
+        need(roster.owner(record['evidence']) == publication.ICML_ID, 'changed v2 ICML assignment')
+        intensity.check_reviews(record['evidence'], reviews)
+        scientific = ''.join(line for line in scientific.splitlines(keepends=True)
+                             if not line.strip().startswith('Support review:'))
+    else:
+        need('support' not in record['evidence'], 'unexpected support evidence')
+    blocks = re.split(r'(?m)^## Review: ', scientific)[1:]
     need(len(blocks) == len(arms) and {b.partition('\n')[0] for b in blocks if b.partition('\n')[2].strip()} == arms.keys(),
          'write one independent review per paper in the trial')
     if live:
