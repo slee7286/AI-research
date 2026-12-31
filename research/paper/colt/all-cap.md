@@ -4,7 +4,7 @@
 
 A delayed loss vector can free the predictor that issued it without informing any other predictor. We study binary losses on $d$ experts when return labels are public but only $B$ returned vectors may be shared on any run. Routing and publication cannot encode values. For a cap $C$ on the fractional chain cost of physical returns, put $Q=T/(1+C-\sqrt T)$. The minimax expected regret against one fixed expert in hindsight is of order
 $$\min\{T,\sqrt{\ln d}\,(C+T/\sqrt{Q+B})\}.$$
-One polynomial-bit mixture policy knows only $T,d,B$. It counts private assignments that bring a predictor's list length to a square. When the count warrants paying for sampling, it starts a public predictor from scratch. Its movement penalty accounts for both delayed reports and the dependence of the next prediction on the sampled batch. Two separate input laws give matching obstructions even to policies told the cap. The result concerns cap classes, not optimality on each return graph.
+One polynomial-bit mixture policy knows only $T,d,B$. It counts private assignments that bring a predictor's list length to a square. When the count warrants paying for sampling, it starts a public predictor from scratch. Its movement penalty accounts for both delayed reports and the dependence of the next prediction on the sampled batch. Two separate input laws give matching obstructions even to policies told the cap. The result concerns cap classes, not optimality on each return graph. For two experts at twice the minimum physical cap, even printing only one selected return per end preserves that order at every allowance. The sender samples a completed block rather than serving each return in order.
 
 ## Model and theorem
 
@@ -340,9 +340,70 @@ The second line uses (S2); the next uses (S4) with $z=x_{t+1}$ and $2(x_t-1/2)h_
 
 **5. Comparison.** Simultaneous publication can simulate unit service, or reveal every return and let issuers ignore the extra values. For the other direction, specialize the delay lower bound to a zero immediate prefix followed by $w=\lfloor\sqrt T\rfloor$ labels all due at end $T$. A prefix chain and $w$ singleton rows cost at most $\sqrt{T-w}+w\le2\sqrt T$ (zero-pad and merge if necessary). Use a fair bit to choose between repeating $(1,0)$ and repeating $(0,1)$ in the last block. No public or private history through its last prediction can see the bit; even play $T$ precedes those deliveries. Hindsight pays zero. Averaging gives expected regret $w/2$ and hence one fixed table for each policy before its tape is drawn. This lower bound holds even with full publication. $\square$
 
-[Review and AI credit](../../experiments/anonymous-paid-destination-crosswalk.md#review-colt). Proposed, unstarted: Does blind selectable unit service match the unrestricted minimax order uniformly in the sharing budget at the two-expert physical cap?
+[Review and AI credit](../../experiments/anonymous-paid-destination-crosswalk.md#review-colt).
+
+### Selectable service at every allowance
+
+**Proposition.** For two experts, integer $T\ge256$, physical $U\le2\sqrt T$ and every integer $0\le B\le T$, let $V_{\rm sel}(T,B)$ denote the blind selectable value: after the private deliveries at each end, even an empty end, print at most one previously unprinted returned label, at most $B$ in total on every tape. With the same table class, information restrictions and one fixed comparator as above,
+$$
+ V_2(T,2\sqrt T,B)\ \asymp\ V_{\rm sel}(T,B)\ \asymp\ \sqrt T+\frac{T}{\sqrt{\sqrt T+B}}.
+$$
+One policy for each $(T,B)$ suffices. The obstruction under blind FIFO at the smaller allowance is not a consequence of the unit transmission rate.
+
+**Proof.** The unrestricted lower bound of the main theorem applies by inclusion, with $Q_C=T/(1+\sqrt T)\asymp\sqrt T$. For $B<\sqrt T$ use the silent private lists of the blind FIFO proof: at most $2\sqrt T$ lists, each starting at $1/2$ with projected step $1/\lceil T^{1/4}\rceil$, cost at most $T^{3/4}$ in total. Indeed a last creation sees a physical clique meeting all earlier busy intervals; projection telescopes against the same comparator on each list. For $J=\lceil T^{1/4}\rceil$ the bound is $2\sqrt T J/8+T/(2J)\le T^{3/4}$. Assume $B\ge\sqrt T$ below. Write $g_i=\ell_{i1}-\ell_{i2}$ and fix a hindsight-best mass $u$ on expert one before any random choices.
+
+**1. Reserve jobs, not individual marks.** Let $K$ be the least power of two at least $\max(2,T/B)$. Use a fresh issuer each tick and keep every private delivery. Append the return labels in end order, breaking ties by increasing label. Every complete successive block of $K$ labels admits one job, at the end $c_j$ of its last arrival. After admissions serve the oldest waiting job if any, including on empty ends and at $T$. Copy just one uniform member, using independent $\log_2 K$-bit words addressed by block ordinal and used only at service. The other members never print. There are exactly $\lfloor T/K\rfloor\le B$ admissions; even exact fill needs no cutoff. The last incomplete block, if present, has no job. No flush is assumed.
+
+Give all members effective date $d_i$ equal to their service end, or $T$ for an unserved or incomplete block. Set the incomplete block's completion date to $T$ for analysis. For a job served at $t$ let $A_t$ be $K$ times the printed difference; otherwise set $A_t=0$. Set $G_t=\sum_{a<t} A_a$. At play $t$ all previously issued labels except members of already served blocks are treated as pending. Both this set and $G_t$ are public: group the earlier timed arrivals, remove a full block for each print in order, and use only the printed value. In particular a physically returned but unmatched label remains a center. No future completion, unprinted loss, selection word or private play is needed.
+
+**2. Charge the effective intervals.** For any movements $h_t$ let $q(I)$ be their Euclidean norm on $I$ and $Q=q([1,T])$. We claim
+$$
+ \sum_i q([i,d_i])\le (3U+\sqrt{T(K-1)})Q. \tag{S5}
+$$
+Split at $b_i$ and at the block completion $c_j$. The physical pieces cost $UQ$ by Cauchy–Schwarz on each disjoint row of the original unit-column allocation. At tick $a$ the waits $(b_i,c_j]$ containing $a$ belong to returns in the unfinished block just before end $a$, at most $K-1$ labels. Summing squared norms counts each movement at most $K-1$ times; Cauchy–Schwarz over labels gives the square-root term.
+
+For service tails $(c_j,d_i]$, partition print ends into maximal consecutive runs $R=[a,e]$. No job carries in, but up to $K-1$ unmatched labels can. If $m=e-a+1$ and $n$ jobs complete in the run, then $n\ge m$. Each completion belongs to a run and its tail lies in that run, even if stranded at $T$, since service cannot be silent with a waiting job. If $n=1$, the tail is empty. Otherwise at least $Kn-(K-1)$ labels arrive in $R$, and at most $m-1$ were issued after $a$. Thus for $W_R=\{i:i\le a,\ b_i\in R\}$,
+$$
+ |W_R|\ge Kn-(K-1)-(m-1)\ge Kn/2,
+$$
+since the last slack is at least $(K-2)(n-2)/2$. The sets are disjoint by return end and each is a clique of physical intervals through $a$. For each row $P$, the vector $(\sum_{i\in W_R}\lambda_{Pi})_R$ has norm at most $\|\lambda_P\|_2$: at most one such column per run can occur in the row. Summing these vectors shows $\|(|W_R|)_R\|_2\le U$. All tails therefore cost at most $2\sum_R |W_R|q(R)\le2UQ$. This proves (S5). In particular the argument does not require $K$ physical arrivals crossing the start of a one-print run.
+
+**3. Public play and true waiting costs.** Set $L=\lceil\sqrt{TK}\rceil$, $H=60L$. Use (S4) with these dates, this $G_t$ and $H$: for the mass $x_t$ on expert one, put $h_t=x_{t+1}-x_t$ and
+$$
+ D_{i,t}=\frac{x_t-x_i}{\sqrt{(x_t-x_i)^2+T^{-2}+\sum_{a=i}^{t-1}h_a^2}},\qquad
+ F_t=\sum_{i<t\le d_i}D_{i,t}-G_t-H(x_t-1/2).
+$$
+Require $F_t(z-x_t)\le1/T$ for every $z\in[0,1]$. As in (S4), test a candidate also inside the last squared movement. Replay the deterministic grid solves from the start, supplying each solve only its own preceding public prefix. Induction gives the earlier masses without reading actions. The same grid denominator $D$ (least power of two at least $16T^3$) suffices: $K\le2T/B\le T$, $L\le T$, and $(T+3T^2+H)/D\le1/T$. The score is an integer of magnitude at most $T$. Thus the endpoint tests and sign bisection of (S4), truncating normalized summands towards zero, still take polynomial bit time.
+
+Append $x_{T+1}=u$ only for analysis. For one active label let $w=x_t-x_i$, $v^2=T^{-2}+\sum_{a=i}^{t-1}h_a^2$, $h=h_t$, $v'=\sqrt{v^2+h^2}$, $P=\sqrt{w^2+v^2}$ and $P'=\sqrt{(w+h)^2+(v')^2}$. Then $|P'-P|\le\sqrt2|h|$ by the triangle inequality on $(w,v,0)$ and $(w+h,v,h)$. Rationalizing gives
+$$
+ P'-P-D_{i,t}h=\frac{2h^2-D_{i,t}h(P'-P)}{P'+P}\le4(v'-v).
+$$
+Telescope from $i$ through $d_i$, noting $D_{i,i}=0$ and total radius growth at most $q([i,d_i])$. Since $|g_i|\le1$,
+$$
+ \sum_i g_i(x_i-x_{d_i+1})\le 1+4\sum_i q([i,d_i])+\sum_t h_t\sum_{i<t\le d_i}D_{i,t}.
+$$
+Importantly, this uses the true differences, **not** the scaled representatives.
+
+**4. Cost of sampling at service.** For $t<T$ let $Z_t=\sum_{i:d_i=t}g_i-A_t$, and put $Z_T=0$. Telescoping the released score gives the exact identity
+$$
+ \mathcal R=-\sum_tG_t h_t+\sum_i g_i(x_i-x_{d_i+1})+\sum_t Z_t(x_{t+1}-u).
+$$
+Every effective date $T$ contributes only a wait, including a final burst, unserved stock and any partial block. Given the fixed table and earlier served words, $x_t$ is fixed and $Z_t$ is centered: before $T$ there is either no release or one complete block sampled uniformly by a fresh word. Thus $\mathbb E Z_t(x_t-u)=0$. The next play may depend on the sample. But $\sum_t Z_t^2\le4K^2\lfloor T/K\rfloor\le4KT$ on every tape, so $\sum_t Z_th_t\le2\sqrt{KT}\,Q$.
+
+Use (S5), $3U+\sqrt{T(K-1)}\le7L$, and the field inequality at $z=x_{t+1}$. Summing $2(x_t-1/2)h_t=(x_{t+1}-1/2)^2-(x_t-1/2)^2-h_t^2$ gives
+$$
+ \mathcal R-\sum_t Z_t(x_t-u)\le 2+30LQ+H/8-HQ^2/2\le2+15L.
+$$
+The last quadratic peaks at $Q=1/2$. Taking expectation, $2+15L\le17\sqrt{TK}\le34T/\sqrt{\sqrt T+B}$ since $T\ge256$, $K\le2T/B$ and $B\ge\sqrt T$. This proves the comparison. $\square$
+
+**Scope and related service models.** Jia, [One Slot for Delayed Expert Feedback](https://arxiv.org/abs/2612.47656v1), §§2–5 and Theorems 1 and 7, studies a slot reserved at request and loss of declined observations. Stability under admission there must handle dependent blockers. Here the slot is at publication, deliveries still reach their issuers, and sample choices affect neither queue nor availability. The result is about a cap class, not individual schedules.
+
+[Review and AI credit](../../experiments/paid-endpoint-first-print-audit.md#review-colt). Proposed, unstarted: Does blind selectable unit service preserve the unrestricted order at the physical cap for arbitrarily many experts and every allowance?
 
 ## AI usage (draft for author review)
+
+For the uniform allowance comparison Hermes (gpt-6.3-astra) derived the block policy, run charge, release decomposition and draft. The AI integrator checked physical and information bounds independently, compared the service model with primary texts and edited the proof. Human review pending.
 
 For the full allowance proposition, Hermes (gpt-6.3-astra) developed the pairing policy, motion bound and proof and ran finite queue checks. The AI integrator checked conditional unbiasedness, derived the physical crossing count and terminal-stock charge independently, checked the scalar calculation and edited the text. The allocation and earlier scalar method are not claimed anew.
 
