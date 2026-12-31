@@ -2,11 +2,11 @@
 
 **One manuscript:** [adaptive-sgd](paper/adaptive-sgd/README.md). D1–D9 are directions, not quotas, registrations or extra workers. Follow the [frozen decision](next.md) first. [Last-iterate SGD](unassigned/last-iterate-sgd.md) is an independent venue-free project. The [AS01–AS12 record](unassigned/adaptive-sgd.md) is closed history, not an eligibility gate. The transfer neither starts a study nor resets stalls.
 
-Next ICML: D2: Can the actual paid query transcript implement every coefficient used in the stopped feedback proof?
+Next ICML: D3: Does the distance-weighted tail estimate control every late last iterate of the paid rule without assuming a rate of approach to the minimizer set?
 
 ## What to work on
 
-Audit the paid decision clock first. The [geometry comparison](proofs/feedback-geometry.md) resolves the narrow AS12 attribution question: exact tail loss is inherited, but the noisy transfer and spending proof still need causal scrutiny. Then check the endpoint and converse against a full dependency map before broadening the model. Protect the [ICML gates](publication.md#icml-intermediate-checks); no previous manuscript milestone transfers by default. Proposed checks are unstarted.
+The [prefix certificate](proofs/paid-prefix.md) pays the stopped rule; exact geometry is [inherited](proofs/feedback-geometry.md). Reconstruct the all-late endpoint from the audited inputs first. A held state after failure still ages on the paid clock. Then check converse quantifiers. Protect the [ICML gates](publication.md#icml-intermediate-checks); no automatic transfer of prior milestones. All follow-ups unstarted.
 
 ## Deciding what the evidence settles
 
@@ -20,11 +20,13 @@ Compare the stopped, perturbed excursions in [shadow excursions](proofs/shadow-e
 
 ## D2 Predictability and query costs
 
-**Proposed, unstarted.** D2: Can the actual paid query transcript implement every coefficient used in the stopped feedback proof? Compare equal paid prefixes through the preceding reply on every branch, including the first failed test. Audit proof measurability separately from what the algorithm must compute.
+**31 December · D2 passed, written 2.** [Ledger](proofs/paid-prefix.md) and [review](experiments/square-paid-prefix-certificate.md#review-adaptive-sgd). Equal allowed prefixes determine all executed steps, not the instance-specific shadows. The crossing edge and failed slot are included; cancellation after conditioning on passage fails. Credit Li and Orabona (2) for the past-only precedent and Daniilidis et al. (3.6) for exact geometry. Reopen for a legal differing execution on identical observations, invalid stopped mask, uncovered debit or prior stochastic implication.
 
 Audit the pre-response filtration, private coins, zero-step calls and moving tests against the [clock audit](proofs/clock-audit.md). A coefficient selected after its reply or an unpaid call invalidates the comparison.
 
 ## D3 Endpoint sufficiency
+
+**Proposed, unstarted.** D3: Does the distance-weighted tail estimate control every late last iterate of the paid rule without assuming a rate of approach to the minimizer set? Check by destination rather than simply rereading the forward proof.
 
 Try to break the [distance-weighted tail argument](proofs/adaptive-endpoint.md) at a stopped crossing or between dyadic starts. Keep all late iterates, not just endpoints. A surviving bound must retain the correct instancewise event.
 
@@ -521,3 +523,4 @@ Baseline · 2026-12-25: [combined proof](experiments/recurrent-projected-shock-c
 - [square-print-only-theorem-recovery](experiments/square-print-only-theorem-recovery.md) — D1: 2026-12-31 · [Pass, comparative](paper/last-iterate-sgd/print-recovery.md). For admissible L first, finite mass iff deterministic a.s. little-o iff big-O; schedule first admits a fixed finite-mass profile and a fixed a.s. infinite-limsup witness. Reset, parity and pre-draw diagonal survive. No new proof credit. Reopen for an altered binder or invalid primary transfer. Human review outstanding. D1: Does the anonymous disclosure account accurately for material AI-assisted mathematical contributions and checks in the joint proof without implying human or formal verification?
 - [burst-suffix-prediction-separation](experiments/burst-suffix-prediction-separation.md) — D1: 2026-12-31 · [Pass, comparative](paper/last-iterate-sgd/disclosure-reconciliation.md). Cross-checked the visible account against policy, primary credit and dated proof revisions in both directions. It includes AI-assisted mathematics, not just editing. No theorem credit or assurance of human verification. Reopen for an omitted material use, unsupported assertion or changed policy. Human checks outstanding. D1: Can every proposed registration claim be supported by the Jan 5 evidence freeze using only the displayed joint argument and its credited dependencies?
 - [colt-square-counter-dependency-cut](experiments/colt-square-counter-dependency-cut.md) — D1: 2026-12-31 · Pass, [written 2](proofs/feedback-geometry.md). For each admissible square instance the stopped rule has finite expected sum of block excursions and square-root-weighted squared steps. Exact geometry inherited; direct relative contraction fails. The contribution depends on observable spending, not a new length theorem. Reopen for a prior stochastic implication or broken cost. D2: Can the actual paid query transcript implement every coefficient used in the stopped feedback proof?
+- [square-paid-prefix-certificate](experiments/square-paid-prefix-certificate.md) — D2: 2026-12-31 · Pass, [written 2](proofs/paid-prefix.md). For every admissible square instance the same paid rule has finite expected total dyadic excursion and square-root-weighted square bill. Reach, not passage, preserves conditional centering. This supplies the cost input only. Reopen on noncausality, missed costs or direct prior implication. D3: Does the distance-weighted tail estimate control every late last iterate of the paid rule without assuming a rate of approach to the minimizer set?
