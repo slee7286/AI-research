@@ -2,6 +2,8 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [square-certified-print-fidelity](square-certified-print-fidelity.md) — Seven registered decisions.
+
 - [square-proof-preserving-placement-certificate](square-proof-preserving-placement-certificate.md) — Placement, many experts, forward strip audit, minimax allocation and three actions pass; eventual memory divergence and AS05 fail. [Grades](square-proof-preserving-placement-certificate-result.json).
 
 - [square-integrated-anonymous-proof-audit](square-integrated-anonymous-proof-audit.md) — ICML placement and memory liminf fail; many experts, strip delay, audit penalty, metric frontier and AS04 pass. [Grades](square-integrated-anonymous-proof-audit-result.json).
