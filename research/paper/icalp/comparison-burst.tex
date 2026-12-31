@@ -93,3 +93,85 @@ Assign payloads even to unvisited vertices. For each of the $2^{p(R-1)}$ vectors
 Now shorten each extension to its first $2B$ records by stamp, preserving arrival order. This is a choice of a new input, not an operation requested of the machine. The second property preserves $C_B$. The incoming history survives intact, and the same property preserves all preceding summaries since their caps are already full and the new stamps are later. Keep one shortened extension for each distinct $C_B$ per parent. At the last stage, different branches still differ at their first differing summary. All histories have the same length. Consequently a single boundary has at least $2^{k(pq-2h)}$ possible joint states, giving $S\ge k(pq-2h)-1$ bits even with variable-length coding. \hfill$\square$
 
 Without the second property, deleting off-path traffic can change the information available at a later scale. Keeping that traffic instead can put the next population outside its band. The product argument therefore does not rule out a matching unrestricted construction.
+
+\subsection*{When later traffic must change earlier choices}
+A different restriction would protect usable witnesses until new mass
+enters their prefix. This, too, can be expensive, even when all
+transfers depend on the entire history.
+
+Use $N,d,L$ as in the numeric proposition, $p=\lfloor N/2\rfloor$,
+and a burst at $W+L-1$ with stamps in $[W,W+L-1]$, starting with
+key $W$ at stamp $W$. Ask for rank one on nonempty windows.
+At a record boundary call $x$ live for $(B,U)$ if some continuation
+of this burst not supplying $x$, with total length at most $W/2$,
+followed by silence, makes the algorithm return $x$ at $W+L+u$ for
+some $0\le u\le U<L$ with $B\le m<2B$. The continuation may be empty.
+Nonliveness persists when appending records other than $x$ and
+reducing $U$: prepend the appended records to any proposed continuation.
+
+\textbf{Proposition.} For every sufficiently large $W$ and every
+correct deterministic algorithm using $S$ peak bits, there is such a
+burst with increasing checkpoints and increasing offsets $u_i$.
+At checkpoint $i$ the prefix through $W+u_i$ has population in
+$[B_i,5B_i/4]$ for increasing dyadic $B_i$, and no subsequent record
+enters that prefix. In total $\Omega(N^{5/4})$ distinct keys first
+seen in their respective stages are live for $(B_i,u_i)$ there.
+For all but at most $(S+1+\log_2 W)/p$ of these keys the algorithm
+must change its answer if the witnessing continuation is instead
+appended to the final burst, even though the queried window is identical.
+
+\emph{Proof.} Take $h$ the largest power of two at most $\sqrt d/2$,
+$R=2^h$, $g=\lfloor N/(16h)\rfloor$, $K=gh$. In stage $i=rh+j$,
+$0\le r<g$, $0\le j<h$, set
+\[
+ B_i=2^{\lceil N/4\rceil+3i+rh},\qquad D=R^{h-1-j}.
+\]
+At the start of block $r$ put $c=rR^h$. Use the preceding tree orders
+on $h$ levels, but let $X$ start at one in root-right-left order and
+$Y$ at zero in inorder. A visit to $v$ sends $B_i/h$ copies at stamp
+$W+c+X(v)D$ of key
+$1+((K-1-i)R+Y(v))2^p+z_{i,v}$, $0\le z_{i,v}<2^p$.
+Eventually $gR^h<L$ since $h^2\le d/4$, $KR2^p<W$, and even all
+trees together with the marker have fewer than
+$1+KR2^{N/2}<W/4$ records. Thus the stamps, waits and keys are legal.
+
+Visit the root and use the preceding backtracking rule with liveness
+in place of fixation. At current vertex $v$ use $B_i$ and
+$U=c+D\max_w X(w)$ over its subtree, including $v$. Change the
+shallowest lapsed left turn to right and visit its right child if
+such a turn exists; otherwise go left at a live vertex, right at a
+nonlive one, stopping at a leaf. Descents cannot increase $U$ and
+repairs move entirely below the abandoned subtree in stamp order.
+Right turns therefore persist, and visits strictly advance in ordinary
+preorder. At the terminal leaf set $u_i=c+X(v)D$ and replace $c$ by
+$u_i$ for the next stage within the block.
+
+Only the path is exposed from this stage at $u_i$. All visited
+vertices off it have offsets at least $u_i+D$, whereas all remaining
+digits in this block add at most $D-1$. Thus later stamps are strictly
+above this cut, and at a later cut within the block this stage still
+contributes just $B_i$. In a subsequent block it contributes less than
+$RB_i$, paid for by the extra factor $R$ between blocks. At stage $i$
+the older mass is therefore at most $1+B_i\sum_{t\ge1}8^{-t}\le B_i/4$.
+The window is $(u_i,W+u_i]$; no stamp expires. By inorder every
+nonlive path key is below every live one and earlier stages have
+larger keys. If $f$ path keys are nonlive, the empty continuation
+cannot return any of the bottom $f B_i/h$ occurrences. Hence
+$f B_i/h\le\lfloor m/8\rfloor\le5B_i/32$. This gives at least
+$27Kh/32$ distinct live keys over the checkpoints.
+
+Vary all $K(R-1)$ payloads, even at unvisited vertices. Take a largest
+class with common final length and complete state, among at most
+$W2^{S+1}$ classes. Each nonmarker key common to all bursts in this
+class fixes one payload in a distinct cell, so there are at most
+$(S+1+\log_2 W)/p$ such keys. On any member, for each remaining live
+witness replay its old continuation after the last stage. This fits
+since $W/4+W/2<W$. The intervening traffic misses every cut through
+its witnessing offset. Yet another member lacks the key, receives the
+same continuation and has identical legal rank-one requests by the
+marker. The common answer can no longer be that key. \hfill$\square$
+
+Consequently protecting even a constant fraction of those witnesses
+as certifiably occurring until earlier mass arrives would require
+$\Omega(N^{9/4})$ bits. Correctness alone does not require this
+protection: the answer may switch to a different occurring key.

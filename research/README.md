@@ -6,10 +6,10 @@ Produce **exactly four distinct, submission-ready manuscripts** for 2027, one pe
 
 |Paper ID and claim map|Status and venue|Last progress|Next internal milestone (AoE) or reopening trigger|
 |---|---|---|---|
-|[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Print recovery](paper/last-iterate-sgd/print-recovery.md): both orders recoverable, no new theorem or author approval.|[Dec 31 profile and contributions](publication.md#icml-administrative-readiness) pending. Jan 5 evidence, Jan 10 dependencies and specialist, Jan 12 final layout, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
-|[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[Square counter](proofs/square-counter.md): one efficient policy simultaneously matches both cap ranges.|Dec 31 human scope and credit review. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
-|[icalp](#icalp)|Draft review · ICALP 2027 Track A|[Canonical bands](proofs/canonical-band.md): this digital upper fails; general gap remains.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
-|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Precision transition](proofs/audit-precision.md): matching allocation prices across both width thresholds on the shared core.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
+|[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Disclosure](paper/last-iterate-sgd/disclosure-reconciliation.md): material proof work represented; no human clearance.|[Dec 31 profile and contributions](publication.md#icml-administrative-readiness) pending. Jan 5 evidence, Jan 10 dependencies and specialist, Jan 12 final layout, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
+|[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[Burst regret](proofs/burst-regret.md): the peak policy loses more than the minimax order near the minimum cap.|Dec 31 human scope and credit review. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
+|[icalp](#icalp)|Draft review · ICALP 2027 Track A|[Pooled histories](proofs/pooled-recourse.md): cheap summaries must change earlier answers; unrestricted gap remains.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
+|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Report count](proofs/polynomial-audits.md): polynomial common suffix sets remove the adaptive gain at one block of expected width.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
 
 Count a paper only after the [promotion checks](publication.md#promotion-criteria) and a complete, independently audited manuscript with a dated handoff. A scoped question, negative study, checked lemma, abstract or empty directory is not a paper. Never count the same central result twice.
 
@@ -31,12 +31,12 @@ The [map-only check](paper/last-iterate-sgd/embedding-audit.md) clears that barr
 
 ## Decision context
 
-- Claim: COLT. Can a short burst near the minimum physical cap make the original peak-width policy incur asymptotically more regret than the minimax order, not just an excessive proof charge?
-- Control: Freeze the polynomial many-expert policy with a lagged public suffix, specialized to two experts, not the new square counter. Fixed binary loss and date tables, best fixed expert, end-of-tick returns, hard cap on distinct public reports, value-independent routing and disclosure. Average only learner coins.
-- Venue: COLT 2027. Human guidance and credit due Dec 31. Jan 12 evidence and portal check, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 paper. No other paper or disclosure decision.
-- Lead: BOLD reuses private predictors. Adaptive Hedging under Delayed Feedback sees all returns. Neither gives regret for a predictor confined to sampled publications after crossing a peak threshold.
-- Blocker: Even k at least four, T=k^4, B=2k^3. First k reports return at k, rest immediately. Physical cost at most sqrt(T-k+k^2), hence minimax order sqrt(T). Switching at k/2+1 creates a larger upper charge, not a lower bound.
-- Counterevidence: Analyze actual predictions, including entropy, movement, simultaneous returns, marks, cutoff and fallback. Extract fixed loss tables with super-root expected regret or prove a uniform root bound on these dates. Do not alter the policy or generalize to all switches.
+- Claim: COLT. Can one direct proof of the all-cap minimax theorem eliminate the prior-dependent existence argument and the peak switch without losing any regime or polynomial guarantee?
+- Control: Integers T at least 256, d at least two, B from zero to T. Every real physical cap C from sqrt(T) to T. Fixed binary tables, end-of-tick returns, value-independent routing and publication, private reuse, at most B distinct public reports on every run. Mixture regret to one global best expert. Only T,d,B known to the policy.
+- Venue: COLT 2027. Dec 31 human guidance and credit. Jan 12 evidence and portal check, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 paper. No earlier abstract deadline listed.
+- Lead: BOLD reuses private lists. Korotin et al. see all returns. Gatmiry and Schneider give the physical program. Li and Li supply a bounded-query test. None alone proves the combined rate.
+- Blocker: With Q=T/(1+C-sqrt(T)), target min(T,sqrt(ln d) times (C+T/sqrt(Q+B))) up to universal constants. The peak policy fails on a short burst. The square counter avoids that switch, but the draft still spans multiple upper proofs and two ranges.
+- Counterevidence: Delete prior-dependent and peak upper arguments as dependencies. Check private count, lagged public suffix, delay and hold lower laws even with cap advice, join, endpoints, saturation, cutoff and polynomial bit costs. Isolate the burst example. Stop at a complete dependency cut, first concrete defect or unsupported implication. No replacement policy.
 
 ## Paper map
 
@@ -46,6 +46,7 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[D1 disclosure](experiments/burst-suffix-prediction-separation.md#review-last-iterate-sgd)|Current policy, printed statement and proof history|[Comparative pass](paper/last-iterate-sgd/disclosure-reconciliation.md): material reasoning and limitations named|Not author consent or a priority check|[Readiness](paper/last-iterate-sgd/README.md); check registration claims against frozen evidence.|
 |[D1 printed logic](experiments/square-print-only-theorem-recovery.md#review-last-iterate-sgd)|Old proximal and affine deductions; OPW and Hardy|[Comparative pass](paper/last-iterate-sgd/print-recovery.md): reset and diagonal close|No certification of originality or disclosure|Trace material contributions; keep the copy fixed.|
 |[D1 anonymous equivalence](experiments/square-anonymous-print-equivalence.md#review-last-iterate-sgd)|2027 instructions, imported example and shipped style|[Comparative pass](paper/last-iterate-sgd/print-equivalence.md): one reversible print, no wrap or credit loss|Equality does not show self-contained reasoning|Challenge both theorem orders before evidence freeze.|
 |[D1 lexical prescription](experiments/square-heading-necessity-certificate.md#review-last-iterate-sgd)|2027 example §2.5.1 via review instructions|[Comparative pass](paper/last-iterate-sgd/heading-certificate.md): three controls rejected, thirteen initials|Case can reflow lines|Test replacement independently; no current print pass.|
@@ -117,6 +118,7 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Peak-policy regret](experiments/burst-suffix-prediction-separation.md#review-colt)|Li and Li test; square-count upper|[Written 2](proofs/burst-regret.md): fixed table beats root order on the peak rule|Not an impossibility for all switches|[Draft](paper/colt/manuscript.md); test a direct all-cap proof.|
 |[Simultaneous caps](experiments/square-print-only-theorem-recovery.md#review-colt)|BOLD lists, lagged public suffix, physical slack|[Written 2](proofs/square-counter.md): square carries replace cap advice|A loose width charge is not excess regret|[Corollary](paper/colt/manuscript.md); test actual peak-switch predictions.|
 |[Physical slack](experiments/square-anonymous-print-equivalence.md#review-colt)|BOLD free lists and the fractional chain program|[Written 2](proofs/physical-slack.md): integrated busy time and terminal holds match|The policy knows the cap|[Abstract and theorem](paper/colt/manuscript.md); test removal of advice.|
 |[Lagged policy replay](experiments/square-heading-necessity-certificate.md#review-colt)|BOLD lists and temporal chains do not price sampled publication|[Written 2](proofs/decoder-replay.md): suffix observability and bit bounds|Private plays are not public; next play can depend on marks|[Polynomial theorem](paper/colt/manuscript.md); challenge matching lower scope.|
@@ -158,6 +160,7 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Pooled recourse](experiments/burst-suffix-prediction-separation.md#review-icalp)|Canonical bands and numeric occurrence|[Written 2](proofs/pooled-recourse.md): preserving a constant share costs too many bits|Unrestricted machines may switch answers|[Appendix Q](paper/icalp/comparison-burst.tex); test replacements under one rank allowance.|
 |[Digital band obstruction](experiments/square-print-only-theorem-recovery.md#review-icalp)|Unrestricted digital occurrence lower bound|[Written 2](proofs/canonical-band.md): exact truncation is too costly|No general direct sum|[Appendix Q](paper/icalp/comparison-burst.tex); pool histories.|
 |[Numeric occurrence](experiments/square-anonymous-print-equivalence.md#review-icalp)|Comparison summaries do not price arbitrary codes|[Written 2](proofs/digital-occurrence.md): two cuts force simultaneous exact recovery|One legal delay, deterministic selection only|[Appendix Q](paper/icalp/comparison-burst.tex); seek matching digital upper.|
 |[Opaque selection barrier](experiments/square-heading-necessity-certificate.md#review-icalp)|Cormode–Veselý already give average comparison storage|[Written 2](proofs/comparison-burst.md): paired erasures force cubic-log peak bits|Arbitrary integer access escapes|[Appendix Q](paper/icalp/comparison-burst.tex); abandon comparison lifts.|
@@ -191,6 +194,7 @@ Use the [broader audit agenda](paper/uai/agenda.md) for new decisions. Retain th
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Report count](experiments/burst-suffix-prediction-separation.md#review-uai)|Full Walsh family at one block|[Written 2](proofs/polynomial-audits.md): both hard prices linear in r for all polynomial common slices up to n squared|Not arbitrary half-core incidence|[Agenda](paper/uai/agenda.md); test general overlap at polynomial group count.|
 |[Precision and allocation](experiments/square-print-only-theorem-recovery.md#review-uai)|Screened blocks and simultaneous honesty|[Written 2](proofs/audit-precision.md): adaptive savings vanish at the width floor|Exponential inventory of groups|[Agenda](paper/uai/agenda.md); reduce reports.|
 |[Allocation beyond recovery](experiments/square-anonymous-print-equivalence.md#review-uai)|Gaussian arm separation is not joint interval estimation|[Written 2](proofs/screened-blocks.md): matched Walsh block phase diagram|Precision near one block, no field inference|[Agenda](paper/uai/agenda.md); locate the precision transition.|
 |[Unbounded read with recovery](experiments/square-heading-necessity-certificate.md#review-uai)|Read-two odds alone do not cover the requested rows|[Written 2](proofs/masked-odds.md): separate prices by restricted recovery|Marginal activation may vanish outside this class|[General allocation](paper/uai/README.md); test adaptive savings beyond the certificate.|
