@@ -5,7 +5,7 @@ Original key: paste literal slug:digest
 ## Before looking at outcomes
 
 - [ICML backlog](../icml-backlog.md): frozen direction and first unchecked dependency, or reason ICML is out of scope. Check the last failure and reopening condition before proposing a retry.
-- Paper IDs from `last-iterate-sgd`, `colt`, `icalp`, `uai` only. Check all four next milestones, work left and deadline risk; explain any deferral. Which manuscript and claim does each supporting topic advance? Record last checkable progress and carried stagnant turns per selected paper. For independent arms repeat the scope, controls, paths and stops below; share one budget.
+- Use calendar IDs for ordinary papers. In [team mode](../team.md), use every active project ID from [team.json](../team.json) once, including the frozen IDs. Check all four next milestones, work left and deadline risk; explain any deferral. Which manuscript or dossier claim does each question advance? Record last checkable progress and carried stagnant turns per selected paper. For independent arms repeat the scope, controls, paths and stops below; share one budget.
 - Decision, deadline gate, paper sentence at stake, scope, prior negatives:
 - Advance / Unblock / Challenge: distinct questions, costs, yes/no consequences, ranking. Why now?
 - Exact conjecture: for whom, for all or there exists, in what order, over which randomness? Include parameter ranges, constants, asymptotics and conclusion.

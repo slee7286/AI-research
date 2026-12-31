@@ -1,4 +1,4 @@
-"""Four-paper workbench. All studies, remotes and workers here are disposable."""
+"""Team workbench. All studies, remotes and workers here are disposable."""
 
 import json
 import os
@@ -28,14 +28,21 @@ assert args[args.index('-m')+1] == 'gpt-6.3-astra'
 assert '--oneshot' in args and '--yolo' not in args
 brief = sys.stdin.read()
 assert paper in brief and 'Check ' + paper + ' milestone.' in brief
-assert [p.name for p in Path('research/paper').iterdir()] == [paper]
+draft = Path(f'research/paper/{paper}/draft.md')
+if draft.exists():
+    assert [p.name for p in Path('research/paper').iterdir()] == [paper]
+    assert not Path('research/unassigned').exists()
+else:
+    draft = Path(f'research/unassigned/{paper}.md')
+    assert list(Path('research/unassigned').iterdir()) == [draft]
+    assert not Path('research/paper').exists()
 assert not Path('private').exists() and not Path('research/untracked.md').exists()
 assert not subprocess.check_output(['git', 'remote'])
 assert Path('data/literature/index.sqlite3').read_bytes() == b'local cache'
 barrier = Path(os.environ['BARRIER'])
 (barrier / paper).touch(exist_ok=False)
 until = time.monotonic() + 4
-while len(list(barrier.iterdir())) != 4:
+while len(list(barrier.iterdir())) != int(os.environ['LANES']):
     assert time.monotonic() < until
     time.sleep(.01)
 def emit(**kw): print(json.dumps(kw), flush=True)
@@ -58,7 +65,6 @@ def write(name, body):
     path.write_text(body)
     if fault == 'unverified' and name == 'report.md': return
     tool('write_file', dict(path=str(path), content=body), dict(verified=True, resolved_path=str(path.resolve())))
-draft = Path(f'research/paper/{paper}/draft.md')
 if fault != 'no-read':
     data = dict(error='failed' * 1000) if fault == 'read-error' else dict(content=draft.read_text())
     tool('read_file', dict(path=str(draft)), data)
@@ -99,6 +105,7 @@ class PaperLab(unittest.TestCase):
             folder.mkdir(parents=True)
             (folder / 'draft.md').write_text(f'Text of {paper}.\n')
         (self.lab / 'README.md').write_text('\n'.join(overview) + '\n')
+        self.configure(list(publication.TRACKS))
         self.remote = repository(self, self.root)
         self.tip = git(self.root, 'rev-parse', 'HEAD')
         self.store = self.root / 'build/parallel' / self.key.split(':')[1]
@@ -106,7 +113,8 @@ class PaperLab(unittest.TestCase):
         self.bin.mkdir()
         self.barrier = self.root.parent / 'barrier'
         self.barrier.mkdir()
-        self.enterContext(patch.dict(os.environ, PATH=f"{self.bin}:{os.environ['PATH']}", BARRIER=str(self.barrier)))
+        self.enterContext(patch.dict(os.environ, PATH=f"{self.bin}:{os.environ['PATH']}", BARRIER=str(self.barrier),
+                                          LANES=str(len(publication.TRACKS))))
         self.cli = self.bin / 'hermes'
         self.cli.write_text(WORKER)
         self.cli.chmod(0o700)
@@ -115,7 +123,35 @@ class PaperLab(unittest.TestCase):
         (local / 'index.sqlite3').write_bytes(b'local cache')
 
 
+    def configure(self, active: list[str]) -> None:
+        topics = {p: f'Check {p} milestone.' for p in active}
+        (self.lab / 'team.json').write_text(json.dumps(dict(active=active, projects=topics)))
+        for name in set(active).difference(publication.TRACKS):
+            draft = self.lab / f'unassigned/{name}.md'
+            draft.parent.mkdir(exist_ok=True)
+            draft.write_text(f'Agenda for {name}.')
+
+    def select(self, active: list[str]) -> None:
+        self.configure(active)
+        self.enterContext(patch.dict(os.environ, LANES=str(len(active))))
+        git(self.root, 'add', 'research')
+        git(self.root, 'commit', '-qm', 'Select research projects')
+        git(self.root, 'push', '-q', 'origin', 'main')
+
+
 class Parallel(PaperLab):
+    def test_custom_team_overlaps_and_keeps_inputs_separate(self) -> None:
+        active = ['colt', 'new-idea', 'more']
+        self.select(active)
+        self.assertEqual(list(parallel.preview(self.lab)['assignments']), active)
+        parallel.run(self.lab)
+        self.assertEqual(parallel.status(self.lab), dict.fromkeys(active, 'candidate'))
+        self.assertIn('new-idea/work/out/report.md', parallel.review(self.lab))
+        self.configure(['colt'])
+        self.assertEqual(set(parallel.status(self.lab)), set(active))
+        with self.assertRaises(ValueError):
+            parallel.review(self.lab)
+
     def test_preview_is_local_read_only_and_distinguishes_the_frozen_study(self) -> None:
         spec = parallel.preview(self.lab)
         self.assertEqual(spec['key'], self.key)
@@ -127,7 +163,7 @@ class Parallel(PaperLab):
         self.assertFalse((self.root / 'build').exists())
         self.assertEqual(git(self.root, 'status', '--porcelain', '-uno'), '')
 
-    def test_four_overlapping_sessions_one_read_only_checkout(self) -> None:
+    def test_overlapping_sessions_one_read_only_checkout(self) -> None:
         (self.root / 'private').mkdir()
         (self.lab / 'untracked.md').write_text('unrelated')
         first = next(iter(publication.TRACKS))
@@ -170,7 +206,7 @@ class Parallel(PaperLab):
             parallel.run(self.lab)
         self.assertEqual(set(parallel.status(self.lab).values()), {'failed'})
 
-    def test_review_requires_four_distinct_sessions(self) -> None:
+    def test_review_requires_distinct_sessions(self) -> None:
         with patch.dict(os.environ, FAULT_uai='shared'):
             parallel.run(self.lab)
         with self.assertRaisesRegex(ValueError, 'separate Hermes sessions'):

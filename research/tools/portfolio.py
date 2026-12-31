@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 
-from . import publication
+from . import publication, roster
 from .common import ROOT, local, need
 from .gitops import git
 from .models import Portfolio, Record, SLUG, study, text
@@ -11,21 +11,26 @@ from .models import Portfolio, Record, SLUG, study, text
 BACKLOG = "icml-backlog.md"
 
 
-def paper_ids(plan: bytes, *, fixed: bool = False) -> list[str]:
+def paper_ids(plan: bytes, *, fixed: bool = False, known: set[str] | None = None) -> list[str]:
     rows = re.findall(r"^\*\*Papers:\*\* (.+)$", plan.decode(), re.MULTILINE)
     if not rows:
         # The existing ICML plan predates labels. Never rewrite its frozen bytes.
+        if fixed and known is not None:
+            need(publication.ICML_ID in known, 'missing frozen ICML project')
         return [publication.ICML_ID] if fixed else []
     ids: list[str] = rows[0].strip().split(", ")
     need(len(rows) == 1 and all(re.fullmatch(SLUG, p) for p in ids)
          and len(ids) == len(set(ids)), "invalid frozen paper IDs")
     if fixed:
-        need(set(ids) <= publication.TRACKS.keys(), "unknown paper track in frozen plan")
+        need(set(ids) <= (set(publication.TRACKS) if known is None else known), "unknown paper track in frozen plan")
     return ids
 
 
 def active_papers(lab: Path, plan: bytes, *, root: Path = ROOT) -> list[str]:
-    return paper_ids(plan, fixed=lab == root / "research")
+    known = set(publication.TRACKS)
+    if local(lab / roster.CONFIG).exists():
+        known.update(roster.load(lab))
+    return paper_ids(plan, fixed=lab == root / "research", known=known)
 
 
 def check_manuscripts(lab: Path, *, root: Path = ROOT) -> None:
@@ -37,13 +42,16 @@ def check_manuscripts(lab: Path, *, root: Path = ROOT) -> None:
             if path.name == "README.md" and local(path).is_file():
                 continue
             need(path.name in publication.TRACKS and local(path).is_dir(),
-                 "put manuscript material under one of the four paper tracks")
+                 "put manuscript material under a conference track; use unassigned/ for exploratory projects")
 
 
 def validate_portfolio(result: Record, before: bytes, *, required: bool = False) -> None:
-    frozen = paper_ids(before, fixed=required)
-    if 'four' in result:
-        frozen = list(publication.TRACKS)
+    known = set(publication.TRACKS)
+    if roster.mode(result) == 'team':
+        known = set(roster.topics(result['team']['evidence']['projects']))
+    frozen = paper_ids(before, fixed=required, known=known)
+    if roster.mode(result):
+        frozen = list(known)
     fields = ("stalled_turns", "next_papers", "deadlocks", "reopened")
     if not required and not frozen and not any(k in result for k in fields):
         return
@@ -51,7 +59,7 @@ def validate_portfolio(result: Record, before: bytes, *, required: bool = False)
         entries = result.get(field, {})
         need(isinstance(entries, dict), f"expected a paper map: {field}")
         if required:
-            need(entries.keys() <= publication.TRACKS.keys(), f"unknown paper track in {field}")
+            need(entries.keys() <= known, f"unknown paper track in {field}")
         for paper, value in entries.items():
             need(re.fullmatch(SLUG, text(paper)), "invalid paper ID")
             if field == "stalled_turns":

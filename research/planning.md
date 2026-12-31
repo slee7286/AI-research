@@ -1,9 +1,9 @@
 # Planning the next decision
 
-The outgoing grade is final. Its author chooses the eligible manuscript IDs and
-questions after comparing all four tracks, the backlog, prior failures and
+The outgoing grade is final. Its author chooses the eligible project IDs and
+questions after comparing active projects, all conference gates, the backlog, prior failures and
 calendar slack. The planning committee challenges how to spend that next cycle;
-it cannot change the grade, open a fifth paper, reroll an execution review or
+it cannot change the grade, assign a new conference, reroll an execution review or
 start the successor. A disagreement can block publication of a plan. It cannot
 turn an unverified conjecture into evidence.
 
@@ -15,8 +15,9 @@ working directory (OpenAI Codex, gpt-6.3-astra, xhigh reasoning, no per-call tim
 run sequentially by default, never as a conversation. They share a model,
 so agreement is not independent scientific verification.
 
-Only the selected IDs and neutral, public mathematical briefs in `tools/committee.py`
-go to the first four sessions. Update briefs when a manuscript changes scope,
+Only the selected IDs and neutral public mathematical briefs go to the first four sessions.
+A team uses the briefs from [team.json](team.json) at its registration revision, bound to
+its reviewed evidence. Ordinary and historical cycles use `tools/committee.py`. Update briefs when a project changes scope,
 not to steer an answer. No preferred question, packet, repo files, previous
 session, grading history, other reports or model feedback from other roles.
 
@@ -59,8 +60,8 @@ calls in that seat. Recovery reuses bound receipts as below, not a new sweep.
 Only for an eligible, already graded study, `AI_RESEARCH_PLANNER_JOBS=4 make plan`
 allows up to four independent advisory calls at once. This **spends real calls**.
 Values are exactly `1`, `2`, `3` or `4`; unset the variable or set `1` for the
-original sequential order. This is not `make four-run` or `make parallel-run`.
-Both single and four-paper closeouts use the same planner and the same rules.
+original sequential order. This is not `make team-run` or `make parallel-run`.
+Single and team closeouts use the same planner and the same rules. The adviser limit is independent of the execution roster; do not set it to the number of researchers.
 
 The integrator keeps the exclusive lab lock. Its coordinator binds the exact
 inputs, reserves each call durably, validates all returned reports and records

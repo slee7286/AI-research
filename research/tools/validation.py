@@ -1,21 +1,20 @@
-"""Scientific grade, four-arm composition and successor validation."""
+"""Scientific grade, team composition and successor validation."""
 
 import re
 from typing import get_args
 
-from . import committee, next_search, publication
+from . import committee, next_search, publication, roster
 from .common import need, sha
 from .models import DESIGN, FIELDS, SLUG, Grade, Record, Verdict, fields, routing, searches, study, text
 from .portfolio import paper_ids, validate_portfolio as check_maps
 
-PAPERS = publication.TRACKS
 VERDICTS = get_args(Verdict)
 LEVELS = ("none", "mechanism", "comparative", "replication-ready", "measured", *publication.THEORY)
 
 
 def validate_portfolio(result: Record, before: bytes, *, required: bool = False) -> None:
-    if 'four' in result:
-        need(compose(before, result['four']) == result, 'four-paper grade or routing changed')
+    if mode := roster.mode(result):
+        need(compose(before, result[mode]) == result, 'team grade or routing changed')
     check_maps(result, before, required=required)
 
 
@@ -84,13 +83,16 @@ def validate_decision(decision: Record, result: Record | None = None) -> str:
 
 def compose(before: bytes, record: Record) -> Record:
     """Derive the normal routing fields, never pool proof strength across papers."""
-    fields(record, {'arms', 'focus', 'evidence'}, 'four-paper record')
-    proof = fields(record['evidence'], {'key', 'receipts'}, 'four-paper evidence')
-    need(proof['key'] == f'{study(before)}:{sha(before)}', 'four-paper key mismatch')
+    fields(record, {'arms', 'focus', 'evidence'}, 'team record')
+    proof = fields(record['evidence'], {'key', 'receipts'}, 'team evidence')
+    need(proof['key'] == f'{study(before)}:{sha(before)}', 'team key mismatch')
+    mode = 'team' if 'projects' in proof else 'four'
+    projects = set(roster.topics(proof['projects'])) if mode == 'team' else set(publication.TRACKS)
+    frozen = paper_ids(before, fixed=True, known=projects)
     arms, focus = record['arms'], record['focus']
     need(isinstance(arms, dict) and isinstance(proof['receipts'], dict) and
-         arms.keys() == proof['receipts'].keys() == PAPERS.keys(), 'expected four reviewed grades')
-    need(isinstance(focus, str) and focus in arms, 'choose one focus from the four papers')
+         arms.keys() == proof['receipts'].keys() == projects, 'expected one reviewed grade per registered project')
+    need(isinstance(focus, str) and focus in arms, 'choose one focus from the team')
     turns, deadlocks, questions = {}, {}, {}
     for paper, arm in arms.items():
         fields(arm, {'grade', 'stalled_turns'}, 'arm')
@@ -98,7 +100,7 @@ def compose(before: bytes, record: Record) -> Record:
         need(receipt['state'] in ('candidate', 'failed', 'timeout'), 'unknown worker state')
         need(set(arm) <= {'grade', 'next', 'stalled_turns', 'deadlock', 'no_change'}, 'unexpected arm field')
         row = fields(arm['grade'], {'verdict', 'finding'}, 'arm grade')
-        need(not set(row).intersection(('four', 'stalled_turns', 'deadlocks', 'reopened', 'next_papers',
+        need(not set(row).intersection(('four', 'team', 'stalled_turns', 'deadlocks', 'reopened', 'next_papers',
                                         'plan_sha256')), 'routing belongs to the integrator')
         validate_finding(row)
         publication.audit(row)
@@ -122,6 +124,5 @@ def compose(before: bytes, record: Record) -> Record:
              f'{paper}: invalid next question or identical outcomes')
         questions[paper] = question
     need(focus in questions and len(set(questions.values())) == len(questions), 'choose distinct viable successors')
-    primary = paper_ids(before, fixed=True)[0]
-    return dict(arms[primary]['grade'], plan_sha256=sha(before), four=record, stalled_turns=turns,
-                deadlocks=deadlocks, next_papers={focus: questions[focus]})
+    return dict(arms[frozen[0]]['grade'], plan_sha256=sha(before), stalled_turns=turns,
+                deadlocks=deadlocks, next_papers={focus: questions[focus]}, **{mode: record})

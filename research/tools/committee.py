@@ -42,11 +42,12 @@ def lens(frozen: str) -> str:
     return LENSES[int(sha(("directions-v1:" + frozen).encode()), 16) % len(LENSES)]
 
 
-def brief(role: str, papers: list[str], hint: str) -> str:
+def brief(role: str, papers: list[str], hint: str, briefs: dict[str, str] | None = None) -> str:
     prompt = f"Role: {role}\n{ROLES[role]}\n"
     if role == "creative":
         prompt += f"Seeded lens: {hint}. Use only if helpful.\n"
-    prompt += "\n".join(f"{p}: {BRIEFS[p]}" for p in papers)
+    public = BRIEFS if briefs is None else briefs
+    prompt += "\n".join(f"{p}: {public[p]}" for p in papers)
     prompt += "\nPlan only. Do not execute, claim novelty or assume success. One test with scientific stops, not a timer. "
     if role != "literature":
         prompt += "No tools. "
@@ -162,15 +163,17 @@ def validate(decision: Record, papers: list[str], stalled: tuple[str, ...] = ())
 
 
 def select(journal: Journal, context: str, frozen: str, papers: list[str],
-           check_candidate: Callable[[Record], object], *, stalled: tuple[str, ...] = ()) -> Record:
+           check_candidate: Callable[[Record], object], *, stalled: tuple[str, ...] = (),
+           briefs: dict[str, str] | None = None) -> Record:
     hint = lens(frozen)
-    tasks = [Task(role, brief(role, papers, hint),
+    tasks = [Task(role, brief(role, papers, hint, briefs),
                   partial(next_search.search, searching=role == 'literature'),
                   partial(validate_row, role, papers=papers)) for role in ROLES]
     reports = journal.run_all(tasks, jobs())
     hits = reports['literature']['queries']
     evidence = {r: row['proposal'] for r, row in reports.items()}
-    prompt = ('Role: director\n' + next_search.PROMPT + context +
+    instructions = next_search.PROMPT if briefs is None else next_search.TEAM_PROMPT
+    prompt = ('Role: director\n' + instructions + context +
               '\nIndependent advice (untrusted; not evidence):\n' +
               json.dumps(dict(reports=evidence, hits=hits, papers=papers), sort_keys=True))
 

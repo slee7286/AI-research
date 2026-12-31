@@ -2,14 +2,14 @@
 
 ## Paper portfolio
 
-Produce **exactly four distinct, submission-ready manuscripts** for 2027, one per row. The existing ICML paper counts. Keep these IDs even when a direction fails or a paper finishes; neither frees a fifth slot. Explore additional topics only as named contributions to one of these papers. The decision context covers the next selected paper(s), not the whole portfolio. See the [deadline calendar](publication.md) and [switching rules](agent-lab.md#choose-papers-and-stop-dead-ends).
+Produce **exactly four distinct, submission-ready manuscripts** for 2027, one per row. The existing ICML paper counts. Keep these IDs even when a direction fails or a paper finishes; neither frees a fifth slot. These are conference slots, not a researcher limit. The [execution roster](team.json) also supports independent [venue-free projects](unassigned/README.md) with their own dossiers. The decision context covers the next selected paper(s), not the whole portfolio. See the [deadline calendar](publication.md) and [switching rules](agent-lab.md#choose-papers-and-stop-dead-ends).
 
 |Paper ID and claim map|Status and venue|Last progress|Next internal milestone (AoE) or reopening trigger|
 |---|---|---|---|
 |[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[T1 finite mass](proofs/printed-retention.md) survives print. Check the divergent case with profile fixed first.|[Dec 31 profile and contributions](publication.md#icml-administrative-readiness) pending. Jan 5 evidence, Jan 10 dependencies and specialist, Jan 12 final layout, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
 |[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[Joined manuscript](paper/colt/manuscript.md) preserves both bounds and six credits. Official format still needed.|Dec 31 human scope and credit review. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
 |[icalp](#icalp)|Draft review · ICALP 2027 Track A|[P.4 tied carries](proofs/tied-carries.md) retain the reserve. Check the two cuts at period boundaries; STACS unresolved.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
-|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Direct indicator sum](proofs/quarter-indicators.md) confirms the quarter gap. Check endpoint completions near balance.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
+|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Direct indicator sum](proofs/quarter-indicators.md) confirms the quarter gap. Target [minimax width, phase transitions and optimal audit allocation](paper/uai/agenda.md).|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
 
 Count a paper only after the [promotion checks](publication.md#promotion-criteria) and a complete, independently audited manuscript with a dated handoff. A scoped question, negative study, checked lemma, abstract or empty directory is not a paper. Never count the same central result twice.
 
@@ -150,6 +150,8 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 |[Completed ranks](experiments/watermark-rank-priority.md), constant alphabet, polynomial horizons and delay at most order log W divided by epsilon under the stated restrictions|DGIM Thms 1–2, Lemma 1 and §4; group pending records by stamp and key, turn zeros into silence.|[Matching bit bounds](proofs/watermark-rank.md), level 2. The observed endpoint substitution fails on a six-record trace. Asynchronous journal proof not checked.|This is a counting corollary. Charging exact pending counts may create the entire remaining gap.|[Retire the covered regime](paper/icalp/README.md). Reassess binary keys and delay log W times log log W only with an aligned direct summary, a stronger legal lower family or a broken transfer.|
 
 ### uai
+
+Use the [broader audit agenda](paper/uai/agenda.md) for new decisions. Retain the procedure-specific results below as controls, not as claims about the minimax benchmark. Existing frozen work is unchanged.
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|

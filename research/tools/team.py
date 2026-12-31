@@ -1,4 +1,4 @@
-"""One Hermes integrator, four registered decisions, one verified publication."""
+"""One Hermes integrator, a registered research team, one verified publication."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from . import checkpoint, handoff, next_search, parallel, planning, publication, resources, study
+from . import checkpoint, handoff, next_search, parallel, planning, publication, resources, roster, study
 from .common import need, sha
 from .evidence import (
     folder as folder,
@@ -20,7 +20,6 @@ from .evidence import (
     read as read,
     evidence as evidence,
     check_trial as check_trial,
-    PAPERS as PAPERS,
     MARKER as MARKER,
     BOUNDARY as BOUNDARY,
 )
@@ -29,19 +28,35 @@ from .models import DESIGN as DESIGN
 from .validation import compose as compose
 
 
+def describe(lab: Path) -> str:
+    """Inspect configured work, never authorization or a replacement for intake."""
+    projects = roster.load(lab)
+    rows = [f'Configured: {len(projects)} independent researchers (not a launch).']
+    for project, topic in projects.items():
+        venue = publication.TRACKS[project][0] if project in publication.TRACKS else 'unassigned'
+        rows.append(f'{project}: {venue} | {roster.material(project)} | {topic}')
+    return '\n'.join(rows)
+
+
 def prompt(lab: Path) -> str:
-    return f'''Run one autonomous four-paper research cycle in {lab.parent}. Start with make cycle
-and make four-cycle. Follow research/agent-lab.md and research/four.md. You are the independent
-integrator. Recover unfinished work first and stop after recovery. Otherwise retain the frozen
-question for its paper, select the highest-value eligible decision for each other paper, and
-preregister all four and launch four simultaneous Hermes researchers with make four-run using
-the literal intake KEY. Use make four-review and independently reconstruct each result. Preserve
-negatives and costs, update manuscripts, claim maps and backlog, then make four-preview and make four-grade.
-No resource timer for new plans or the approved amendment. Preserve all scientific stops.
-After 3 stagnant turns stop the route; require a council redirection at planning. Park by 6.
-Run make plan and review the committee. Commit, push and verify via the checkpoint workflow,
-make four-finish and make four-verify. Leave every successor unstarted. Never nest make four-auto.
-Complete the workflow autonomously; do not stop at worker reports or ask me to relay prompts.'''
+    return f'''Run one autonomous team research cycle in {lab.parent}. Start with make cycle
+and make team-cycle. Follow research/agent-lab.md, research/team.md, research/planning.md
+and research/literature.md. You are the independent integrator. Recover unfinished work
+first using its original key and roster, then stop. Otherwise preserve the frozen design,
+read research/team.json and the project agendas. Choose the highest-value eligible question
+per remaining active project. Preregister the exact team and launch one simultaneous,
+independent Hermes researcher per project with make team-run using the literal intake KEY.
+Use make team-review and independently reconstruct each result. Prioritize correctness,
+originality and substantive progress. Use local PMLR and papersearch per policy, verify
+primary sources and retain negative findings. Respect budgets, disclosure and scientific stops.
+Update manuscripts or venue-free dossiers, proofs, claims, attribution and backlog as warranted.
+Use make team-preview and make team-grade. Grade each decision separately. Preserve validated
+work; never relaunch. Stop a route at 3 stagnant turns, require council redirection at planning,
+park by 6. Run AI_RESEARCH_PLANNER_JOBS=4 make plan and independently review the advisers
+and Director. Checkpoint, commit, push and verify via make team-finish and make team-verify.
+Report each verdict, scientific progress, impact, limits and proposed direction, and verified
+GitHub commit. Leave all successors unstarted. Never nest make team-auto. Complete the cycle
+autonomously; do not stop at worker reports or ask me to relay prompts.'''
 
 
 def cycle(lab: Path) -> str:
@@ -50,14 +65,15 @@ def cycle(lab: Path) -> str:
         return action + '\nRecovery only. Do not start another round.'
     spec = parallel.preview(lab)
     need(not parallel.folder(lab, spec['key']).exists(), 'local candidate round exists; reconcile before measuring')
-    return (action + '\nFOUR: follow research/four.md instead of the single-arm registration. '
-            'Freeze all four arms; keep next.md binding for ' + ', '.join(spec['reserved']) + '.\n'
-            f"After disclosure review: make four-run KEY={spec['key']}")
+    return (action + '\nTEAM: follow research/team.md instead of the single-arm registration. '
+            + f"Freeze {len(spec['assignments'])} arms: {', '.join(spec['assignments'])}. "
+            + 'Keep next.md binding for ' + ', '.join(spec['reserved']) + '.\n'
+            f"After disclosure review: make team-run KEY={spec['key']}")
 
 
-def local_sources(root: Path, paper: str) -> str:
+def local_sources(root: Path, paper: str, mode: str) -> str:
     """Only explicitly staged, flat per-paper source folders go to the workers."""
-    directory = handoff.local(root / 'data/four' / paper)
+    directory = handoff.local(root / 'data' / mode / paper)
     if directory.exists():
         files = list(directory.iterdir())
         need(all(handoff.local(p).is_file() and p.suffix == '.pdf' for p in files),
@@ -79,10 +95,16 @@ def run(key: str, lab: Path) -> None:
     need(study.cycle(lab).startswith('RESUME:'), 'prepare the keyed trial first; recover pending work')
     need(not parallel.folder(lab, key).exists(), 'candidate round already reserved')
     raw = trial.read_bytes()
-    spec = parallel.specification(lab, key, registration(raw, key))
+    arms = registration(raw, key)
+    mode = roster.protocol(raw)
+    assert mode is not None  # Verified by registration.
+    other = root / 'build' / ('team' if mode == 'four' else 'four') / key.split(':')[1]
+    need(not any(handoff.local(p).exists() for p in (other, other.with_suffix('.ready.json'))),
+         'conflicting team reservation; reconcile before dispatch')
+    spec = parallel.specification(lab, key, arms, legacy=mode == 'four')
     minutes = resources.minutes((lab / 'next.md').read_text(), key, raw)
     spec.update(registration=sha(raw), minutes=minutes, preflight=preflight)
-    spec['sources'] = {paper: local_sources(root, paper) for paper in PAPERS}
+    spec['sources'] = {paper: local_sources(root, paper, mode) for paper in arms}
     need(shutil.which('hermes'), 'Hermes CLI not installed')
     need(not checkpoint.git(root, 'diff', '--cached', '--name-only', '--', 'research'), 'staged research inputs')
     dirty = checkpoint.git(root, 'diff', '--name-only', '--', 'research').splitlines()
@@ -109,7 +131,7 @@ def review(key: str, lab: Path) -> str:
 
 
 def grade(key: str, lab: Path, *, preview: bool = False) -> str | None:
-    """Convert the integrator's four reviewed decisions into one write-once grade."""
+    """Convert the integrator's independently reviewed decisions into one write-once grade."""
     digest = review(key, lab)
     batch = folder(lab, key)
     draft = read(batch / 'grade.json')
@@ -120,9 +142,10 @@ def grade(key: str, lab: Path, *, preview: bool = False) -> str | None:
                   arms=draft['arms'], focus=draft['focus'])
     before = (lab / 'next.md').read_bytes()
     result = compose(before, record)
-    icml = record['arms'][publication.ICML_ID].get('next')
-    need(handoff.backlog_question((lab / handoff.BACKLOG).read_text()) == (icml['question'] if icml else 'hold'),
-         'align the ICML backlog with its next proposal')
+    if publication.ICML_ID in record['arms']:
+        icml = record['arms'][publication.ICML_ID].get('next')
+        question = handoff.backlog_question((lab / handoff.BACKLOG).read_text())
+        need(question == (icml['question'] if icml else 'hold'), 'align the ICML backlog with its next proposal')
     root = lab.parent
     with checkpoint.locked(root) as pending:
         need(not pending.exists() and checkpoint.remote_tip(root) == checkpoint.git(root, 'rev-parse', 'HEAD'),
@@ -133,8 +156,9 @@ def grade(key: str, lab: Path, *, preview: bool = False) -> str | None:
         need({checkpoint.LEDGER, 'research/README.md', str(trial_path(lab, key).relative_to(root))} <= set(changes),
              'checkpoint the trial, ledger and portfolio')
         for paper, arm in record['arms'].items():
-            if not any(path.startswith(f'research/paper/{paper}/') for path in changes):
-                need(arm.get('no_change') and handoff.text(arm['no_change']), f'{paper}: explain no manuscript edit')
+            material = 'research/' + roster.material(paper)
+            if not any(path == material or path.startswith(material + '/') for path in changes):
+                need(arm.get('no_change') and handoff.text(arm['no_change']), f'{paper}: explain no manuscript or dossier edit')
         raw = planning.canonical(result) + b'\n'
         _, _, context, _, _ = handoff.review_grade(lab, before, raw, handoff.closeout_state(lab), submitted=result)
         if preview:
@@ -150,7 +174,7 @@ def verify(key: str, lab: Path) -> str:
     studies = lab / 'experiments'
     archive = studies / 'archive' / name
     result, decision = handoff.read_archive(archive)
-    need('four' in result, 'not a four-paper closeout')
+    need(roster.mode(result), 'not a team closeout')
     successor = decision['proposal']['study']
     need(not any(handoff.local(p).exists() for p in (studies / f'{successor}.md',
              studies / f'{successor}-result.json', archive.parent / successor, lab / '.handoff-pending.json')),
@@ -168,14 +192,15 @@ def verify(key: str, lab: Path) -> str:
                      archive / 'decision.json'):
             need(checkpoint.head_matches(root, str(file.relative_to(root)), file.read_bytes()), 'unpublished changes')
         need(not checkpoint.git(root, 'diff', 'HEAD', '--name-only', '--', 'research'), 'dirty research tree')
-    return summary + ' Four decisions verified on origin/main. No successor started.'
+    label = 'Four decisions' if 'four' in result else 'Team decisions'
+    return summary + f' {label} verified on origin/main. No successor started.'
 
 
 def finish(key: str, reviewed: str, lab: Path) -> str:
     before = handoff.local(lab / 'next.md').read_bytes()
     name = handoff.study(before)
     need(key == f'{name}:{sha(before)}', 'not the frozen plan')
-    need('four' in read(lab / 'experiments' / f'{name}-result.json'), 'not a four-paper grade')
+    need(roster.mode(read(lab / 'experiments' / f'{name}-result.json')), 'not a team grade')
     handoff.complete(lab=lab, reviewed=reviewed)
     return verify(key, lab)
 
@@ -208,7 +233,7 @@ def auto(lab: Path) -> str:
         launch_integrator(lab, prompt(lab) + '\nIntake (stop if changed):\n' + action)
         if not retry:
             trial = trial_path(lab, key)
-            if fresh or (trial.exists() and MARKER in trial.read_text().splitlines()):
+            if fresh or (trial.exists() and roster.protocol(trial.read_bytes())):
                 return verify(key, lab)
             summary = study.verify(key, lab=lab)
             tip = checkpoint.git(root, 'rev-parse', 'HEAD')
@@ -225,36 +250,42 @@ def auto(lab: Path) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    actions = {'prompt': prompt, 'cycle': cycle, 'auto': auto}
+    actions = {'roster': describe, 'prompt': prompt, 'cycle': cycle, 'auto': auto}
     parser.add_argument('action', choices=(*actions, 'run', 'review', 'preview', 'grade', 'finish', 'verify'))
-    action = parser.parse_args().action
+    parser.add_argument('--legacy', action='store_true', help='recovery of existing four-paper registrations')
+    args = parser.parse_args()
+    action = args.action
     lab = handoff.LAB
     try:
+        if args.legacy and action in ('auto', 'prompt'):
+            raise ValueError('use make team-prompt after reviewing research/team.json; never expand a legacy request')
         if action in actions:
             print(actions[action](lab))
             return
         key = os.environ.get('KEY', '')
         need(re.fullmatch(rf'{handoff.SLUG}:[0-9a-f]{{64}}', key), 'supply KEY from make cycle')
         if action == 'run':
+            if args.legacy:
+                need(roster.protocol(trial_path(lab, key).read_bytes()) == 'four', 'legacy registration required')
             run(key, lab)
         if action in ('run', 'review'):
             digest = review(key, lab)
             batch = folder(lab, key)
             print('Review plans, reports and receipts under', batch)
-            for paper in PAPERS:
+            for paper in read(batch / 'manifest.json')['assignments']:
                 print(paper + ':', read(batch / paper / 'receipt.json')['state'])
             print('After independent reconstruction use this reviewed digest in grade.json:', digest)
         elif action == 'preview':
             print(grade(key, lab, preview=True))
         elif action == 'grade':
             grade(key, lab)
-            print('Four grades recorded. Run make plan, inspect the decision, then make four-cycle.')
+            print('Team grades recorded. Run AI_RESEARCH_PLANNER_JOBS=4 make plan, review, then make team-cycle.')
         elif action == 'finish':
             print(finish(key, os.environ.get('REVIEWED', ''), lab))
         else:
             print(verify(key, lab))
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
-        parser.exit(1, f'Four-paper cycle blocked: {exc}\n')
+        parser.exit(1, f'Team cycle blocked: {exc}\n')
 
 
 if __name__ == '__main__':

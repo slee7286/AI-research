@@ -41,8 +41,10 @@ seeds. Never import them from orchestration or require them in offline checks.
 - `publication` owns conference policy and evidence fields; `formal` checks
   frozen receipts or invokes the pinned Lean toolchain for explicit replay.
   `literature` builds and queries a disposable FTS5 index, not an evidence store.
-- `portfolio` owns the four tracks' eligibility checks, stagnation, deadlocks,
-  reopening and backlog consistency. `validation` checks findings, four-arm
+- `roster` validates the [team configuration](team.json), safe project IDs, input paths
+  and versioned trial markers. Conference slots remain in `publication`.
+- `portfolio` owns eligibility checks, stagnation, deadlocks,
+  reopening and backlog consistency. `validation` checks findings, per-project
   composition, decision versions and proposals. `render` deterministically
   parses context and produces bounded packets, successors and index entries.
 - `planning` owns reservations, terminal receipts, retry timing and advisory
@@ -55,11 +57,17 @@ seeds. Never import them from orchestration or require them in offline checks.
 - `checkpoint` owns candidate-tree validation, commits, outgoing markers and
   remote confirmation. `handoff` owns the locked transition, staging and CLI;
   compatibility exports retain the old call sites. `study` is the read-only
-  lifecycle interface. `dispatch`, `parallel` and `four` run bounded study work,
+  lifecycle interface. `dispatch`, `parallel` and `team` run coordinated study work,
   not advisory calls. `development` is an offline client of these layers.
 
 Imports point to the lower-level capability, never back to its caller. The graph
 regression includes local imports. Keep I/O out of deterministic transformations.
+
+## Execution teams
+
+[Team mode](team.md) and the candidate-only workbench use the same roster and process launcher. The configured nonempty `active` list selects independent projects. It is neither a count of conference slots nor the number of advisers. Dispatch creates one isolated checkout and client per ID, with concurrent waiters and durable per-project receipts. Capacity is bounded by the host and provider; partial failures never justify a second launch.
+
+For `research-team:v1`, bind the registration commit's selected public briefs and exact arm IDs to the manifest. Validate input, assignment, source, receipt, review and grade sets against the same registration. `team.evidence.projects` retains the snapshot for offline replay. Only the selected focus brief goes to the four advisers. The Director sees all graded outcomes. Existing `four-paper:v1` trials keep their fixed IDs, grade field, directories and original brief bytes. A different current roster cannot change the meaning of an old trial. The prelaunch amendment is historical, not a template for new registrations.
 
 ## Identity, transitions and interruption boundaries
 

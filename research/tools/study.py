@@ -7,19 +7,19 @@ import json
 import subprocess
 from pathlib import Path
 
-from . import handoff, history, publication
+from . import handoff, history, publication, roster
 from .common import need, sha, trial_matches
 from .metrics import Metric, measured
 from .models import Identity
 
-PORTFOLIO = (publication.GOAL + " Check all four milestones in research/publication.md; prioritize the least slack. "
+PORTFOLIO = (publication.TEAM_GOAL + " Check all four milestones in research/publication.md; prioritize the least slack. "
              "Read research/icml-backlog.md and update its cycle log before grading, even on deferral. "
              "Keep the frozen plan first. When last-iterate-sgd is next, route its Next ICML question. "
              "After 3 stagnant turns on a paper stop the route, use one eligible fresh-context review, "
              "and ask the planning council for a different direction at grade. "
              "Keep the plan's seeded assignment (neutral or one proof hint); no rerolls. "
              "Verify the lead; do not reset the count for advice. On deadlock or 6 stagnant turns, "
-             "park it and switch within the four at handoff. Interleave or parallelize as warranted.")
+             "park it and switch to an eligible project at handoff. Interleave or parallelize as warranted.")
 
 
 def active(expected: str | None = None, *, lab: Path = handoff.LAB) -> str:
@@ -94,13 +94,13 @@ def cycle(lab: Path = handoff.LAB) -> str:
         receipt = handoff.local(studies / f"{name}-result.json")
         if receipt.exists():
             _, grade, _, _, decision = handoff.review_grade(lab, plan, receipt.read_bytes(), handoff.closeout_state(lab))
-            if 'four' in grade:
-                finish = 'Run make plan, review the committee and use make four-finish per research/four.md.'
+            if roster.mode(grade):
+                finish = 'Run AI_RESEARCH_PLANNER_JOBS=4 make plan, review the committee and use make team-finish per research/team.md.'
                 if decision:
                     staged = handoff.local(lab / '.handoff-pending.json')
                     if not staged.exists():
                         staged = handoff.local(archive / name / 'decision.json')
-                    finish = f'After independent review: make four-finish KEY={token} REVIEWED={sha(staged.read_bytes())}'
+                    finish = f'After independent review: make team-finish KEY={token} REVIEWED={sha(staged.read_bytes())}'
                 return f'RECOVER grade only: {token}\n{finish}\nNo remeasurement or new cycle.'
             return (f"RECOVER grade only: {token}\nReview evidence and planner receipts. "
                     "Run make plan, inspect the decision, then make finish without confirmation. Never remeasure. Verify and stop.")
@@ -108,13 +108,14 @@ def cycle(lab: Path = handoff.LAB) -> str:
         trial = handoff.local(studies / f"{name}.md")
         if trial.exists():
             need(trial_matches(trial.read_text(), token), "existing trial has a different or missing key")
-            from .evidence import MARKER, reservation
+            from .evidence import reservation
 
-            if MARKER in trial.read_text().splitlines():
+            if mode := roster.protocol(trial.read_bytes()):
                 path = str(trial.relative_to(root))
                 registered = checkpoint.git(root, 'ls-files', '--', path)
-                step = 'four-review' if registered and not reservation(lab, token).exists() else 'four-run'
-                return (f"RESUME: four-paper trial. Follow research/four.md; never duplicate a launch.\n"
+                step = 'team-review' if registered and not reservation(lab, token).exists() else 'team-run'
+                kind = 'legacy four-paper' if mode == 'four' else 'team'
+                return (f"RESUME: {kind} trial. Follow research/team.md; never duplicate a launch.\n"
                         f"KEY: {token}\nAfter review: make {step} KEY={token}")
             action = "RESUME: inspect registration, receipts, job state and registered resource policy. No restart or redesign."
         else:
