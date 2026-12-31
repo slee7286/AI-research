@@ -2,6 +2,8 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [anonymous-paid-separation-reconstruction](anonymous-paid-separation-reconstruction.md) — Anonymous paid comparison, blind FIFO, irreversible boxes, separated audits, equality risk, sparse refreshes and stationary gradients.
+
 - [paid-feedback-quantifier-bridge](paid-feedback-quantifier-bridge.md) — Paid feedback, publication information, weighted bursts, audit allocation, mixed exposure, state reuse and population curvature. [Reviews](paid-feedback-quantifier-bridge.md#integration--31-december-2026) and [grades](paid-feedback-quantifier-bridge-result.json).
 
 - [square-oracle-multiplier-audit](square-oracle-multiplier-audit.md) — Paid lower certificate, efficient FIFO, one burst, audit prices, disclosure phases, watch windows and differentiable losses. [Reviews](square-oracle-multiplier-audit.md#integration--31-december-2026) and [grades](square-oracle-multiplier-audit-result.json).
