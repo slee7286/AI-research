@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [square-integrated-sufficiency-credit](square-integrated-sufficiency-credit.md) — Registered: joint sufficiency credit, intermediate budgets, wider delay range, heterogeneous audits, partial task sharing, anytime peak states and AS02.
 - [square-iclr-direct-transfer-audit](square-iclr-direct-transfer-audit.md) — ICML blocked before plan freeze, no transfer verdict. Efficient full publication, reachable rank states, private audit blocks, two exploration thresholds and AS01 pass. Display-scale sufficiency fails: anytime working memory separates from terminal estimation.
 - [square-fixed-profile-necessity-trace](square-fixed-profile-necessity-trace.md) — Pass, written 2 separately: [printed necessity](../proofs/printed-necessity.md), [one policy without the cap](../paper/colt/manuscript.md#adapting-to-an-unknown-physical-cost), [two window cuts](../proofs/window-membership.md) and [two completions](../proofs/quarter-completions.md). No per-graph optimality or minimax audit claim.
 - [square-printed-retention-coverage](square-printed-retention-coverage.md) — Pass, written 2 separately: [D1 printed retention](../proofs/printed-retention.md), [joined COLT draft](../proofs/joined-draft.md), [P.4 tied carries](../proofs/tied-carries.md) and [quarter-phase indicators](../proofs/quarter-indicators.md). No second count constant restored.
