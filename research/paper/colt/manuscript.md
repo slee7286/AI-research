@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. For a known horizon $T$ and cap $C$ on the physical fractional chain cost, the loss and return table is fixed but unknown. We prove that minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. One randomized policy per known triple attains the upper bound without a prior or advance knowledge of the delays. The guarantee is for the cap class, not for each graph separately, and is an existence result.
+A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. The loss and return table is fixed but unknown. Under a cap $C$ on the physical fractional chain cost, minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. A single randomized policy knowing only $T,B$ attains this order simultaneously for all these caps. It uses the cost of the observed prefix to decide when to rely on shared reports. This is an existence result, not a comparison with optimal regret on each graph.
 
 ## Introduction
 
@@ -153,7 +153,44 @@ $$
 $$
 At $B=T$ use full publication. This proves the theorem. $\square$
 
-The result is minimax over a cap class. It provides neither an efficient implementation of the public policy nor a comparison to the optimum on each graph. It does not cover a publisher that can encode private values, even by staying silent.
+## Adapting to an unknown physical cost
+
+**Theorem (one policy for all tables).** For each integer $T\ge256$ and integer $0\le B\le T$, one policy knowing only $T,B$ satisfies, on every fixed table with $U=UB(S)$,
+$$
+ \mathbb E R_T\le 3U+4L_U,\qquad L_U=T/\sqrt{T/U+B}.
+$$
+This includes $\sqrt T\le U<2\sqrt T$. Monotonicity in $U$ gives the upper order for every cap class above, without its sharper known-cap constant.
+
+**A cost known before each action.** Put $c_0=0$. Let $c_t$ be the same program on the first $t$ labels. Every comparison $b_s<v\le t$ is settled by batches through $t-1$. Hence $c_t$ is available even before seeing batch $t$. Restrict a longer allocation to the prefix, extend each surviving chain to a maximal prefix chain with zero padding, and sum coincident rows. Column sums are unchanged and the triangle inequality prevents an increase in cost. Thus $1=c_1\le\cdots\le c_T=U\le T$, the last bound by singleton allocations padded to maximal chains.
+
+**A public policy with a table-dependent guarantee.** First use new copies every round and the same publisher as above, with $p=B/(2T)$ for $0<B<T$ and $p=1$ for $B=T$. In the experiment before cutoff, allow a prior on **all** tables. Equation (2), the unprinted-pair bound and the stopped estimate $3\mathbb E\sum_s Q_s$ used no deterministic ceiling on $U$. But one cannot simply replace $C$ by $U$ inside $3C/2$: the posterior fluctuations can be largest on expensive tables.
+
+Conditional orthogonality and projection of $I-M_j$ give
+$$
+ \mathbb E\left[\sum_{k=j}^T D_k^2\mid\mathcal F_j\right]
+ =\mathbb E[(M_{T+1}-M_j)^2\mid\mathcal F_j]\le M_j(1-M_j)\le 1/4.
+$$
+Set $A=\sum_k c_kD_k^2$. Expand $c_k=\sum_{j\le k}(c_j-c_{j-1})$. Each difference is nonnegative and known at $\mathcal F_j$, so $\mathbb E A\le\mathbb E U/4$.
+
+On a path, any chain of the first $h$ labels has disjoint actual intervals $[s,b_s]$, even if the last extends past $h$. Since $c_s\le c_k$ throughout each interval, $\sum_{s\in D} c_s Q_s^2\le A$ on every such chain $D$. Pairing $\sqrt{c_s}Q_s$ with the optimal prefix allocation and applying row Cauchy–Schwarz as above gives $H_h=\sum_{s\le h}\sqrt{c_s}Q_s\le c_h\sqrt A$. Put $w_s=1/\sqrt{c_s}$ for $s\ge1$ through $T$, $w_{T+1}=0$. Summation by parts yields
+$$
+ \sum_s Q_s=\sum_{h=1}^T(w_h-w_{h+1})H_h
+ \le\sqrt A\sum_{s=1}^T\frac{c_s-c_{s-1}}{\sqrt{c_s}}
+ \le 2\sqrt{AU}.
+$$
+The last sum telescopes after bounding each term by $2(\sqrt{c_s}-\sqrt{c_{s-1}})$. Cauchy–Schwarz in expectation gives $\mathbb E\sum_s Q_s\le\mathbb E U$. Only the cost increments, not a hindsight allocation, were used in conditional expectations.
+
+For $0<B<T$ keep the first $B$ marked returns with the same tie rule and fallback even on exact fill. Let $a_B=\tfrac12\sqrt{T(1-p)/p}+2T/B$; set $a_T=0$ with full publication and no fallback. The hard cutoff comparison gives prior-average regret at most $3\mathbb E U+a_B$. In the finite matrix above use **all** tables and subtract $3U+a_B$ from every entry in the corresponding column. The publisher is fixed independently of the prior; the response mixture has nonpositive prior average in this shifted matrix for every prior. The same positive-part argument with threshold zero supplies one lottery of public rows attaining $3U+a_B$ on every table. It is chosen without knowing $U$.
+
+**Switch responses, not budgets.** For $0<B<T$ run that publisher from round one. While $Bc_t\le3T$, assign as in BOLD and ignore the prints when predicting. At the first strict crossing and thereafter use new copies. The private prefix length $n$ is fixed by dates alone. Its number of copies is at most $c_n$ by the pending-label argument on the prefix. The list proof includes even a final outstanding loss in the analysis, so prefix regret against any fixed expert is at most $\sqrt{nc_n}$ in expectation (zero for an empty prefix).
+
+For the suffix draw the public row once in advance, independently of marks and private coins. Consult it on the record with all assignments represented as new copies and each printed pair with label $s\le n$ replaced locally by $(0,0)$, even on late returns. Actual publications always carry the true pair. Each new copy can reconstruct this record from the public history, without prior actions or a shared tape cursor. The publisher never restarts, even if it filled before the crossing.
+
+Indeed, for each fixed table replace its first $n$ loss pairs by zeros and keep every date. This is another fixed table with the same cost. Coupled by row and marks, its all-public policy sees exactly the simulated records on the suffix; the prefix costs zero for everyone. Thus real suffix excess against its best expert, and hence against the real global winner, is at most $3U+a_B$ in expectation. Subtracting a possibly negative prefix regret from a full-run bound would not justify this step.
+
+If no crossing occurs then $B\le3T/U$ and $\sqrt{TU}\le2L_U$. Otherwise $B>3T/U\ge3$, so $\sqrt{nc_n}\le\sqrt3 T/\sqrt B\le2L_U$ and $a_B\le(1+1/\sqrt2)T/\sqrt B<2L_U$. Add against the same expert. For $B=0$ use only isolation, giving $\sqrt{TU}$; for $B=T$ use only the all-public policy, giving $3U$. All assignments and disclosures use legal metadata and exogenous randomness, and the cap holds on every tape. $\square$
+
+The lower bound is minimax over a cap class. Neither theorem gives an efficient implementation of the public policy or a comparison to the optimum on each graph. Neither covers a publisher that can encode private values, even by staying silent.
 
 ## References
 

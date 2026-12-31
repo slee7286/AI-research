@@ -1,5 +1,9 @@
 # Group calibration with a fixed audit budget · UAI
 
+## Which groups need the next label?
+
+The main question is how small the **worst-completion expected maximum interval width** can be at fixed simultaneous coverage. Require coverage for every binary completion, include failed reports in the expectation and count each distinct audit once under a hard budget. Compare uniform sampling, the best randomized design chosen in advance and adaptive allocation under the same information. Seek matching minimax bounds, locate the transitions as private and shared missing counts vary, and determine when targeting the next label changes the order. An initial open test is whether many groups with private missing members force a simultaneous precision penalty even for adaptive policies. Historical summed-width results below use a different loss. The fixed-rule examples are controls, not solutions to this optimization problem.
+
 ## A finite-cohort baseline
 
 Everyone has a known risk score, but whether an outcome was recorded may depend on the outcome itself. An audit can resolve some of the missing labels. For a prespecified group, which **signed** gap between its observed-and-hidden outcome average and its score average is consistent with the audit? We target the fixed cohort, not a new population, and do not infer the selection mechanism.
@@ -266,6 +270,8 @@ The [lattice proof](../../proofs/half-share-lattice.md) shows why a continuous a
 **Why the center beats divergent drift on the quarter sequence.** For even $h$ nearest $4(j+1/4)^2/z^2$ (ties down), take any candidate $t'$ with $\beta=(n-t')/R\to+\infty$ and $\beta=O(\sqrt R)$. Let $W$ be unconditional mean separate count width. For independent centered normals $Y_0,V_0$ of variances $1/8,1/4$,
 $$ W(n)-W(t')=2z\beta^2/R+\Pr\{\operatorname{dist}((z+2V_0)Y_0,\mathbb Z)<1/4\}-1/2+o(1). $$
 The probability strictly exceeds one half. The [direct count](../../proofs/quarter-indicators.md) sums accepted candidate totals before taking limits, retaining the half-unit corrections for both strict tests. Together with the coarse bound on maximizing drift this excludes unbounded drift by subsequences. It does not establish that the center itself maximizes width, an effective onset or a useful size of joint improvement.
+
+**Two witnesses near balance.** In the retained quarter-phase neighborhood the lower endpoints can be attained together, and likewise the uppers. Use the same audit for both completions. In each missed exclusive cell use as many ones as there were missed zeros under the generating truth; adjust just the shared fill for the sign. An [equivalent construction using only the record](../../proofs/quarter-completions.md) fills the intersection up to the smaller residual or its capacity. This explains the absence of shortening there without assuming the cut test. It does not imply compatibility of opposite endpoints, minimax optimality or a practically important gain.
 
 ## Sources
 

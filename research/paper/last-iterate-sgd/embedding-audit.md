@@ -6,6 +6,8 @@ Refer **only** the local PDF with SHA-256 `140033bd2201cf0f8069088c7e8e1a8ba8675
 
 **T1, finite mass in print.** In [U1–U5 on pp. 2–3](../../proofs/printed-retention.md), the first admissible hit activates its outgoing update. The active mask is known before the response and includes the last edge into the first exit, even at the right endpoint. A query at that endpoint uses the next window for coverage. The scale changes and countable intersection give all late queries almost surely per instance. Retain this half of T1 on the same bytes; neither audit settles the printed divergent case with profile fixed first.
 
+**T1, divergent mass in print.** The [separate L1–L6 audit](../../proofs/printed-necessity.md) now checks the prescribed-profile order too. L2 mixes marks in one law; L5 bounds the response at comparison points, not at the potentially larger actual coordinates. Both give arbitrarily late strict exceedances for every integer multiplier on one run. Keep both halves and the existing synthesis credit for specialist review. No change to the referral bytes.
+
 ## What was fixed before the build
 
 The [registered comparison](../../experiments/square-italic-embedding-invariance.md) permits a map change, not new TeX. The reader should be able to render the titles even without any fonts installed. The old PDF has 14 programs for 15 Type 1 faces: page 5 uses Times-Italic, object 64 0, with only reencoding in the map. A normal viewer could already draw these titles using a local substitute. We preserved that control without rescoring it.

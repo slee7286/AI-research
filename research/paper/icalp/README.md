@@ -8,6 +8,8 @@
 
 **Nested bank reuse.** The [printed-proof trace](../../proofs/nested-flush.md) separates a full 65-scale tail batch from a one-item batch in the preceding full-width group. Finish the recursive insertion, read every old-coordinate difference and only then retire the owner. A waiting sibling outside that subtree must survive. This checks the peak charge, not update time or a larger delay range.
 
+**Which side counts each occurrence?** Write $e$ for the end of the period containing stamp $s$. Within the output ticks the occurrence belongs to the unfinished target on $[s+L,e+L)$ and the closed target on $[e+L,s+W+L)$. Arrivals at closure are included before the forward contribution becomes zero. The [reverse cut check](../../proofs/window-membership.md) recovers the same partition even when $L=D$, ties expire on silence or the horizon leaves the final period open. This checks the targets in P.4, not the accuracy of a synthetic unit at an individual stamp.
+
 ## When a delay costs no extra order of space
 
 Consider a deterministic one-pass algorithm for at most $N$ records over $U$ ordered keys. An event at integer time $s$ arrives between $s$ and $s+L$, within a horizon $T$. At every tick $t$ from $W+L$ to $T$, after all arrivals, a supplied threshold asks for the number of keys at or below it in $(t-L-W,t-L]$. Count ties separately. The allowed error is $\varepsilon$ times the population **of this window**. The external clock advances without records. There is no bound on the number at a timestamp.
