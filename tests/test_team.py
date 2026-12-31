@@ -78,11 +78,16 @@ class Lifecycle(fixture.PaperLab):
                            paper_delta='Narrowed scope', cost='One minute'),
                 stalled_turns=0, next=dict(question=question, control='Control', test='Check',
                                            **{'pass': 'Holds', 'fail': 'Does not hold', 'stop': 'Missing data'}))
+        if notes := self.support_notes():
+            self.trial.write_text(self.trial.read_text() + notes)
         checkpoint.save(self.key, 'Integrate evidence', paths, lab=self.lab)
         tag = 'D1' if self.owner in self.active else 'deferred'
         self.backlog.write_text(self.backlog.read_text().replace('D1: Original?', 'D1: New result?') +
                                 f'- [frozen](experiments/frozen.md) — {tag}: Check logged.\n')
         self.draft.write_text(json.dumps(self.record))
+
+    def support_notes(self) -> str:
+        return ''
 
     def stage_decision(self) -> tuple[test_committee.Committee, str]:
         self.integrate()
