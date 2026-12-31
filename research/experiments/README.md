@@ -2,6 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [square-heading-necessity-certificate](square-heading-necessity-certificate.md) — D1 complete requirements and minimal heading map; lagged-policy replay, growing-alphabet selection, high-multiplicity audits, targeted rescue, sparse memory envelopes and AS09.
 - [square-anonymous-print-dependency-equivalence](square-anonymous-print-dependency-equivalence.md) — D1 print dependencies; efficient experts, general delay hierarchy, audit phase transition, sequential access, peak-state endpoint and AS08. Print fails heading case; endpoint memory attainability fails; polynomial experts, fixed depth, audit odds, route separation and AS08 pass. [Grades](square-anonymous-print-dependency-equivalence-result.json).
 - [square-reversible-attribution-certificate](square-reversible-attribution-certificate.md) — D1 reversible citation map; cap-free experts, three-width counts, unequal omission shares, blind list overhead, serial inference and horizontal AS07.
 - [square-certified-print-fidelity](square-certified-print-fidelity.md) — D1 print fails citation format; all-budget regret, two-stage source, census deficit and AS06 pass; integer exposure and weak votes refute conjectures. [Grades](square-certified-print-fidelity-result.json).
