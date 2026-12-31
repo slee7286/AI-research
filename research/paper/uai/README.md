@@ -2,7 +2,17 @@
 
 ## Which groups need the next label?
 
-The main question is how small the **worst-completion expected maximum interval width** can be at fixed simultaneous coverage. Require coverage for every binary completion, include failed reports in the expectation and count each distinct audit once under a hard budget. Compare uniform sampling, the best randomized design chosen in advance and adaptive allocation under the same information. Seek matching minimax bounds, locate the transitions as private and shared missing counts vary, and determine when targeting the next label changes the order. An initial open test is whether many groups with private missing members force a simultaneous precision penalty even for adaptive policies. Historical summed-width results below use a different loss. The fixed-rule examples are controls, not solutions to this optimization problem.
+The main question is how small the **worst-completion expected maximum interval width** can be at fixed simultaneous coverage. Require coverage for every binary completion, include failed reports in the expectation and count each distinct audit once under a hard budget. Compare uniform sampling, the best randomized design chosen in advance and adaptive allocation under the same information. Seek matching minimax bounds, locate the transitions as private and shared missing counts vary, and determine when targeting the next label changes the order. Private missing members already force a simultaneous precision penalty even for adaptive policies. Historical summed-width results below use a different loss. The fixed-rule examples are controls, not solutions to this optimization problem.
+
+## When targeting cannot save the simultaneous penalty
+
+Fix any $k$ groups of sizes at most $H$, each with $m$ missing members outside the other selected groups. Set $a=\epsilon H\in(0,m/8]$. At 90% simultaneous coverage every adaptive policy attaining worst-completion expected maximum width at most $\epsilon$ needs hard budget at least
+
+$$\frac{k}{40000}\min\{m,(m/a)^2\log(1+k)\}.$$
+
+For exactly $k$ equal groups of size $H$ with disjoint missing sets of size $m$, this order is attained without adaptation. The transition at $a^2=m\log(1+k)$ separates census order from a sampling regime when the latter exists. At the opposite extreme, the same missing set in every equal-size group requires just one total estimate. It is the number of private uncertainties, not the number of reported intervals alone, that drives this example.
+
+[Proof, attribution and matching allocation](../../proofs/private-audit-blocks.md). Decode all private block totals on a joint event. Flipping a hidden block forces the unchanged decoded vector to have its sole error exactly there. Censor just before depletion to keep the likelihood comparison finite. This applies the strong direct-sum principle of Blais and Brody to a finite audit; it does not establish optimal allocation for unequal or overlapping groups.
 
 ## A finite-cohort baseline
 

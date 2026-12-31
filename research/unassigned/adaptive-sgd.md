@@ -15,6 +15,10 @@ For positive finite nondecreasing $L_n$ with $L_n/n$ eventually nonincreasing to
 
 The hard dependency is circularity: the law of the steps may change with the very objective one wants to select from that law. The first proposed route couples histories under objectives agreeing outside a hidden interval. Fix each continuation from the policy and the distribution of **stopped** histories, never from the realized transcript. A policy able to enter or jump across that interval cheaply would put this route in doubt. For the energy tests below use $E=\sum_k(a_k/B_k)^2$, random under feedback. See the [D6 obstacle and prior negatives](../icml-backlog.md#d6-adaptive-and-randomized-learning-rates).
 
+## Claim map and allocation log
+
+- AS01 · 2026-12-31 · [square-iclr-direct-transfer-audit](../experiments/square-iclr-direct-transfer-audit.md#review-adaptive-sgd) · [Stopped coupling](../proofs/hidden-interval.md), written 2. Count once only with the verified archive for this key. Two fixed objectives with the same exterior responses have disjoint low-gap regions. Full crossings of a width d interval require steps at least d and both endpoint gaps at least d/3. The coupling stops before the first interior response. Reopen on a boundary tie, coin or projection defect. This does not force crossing, give recurrence or improve a rate. No result credited to core ICML. AS02 is proposed only; reviews remain due after AS04, AS08 and AS12.
+
 ## Reserved decisions
 
 Each row is a distinct decision, not a predicted outcome. The order is provisional after the first test. Replace an invalidated dependency with the strongest remaining adaptive question before registration, not after scoring. Give both possible outcomes and an independent check in the actual brief.
@@ -38,7 +42,7 @@ Each row is a distinct decision, not a predicted outcome. The order is provision
 
 Reserve 12 eligible decisions under D6. In team mode, `adaptive-sgd` has its own worker when active. Keep `last-iterate-sgd` on distinct core work. Never register the same adaptive question twice. When a frozen core decision already uses an AS slot, omit the independent feedback arm before registration. In legacy mode D6 occupies the core slot. Neither route assigns a venue. Give this allocation precedence over discretionary extensions and repeated polish. Recovery, a frozen question, a material correctness issue, a binding submission gate or an unresolved deadlock take precedence. Record why a slot was deferred and when it becomes eligible again.
 
-At an eligible handoff the first proposed question is:
+The original AS01 question was:
 
 > D6: AS01 Can two convex continuations with the same outer slopes keep a randomized predictable SGD policy's observations identical until entry into a hidden interval while forcing a quantified cost for jumping across it?
 

@@ -41,7 +41,9 @@ Locate the budget at which width falls below a fixed fraction of the no-audit id
 
 Compare $B_U$, $B_N$ and $B_A$ at the same precision and coverage, optimizing the report in **each** class. Seek a rule implementable from known memberships and past responses, with an approximation guarantee or a family proving a separation. Compare the value of targeting rare groups versus shared members, and test whether adapting to labels buys more than a randomized design fixed in advance. Charge the whole budget, including exploration. A fractional allocation needs a legal sampling scheme; a design using true prevalences is an oracle, not a policy. Prove coverage under the actual design rather than importing uniform-sample tails.
 
-## First eligible question · proposed, unstarted
+## Private blocks · first decision reviewed
+
+[Written lower bound and disjoint upper bound](../../proofs/private-audit-blocks.md), 31 December 2026. Keep the original test below for scope. The next open allocation question concerns unequal disjoint groups; a general overlap complexity and any adaptive advantage remain unresolved.
 
 Can a collection of groups with private missing labels force a simultaneous precision cost even against fully adaptive audits?
 

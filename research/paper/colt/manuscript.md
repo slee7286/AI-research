@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. The loss and return table is fixed but unknown. Under a cap $C$ on the physical fractional chain cost, minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. A single randomized policy knowing only $T,B$ attains this order simultaneously for all these caps. It uses the cost of the observed prefix to decide when to rely on shared reports. This is an existence result, not a comparison with optimal regret on each graph.
+A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. The loss and return table is fixed but unknown. Under a cap $C$ on the physical fractional chain cost, minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. A single randomized policy knowing only $T,B$ attains this order simultaneously for all these caps. It uses the cost of the observed prefix to decide when to rely on shared reports. The general guarantee is existential. When every return is public, a different polynomial-time policy attains at most six times the physical fractional chain cost without knowing future arrival dates. Neither result compares with optimal regret on each graph.
 
 ## Introduction
 
@@ -26,7 +26,7 @@ At zero sharing the expression $C+L$ is $C+\sqrt{TC}$; at full sharing it is of 
 
 For $3q<B<T$ we use new copies and mark labels independently with probability $B/(2T)$. Publish the first $B$ marked returns, or all if fewer arrive, breaking delivery ties by increasing label. Below capacity the record is exactly what it would have been without a cutoff. Once the visible count reaches $B$, play expert two starting at the next decision, even on an exact fill. For $B=T$ publish everything on return and never switch.
 
-The probability of a hindsight win for expert one, counting ties, provides a response to each prior on tables in the experiment without a cutoff. We condition only on the public history. We bound the effect of delay by stopping the changes in this probability at each physical return, using a square-function estimate in the spirit of the Davis inequalities (Zorin-Kranich, arXiv:2404.17197v1, Theorem 1.10). The realized chain allocation enters only after these estimates. A separate term accounts for values not printed. We then charge the cutoff and use finite minimax with the same publisher for every prior. The result is a single lottery over legal responses for the triple, not a requirement that the learner know a distribution on inputs. We do not obtain an efficient implementation of this public policy or a comparison with the optimum for each individual graph.
+The probability of a hindsight win for expert one, counting ties, provides a response to each prior on tables in the experiment without a cutoff. We condition only on the public history. We bound the effect of delay by stopping the changes in this probability at each physical return, using a square-function estimate in the spirit of the Davis inequalities (Zorin-Kranich, arXiv:2404.17197v1, Theorem 1.10). The realized chain allocation enters only after these estimates. A separate term accounts for values not printed. We then charge the cutoff and use finite minimax with the same publisher for every prior. The result is a single lottery over legal responses for the triple, not a requirement that the learner know a distribution on inputs. This argument does not efficiently implement the lottery. At full publication we instead balance the movement terms directly using past batches.
 
 ## The physical cap and regret
 
@@ -190,7 +190,66 @@ Indeed, for each fixed table replace its first $n$ loss pairs by zeros and keep 
 
 If no crossing occurs then $B\le3T/U$ and $\sqrt{TU}\le2L_U$. Otherwise $B>3T/U\ge3$, so $\sqrt{nc_n}\le\sqrt3 T/\sqrt B\le2L_U$ and $a_B\le(1+1/\sqrt2)T/\sqrt B<2L_U$. Add against the same expert. For $B=0$ use only isolation, giving $\sqrt{TU}$; for $B=T$ use only the all-public policy, giving $3U$. All assignments and disclosures use legal metadata and exogenous randomness, and the cap holds on every tape. $\square$
 
-The lower bound is minimax over a cap class. Neither theorem gives an efficient implementation of the public policy or a comparison to the optimum on each graph. Neither covers a publisher that can encode private values, even by staying silent.
+The lower bound is minimax over a cap class. The general lottery is not an efficient algorithm. Neither bound is a comparison to the optimum on each graph. Neither covers a publisher that can encode private values, even by staying silent.
+
+## Efficient play at full publication
+
+The existential lottery is not needed to obtain the order of the bound when every return is public. We retain the linear term in the stopped square-function estimate instead of canceling it in expectation. This term can be computed before each prediction. A charge for moving the prediction pays for the remaining square functions. We use the fractional order program of Gatmiry and Schneider (§3.2, (3)), but only to analyze the policy. The stopped movement estimate parallels the Davis argument used above.
+
+**Theorem (full publication).** For every integer $T\ge256$, at $B=T$ a deterministic mixture policy knowing only $T$ runs in polynomial total bit time and satisfies $R_T\le 6\,UB(S)$ on every fixed table. Pure actions give the same bound in expectation.
+
+**Proof.** Open a new copy each round and publish every return immediately, in increasing label order within a batch. Write $g_s=\ell_{s1}-\ell_{s2}$, $G_t=\sum_{b_s<t}g_s$ and $P_t=\{s:s\le t\le b_s\}$. Let $x_t$ be the weight on expert one and $d_i=x_{i+1}-x_i$. Put $\epsilon=1/T$ and define
+$$
+ v_{s,k}=\left(\epsilon^2+\sum_{i\le k:\,s\in P_i} d_i^2\right)^{1/2},\qquad
+ V_k=\sum_{s=1}^T(v_{s,k}-\epsilon),\qquad V_0=0.
+$$
+At decision $t$, substitute a trial value $x_t=x$ in all expressions through movement $t-1$, including $d_{t-1}$ if $t>1$. Define
+$$
+ A_t(x)=\sum_{s\in P_t}\frac{x-x_s}{\sqrt{(x-x_s)^2+v_{s,t-1}^2}},\qquad
+ F_t(x)=A_t(x)-G_t-2V_{t-1}(x-1/2),
+$$
+where the $s=t$ summand is zero and $V_{t-1}$ also uses the trial value. Choose $x_t\in[0,1]$ so that
+$$
+ F_t(x_t)(y-x_t)\le 1/T\qquad(0\le y\le1). \tag{3}
+$$
+Only batches through $t-1$ are used: even membership in $P_t$ is known. A label returned in batch $t-1$ still includes the trial movement in its radius, but is now in $G_t$, not $P_t$. We give the finite computation below.
+
+Fix $u\in\{0,1\}$ and **only in the analysis** append $x_{T+1}=u$. Telescoping each $x_s-u$ first through its return and then over the remaining movements gives
+$$
+ R(u)=\sum_s g_s(x_s-u)
+ =-\sum_t G_t d_t-\sum_s g_s\sum_{t=s}^{b_s}d_t.
+$$
+For $s\in P_t$, set $z=x_t-x_s$, $v=v_{s,t-1}$, $d=d_t$, $r=\sqrt{z^2+v^2}$ and $a=z/r$. After the step let $v'=\sqrt{v^2+d^2}$ and $r'=\sqrt{(z+d)^2+(v')^2}$. The tangent bound at $h^2=r^2+d^2$ gives
+$$
+ r'-r-ad\le (h-r)(1-ad/h)+d^2/(2h)\le3(v'-v),
+$$
+since $|ad|\le h$, $h-r\le v'-v$ and $v'\le h$. Along $[s,b_s]$ the radius $r$ starts at $\epsilon$ and ends at least $|\sum_{t=s}^{b_s}d_t|$. As $|g_s|\le1$, summing and applying (3) with $y=x_{t+1}$ yields, with $V=V_T$,
+$$
+ \begin{aligned}
+ R(u)&\le 1+3V+\sum_t(A_t(x_t)-G_t)d_t\\
+ &\le 2+3V+\sum_t V_{t-1}\big[(x_{t+1}-1/2)^2-(x_t-1/2)^2-d_t^2\big]\\
+ &\le 2+\tfrac{13}{4}V-D,\qquad D=\sum_t V_{t-1}d_t^2.
+ \end{aligned}
+$$
+The last inequality uses monotonicity of $V_k$ and $(x_t-1/2)^2\le1/4$.
+
+To see why the negative term suffices, put $U=UB(S)$. For every $i$, the increase $v_{s,T}-v_{s,i-1}$ is bounded by the norm of the movements on $[s,b_s]\cap[i,T]$. On each chain these intersections are disjoint. Pair the increases with any feasible allocation and apply Cauchy–Schwarz in each row, then minimize:
+$$
+ V-V_{i-1}\le U\left(\sum_{t=i}^T d_t^2\right)^{1/2}.
+$$
+With $\Delta V_i=V_i-V_{i-1}$, exchanging sums gives
+$$
+ D=\sum_i\Delta V_i\sum_{t>i}d_t^2
+ \ge\sum_i\Delta V_i\left[(V-V_{i-1})^2/U^2-1\right]
+ \ge V^3/(3U^2)-V.
+$$
+Here we removed $d_i^2\le1$ and used left rectangles for the decreasing function $(V-z)^2$ on $[0,V]$. Thus $R(u)\le 2+U\max_{w\ge0}(17w/4-w^3/3)=2+(17\sqrt{17}/12)U\le6U$ since $U\ge\sqrt T\ge16$. Maximize the excess over the two endpoints.
+
+**Finite computation.** Let $M$ be the least power of two at least $32T^3$. On the grid $j/M$, truncate each $v_{s,t-1}$ for $s<t$ and each summand of $A_t$ separately toward zero to multiples of $1/M$, using the original squared radii for both. Subtract $\epsilon$ exactly in each term of $V_{t-1}$; unstarted labels contribute zero. The resulting $\widehat F_t$ differs from $F_t$ by at most $2T/M$. The exact field is $5T^2$-Lipschitz: each nonzero-form summand in $A_t$ is a coordinate of a normalized vector of length at least $\epsilon$ whose derivative before normalization has norm at most $\sqrt2$, and $V_{t-1}\le T\sqrt T$ is $T$-Lipschitz.
+
+Use $1/2$ if its approximate field is zero. Otherwise use $0$ if $\widehat F_t(0)\le0$, then $1$ if $\widehat F_t(1)\ge0$. In the remaining case bisect, keeping a positive left and nonpositive right approximate field. At adjacent grid points take the left one. No monotonicity is required: there the exact absolute field is at most $(5T^2+2T)/M\le1/T$. The endpoint tests give the required one-sided bounds as well.
+
+All squared movements are integers over $M^2$; squared radii have common denominator $T^2M^2$. Truncating a nonnegative square root $\sqrt{p/q}$ uses $\lfloor\sqrt{\lfloor M^2p/q\rfloor}\rfloor/M$. Thus only $O(\log T)$-bit integers are needed, with no exact comparison of sums of radicals. Maintaining the past squared-movement totals per label during a replay takes one scan per candidate and $O(\log T)$ candidates per decision. Even replaying the public history from scratch for every new copy costs $O(T^3\operatorname{polylog} T)$ bit operations using sequential scans in label order. No actions need be transmitted. For pure play compare an independent uniform integer in $\{0,\ldots,M-1\}$ to $Mx_t$ using $\log_2 M$ bits per round, and replay the weights, never the draws. Since reports do not depend on play, this preserves expected loss. $\square$
 
 ## References
 
