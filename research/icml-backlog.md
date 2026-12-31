@@ -2,11 +2,11 @@
 
 **One manuscript:** [adaptive-sgd](paper/adaptive-sgd/README.md). D1–D9 are directions, not quotas, registrations or extra workers. Follow the [frozen decision](next.md) first. [Last-iterate SGD](unassigned/last-iterate-sgd.md) is an independent venue-free project. The [AS01–AS12 record](unassigned/adaptive-sgd.md) is closed history, not an eligibility gate. The transfer neither starts a study nor resets stalls.
 
-Next ICML: D1: Does a primary self-contracted trajectory theorem already imply the observed-motion charge for stopped shadow excursions under the exact feedback oracle?
+Next ICML: D2: Can the actual paid query transcript implement every coefficient used in the stopped feedback proof?
 
 ## What to work on
 
-First challenge the originality and validity of the motion charge. The [AS12 reconstruction](proofs/adaptive-separation-review.md) identified this as the first unresolved comparison, not a priority finding. Then check the endpoint and converse against a full dependency map before broadening the model. Prefer a decisive objection over formatting. Protect the [ICML gates](publication.md#icml-intermediate-checks); no previous manuscript milestone transfers by default. All proposed checks are unstarted.
+Audit the paid decision clock first. The [geometry comparison](proofs/feedback-geometry.md) resolves the narrow AS12 attribution question: exact tail loss is inherited, but the noisy transfer and spending proof still need causal scrutiny. Then check the endpoint and converse against a full dependency map before broadening the model. Protect the [ICML gates](publication.md#icml-intermediate-checks); no previous manuscript milestone transfers by default. Proposed checks are unstarted.
 
 ## Deciding what the evidence settles
 
@@ -14,9 +14,13 @@ Keep the same instance class and cost clock on both sides. A deterministic funct
 
 ## D1 Originality of the feedback mechanism
 
+**31 December · narrow comparison closed.** Daniilidis et al. Theorem 3.3 proof (3.6) already gives the geometric loss. Restarted shadows need a stopped comparison on the same steps and an actual-tail telescope across blocks. Direct relative contraction fails on a reversal. See [derivation](proofs/feedback-geometry.md). Reopen for a matching stochastic theorem or a defect in the transfer; do not claim a new exact length lemma.
+
 Compare the stopped, perturbed excursions in [shadow excursions](proofs/shadow-excursions.md) to the exact hypotheses of primary geometric length bounds. Test whether they control the actual run across restarts and a failed test, without relative tracking as an assumption. If inherited, narrow credit and reassess the residual theorem.
 
 ## D2 Predictability and query costs
+
+**Proposed, unstarted.** D2: Can the actual paid query transcript implement every coefficient used in the stopped feedback proof? Compare equal paid prefixes through the preceding reply on every branch, including the first failed test. Audit proof measurability separately from what the algorithm must compute.
 
 Audit the pre-response filtration, private coins, zero-step calls and moving tests against the [clock audit](proofs/clock-audit.md). A coefficient selected after its reply or an unpaid call invalidates the comparison.
 
@@ -516,3 +520,4 @@ Baseline · 2026-12-25: [combined proof](experiments/recurrent-projected-shock-c
 - [square-anonymous-print-equivalence](experiments/square-anonymous-print-equivalence.md) — D1: 2026-12-31 · [Pass, comparative](paper/last-iterate-sgd/print-equivalence.md). One reversible copy; credited content and six-page layout survive. Human gates pending. D1: Can a referee recover both theorem orders from the accepted anonymous copy alone, including the affine reset at final entry and the finite-mass diagonal, without borrowing a stronger claim from a cited source?
 - [square-print-only-theorem-recovery](experiments/square-print-only-theorem-recovery.md) — D1: 2026-12-31 · [Pass, comparative](paper/last-iterate-sgd/print-recovery.md). For admissible L first, finite mass iff deterministic a.s. little-o iff big-O; schedule first admits a fixed finite-mass profile and a fixed a.s. infinite-limsup witness. Reset, parity and pre-draw diagonal survive. No new proof credit. Reopen for an altered binder or invalid primary transfer. Human review outstanding. D1: Does the anonymous disclosure account accurately for material AI-assisted mathematical contributions and checks in the joint proof without implying human or formal verification?
 - [burst-suffix-prediction-separation](experiments/burst-suffix-prediction-separation.md) — D1: 2026-12-31 · [Pass, comparative](paper/last-iterate-sgd/disclosure-reconciliation.md). Cross-checked the visible account against policy, primary credit and dated proof revisions in both directions. It includes AI-assisted mathematics, not just editing. No theorem credit or assurance of human verification. Reopen for an omitted material use, unsupported assertion or changed policy. Human checks outstanding. D1: Can every proposed registration claim be supported by the Jan 5 evidence freeze using only the displayed joint argument and its credited dependencies?
+- [colt-square-counter-dependency-cut](experiments/colt-square-counter-dependency-cut.md) — D1: 2026-12-31 · Pass, [written 2](proofs/feedback-geometry.md). For each admissible square instance the stopped rule has finite expected sum of block excursions and square-root-weighted squared steps. Exact geometry inherited; direct relative contraction fails. The contribution depends on observable spending, not a new length theorem. Reopen for a prior stochastic implication or broken cost. D2: Can the actual paid query transcript implement every coefficient used in the stopped feedback proof?
