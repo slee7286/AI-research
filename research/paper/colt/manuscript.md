@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. The loss and return table is fixed but unknown. Under a cap $C$ on the physical fractional chain cost, minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. A single randomized policy knowing only $T,B$ attains this order in polynomial bit time simultaneously for every such cap. It uses private copies until the number of outstanding reports, including the current request, exceeds $T/B$ for positive intermediate budgets. It then estimates the sum of returned losses from sampled reports. A penalty for changing the prediction pays for the dependence between a batch's sampling error and the next prediction. When every return is public, a deterministic mixture policy incurs regret at most six times the physical fractional chain cost. For $d\ge2$ experts the minimax order is $\min\{T,\sqrt{\ln d}(C+T/\sqrt{T/C+B})\}$. One policy attains this order simultaneously for all caps without knowing $C$; for growing $d$ we do not establish an efficient implementation. These guarantees do not assert optimality on each graph.
+A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. The loss and return table is fixed but unknown. Under a cap $C$ on the physical fractional chain cost, minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. A single randomized policy knowing only $T,B$ attains this order in polynomial bit time simultaneously for every such cap. It uses private copies until the number of outstanding reports, including the current request, exceeds $T/B$ for positive intermediate budgets. It then estimates the sum of returned losses from sampled reports. A penalty for changing the prediction pays for the dependence between a batch's sampling error and the next prediction. When every return is public, a deterministic mixture policy incurs regret at most six times the physical fractional chain cost. For $d\ge2$ experts the minimax order is $\min\{T,\sqrt{\ln d}(C+T/\sqrt{T/C+B})\}$. A single mixture policy given only $T,d,B$ attains this order simultaneously for all caps in polynomial bit time. It smooths the penalty for pending reports and uses entropy to pay for prediction changes. These guarantees do not assert optimality on each graph.
 
 ## Introduction
 
@@ -343,7 +343,7 @@ Apply Li and Li (v1, Appendix D.1 (19) and the final lower-bound argument of D.2
 
 Each law is supported on feasible fixed tables. The worst expectation dominates both averages. The sum of the two truncated numerators dominates the joint truncation, proving the proposition. See the [full argument](../../proofs/many-experts.md). The favorite test is prior work. The physical certificates and transcript count are essential here. For full publication the next proposition closes this gap. See the [causal argument and source comparisons](../../proofs/causal-entropy.md).
 
-**Proposition (many experts, full publication).** At $B=T$, for each admissible $(T,d,C)$ there is a single causal mixture policy with regret at most $\min\{T,C\sqrt{\ln d}\}$ on every table of physical cost at most $C$. Together with the first batch construction above this gives the minimax order at full publication. We do not obtain an efficient implementation for growing $d$.
+**Proposition (many experts, full publication).** At $B=T$, for each admissible $(T,d,C)$ there is a single causal mixture policy with regret at most $\min\{T,C\sqrt{\ln d}\}$ on every table of physical cost at most $C$. Together with the first batch construction above this gives the minimax order at full publication. This proof does not efficiently implement the displayed constant for growing $d$. The final construction attains the order in polynomial bit time.
 
 **Proof.** Open a fresh copy each round and publish every vector on return in label order. Under any prior on admissible joint tables, let $p_t$ be the conditional distribution of the least-index hindsight winner given the public record $\mathcal F_t$ through batch $t-1$, including empty batches. Include batch $T$ for analysis. Play $p_t$ for this prior. Since $1_{\{b_s=k\}}\ell_s$ is measurable after batch $k$, we may replace the winner's unit vector by $p_{k+1}$ in expectation against this product. Thus
 $$
@@ -376,7 +376,7 @@ Only now use the realized allocation. On each chain the closed intervals $[s,b_s
 $$
  \Phi/612\le V_d(T,C,B)\le3\Phi,\qquad \Phi=\min\{T,(C+L)\sqrt{x}\}.
 $$
-The cap restricts physical returns, not the date of a public announcement. The upper bound is an existence statement. We next remove the cap input up to universal constants, but not the computational limitation.
+The cap restricts physical returns, not the date of a public announcement. The upper bound is an existence statement. We first remove the cap input and then give a polynomial bit-time policy, allowing different universal constants.
 
 **Proof.** The lower proposition and the full-publication endpoint above leave the upper bound for $B<T$. When $B\le3q$, publish nothing and reuse the first free copy as in BOLD. At most $C$ copies are needed: each physical chain intersects the pending set including today's request at most once. With learning rate $\eta=\sqrt{2Cx/T}$, exponential weights on each private list against the same expert gives total regret at most $Cx/\eta+T\eta/2\le2\sqrt2 L\sqrt x$. Indeed each list pays $x/\eta$ initially and at most $\eta/2$ per step beyond its comparator, by bounding $e^{-z}\le1-z+z^2/2$ for $z\ge0$ in the weight potential.
 
@@ -399,7 +399,7 @@ See the [slot calculation and source comparison](../../proofs/slot-entropy.md).
 $$
  \mathbb E R_T\le\min\{T,(2U+3\sqrt2 L_U)\sqrt{\ln d}\}.
 $$
-Thus advance knowledge of the physical cap does not change the minimax order. The proof gives no running-time guarantee.
+Thus advance knowledge of the physical cap does not change the minimax order. This proof gives no running-time guarantee. We next attain the order without computing the array.
 
 **Proof.** Write $x=\ln d$. First prepare a public rule for each remaining length $1\le m\le T$, with local labels $1,\ldots,m$. Use fresh copies and the preceding publisher with $\rho=B/(2T)$ for $0<B<T$, or full publication with $\rho=1$ for $B=T$. Retain the original $T,B$ even for $m<B$. Under any prior on **all** length-$m$ joint tables, use the posterior of the best fixed expert on this segment, breaking ties by least index. Prior to cutoff, the slot argument above costs at most $\sqrt{m(1-\rho)x/(2\rho)}$ beyond $\mathbb E\sum_s Q_s$, where $Q_s^2=\sum_{k=s}^{b_s}a_k$ and $a_k$ is the conditional entropy drop on the sampled record. Neither localization nor the two slot cancellations use a physical ceiling. By the tower property,
 $$
@@ -418,7 +418,23 @@ At a crossing use the prepared rule for $m=T-a+1$ thereafter. Discard prefix lab
 
 See the [unknown-cap proof, comparisons and failed shortcut](../../proofs/unknown-cap.md).
 
+## Polynomial bit time without the cap
+
+**Theorem.** For $T\ge256$, $d\ge2$ and $0\le B\le T$ integral, one mixture policy knowing only these parameters uses polynomial total bit time in $T,d$ and $O(T\log T)$ fair bits. For every fixed binary table of physical cost $U$, its expected regret against the best fixed expert is at most a universal constant times
+
+$$\min\{T,\sqrt{\ln d}\,(U+T/\sqrt{T/U+B})\}.$$
+
+The publication budget holds on every tape. No optimization oracle, visibility forecast, prior or cap is used.
+
+**Proof outline.** Keep the outstanding-label switch. Double the planned lengths of private multiplicative-weight runs, using dyadic rates. On the public suffix, draw independent marks of probability $1/K$, where $K$ rounds $2T/B$ up to a power of two for intermediate budgets. Publish in return order with label ties; after visible fill, including exact fill, predict a fixed expert. Publish everything when $B=T$. Analyze the uncensored process first.
+
+Let $D=\lceil\log_2 d\rceil$, and lift each mixture halfway to uniform for the potential only. In lifted coordinates set $h_i^2=\sum_j(z_{i+1,j}-z_{i,j})^2/(z_{i+1,j}+z_{i,j})$. Each pending label has a radius equal to the square root of $T^{-2}$ plus the energy of movements during its delay. Write $V$ for the total increase of all radii, retaining completed labels. Freeze the radii through $t-2$ rather than asking the new play to determine its own coefficients. This makes the response an approximate first-order condition for a smooth scalar objective. Its three terms reward smoothed separation from pending plays, subtract estimated released loss and penalize entropy relative to uniform. Bounded curvature lets rational ascent find the required first-order condition without solving a global optimization problem.
+
+The delay Taylor remainder costs at most a constant times $V$ by using the smaller of a linear and a quadratic estimate. The lag leaves two uncharged diagonals, but the physical chains still give $\sum_t V_{t-2}h_t^2\ge V^3/(3U^2)-4V$. This absorbs the linear cost at order $U\sqrt D$. The remaining entropy penalty pays for the latest batch by a conditional log moment, not by assuming the next play independent of the batch. Couple to the censored run only after the expectation estimate. The [full proof](../../proofs/lagged-entropy.md), steps 1–8, includes the label-by-label telescope, the hard-budget coupling, public replay, integer precision and bit lengths. The algorithm is polynomial, not claimed practical. $\square$
+
 ## AI usage (draft for author review)
+
+Hermes using gpt-6.3-astra was prompted to replace the many-expert minimax array by a computable policy under the same information and publication restrictions. It proposed the lagged lifted potential, derived the delay, sampling and bit bounds, wrote finite checks and drafted the argument. An AI integrator reconstructed the signs, lag, sample dependence, local replay and precision argument and edited the proof. Human review is outstanding.
 
 Hermes using gpt-6.3-astra was prompted to test a single observable private-to-public switch without the physical cap, including late returns and dates identifying the winner. It adapted the conditional entropy argument, derived the suffix reduction, drafted the corollary and checked a finite joint law and a failed plug-in estimate. These are AI-assisted derivations and internal checks, not independent human verification.
 

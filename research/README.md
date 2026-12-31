@@ -6,10 +6,10 @@ Produce **exactly four distinct, submission-ready manuscripts** for 2027, one pe
 
 |Paper ID and claim map|Status and venue|Last progress|Next internal milestone (AoE) or reopening trigger|
 |---|---|---|---|
-|[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Reversible source map](paper/last-iterate-sgd/reversible-credit.md) reconciles all six identities; both failed prints retained.|[Dec 31 profile and contributions](publication.md#icml-administrative-readiness) pending. Jan 5 evidence, Jan 10 dependencies and specialist, Jan 12 final layout, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
-|[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[Unknown cap](proofs/unknown-cap.md): one policy for all caps, budgets and expert counts up to constants.|Dec 31 human scope and credit review. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
-|[icalp](#icalp)|Draft review · ICALP 2027 Track A|[Three widths](paper/icalp/three-width.tex): log-delay exponent three quarters for two keys.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
-|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Optimal omission packing](proofs/omission-packing.md): heterogeneous read-two phase, common capacity refuted.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
+|[last-iterate-sgd](#last-iterate-sgd)|Active · ICML 2027, pre-abstract|[Print rejected](paper/last-iterate-sgd/heading-negative.md): content noun left lowercase. Credits retained.|[Dec 31 profile and contributions](publication.md#icml-administrative-readiness) pending. Jan 5 evidence, Jan 10 dependencies and specialist, Jan 12 final layout, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
+|[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[Lagged entropy](proofs/lagged-entropy.md): many experts without cap advice in polynomial bit time.|Dec 31 human scope and credit review. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
+|[icalp](#icalp)|Draft review · ICALP 2027 Track A|[Fixed-depth Appendix P](paper/icalp/fixed-depth.tex): any fixed log-delay exponent below one, two-key forward ranks.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
+|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Audit odds](proofs/audit-odds.md): joint purchase and omission orders across the read-two transition.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
 
 Count a paper only after the [promotion checks](publication.md#promotion-criteria) and a complete, independently audited manuscript with a dated handoff. A scoped question, negative study, checked lemma, abstract or empty directory is not a paper. Never count the same central result twice.
 
@@ -31,12 +31,12 @@ The [map-only check](paper/last-iterate-sgd/embedding-audit.md) clears that barr
 
 ## Decision context
 
-- Claim: ICML D1. D1: Does one anonymous artifact from the certified citation prescription preserve every proof, credit and disclosure dependency while satisfying the 2027 kit and eight-main-page limit?
-- Control: Retain both rejected prints, certified byte map, joint text, separate referral and contribution record. Square from (1,0), deterministic steps, conditional global subgradient mean and raw second moment at most two at every query. Protect both theorem orders and fixed witnesses.
-- Venue: Dec 31 activation, completeness and contributions pending. Jan 5 evidence, Jan 10 dependencies and specialist, Jan 12 readiness, Jan 14 abstract and author lock, Jan 22 paper. Anonymous, eight main pages.
-- Lead: 2027 instructions, example section 2.10, shipped style, natbib and bibliography style. Check each primary edition, especially OPW v1 Appendix B and Asi and Duchi v2 Lemmas 3.1 and 3.3.
-- Blocker: A reversible source prescription does not certify final output. Preflight every dependency before one isolated artifact, then independently trace the printed claims and credits both ways. No iterative repair or release.
-- Counterevidence: Correct disclosure placement and unchanged mathematics still failed on the repeated author label in I2. Moving to generated references can change labels, fonts, fit or edition information.
+- Claim: ICML D1. D1: Can a single requirements audit certify a minimal heading-only change set for the rejected print, with all other kit rules tested and every proof and credit dependency frozen?
+- Control: The only anonymous print fails at p. 1 section 1 on lowercase targets. Preserve two earlier negatives, the reversible citation map, references, abstract, disclosure, proof and contribution ledger. Keep referral material separate.
+- Venue: Dec 31 profile and human credit pending. Jan 5 evidence, Jan 10 dependencies and specialist, Jan 12 readiness, Jan 14 lock, Jan 22 deadline. Eight main pages.
+- Lead: ICML 2027 Author Instructions formatting requirements, example p. 1 and sections 2 and 2.5.1 and 2.10. Inventory the requirements before inspecting the candidate. No new science.
+- Blocker: Heading text lies outside citation guards. Identify every remaining obstacle in one review and isolate the smallest reversible case-only scope or show it cannot suffice. No build or release.
+- Counterevidence: Passing the selected citation and disclosure checks missed the title-case instruction. A local heading change may reflow the text or leave other untouched violations. Do not infer a PDF pass.
 
 ## Paper map
 
@@ -46,6 +46,7 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[D1 anonymous print](experiments/square-anonymous-print-dependency-equivalence.md#review-last-iterate-sgd)|2027 instructions and example §2.5.1|[Fail](paper/last-iterate-sgd/heading-negative.md), p. 1 content noun lowercase, not a theorem failure|The rule is explicitly listed under formatting requirements|Preserve all negatives; inventory all gates before a source change.|
 |[D1 source prescription](experiments/square-reversible-attribution-certificate.md#review-last-iterate-sgd)|ICML example §2.10 and kit; OPW and Asi–Duchi editions fixed|[Comparative, 21 dated calls plus alias](paper/last-iterate-sgd/reversible-credit.md)|Style resolution and print still untested|One separate anonymous artifact|
 |[D1 print rejected; criterion unchanged](experiments/square-certified-print-fidelity.md#review-last-iterate-sgd)|ICML example §2.10; OPW and Asi–Duchi credit retained|[Comparative, page 1 line 021](paper/last-iterate-sgd/print-fidelity.md)|Repetition despite correct scientific credit|Source-wide dependency map|
 |[D1 source order](experiments/square-proof-preserving-placement-certificate.md#review-last-iterate-sgd)|ICML example p. 5 stricter than AI policy; Vural Theorem 6 in expectation|[Certificate](paper/last-iterate-sgd/placement-certificate.md), exact inverse, both theorem orders|Source does not certify print|One audit before specialist review|
@@ -113,6 +114,7 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Polynomial many-expert adaptation](experiments/square-anonymous-print-dependency-equivalence.md#review-colt)|BOLD private lists; physical chain allocation without a publication constraint|[Written 2](proofs/lagged-entropy.md): lifted stationary response, two diagonals and batch log moment|Dependence on the last return forbids simply dropping its error|[Final theorem](paper/colt/manuscript.md); reopen for replay or arithmetic failure.|
 |[Many experts without a cap input](experiments/square-reversible-attribution-certificate.md#review-colt)|BOLD and fractional graph precedents lack hard public slots|[Written 2, conditional entropy and one switch](proofs/unknown-cap.md)|Naive terminal-cost product fails|Corollary; efficient construction open|
 |[Known cap, all budgets, many experts](experiments/square-certified-print-fidelity.md#review-colt)|BOLD, graph allocations and full-vector lower test lack the joint slot bound|[Written 2, not efficient](proofs/slot-entropy.md)|Sampling mark and posterior dependent|Many experts; remove cap input|
 |[Causal many-expert upper at full publication](experiments/square-proof-preserving-placement-certificate.md#review-colt)|Gatmiry–Schneider Algorithm 1 takes graph as input|[Written 2](proofs/causal-entropy.md), matches block lower|Policy space can be exponential|[Proposition](paper/colt/manuscript.md#what-changes-with-many-experts); no partial claim|
@@ -150,6 +152,7 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Delay exponent below one](experiments/square-anonymous-print-dependency-equivalence.md#review-icalp)|CKMS node bound is not this bit bound|[Written 2](proofs/fixed-depth.md): old address tags and one sender lock per group|Stale ranks and suspended frames must fit at once|[Appendix P](paper/icalp/fixed-depth.tex); reopen on direct transfer or lock failure.|
 |[Three-width forward count](experiments/square-reversible-attribution-certificate.md#review-icalp)|CKMS relative ranks do not certify this bit count|[Written 2, stable labels and simultaneous peak](proofs/three-width.md)|Deletion can invalidate compacted ranks|Appendix P; general depth open|
 |[Two-stage forward source](experiments/square-certified-print-fidelity.md#review-icalp)|CKMS node allowance is not a packed peak proof|[Comparative splice; inherited written 2](proofs/two-stage-audit.md)|Does the old root still coexist?|Conditional period lemma; print audit|
 |[Two-thirds extension survives peak audit](experiments/square-proof-preserving-placement-certificate.md#review-icalp)|CKMS Theorem 3 counts nodes|[Written 2](proofs/strip-replay.md), transient split and unfinished transfer paid|Stale ends may have died|[Integration pending](paper/icalp/README.md), forward only|
@@ -179,6 +182,7 @@ Use the [broader audit agenda](paper/uai/agenda.md) for new decisions. Retain th
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Read-two allocation through the sampling transition](experiments/square-anonymous-print-dependency-equivalence.md#review-uai)|Earlier near-census packing did not give both prices|[Written 2](proofs/audit-odds.md): clipped odds with separate converse arguments|An approximation to cost does not price its complement|[Claim map](paper/uai/README.md); reopen on a transcript or mask defect.|
 |[Equal error shares fail](experiments/square-reversible-attribution-certificate.md#review-uai)|Single-population and direct-sum controls do not price omissions|[Written 2, matched adaptive and optimized deficits](proofs/omission-packing.md)|A few groups can spend most of the uncertainty|Minimax agenda; cross census transition|
 |[Optimal uniform deficit in census phase](experiments/square-certified-print-fidelity.md#review-uai)|Scalar finite-population intervals do not give joint converse|[Written 2, all honest reports](proofs/census-deficit.md)|Shared labels couple coverage|Compare optimized and adaptive allocation|
 |[Uniform allocation for growing groups](experiments/square-proof-preserving-placement-certificate.md#review-uai)|Two-incidence total cost versus worst local fraction|[Written 2](proofs/uniform-fractions.md), matched orders for three designs|Two memberships; census scale not deficit|[Allocation](paper/uai/README.md), all reports|

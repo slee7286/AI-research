@@ -1,0 +1,169 @@
+% Alternative Appendix P; see ../../proofs/fixed-depth.md for proof review and AI-use record.
+\section*{Appendix P. Fixed depth for each delay exponent}
+\textbf{Theorem.} Fix $0<\alpha<1$. For all sufficiently large integers $W$ and every known integer $1\le L\le 2^{(\log_2 W)^\alpha}$ there is a deterministic one-pass algorithm using $O_\alpha(\log^2 W)$ peak working bits. There are at most $W$ records with keys in $\{1,2\}$ and integer stamps and arrival ticks $1\le s\le a\le\min(s+L,2W+L)$. Ties, within-tick order and silence are unrestricted. After arrivals at every external tick $W+L\le t\le 2W+L$, let $Q$ count keys at most any supplied threshold in $(t-L-W,t-L]$. The integer answer satisfies $|\widehat Q-Q|\le(65/1024)Q$. No population oracle, output readback or running-time guarantee is assumed.
+
+All logarithms are binary. Fix an integer $k\ge3$ with $\alpha\le k/(k+1)$; only this integer, not a real exponent test, is needed. Put
+\[
+ N=\lceil\log W\rceil,\quad d=\lceil\log L\rceil,\quad D=2^d,\qquad
+ c=\max\{16k^2,\lceil N^{1/(k+1)}\rceil\}.
+\]
+Then $L\le D<W$ eventually since $(\log W)^\alpha+1<\log W$. Also $d\le c^k$ by integrality, and $N\le c^{k+1}=O_k(N)$. The width base is set by the space budget, not by the actual delay. P.1--P.3 give a subordinate prefix routine; P.4 reduces the window problem to period prefixes. P.5--P.7 implement the latter. No other period root is allocated.
+
+\subsection*{P.1 The subordinate routine}
+A call $(r,n,f)$ receives at most $2^n$ unit insertions in arbitrary order on $[1,m]$, $m=2^r$, with $0\le f\le n$ and $r\ge48$. For each true prefix $P(x)$ it returns a nonnegative integer within $\epsilon\max\{2^f,P(x)\}$, where $\epsilon=1/(1024k)$. Cut zero has a separate zero sentinel. At $r\le128k$ use exact counters. At larger $r$ put
+\[
+ p_r=\lceil\log r\rceil,\qquad G_r=2^{3p_r},\qquad r'=8p_r.
+\]
+Here $r^3\le G_r<8r^3$, $3p_r<r$, $48\le r'\le r/2$ and $(r')^2\le32r$: for $p_r\ge8$ compare $8p_r$ with $2^{p_r-2}$ and $(8p_r)^2$ with $32\cdot 2^{p_r-1}$, starting at eight and doubling the right sides. Keep each position count clipped at $m$. If the clipped prefix sum is below $m$, return it exactly; otherwise $P(x)\ge m$. In particular this settles $n<r$. At the heads specified in P.5 only, omit this test and its storage when $f\ge r$; the test never controls updates.
+
+\paragraph{Common scale rule.}
+For a scale $B$ and divisor $G$ partition a live initial interval into dyadic leaves, initially the single whole interval. Attribute each mass to the right end of a leaf. After an addition split every nonsingleton reaching $\tau=B/G$, freezing its active mass at its old end and starting two empty halves. Next, in the new partition, remove the first leaf reaching cumulative mass $2B$ and the whole suffix from that leaf, deleting charges there. If no leaf triggers, keep all. Test all coincident active and frozen charges together but store them separately. Frontiers never advance. Write $E_B(x)$ for the sum through a live cut $x$. A stable scale has total below $2B$, so fewer than $2G$ frozen vertices remain. In the split tree spanned by live leaves any other internal vertex has lost its right end and straddles the unique frontier, at most one per depth. Thus there are at most $C_r=1+2G+r$ live leaves, including the empty case. Every still-live frozen end remains a leaf end.
+
+\paragraph{One subordinate group.}
+Use $G=G_r$ at the scales $B=2^i$ for $\max(f,r)\le i\le n$. Group consecutive exponents in widths $r^2$, shortening the last. Every group sees every input. For a group $[a,h]$ of length $g$ put
+\[
+ A=2^a,\quad H=2^h,\quad K=A/m,\quad q=\max\{1,KA/(m^2H)\}.
+\]
+Use one child $(r',\log K,\log q)$ per group. Its exponent range has length at most $g+2r$. During a batch the partitions are fixed. Map each position to the increasing rank, from one, of the first distinct group leaf end at or above it; reject if none. There are at most $g C_r\le3\cdot 2^{5p_r}\le2^{r'}$ ranks. Insert the rank into the child. At every listed end the rank comparison is equivalent to the original position comparison.
+
+On the $K$th admission finish the child update completely. Query its prefixes at the listed ranks, clip to $[0,K]$, take running maxima and round down to multiples of $q$, obtaining $Y$ indexed by old ends, with $Y(0)=0$. Add $Y(v)-Y(l-1)$ to every old leaf $[l,v]$ in each scale of the group. The nonnegative additions telescope and total at most $K$ per scale. Finish the common scale rule; reset the child only after the last old-coordinate use. A nonsingleton accumulates less than $\tau+K$ over its active life. Queries do not flush a partial batch. When the clipped test does not answer, use $E_B(x)$ at the smallest live scale.
+
+\subsection*{P.2 Subordinate accuracy}
+Induct on dimension. If a child has coefficient $\eta\le\epsilon$, the cumulative estimate for true batch prefix $C$ obeys
+\[
+ (1-\eta)C-\rho\le Y\le (1+\eta)C+\rho,\qquad
+ \rho=0\ \text{if }q=1,\quad \rho=2q\ \text{otherwise}.
+\]
+Clipping cannot worsen the guarantee, both envelopes $C\pm\eta\max(q,C)$ are nondecreasing, and rounding loses less than $q$. At $q=1$ the estimates are integral, and true zero forces zero. Through a hypothetical first $4mH$ admissions in the group, the sum of $\rho$ over completed batches is at most $8K$, using $(4mH/K)2q$ when $q>1$.
+
+At a live cut, including just before pruning, bracket it by the predecessor and successor leaf ends in the scale's partition for each old batch, allowing equality and predecessor zero. Estimated predecessors sum to $E_B(x)$ since nothing through $x$ has been erased; their truths sum to at most $P(x)$. Successor truths cover at least $P(x)-K$ since all inputs through the cut were admitted and only a partial batch can be missing. Estimated successor minus predecessor increments charge at most $r$ strictly crossing nonsingletons, one per depth, including those later lost. Hence
+\[
+ |E_B(x)-P(x)|\le \eta P(x)+rB/G_r+(r+9)K
+ \le \eta P(x)+2B/r^2. \tag{1}
+\]
+Indeed $(r+9)r^2\le2^r$ from $129$ on, by comparison of successive ratios. Stable coverage gives $P(x)<3B$. Just before any admission at position $j$ some scale still covers $j$, so the number of previous admissions there is below $3H$. Integrality gives at most $3mH$ admissions, contradicting a first $4mH$. The bound is therefore unconditional.
+
+If $[l,v]$ triggers deletion, a singleton already has $E_B(l)\ge2B$. Otherwise only this nonsingleton and ancestors ending at $v$ can charge $(l,v]$, in total at most $r(\tau+K)\le 2B/r^2$. By (1), $P(l)>B$, and every removed cut stays above $B$. Thus the top survives. The first scale, if selected, is paid by $\max(2^f,P)$ after the clipped test, or just by $2^f$ when the test is omitted. A later first live scale has $P>B/2$. The coefficient increment is at most $4/r^2$. Nonterminal dimensions at least double read backwards, so the coefficient along any branch is at most
+\[
+ \frac{4}{(128k+1)^2}\sum_{i\ge0}4^{-i}
+ =\frac{16}{3(128k+1)^2}\le\epsilon .
+\]
+
+\subsection*{P.3 Subordinate residents and fields}
+Count one block per call and one per group, including idle siblings. With $R=n-f+1$ and $v(r)=1-36/r$, the block count is at most $v(r)R+r^2$. This holds for exact terminals. Otherwise group lengths sum to at most $R$ and there are at most $R/r^2+1$ groups. By induction the count is at most
+\[
+ 1+v(r')R+(R/r^2+1)(1+2rv(r')+(r')^2)
+ \le 1+v(r')R+35R/r+35r\le v(r)R+r^2,
+\]
+since $v(r)-v(r')\ge36/r$ and $1+35r\le r^2$. This includes a last group of length one.
+
+Use packed scan banks. Allow old, split and rebuilt lists: at most twice the stable leaf bound and at most $C_r$ new frozen entries per scale in one split pass. Retain old maps through all uses. Group charges and the rounded vector are multiples of $q$ and transient totals are below $2B+K\le3H$. Quotients fit $h-\log q+2\le2g+3r$ bits; ends take $r+1$ bits. Thus group banks, including copies and rounded differences, cost $O(g C_r(g+r))=O(r^7)$ bits besides a constant number of words. Never store a vector of raw replies. Use one clipped array and a scan copy when needed; P.7 bounds their dimensions. Exact terminals take at most $2^{128k}(n+1)$ counter bits. Store cursors, parameters, progress, address arithmetic, raw replies, running maxima and carries at the local count width plus dimension and address widths. Clipped sums need at most $2r+1$ bits. Descents use nonincreasing count exponents. Reset in place, without copying subtrees.
+
+\subsection*{P.4 Window assembly given period prefixes}
+Suppose either orientation of a period of $D$ positions accepts up to $W$ arbitrary insertions and answers every prefix by a nonnegative integer within $1/32$ relatively, exact at zero, in $O_k(N^2)$ peak bits. Tile stamps from one in periods of length $D$. In every open period keep both $j$ and $D+1-j$ orders per key. At tick $t$ process arrivals singly, then expire through $b-W$, $b=t-L$, even on silence. Before closure all needed open periods meet $[\max(1,b),t]$, at most two since nonadjacent periods require stamp separation at least $D+1>L$. At a positive period end $b$, close that period after its last ties have arrived; $b-D+1>b-W$.
+
+Scan its suffix starts $s$ in increasing order per key. Take the running minimum $F(s)$ of reverse prefix estimates and append a zero sentinel. Earlier suffix truths dominate the current truth, preserving the lower bound; the current estimate gives the upper bound. Emit $F(s)-F(s+1)$ units at stamp $s$ in order, singly. These differences need not be accurate individually: they telescope on every suffix and whole period. The closed part consists of at most one partial suffix and whole periods, so its live synthetic mass has relative error at most $1/32$. Lifetime emissions per key are at most $33W/32$.
+
+Use the Datar--Gionis--Indyk--Motwani bucket method~\cite[Secs.~2, 4]{dgim} per key. Buckets are contiguous powers of two with newest stamps, sizes nonincreasing from oldest to newest. Insert singletons, merging the oldest two of a size on reaching 34, keeping the newer end and completing all carries before the next unit. They are adjacent and leave 32 of that size. While a larger bucket survives, each smaller size retains at least 32: merges restore this reserve and deleting an oldest prefix cannot remove it first. Delete all buckets ending at or before expiry, including end ties. Only the oldest survivor can straddle; its newest unit and all later positions are live. For its size $C>1$, at most $C-1$ expired positions face at least $32(1+2+\cdots+C/2)=32(C-1)$ newer live positions. Empty and singleton-oldest cases are exact. The retained total thus overcounts by at most $1/32$ of live synthetic mass.
+
+Add only the forward prefix through $b$ of its unclosed period, zero on closure. Its start is above the left cut and all arrivals through $b$ are complete. Do not flush at the horizon. Summing qualifying keys preserves the factors $31/32$ and $(33/32)^2=1+65/1024$. There are at most 34 buckets per size including carries, $O(N)$ sizes and $O(N)$ bits per bucket. Keep both keys and orders until their last reads. Input, threshold class, signed clock and cuts, adjacent suffix values, repetition counter, scan words and output need only constantly many more $O(N)$-bit words.
+
+\subsection*{P.5 Groups and surviving addresses}
+Use exact period counts for $d\le128$, including $L=1$. Otherwise put
+\[
+ p=\lceil\log d\rceil,\quad G=2^{p+8},\quad p_*=\lceil\log(c^k)\rceil,\quad e=6p_*.
+\]
+We have $256d\le G<512d$, $8\le p\le p_*$ and $k\log c\le k\sqrt c\le c/4$, so $48\le e\le22c$ and $p+8<32c$. Retain the smallest $G$ positions with multiplicity, or all if fewer, inserting then evicting one largest on overflow. The saved prefix is exactly $\min(G,P(x))$. Return it if below $G$; otherwise return $E_B(x)$ at the least live scale. Cut zero returns zero. Tests never gate updates.
+
+Use every scale $B=2^i$, $p+8\le i\le N$, with the common rule of P.1, now in dimension $d$ with divisor $G$. For $i<32c$ insert units directly into the containing leaf if live. Otherwise choose the largest $w\in\{c,c^2,\ldots,c^k\}$ with $32w\le i$. Partition each such sector into consecutive groups of width $w$, shortening the last if necessary. These starting groups each see every original input. Subdivide each group with $w>c$ into groups of width $w/c$, shortening only the last, down to $c$. A subgroup receives only its parent's output. Each scale has a unique path; width always means the parameter, not the shortened length.
+
+For a group $[a,h]$ at width $w$ set
+\[
+ A=2^a,\qquad H=2^h\le2^w A,\qquad K=A2^{-4w},\qquad q=A2^{-10w}.
+\]
+The input atom has mass $u=1$ at a start, otherwise its parent's $q$. Write $\lambda=a-\log u$. At a start $32w\le\lambda<32cw$ (at $w=c^k$ use $N\le cw$); under a parent $10cw\le\lambda<11cw$. Thus $1\le u\le q\le K$ are powers of two. Each accumulating batch uses one P.1 head
+\[
+ (e,n,f)=(e,\lambda-4w,\lambda-10w),\quad n-f+1=6w+1,\quad f\ge22w\ge e.
+\]
+Insert one rank per atom up to $K/u=2^n$. Keep exact terminals and omit the clipped array only at nonterminal heads, as permitted in P.1.
+
+\paragraph{Strip ownership.}
+Let $F$ be the largest live end among the group's scales, zero if empty. It never increases. With $R=2^w$, each nonzero digit $z_i$ of $F$ at place $i$ owns
+\[
+ (t_i,y_i],\qquad t_i=R^{i+1}\lfloor F/R^{i+1}\rfloor,\qquad y_i=t_i+z_i R^i.
+\]
+High to low these partition the integer positions through $F$, with $S=1+\lfloor d/w\rfloor$ possible places including a leading digit at $D$. Reject beyond $F$. A lifetime is one unchanged triple $(i,t_i,z_i)$; it persists across all lower-digit changes. Each strip has at most one accumulating batch. Discard a partial tail only when its strip disappears, never flush it on query or period closure.
+
+\paragraph{Keep comparisons, not every old coordinate.}
+At the first atom label the distinct group leaf ends in this strip together with $y_i$, in increasing order from one. There are at most $w(1+2G+d)+1\le3\cdot2^{4p_*}+1\le2^e$ labels. Mark \emph{each occurrence} on a scale's leaf end with that numeric label, and keep the limit label separately. Do this at every width. While the batch waits, inherit the old end's tag on a split's right child; leave the new midpoint blank for this batch. Erase tags on removed occurrences. Do not restore a lost tag on a new occurrence or close gaps. Retire the marks on batch reset or disappearance. Each scale has one group at a given width and each end lies in only one of its strips, so one tag field per end per width suffices.
+
+Send an atom to the label of the first still-marked coordinate at or above it, counting the strip limit. At fullness lock the remaining distinct marked coordinates, their labels and the limit through emission. Every locked label was present at every insertion. For a locked coordinate $z$, a position at most $z$ was sent to a label at most its label, and a position above $z$ to a larger label. This argument works even when a numeric rank used earlier is now absent from the map. The child keeps its original numeric universe and insertions. A boundary that stays an end on one fixed scale throughout the wait keeps its tag on that scale. We make \emph{no} assertion that the whole current union was present at batch start, or that an intermediate strip is insulated from changes below it.
+
+\paragraph{Transfers.}
+Finish the last insertion, including recursive operations. Query the locked labels in order, clip to $[0,K/u]$, take running maxima, round down to multiples of $q/u$ and multiply by $u$. By the comparison just proved and P.2, for true cumulative batch mass $C$ at any locked coordinate,
+\[
+ (1-\epsilon)C-2q\le Y\le(1+\epsilon)C+2q. \tag{2}
+\]
+Use zero to the left and the last value at or beyond the strip limit. Differences from initial zero are nonnegative and total at most $K$. At $w>c$ offer each difference at its coordinate in $q$-atoms to \emph{each} immediate subgroup, whether accepted or not. At $w=c$ deposit at that coordinate into the current containing leaf of each scale, skipping coordinates beyond that scale's frontier. Complete the entire vector before any split or pruning. The active lifetime charge to a nonsingleton is less than $\tau+K$ there and at most $\tau$ for direct units.
+
+Use depth-first transfers, no reentry to the sending group until its last read. After pruning reconcile affected groups, including suspended ancestors, before new offers. A full sender stays pinned even if its strip vanishes; it can use its old slot because no new input to that group can intervene. Reset only the sender's own subordinate subtree, never its subgroups or waiting siblings. No query or deletion reads a partly deposited vector.
+
+\subsection*{P.6 The signed invariant on every path suffix}
+Fix a batched scale $B$ and positive live cut $x$ at stability or after the split pass just before pruning. Count an offer at entry, including the one that initiates a transfer. At each group on the path sum offered masses through the respective predecessor $l$ and successor $v$ of $x$ in the partition of $B$ just before each offer. Call these sums $Z^-,Z^+$; allow equality and predecessor zero. They bracket that group's offered prefix $P(x)$; nothing through $v\le F$ was rejected. These are analysis variables, not stored histories.
+
+While $x$ survives only a strict crossing split can change the pair, at most once per nonsingleton depth. An application causing the split uses the old pair. In a constant phase a strip meeting $[1,v]$ satisfies $t_i<v\le F<t_i+R^{i+1}$, fixing $t_i$ at each place. Each digit value there occurs over one interval of the retreating $F$. Thus even including strips wholly to the left, at most $J=(d+1)S2^w$ relevant lifetime--phase pairs occur. Put
+\[
+ U=[J+d(S+1)+1]K+8JH2^{-6w}.
+\]
+Temporarily allow at most $4H$ mass admitted per lifetime in its own group. For a nonfinal group take $V^-,V^+$ to be the next group's $Z^-,Z^+$ on this path, and at the final group take both equal to $E_B(x)$. Then
+\[
+ V^-\le(1+\epsilon)Z^-+U,\qquad
+ V^+\ge(1-\epsilon)Z^+-U-\mathbf 1_{w=c}d(\tau+K). \tag{3}
+\]
+Partition contributions by batch. At the final step the increments through $x$ sum exactly to $E_B(x)$: no earlier erasure reached through $x$ and splits freeze charges in place.
+\begin{enumerate}
+\item For a finished batch in one phase from first input to last output, any positive bracketing end internal to the strip was marked on $B$ and survived to locking. A split retaining that end passes its tag to the right child. Outside the strip use zero or total. At a nonfinal step the sums offered to this one subgroup telescope to $Y(l),Y(v)$. At the last step the actual deposit through $x$ is $Y(l)$, and $Y(v)-Y(l)$ is the deposit to the crossing leaf, zero at equality. Those gaps cost at most $d(\tau+K)$ over the successive crossing lifetimes, even if their endpoints later disappear. Strips to the right of $v$ give zero; the others pay at most $J(4H/K)2q=8JH2^{-6w}$ per side by (2).
+\item Charge a finished phase-spanning batch to its first intervening pair change. There are at most $S$ accumulating batches and one sender in this group at each change. At most $d(S+1)$ such batches cost at most $K$ each per signed side: input and output contributions are both in $[0,K]$ and only one can have positive sign in the residual. No estimate is needed at an unmarked new boundary.
+\item Each lifetime leaves at most one lost or currently partial tail. Only a tail contributing to $Z^+$ can hurt, so these cost at most $JK$. Separately charge one still-running full sender at most $K$ in this group, not also as a finished exception. Its triggering input counts but only actual downstream offers count. Several ancestors may be suspended at the same stop.
+\end{enumerate}
+For every $w$ we have $K/B\le2^{-4w}$, $H/B\le2^w$ and $d(S+1)+1+d\le3(d+1)S$. Consequently
+\[
+ \frac{U+dK}{B}\le(d+1)S2^{-3w}(1+11\cdot2^{-w})
+ \le 8c^{2k}2^{-3c}\le 8\cdot2^{-5c/2}\le\epsilon,
+\]
+using $k\log c\le c/4$ and $c\ge16k^2$. For a suffix of $j$ remaining widths, iterating (3) gives
+\[
+ |E_B(x)-P(x)|\le ((1+\epsilon)^j-1)P(x)
+ +\left(\frac dG+\epsilon\sum_{i=0}^{j-1}(1+\epsilon)^i\right)B
+ \le \beta P(x)+B/128,\quad \beta=1/1023. \tag{4}
+\]
+Here $P$ is the offered prefix at the start of that suffix. The lower multiplicative loss is no larger, the $d/G$ term is paid only at the last step, and $(1+\epsilon)^k\le(1-k\epsilon)^{-1}=1024/1023$. Thus the additive coefficient is at most $1/256+2/1024<1/128$.
+
+\paragraph{Admissions.}
+Just before a first admission anywhere bringing a lifetime to at least $4H$, this group and its descendants are stable, even if a parent is emitting. Its fixed strip limit $y_i$ is covered by some scale $B'\le H$ in this group. Apply (4) starting here, not at the parent, for $B'$ and $y_i$. Since $E_{B'}(y_i)<2B'$, the offered prefix is below $3B'$ by $2+1/128<3(1-\beta)$. It includes all previous admissions of this lifetime, regardless of past covering scales. The next atom has mass $u\le K<H$, a contradiction. Thus (4) holds unconditionally. At a starting group it compares with the original prefix, including the triggering input at a nested pre-prune stop.
+
+\paragraph{Deletion and selection.}
+On direct scales $0\le P-E_B\le d\tau$ by the crossing argument and integral thresholds. At the triggering leaf $[s,v]$, $E_B(v)\ge2B$. If nonsingleton, only it and ancestors ending at $v$ can hide mass in $(s,v]$, at most $d(\tau+K)\le B/128$ using the final $K$ (or $d\tau$ directly). A singleton hides none. Thus $E_B(s)\ge(2-1/128)B$, and $P(s)>B$ since $2-2/128>1+\beta$. Every removed cut stays above $B$. The top cannot be lost since $P\le W\le2^N$. After the small-count test fails, $P\ge G$; at any later first live scale $P>B/2$ by the preceding deletion, even across sectors. The returned prefix therefore has relative error at most $\beta+2/128<1/32$ and zero is exact.
+
+\subsection*{P.7 Simultaneous peak}
+Use packed fixed-capacity banks and scans. All bounds include sleeping groups, shortened tails, the last insertion and all suspended frames.
+
+\paragraph{Scales and tags.}
+The stable tree bound in P.1 gives $O(d)$ vertices per scale; encode the tree by constant-bit traversal tags, including missing branches, and recover coordinates by dyadic halving. Reserve old, accumulating, split and rebuilt banks. A split pass at most doubles the leaves and adds at most the former leaf count in frozen charges. Direct totals are at most $2B$ before deletion and $\log B<32c$. At batched scales totals are below $2B+K$ and multiples of the final $q$, with $B/q\le2^{11c}$. Thus each mass uses $O(c)$ bits. Each leaf has at most $k$ old tags of $e+1=O_k(1+\log c)$ bits plus validity flags. All scale banks cost $O_k(Ndc)$ bits; the smallest-position test costs $O(d^2)$ including overflow.
+
+\paragraph{One frontier and one lock per group.}
+Keep a common $F$ per group, allowing old and new copies. Slot $i$ is addressed by digit place; derive $(t_i,z_i,y_i)$ from $F$ when needed. Compare old and new digits \emph{and offsets} by scans to retire changed slots and their marks. Lower-digit changes alone do not retire the batch. No waiting slot stores its own $d$-bit limits. Flags, limit label, indices and offsets take $O_k(\log(N+1))$ bits per slot; progress in input units belongs to its head. A sender alone can require obsolete limits. Reserve even for every group one locked copy of its tagged scale shapes and frontier, not one per place. For a length-$g$ group this is $O_k(gdc+d)$ bits. At each width groups partition a subset of the exponents, so these copies and frontiers cost $O_k(Ndc)$ altogether. This pays also for an old sender whose place vanished while its descendants pruned.
+
+Scan the locked shapes to regenerate the next distinct tagged coordinate and query the stable child there. Retain only the running maximum, preceding rounded value, repetition count and scan state, not an expanded vector. At most $k$ hierarchy frames are active; even $O(d)$ traversal words of $O(N)$ bits per frame cost $O_k(Nd)$. Use these frames, not idle slots, for conversion to period mass. Group headers can have $O(d+\log(N+1))$ bits each. Scans and rescans require no time bound.
+
+\paragraph{Every subordinate subtree.}
+At width $w=c^j$, $1\le j\le k$, there are $O(N/w)$ groups if present. The exponents from $32w$ through $N$ at this tier are aligned in groups of width $w$: larger sectors start at multiples of $w$ and their group sizes are multiples of $w$ except at the terminal tail. Presence implies $N\ge32w$. There are at most $1+d/w\le2c^{k-j}$ slots per group. Each slot holds a P.3 subtree with at most $(1-36/e)(6w+1)+e^2=O_k(w)$ blocks since $e=O_k(1+\log c)$.
+
+Each block, even including a share for slot metadata, costs $O_k(cw)$ bits. Indeed $n<32cw$ at the head and count exponents do not increase on descent. The nonterminal head needs no clipped list. Deeper clipped universes are at most $(2e)^8$ by the first dimensional descent; with field widths and copies these and the $O(r^7)$ group banks are fixed polynomials in $1+\log c$ with $k$-dependent constants, hence $O_k(c^2)$. Exact terminal arrays use at most $2^{128k}(n+1)$ bits for counters. Local arithmetic, progress, carries and raw replies use local units. The planned layout is polynomial in $N$ for fixed $k$, so addresses need $O_k(\log(N+1))=O_k(1+\log c)$ bits. Enumerate fixed offsets depth first with a cursor per frame.
+
+Thus at \emph{each} tier, simultaneously,
+\[
+ O_k\left(\frac Nw\cdot c^{k-j}\cdot w\cdot cw\right)
+ =O_k(Nc^{k+1})=O_k(N^2).
+\]
+At the lowest tier up to order $Nc^{k-1}$ blocks use only $O_k(c^2)$ bits each. At the nominal highest tier there are only $O_k(N)$ blocks even if each uses $O_k(N)$ bits. If the highest present tier is lower, its starting exponents still obey $a<32cw$; a shortened group does not change $w$. The other reservations fit since $dc\le c^{k+1}$ and $d<N$ eventually. Exact small periods cost at most $2^{128}(N+1)$ counter bits each. Summing over fixed $k$ tiers and the constant number of simultaneous roots and ordered streams proves the stated peak. Apply P.4 without any partial-batch flush. \hfill$\square$
