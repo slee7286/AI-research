@@ -167,6 +167,18 @@ $$
 $$
 One polynomial-bit-time policy per horizon gives the upper bound on every fixed joint table, with the print cap on every tape. Every blind FIFO policy is legal in the main theorem's blind class: its queue of labels and all its print choices can be replayed from metadata and randomness alone. Thus $V_{\rm FIFO}^{0}\ge V_2(T,C,B)=\Theta(T^{7/10})$, since $Q_C=T/(1+\sqrt T)$. Consequently $V_{\rm FIFO}=o(V_{\rm FIFO}^{0})$. Only the blind lower bound transfers to FIFO by restriction; the main policy can skip older returns and print several marks at one end.
 
+**Corollary (blind FIFO).** At exactly the parameters above,
+$$
+ T^{3/4}/384\le V_{\rm FIFO}^{0}\le T^{3/4}.
+$$
+Thus blind FIFO, arbitrary blind sharing and informed FIFO have respective orders $T^{3/4},T^{7/10},T^{1/2}$. This is not a lower bound for informed timing or for arbitrary service order.
+
+**Proof.** Prepend $B$ immediate zero pairs to $n=T-B$ calls. Every print is now a zero: reaching the suffix requires more than $B$ prints. Silence is independent of suffix values given dates and tape. In particular each issuer can replay the prefix and the entire public transcript without seeing another issuer's values. If an arbitrary zero-print suffix instance costs $U'\le2\sqrt n$, append the same prefix columns to each chain, putting the row's original norm divided by $U'$ in each such column. The new cost is $\sqrt{(U')^2+B}\le2\sqrt T$. Relabel issuers on first suffix use, reconstructing their virtual prefix state from zeros. Private reuse and regret agree on every tape. This embeds the zero-print game, including adaptive private predictions. Conversely a silent policy is still legal.
+
+For the explicit constants, hide $h=\lfloor\sqrt n\rfloor$ uniform suffix labels until the final end and use immediate dates elsewhere. A long list with more than $2n/h$ previous suffix assignments retires if hit by a hold. Disjointness and the conditional hold probabilities imply at least $n/12$ short assignments in expectation. A fair hidden bias with sign magnitude $1/(2\sqrt{2n/h})$ leaves variation distance at most one half on each short history. Comparing with the favored expert gives the stated lower bound. In the other direction route to free lists, each playing projected gradient descent from the half mixture with step $1/\lceil T^{1/4}\rceil$. At most $2\sqrt T$ lists coexist by the physical chain constraints. The [full proof and replay](../../proofs/blind-fifo.md) give the constants and the fixed-table extraction.
+
+[Derivation and AI credit](../../experiments/anonymous-paid-separation-reconstruction.md#review-colt). Proposed, unstarted: Can a blind publisher recover the unrestricted rate with arbitrary choice of returned label but only one print per end?
+
 **Proof of the upper bound.** Write $g_s=\ell_{s1}-\ell_{s2}$. The publisher computes a deterministic target probability of expert one. It neither observes nor needs the actions used to realize that target.
 
 **1. The batch clock.** Write $0=a_0<a_1<\cdots<a_m=T$ for the nonempty ends, $r_s=\min\{j:a_j\ge s\}$ and $a_{k_s}=b_s$. Hold score $x_j$ on issues $a_{j-1}<s\le a_j$, starting at $x_1=1/2$. Set $h_j=x_{j+1}-x_j$, $H=32L$. Before batch $j$ put

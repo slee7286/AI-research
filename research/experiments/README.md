@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [anonymous-paid-separation-reconstruction](anonymous-paid-separation-reconstruction.md) — Anonymous paid comparison, blind FIFO, irreversible boxes, separated audits, equality risk, sparse refreshes and stationary gradients.
+- [anonymous-paid-separation-reconstruction](anonymous-paid-separation-reconstruction.md) — Anonymous paid comparison, blind FIFO, irreversible boxes, separated audits, equality risk, sparse refreshes and stationary gradients. [Reviews](anonymous-paid-separation-reconstruction.md#integration--31-december-2026) and [grades](anonymous-paid-separation-reconstruction-result.json).
 
 - [paid-feedback-quantifier-bridge](paid-feedback-quantifier-bridge.md) — Paid feedback, publication information, weighted bursts, audit allocation, mixed exposure, state reuse and population curvature. [Reviews](paid-feedback-quantifier-bridge.md#integration--31-december-2026) and [grades](paid-feedback-quantifier-bridge-result.json).
 
