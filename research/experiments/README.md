@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [paid-endpoint-redundancy-audit](paid-endpoint-redundancy-audit.md) — Standalone paid endpoint, serial publication, interleaved runs, balanced audits, shrinking risk, watch density and interior localization.
+- [paid-endpoint-redundancy-audit](paid-endpoint-redundancy-audit.md) — Standalone paid endpoint, serial publication, interleaved runs, balanced audits, shrinking risk, watch density and interior localization. [Reviews](paid-endpoint-redundancy-audit.md#integration--31-december-2026) and [grades](paid-endpoint-redundancy-audit-result.json).
 
 - [anonymous-paid-separation-reconstruction](anonymous-paid-separation-reconstruction.md) — Anonymous paid comparison, blind FIFO, irreversible boxes, separated audits, equality risk, sparse refreshes and stationary gradients. [Reviews](anonymous-paid-separation-reconstruction.md#integration--31-december-2026) and [grades](anonymous-paid-separation-reconstruction-result.json).
 

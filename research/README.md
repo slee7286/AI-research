@@ -6,16 +6,16 @@ Produce **exactly four distinct, submission-ready manuscripts** for 2027, one pe
 
 |Paper ID and claim map|Status and venue|Last progress|Next internal milestone (AoE) or reopening trigger|
 |---|---|---|---|
-|[adaptive-sgd](#adaptive-sgd)|Active · ICML 2027, pre-abstract, at risk|[Reader audit](proofs/paid-reconstruction.md): local derivation holds conditionally; anonymous access blocked. Test a narrower claim.|[Check authors and contributions](publication.md#icml-administrative-readiness). Jan 5 motion-charge evidence, Jan 10 dependencies, Jan 12 readiness, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
-|[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[Blind FIFO](proofs/blind-fifo.md): sharp three-quarter rate, worse than unrestricted selection. Separate serialization from queue order.|Dec 31 human scope and credit review. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
-|[icalp](#icalp)|Draft review · ICALP 2027 Track A|[Irreversible boxes](proofs/irreversible-boxes.md): nested price matched; arbitrary intrusions open.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
-|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Separated audits](proofs/separated-audits.md): sharp ratio survives separated memberships. Common columns remain.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
+|[adaptive-sgd](#adaptive-sgd)|Active · ICML 2027, pre-abstract, at risk|[Standalone](proofs/paid-standalone.md): endpoint and prescribed factors retained without the sibling comparison. Test anonymous compression.|[Check authors and contributions](publication.md#icml-administrative-readiness). Jan 5 motion-charge evidence, Jan 10 dependencies, Jan 12 readiness, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
+|[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[Selected service](proofs/selected-service.md): unit publication recovers seven tenths. FIFO over all returns costs more.|Dec 31 human scope and credit review. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
+|[icalp](#icalp)|Draft review · ICALP 2027 Track A|[Nested boxes](proofs/irreversible-boxes.md) only. Interleaved attempt blocked without a report. No broader conclusion.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
+|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Balanced audits](proofs/balanced-audits.md): sharp extremal budget ratio despite separation and degree balance. Large population.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
 
 Count a paper only after the [promotion checks](publication.md#promotion-criteria) and a complete, independently audited manuscript with a dated handoff. A scoped question, negative study, checked lemma, abstract or empty directory is not a paper. Never count the same central result twice.
 
 ## ICML priorities
 
-Can feedback change the almost-sure rate of the actual last iterate? Credit [prior geometry](proofs/feedback-geometry.md) for exact contraction. The [paid transcript](proofs/paid-prefix.md) passes. The [all-late transfer](proofs/paid-destinations.md) now passes in writing. The [paid converse](proofs/paid-multiplier.md) rules out a prescribed vanishing speed, not instancewise little-o. The [same-instance comparison](proofs/paid-comparison.md) passes conditionally. [Anonymous reconstruction](proofs/paid-reconstruction.md) recovers the conditional argument but not independent access to its cited lower. Test which claims survive deletion before lock. Protect the [current backlog](icml-backlog.md#what-to-work-on). The earlier manuscript's pre-play obstruction is a cited control, not a second contribution. Neither its print review nor its abstract applies to this paper.
+Protect the [two-clause paid theorem](proofs/paid-standalone.md). The noisy motion charge and progress certificate survive deletion of the conditional comparison. The factor-dependent lower adapts Ou, Paudice and Wang rather than establishing a new shock mechanism. No polynomial improvement or priority claim. Keep [the conditional comparison](proofs/paid-comparison.md) and [D9](proofs/paid-reconstruction.md) outside the candidate. Independent access remains unverified. Test whether the anonymous draft itself contains all premises. Follow the [backlog](icml-backlog.md#what-to-work-on); neither the earlier project's abstract nor its print audit transfers.
 
 <details>
 <summary>Earlier last-iterate-sgd priorities, retained for provenance only. No longer the ICML agenda.</summary>
@@ -38,12 +38,12 @@ The [map-only check](paper/last-iterate-sgd/embedding-audit.md) clears that barr
 
 ## Decision context
 
-- Claim: ICML. D8: With the pre-play citation removed, can the paid endpoint and sharpness against every prescribed vanishing factor stand alone as a nonredundant theorem?
-- Control: Unit square from (1,0), convex global 1-Lipschitz loss, conditional supporting mean and raw second moment at most two. One finite nonnegative scalar before each reply, actual projection, all calls including zero probes paid. The protocol may see this commitment, not hidden coins. No resets or values.
-- Venue: ICML 2027 at risk. Jan 5 evidence, Jan 10 dependency check, Jan 12 readiness, Jan 14 title, abstract and authors at 23:59 AoE, Jan 22 paper. No inherited milestone.
-- Lead: D9 reconstructed the payment, all destinations and multiplier indices locally. Defend the noisy actual-tail telescope across restarted comparisons including the failed edge. Exact contraction, past-only steps and logarithmic shocks are inherited.
-- Blocker: Anonymous access to the sibling fixed-law theorem is not verified. Do not repeat D9 or its lower proof. Delete the sibling citation and every dependent claim for this test. Check the remaining endpoint and per-factor theorem directly against Ou, Paudice and Wang, Daniilidis et al. and Li and Orabona.
-- Counterevidence: A vanishing factor may oscillate, fixing feedback steps can break centering, and the closest prior may already imply the reduced result. Insist on identical oracle permissions, all paid calls and the exact quantifier order or narrow.
+- Claim: ICML. D8: Can a self-contained anonymous manuscript and supplement carry the two paid clauses through compression without losing a premise, payment or attribution?
+- Control: Unit square from (1,0), convex global Euclidean 1-Lipschitz objective, public kernel sees each finite nonnegative scalar before replying with a supporting mean and raw second moment at most two. Actual projections. All holds paid. No hidden coins seen, values or resets.
+- Venue: ICML 2027 at risk. Jan 5 evidence, Jan 10 dependency review, Jan 12 readiness, Jan 14 title, abstract and authors at 23:59 AoE, Jan 22 paper. No inherited clearance.
+- Lead: Freeze the two paid-standalone clauses. A deterministic horizon-free rule gives a gap little-o of t to minus one quarter almost surely per instance. Each prescribed positive vanishing factor admits one instance with infinite normalized limsup almost surely per predictable policy. Credit Ou, Paudice and Wang Appendix E and Daniilidis et al. Thm 3.3.
+- Blocker: Test a new anonymous manuscript and supplement alone, not another repository audit. Exclude the sibling theorem, every pre-play consequence and D9. No extension, release or submission.
+- Counterevidence: A lost failed edge, anticipating stopped coefficient, circular tracking, omitted hold, shared probability event, wrong plateau index or uncredited inherited mechanism invalidates the corresponding claim. Require a displayed proof crosswalk.
 
 ## Paper map
 
@@ -55,6 +55,7 @@ Maintain the [manuscript and credit map](paper/adaptive-sgd/README.md). The expl
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Standalone endpoint](proofs/paid-standalone.md)|Exact geometry and OPW logs versus noisy paid restarts|Written 2. Deterministic feedback and factor-dependent obstruction, separate events|Lower mechanism inherited; originality bounded to checked implications|D8 pass, withhold pre-play contrast · [Review](experiments/paid-endpoint-redundancy-audit.md#review-adaptive-sgd)|
 |[Reader audit](experiments/anonymous-paid-separation-reconstruction.md#review-adaptive-sgd)|D8 assumes the sibling theorem|[Written 2](proofs/paid-reconstruction.md): Order of payments, destinations and substitution recovered locally|Anonymous source access unverified|D9 blocked; test deletion|
 |[Paid comparison](experiments/paid-feedback-quantifier-bridge.md#review-adaptive-sgd)|D2–D4 and the separate fixed-law frontier|[Written 2](proofs/paid-comparison.md): Same public kernel under two policies; separate almost-sure laws|No uniform speed or new pre-play lower|Candidate abstract, not locked|
 |[Paid converse](experiments/square-oracle-multiplier-audit.md#review-adaptive-sgd)|Ou–Paudice–Wang (E.3)–(E.13) plus earlier square respacing|[Written 2](proofs/paid-multiplier.md): One kernel per prescribed speed; policy-specific events|Neither one arbitrary-speed witness nor a constant-scale obstruction|Join before abstract lock|
@@ -142,6 +143,7 @@ Independent [venue-free ideation and claim map](unassigned/last-iterate-sgd.md).
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Selectable service](proofs/selected-service.md)|Blind FIFO forces irrelevant labels through the queue|Written 2. At two experts and budget T^(3/5), order T^(7/10) survives unit service|Busy predictions cannot price B equal to T sharply|Pass at the specified cap only · [Review](experiments/paid-endpoint-redundancy-audit.md#review-colt)|
 |[Blind FIFO](experiments/anonymous-paid-separation-reconstruction.md#review-colt)|Informed timing and unrestricted blind publication|[Written 2](proofs/blind-fifo.md): Stale prefix reduces FIFO to private learning, sharp T^(3/4)|Skipping heads changes the model|Draft corollary|
 |[Matched FIFO](experiments/paid-feedback-quantifier-bridge.md#review-colt)|Unrestricted blind theorem and efficient informed policy|[Written 2](proofs/fifo-transcripts.md): Replay blind publications; parity carries informed choices|No tight blind FIFO rate|Appendix permissions separated|
 |[Constructive FIFO](experiments/square-oracle-multiplier-audit.md#review-colt)|The order program does not encode a prediction|[Written 2](paper/colt/all-cap.md#appendix-silence-can-convey-a-prediction): Polynomial grid solve and parity frames match the informed lower|Only this binary profile; never condition the target on avoiding cutoff|Replaces existence appendix, not blind theorem|
@@ -190,6 +192,7 @@ Independent [venue-free ideation and claim map](unassigned/last-iterate-sgd.md).
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|Interleaved equal runs|Nested gaps shield old layers|No completed report; no upgrade|Who pays after deletion of an obstructing marker?|Blocked, keep nested result · [Review](experiments/paid-endpoint-redundancy-audit.md#review-icalp)|
 |[Nested price](experiments/anonymous-paid-separation-reconstruction.md#review-icalp)|Static weighted compression lacks online updates|[Written 2](proofs/irreversible-boxes.md): Nested-gap storage matched, actual occurrence decoded|Future intrusions break the fold promise|Partial only, not Appendix Q|
 |[Burst support](experiments/paid-feedback-quantifier-bridge.md#review-icalp)|Numeric single burst, no free mass|[Written 2](proofs/burst-support.md): Static subset and inversion; two-run invariance forces N(L−1) bits|Unrestricted support can depend on order|Keep Appendix Q unchanged|
 |[Synchronized cuts](experiments/square-oracle-multiplier-audit.md#review-icalp)|One-burst numeric lower unchanged|[Written 2](proofs/synchronized-cuts.md): Final heavy window pays for earlier light leaves|Sparse good leaves could still matter|Change route to a weighted upper|
@@ -230,6 +233,7 @@ Use the [broader audit agenda](paper/uai/agenda.md) for new decisions. Retain th
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Balanced columns](proofs/balanced-audits.md)|Earlier separated rows admitted universal core members|Written 2. Maximum budget ratio of order r/log r with near-half degrees|Large repeated profiles and two widths|Pass, test linear population · [Review](experiments/paid-endpoint-redundancy-audit.md#review-uai)|
 |[Separated audits](experiments/anonymous-paid-separation-reconstruction.md#review-uai)|Near-copy one-view construction|[Written 2](proofs/separated-audits.md): Sharp order r/log r even at one percent distance|Tag columns may carry no signal|Claim map; test column balance|
 |[One-view optimum](experiments/paid-feedback-quantifier-bridge.md#review-uai)|Tree and shared-core ceiling|[Written 2](proofs/binary-audit-extremum.md): Sharp r/log r maximum ratio by packet repair and selective purchases|Very large and near-duplicate groups|Test structural robustness|
 |[Binary audit ceiling](experiments/square-oracle-multiplier-audit.md#review-uai)|Hidden triples exclude a bounded ratio|[Written 2](proofs/binary-audit-ceiling.md): Buy the request tree or sample the common core|No sharp exponent or practical incidence yet|Keep extremal allocation central|
