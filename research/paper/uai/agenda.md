@@ -59,6 +59,10 @@ $$
 - **Fail:** A legal family of designs and reports with uniform coverage and risk at most $\epsilon$ using a vanishing fraction of the proposed scale. Identify which feature defeats the proposed cost.
 - **Stop:** A gap in a proof, a result for a fixed sampling plan only, or a missing source is inconclusive. A prior theorem settling the question changes the contribution, not its truth. Do not run a replacement under the same registration.
 
+## Allocation at different precisions
+
+[Screened blocks](../../proofs/screened-blocks.md) give a matched adaptive advantage outside bounded recovery. The sharp question is now how long that advantage lasts as intervals tighten. Compare minimum hard budgets under adaptive, precommitted and uniform purchases at each common width, counting failures in risk. On the same incidence with no padding and $d=r^2$, locating an important block and estimating every block can have different prices. A transition would identify where adaptation helps; a matching no-transition result would rule out this explanation. Neither outcome by itself establishes practical relevance. Keep high-precision regimes open pending a separate decision.
+
 ## What stays in the paper
 
 Retain the [uniform audit](README.md#a-finite-cohort-baseline) as a coverage control and the [information restriction](../../proofs/audit-coverage.md) as a warning about false optimality claims. The [projection examples](README.md#a-strict-width-comparison-at-equal-information), [half-overlap bounds](README.md#half-overlap-with-a-growing-audit) and [lattice refinements](../../proofs/half-share-lattice.md) are supporting evidence about particular rules. Preserve their proofs and negative results. Do not extend them unless a named general bound, regime boundary or allocation decision turns on that step.

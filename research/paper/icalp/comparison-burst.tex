@@ -20,3 +20,44 @@ In group $i$ take a maximizing root gap and set $D=P_i+b_i a$, $E=P_i+b_i b$, $e
 Pair consecutive internal depths starting at the root. At each first depth the gaps sum to at most the root gap. Nodes with $H_v<5N/16$ thus cover more than $11n/75$ rounds by length. For each such node either it or its left child is marked. Choose one such mark and charge its surviving left label throughout its right half, at least $N/4$ round boundaries. The label never recurs. At a common boundary charging nodes within a group are nested with the smaller in the larger's right half, hence charge distinct left labels. Groups are disjoint. Averaging over rounds gives a boundary with at least $(11/300)k\lfloor k/2\rfloor$ distinct retained keys.
 
 Give each label its own ordered cell of $2^{6k}$ integers; $kn2^{6k}\le W$. In $X$ vary the retained labels independently inside their cells, keeping each run constant. All decisions persist but every resulting set of retained values must be recoverable. For $M$ retained labels this requires at least $6kM-O(1)$ bits even with joint coding, proving the claim. \hfill$\square$
+
+\subsection*{Numeric keys: an obstruction from occurrence}
+\textbf{Proposition.} In the selection problem above let $N=\lfloor\log_2 W\rfloor$, $d=\lfloor\sqrt N\rfloor$ and supply $L=2^d$. For every sufficiently large $W$, even with arbitrary operations on integer keys and arbitrary bit states, a deterministic one-pass algorithm needs $\Omega(N^2\log N)$ peak bits. It suffices to ask for rank one whenever the window is nonempty.
+
+\emph{Proof.} We use the replicated rounds above, but replace comparison gaps by two cuts in a single input. Put
+\[
+ h=\lfloor\log_2(d/2)\rfloor,\quad M=2^h,\quad R=2^M,\quad
+ k=\lfloor N/8\rfloor,\quad p=\lfloor N/2\rfloor .
+\]
+In each of $M$ rounds send one label for each $i=0,\ldots,k-1$ in order. A label in group $i$ consists of $b_i=16^i$ identical records. Give it coordinates $x,y\in\{1,\ldots,R-1\}$, each coordinate distinct within its group, and a payload $0\le z<2^p$. Its stamp and key are
+\[
+ W+iR+x,\qquad 1+((k-1-i)R+y)2^p+z .
+\]
+All records arrive at $W+L-1$; there are no others. Indeed $M\le d/2$, so eventually $kR<L<W$, $kR2^p\le W$ and $M(16^k-1)/15<W$. Thus all delays are legal. Later groups have smaller keys. Each label has its own disjoint cell of possible keys.
+
+\emph{What the state fixes.} At the end of a round freeze the coordinate pairs so far, called the geometry. Consider all assignments of payloads to those labels that yield the same complete machine state at this boundary. Call a label fixed if its payload is constant on this set. Use all such assignments, not just those consistent with the adversary's choices. A nonfixed label remains nonfixed: two witnessing prefixes can be followed by the identical actual continuation to any later boundary. Both concatenations are legal, have identical geometry and reach identical later states. This argument allows arbitrary correlations among stored bits. After the burst, identical empty statuses and rank-one requests on silence force identical answers throughout the final set. Any occurring answer must then belong to a fixed label, since the cells are disjoint.
+
+\emph{Two cuts.} In each group take a complete binary tree on the rounds. At the end of a node $v$, after all groups finish that round, choose two prefix cuts $a,b$ in its time and key coordinates. The rectangle $x\le a,\ y\le b$ must contain no label of $v$ fixed then; also every label of $v$ must satisfy $x\le a$ or $y\le b$. Let $H_v$ count labels of $v$ in the rectangle. Use a full first prefix and an empty second prefix at a fixed leaf, and two full prefixes otherwise.
+
+Run the left child $A$ first. Insert all of the right child $B$ in the gaps immediately after the two cuts of $A$, independently on each axis, recursing inside these gaps. Empty and full cuts use the enclosing boundaries as sentinels. This is online: on each axis start with $(0,R)$, inserting each new coordinate at the midpoint of its allotted gap. After $j$ insertions the minimum gap is at least $2^{M-j}$, so all $M$ insertions fit without moving an earlier label.
+
+Extend the two prefixes chosen by $B$ to $v$. On the left labels these are exactly the prefixes chosen by $A$; on the right they give the chosen prefixes of $B$. The union condition persists and no fixed label enters, by persistence of nonfixation. This gives $H_A+H_B$ labels. Mark $v$ if any left label is fixed at the end of $v$. If unmarked, also consider either one of $A$'s prefixes with the other coordinate unrestricted throughout $v$. Each such rectangle excludes all of $B$, and together they cover $A$. Choose the largest of the available rectangles, breaking ties deterministically. Thus
+\[
+ H_v\ge H_A+H_B,\qquad H_v\ge |v|/4\quad\text{if unmarked},
+\]
+where $|v|$ counts rounds. No comparison equivalence is assumed.
+
+\emph{Exposure.} For group $i$ with root rectangle of size $H>0$, let $u=iR+a$ at its time cut (use the last included coordinate). The tick $W+L+u$ has window $(u,W+u]$. No stamp has expired. The earlier groups and precisely the time prefix of group $i$ are present. The bottom $Hb_i$ occurrences are exactly the rectangle, none from a fixed label. Any common occurring answer has first rank at least $Hb_i+1$. Therefore
+\[
+ Hb_i\le \lfloor m/8\rfloor\le (16/15)Mb_i/8,
+ \qquad H\le 2M/15,
+\]
+since earlier groups contribute $M(b_i-1)/15$ records. The last bound holds also for $H=0$.
+
+\emph{Simultaneous cost.} At each internal depth the sum of the rectangle sizes is at most the root size. Thus unmarked nodes cover at most $8M/15$ rounds by length. For every marked node charge one fixed left label at all round ends in its right half: that label was already fixed there. Simultaneous charges in one group come from nested nodes with disjoint left halves; groups are disjoint. Summing over $h$ depths and $k$ groups and averaging over $M$ boundaries, some boundary has at least $q=(7/30)kh$ fixed labels.
+
+Allow every vector of $kM$ payloads and run the construction separately for each. Choose a busy boundary for each vector. Its index, geometry so far and state determine the fixed labels and their values, leaving at most $2^{p(kM-q)}$ vectors per description, including all future payloads. If peak space is $S$ bits, counting even variable-length states gives
+\[
+ 2^{pkM}\le M\,2^{2kM^2}\,2^{S+1}\,2^{p(kM-q)}.
+\]
+Each coordinate uses $M$ bits, so this pays for the adaptive geometry, rather than assuming that it is independent of the payloads. Hence $S\ge pq-2kM^2-h-1=\Omega(N^2\log N)$ since $M^2\le N/4$ and $h=\Theta(\log N)$. \hfill$\square$

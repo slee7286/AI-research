@@ -1,5 +1,15 @@
 # Group calibration with a fixed audit budget · UAI
 
+**31 December · [Screened blocks](../../proofs/screened-blocks.md), written 2.**
+
+Which group needs a second round? Label-dependent purchases can save an unbounded factor even against the best randomized design chosen in advance. Let n=2^r−1, P=2^(r+d−1), d≥0 an integer. Give each nonzero r-bit prefix j its own P-person block. For every d-bit suffix t add to that block the half of a shared 2P-person cube on which j·x+t·z is even, and include the same LP people in all groups, 0≤L≤⌊√r⌋. All labels are missing and scores zero. At 90% joint coverage for every completion and worst expected maximum width at most 17/[16(L+2)], including failures, the hard distinct-label budgets as r grows satisfy
+
+    B_A ≍ r,      B_N ≍ min{n,r+d},      B_U ≍ n log n.
+
+A paired sample on the cube estimates how much squared correlation belongs to each prefix, without learning its suffix. Only constantly many prefixes need a second-round block sample. A precommitted audit must instead prepare for the critical block or distinguish the hidden row among n·2^d possibilities. Thus a growing advantage starts when d grows faster than r. This is an existence result outside bounded recovery, not evidence of savings in a field audit.
+
+The optimized nonadaptive cost saturates at order n. Credit the Fourier prefix idea separately from the budget theorem. [Source comparison](../../experiments/square-anonymous-print-equivalence.md#review-uai): Maiti, Xu and Jamieson, Theorem 7, also screen and refine, but for Gaussian arm identification. Reopen on a coverage, conditioning or hard-cap defect. Vary precision next, not the interval rule.
+
 **31 December · [Recoverable restrictions](../../proofs/masked-odds.md), written 2.** Label multiplicity may grow without bound. Synthesize normalized group rows with bounded absolute coefficients from a read-two cover. If restrictions recover each priced row with constant marginal probability and bounded norm under the stated growth conditions, optimized precommitment matches adaptive purchases and omissions separately. Constant odds price uniform audits. Even equal label degrees and row sizes allow phase thresholds of order $\log n$ versus $n\log n$, against $n^2$ for uniform. Reopen on failed pooling, sliced coverage or hard budgeting. Test whether adaptation saves order outside the certificate; no necessary condition or field benefit claimed.
 
 **31 December · [One allocation, two costs](../../proofs/audit-odds.md), written 2.** With read-two incidence, $\log K=o(\min a_g)$ and $a_g=\epsilon h_g=o(m_g)$ uniformly, a convex omission-odds program matches both purchases and savings separately, including the transition $a^2/m\asymp\log K$ at equal margins. Adaptive and precommitted orders agree; the constant-odds restriction prices uniform sampling. Few hard groups can make equal log charges too expensive by order log K. Reopen on a hard-mask, all-report or incidence defect. The next frontier is growing overlap, not tuning one procedure. No operational benefit claimed.

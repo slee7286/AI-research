@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. The loss and return table is fixed but unknown. Under a cap $C$ on the physical fractional chain cost, minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. A single randomized policy knowing only $T,B$ attains this order in polynomial bit time simultaneously for every such cap. It uses private copies until the number of outstanding reports, including the current request, exceeds $T/B$ for positive intermediate budgets. It then estimates the sum of returned losses from sampled reports. A penalty for changing the prediction pays for the dependence between a batch's sampling error and the next prediction. When every return is public, a deterministic mixture policy incurs regret at most six times the physical fractional chain cost. For $d\ge2$ experts the minimax order is $\min\{T,\sqrt{\ln d}(C+T/\sqrt{T/C+B})\}$. A single mixture policy given only $T,d,B$ attains this order simultaneously for all caps in polynomial bit time. It smooths the penalty for pending reports and uses entropy to pay for prediction changes. These guarantees do not assert optimality on each graph.
+A delayed loss report can reach the predictor that requested it without reaching any other predictor. How much does it help to share reports that have already arrived? We study two experts with binary losses. Each round uses a new predictor or one whose last report has returned. Arrival times and labels are public, but at most $B$ distinct returned loss pairs may be made public on any run. Neither assignment nor the publication schedule may encode loss values. The loss and return table is fixed but unknown. Under a cap $C$ on the physical fractional chain cost, minimax expected regret against one best fixed expert is of order $C+T/\sqrt{T/C+B}$, uniformly for integers $T\ge256$, $0\le B\le T$ and real $2\sqrt T\le C\le T$. Two separate input laws account for losses still in transit and for decisions with little private history. A single randomized policy knowing only $T,B$ attains this order in polynomial bit time simultaneously for every such cap. It uses private copies until the number of outstanding reports, including the current request, exceeds $T/B$ for positive intermediate budgets. It then estimates the sum of returned losses from sampled reports. A penalty for changing the prediction pays for the dependence between a batch's sampling error and the next prediction. When every return is public, a deterministic mixture policy incurs regret at most six times the physical fractional chain cost. For $d\ge2$ experts the minimax order is $\min\{T,\sqrt{\ln d}(C+T/\sqrt{T/C+B})\}$. A single mixture policy given only $T,d,B$ attains this order simultaneously for all such large caps in polynomial bit time. It smooths the penalty for pending reports and uses entropy to pay for prediction changes. For a known cap between $\sqrt T$ and $2\sqrt T$, the corresponding order is $\min\{T,T\sqrt{\ln d/(T/(1+C-\sqrt T)+B)}\}$. The proof counts how often earlier predictors must have been busy, rather than how many predictors ever existed. These guarantees do not assert optimality on each graph.
 
 ## Introduction
 
@@ -440,7 +440,34 @@ Here is the order of operations for suffix decision $i$. Use printed suffix loss
 
 This argument uses equality of public histories for suffix play only. The [decoder proof](../../proofs/decoder-replay.md) charges the arithmetic of replay from scratch, including all release batches. For the regret calculation only the **current** play in the uncensored run precedes the returning marks. Factoring the next play out of a conditional expectation would not be valid.
 
+### Known caps near the minimum
+
+**Theorem.** Keep the many-expert model, with $T\ge256$, $d\ge2$ and $0\le B\le T$ integral, but now let the known real cap satisfy $\sqrt T\le C\le2\sqrt T$. Put $A=1+C-\sqrt T$, $Q=T/A$ and $x=\ln d$. Then
+$$
+ V_d(T,C,B)\asymp \min\{T,T\sqrt{x/(Q+B)}\}.
+$$
+The constants are universal. This is equivalent to retaining the additive $C$ inside the previous rate and replacing $T/C$ by $Q$, since $C\le2\sqrt2\,T/\sqrt{Q+B}$.
+
+**Proof.** Write $e_s=b_s-s$. Every physical chain consists of disjoint closed tick intervals $[s,b_s]$. Pair $\sqrt{1+e_s}$ with each row of the fractional program and apply Cauchy–Schwarz. The column sums give $\sum_s\sqrt{1+e_s}\le\sqrt T\,UB(S)$. Subtract $T$ and use integrality of positive delays to obtain
+$$
+ \sum_s\sqrt{e_s}\le(1+\sqrt2)(A-1)\sqrt T.
+$$
+
+For $B<Q$ publish nothing. In BOLD always choose the first-created free copy and create one only if needed. Let $I_i$ be its lists in creation order, $n_i=|I_i|$, and $R_i=\sum_{j\ge i}n_j$. Whenever a list later than $i$ is used, list $i$ is waiting for a report from some $s\in I_i$ with $s<t\le b_s$. Thus $R_{i+1}\le\sum_{s\in I_i}e_s$ and $\sum_i\sqrt{R_i}\le\sqrt T+\sum_s\sqrt{e_s}$. Keeping the list bounds before averaging them, we have
+$$
+ \left(\sum_i\sqrt{n_i}\right)^2
+ \le\left(\sum_i\sqrt{R_i}\right)\left(\sum_i n_i/\sqrt{R_i}\right)
+ \le2\sqrt T\left(\sqrt T+\sum_s\sqrt{e_s}\right)=O(TA),
+$$
+where $n_i/\sqrt{R_i}\le2(\sqrt{R_i}-\sqrt{R_{i+1}})$. The private doubling rule above costs $O(\sqrt{n_i x})$ on each list against the same expert. Hence the total is $O(\sqrt{TAx})$. For $B\ge Q$ simply use the all-budget policy for cap $2\sqrt T$. Its bound is $O((\sqrt T+T/\sqrt B)\sqrt x)$ on this subclass. Both branches give the stated upper order, since regret never exceeds $T$.
+
+For the converse take $h=\lfloor C-\sqrt T\rfloor$ uniform terminal holds, leaving other reports immediate. The unheld chain and held singletons cost at most $\sqrt{T-h}+h\le C$. Put $r=16T/\max(1,h)$ and $a=r+B\le48(Q+B)$. If $h=0$ all selections have at most $r$ earlier assignments. Otherwise, with the tape fixed, the conditional hold probability through $n=\lfloor T/2\rfloor$ is at most $2h/T$ and a selection is short or long before its hold is known. At most $n/r$ holds retire long lists, so the expected number of short selections is at least $(nh/T-n/r)T/(2h)=15n/32\ge T/5$.
+
+Use the same uniform favorite law and Li–Li full-vector test as in the lower proposition with $\delta=\min\{1,\sqrt{x/a}\}/4$. Given holds and tape, a short selection uses at most $a$ distinct previous vectors including all publications. The fair-reference second moment is at most $\exp(4a\delta^2)\le d^{1/4}$, so its expected mass on the favorite is at most $d^{-3/8}<4/5$. All other decisions have nonnegative expected excess against that same favorite. Comparing with hindsight and averaging gives a fixed table for each policy with expected regret at least $T\delta/25$, as required. $\square$
+
 ## AI usage (draft for author review)
+
+Hermes proposed and helped check the low-slack extension. An AI integrator rederived the list and hold bounds, checked the model and edited the proof. This is not human verification.
 
 For the lagged many-expert theorem, Hermes using gpt-6.3-astra was asked to break local replay and the bit and regret bounds. It reconstructed the decoder, proposed stress tests and drafted analysis. The AI integrator checked the private prefix exception, timing of old pending sets, batch dependence, rounding and hard cutoff and edited this account. This is not independent human verification.
 
