@@ -95,3 +95,4 @@
 - 2026-12-31 · [paid-endpoint-redundancy-audit](paid-endpoint-redundancy-audit/next.md) · [pass](../paid-endpoint-redundancy-audit-result.json) · [search](paid-endpoint-redundancy-audit/decision.json) → anonymous-paid-destination-crosswalk
 - 2026-12-31 · [anonymous-paid-destination-crosswalk](anonymous-paid-destination-crosswalk/next.md) · [pass](../anonymous-paid-destination-crosswalk-result.json) · [search](anonymous-paid-destination-crosswalk/decision.json) → paid-endpoint-first-print-audit
 - 2026-12-31 · [paid-endpoint-first-print-audit](paid-endpoint-first-print-audit/next.md) · [fail](../paid-endpoint-first-print-audit-result.json) · [search](paid-endpoint-first-print-audit/decision.json) → notice-safe-paid-proof-recovery
+- 2026-12-31 · [notice-safe-paid-proof-recovery](notice-safe-paid-proof-recovery/next.md) · [fail](../notice-safe-paid-proof-recovery-result.json) · [search](notice-safe-paid-proof-recovery/decision.json) → paid-square-structural-preflight
