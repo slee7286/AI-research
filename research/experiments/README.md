@@ -2,6 +2,8 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [square-proof-preserving-placement-certificate](square-proof-preserving-placement-certificate.md) — Seven registered decisions.
+
 - [square-integrated-anonymous-proof-audit](square-integrated-anonymous-proof-audit.md) — ICML placement and memory liminf fail; many experts, strip delay, audit penalty, metric frontier and AS04 pass. [Grades](square-integrated-anonymous-proof-audit-result.json).
 
 - [colt-transcript-local-replay](colt-transcript-local-replay.md) — Pass: legal COLT replay, public ICML credit, wider Track A print, two-incidence minimax budgets, the slack frontier and AS03 conditional recurrence. Fail: sublinear anytime peak states are impossible. [Grades](colt-transcript-local-replay-result.json).
