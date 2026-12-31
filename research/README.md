@@ -6,16 +6,16 @@ Produce **exactly four distinct, submission-ready manuscripts** for 2027, one pe
 
 |Paper ID and claim map|Status and venue|Last progress|Next internal milestone (AoE) or reopening trigger|
 |---|---|---|---|
-|[adaptive-sgd](#adaptive-sgd)|Active · ICML 2027, pre-abstract, at risk|[Feedback separation](proofs/adaptive-separation-review.md) written; priority and human verification open.|[Check authors and contributions](publication.md#icml-administrative-readiness). Jan 5 motion-charge evidence, Jan 10 dependencies, Jan 12 readiness, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
-|[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[Burst regret](proofs/burst-regret.md): the peak policy loses more than the minimax order near the minimum cap.|Dec 31 human scope and credit review. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
-|[icalp](#icalp)|Draft review · ICALP 2027 Track A|[Pooled histories](proofs/pooled-recourse.md): cheap summaries must change earlier answers; unrestricted gap remains.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
-|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Report count](proofs/polynomial-audits.md): polynomial common suffix sets remove the adaptive gain at one block of expected width.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
+|[adaptive-sgd](#adaptive-sgd)|Active · ICML 2027, pre-abstract, at risk|[Motion transfer](proofs/feedback-geometry.md): exact geometry inherited; stopped comparison and spending survive.|[Check authors and contributions](publication.md#icml-administrative-readiness). Jan 5 motion-charge evidence, Jan 10 dependencies, Jan 12 readiness, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
+|[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[Direct manuscript](paper/colt/all-cap.md): one polynomial cap-blind policy and two converse laws.|Dec 31 human scope and credit review. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
+|[icalp](#icalp)|Draft review · ICALP 2027 Track A|[Fresh replacements](proofs/probe-replacement.md) break the shared reserve, not the unrestricted target.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
+|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Allocation gap](proofs/clustered-audits.md): even polynomially many reports can reward adaptation.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
 
 Count a paper only after the [promotion checks](publication.md#promotion-criteria) and a complete, independently audited manuscript with a dated handoff. A scoped question, negative study, checked lemma, abstract or empty directory is not a paper. Never count the same central result twice.
 
 ## ICML priorities
 
-Can feedback change the almost-sure rate of the actual last iterate? Audit the [observed-motion argument](proofs/shadow-excursions.md) against prior geometry before claiming originality. Verify predictability, the [endpoint](proofs/adaptive-endpoint.md) and the order of the lower-bound quantifiers. Protect the [current backlog](icml-backlog.md#what-to-work-on). The earlier manuscript's pre-play obstruction is a cited control, not a second contribution. Neither its print review nor its abstract applies to this paper.
+Can feedback change the almost-sure rate of the actual last iterate? Credit [prior geometry](proofs/feedback-geometry.md) for exact contraction. Audit the paid transcript of the noisy rule before claiming originality. Verify predictability, the [endpoint](proofs/adaptive-endpoint.md) and the order of the lower-bound quantifiers. Protect the [current backlog](icml-backlog.md#what-to-work-on). The earlier manuscript's pre-play obstruction is a cited control, not a second contribution. Neither its print review nor its abstract applies to this paper.
 
 <details>
 <summary>Earlier last-iterate-sgd priorities, retained for provenance only. No longer the ICML agenda.</summary>
@@ -38,12 +38,12 @@ The [map-only check](paper/last-iterate-sgd/embedding-audit.md) clears that barr
 
 ## Decision context
 
-- Claim: COLT. Can one direct proof of the all-cap minimax theorem eliminate the prior-dependent existence argument and the peak switch without losing any regime or polynomial guarantee?
-- Control: Integers T at least 256, d at least two, B from zero to T. Every real physical cap C from sqrt(T) to T. Fixed binary tables, end-of-tick returns, value-independent routing and publication, private reuse, at most B distinct public reports on every run. Mixture regret to one global best expert. Only T,d,B known to the policy.
-- Venue: COLT 2027. Dec 31 human guidance and credit. Jan 12 evidence and portal check, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 paper. No earlier abstract deadline listed.
-- Lead: BOLD reuses private lists. Korotin et al. see all returns. Gatmiry and Schneider give the physical program. Li and Li supply a bounded-query test. None alone proves the combined rate.
-- Blocker: With Q=T/(1+C-sqrt(T)), target min(T,sqrt(ln d) times (C+T/sqrt(Q+B))) up to universal constants. The peak policy fails on a short burst. The square counter avoids that switch, but the draft still spans multiple upper proofs and two ranges.
-- Counterevidence: Delete prior-dependent and peak upper arguments as dependencies. Check private count, lagged public suffix, delay and hold lower laws even with cap advice, join, endpoints, saturation, cutoff and polynomial bit costs. Isolate the burst example. Stop at a complete dependency cut, first concrete defect or unsupported implication. No replacement policy.
+- Claim: ICML. D2: Can the actual paid query transcript implement every coefficient used in the stopped feedback proof?
+- Control: Unit square from (1,0), convex global 1-Lipschitz loss, conditional supporting mean and raw second moment at most two. One finite nonnegative scalar before each reply, actual projection, all calls including zero probes paid. No resets, values or future randomness.
+- Venue: ICML 2027 at risk. Jan 5 evidence, Jan 10 dependency check, Jan 12 readiness, Jan 14 title, abstract and authors at 23:59 AoE, Jan 22 paper. No inherited milestone.
+- Lead: Daniilidis et al., Theorem 3.3 proof, already charge exact tails. The residual compares noisy moves with the same steps and charges a final failed chunk. A proximal shadow is analysis, not observable input.
+- Blocker: The endpoint needs finite expected weighted energy. Audit every coefficient and stopped comparison for equal histories through the preceding paid reply, including gate ties, zero capacity, last tests and remainder calls.
+- Counterevidence: A schedule fixed from the realized feedback path need not preserve conditional means. Actual reversals break direct contraction. A missing payment or a coefficient requiring future information breaks this route, not necessarily the separation.
 
 ## Paper map
 
@@ -55,7 +55,8 @@ Maintain the [manuscript and credit map](paper/adaptive-sgd/README.md). The expl
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
-|Feedback separation on the square|Pre-play laws are controls. Compare the observed-motion charge to geometric length bounds and prior proximal arguments.|[AS12 trial](experiments/burst-suffix-prediction-separation.md#review-adaptive-sgd) and [reconstruction](proofs/adaptive-separation-review.md), written only.|Does the excursion comparison already follow, or assume the tracking it must prove?|[Working result](paper/adaptive-sgd/README.md#working-result-not-a-priority-claim); challenge priority and validity before expanding.|
+|[Motion transfer](experiments/colt-square-counter-dependency-cut.md#review-adaptive-sgd)|Daniilidis et al. (3.6) prices exact tails, not noisy restarts|[Written 2](proofs/feedback-geometry.md): actual support gains telescope; one failed chunk is paid|Did any proof coefficient anticipate its own reply?|[Rule](paper/adaptive-sgd/README.md); D2 causal audit.|
+|Feedback separation on the square|Pre-play laws are controls. See the comparison above for the inherited exact-tail argument.|[AS12 trial](experiments/burst-suffix-prediction-separation.md#review-adaptive-sgd) and [reconstruction](proofs/adaptive-separation-review.md), written only.|Does the excursion comparison already follow, or assume the tracking it must prove?|[Working result](paper/adaptive-sgd/README.md#working-result-not-a-priority-claim); challenge priority and validity before expanding.|
 |No prescribed vanishing multiplier|Adaptation of Ou–Paudice–Wang, Appendix E.|[Endpoint](proofs/adaptive-endpoint.md); fixed factor first, probability one per policy.|Not one hard instance for all multipliers.|Converse supporting the same result, not independent credit.|
 
 ### last-iterate-sgd
@@ -136,7 +137,8 @@ Independent [venue-free ideation and claim map](unassigned/last-iterate-sgd.md).
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
-|[Peak-policy regret](experiments/burst-suffix-prediction-separation.md#review-colt)|Li and Li test; square-count upper|[Written 2](proofs/burst-regret.md): fixed table beats root order on the peak rule|Not an impossibility for all switches|[Draft](paper/colt/manuscript.md); test a direct all-cap proof.|
+|[All-cap proof](experiments/colt-square-counter-dependency-cut.md#review-colt)|BOLD private lists, physical program, Li and Li bounded queries|[Written 2](paper/colt/all-cap.md): one cap-blind algorithm without a peak or prior argument|Does replay use only the visible record before each decision?|Independent print reconstruction and human scope check.|
+|[Peak-policy regret](experiments/burst-suffix-prediction-separation.md#review-colt)|Li and Li test; square-count upper|[Written 2](proofs/burst-regret.md): fixed table beats root order on the peak rule|Not an impossibility for all switches|[Draft](paper/colt/manuscript.md); comparison only.|
 |[Simultaneous caps](experiments/square-print-only-theorem-recovery.md#review-colt)|BOLD lists, lagged public suffix, physical slack|[Written 2](proofs/square-counter.md): square carries replace cap advice|A loose width charge is not excess regret|[Corollary](paper/colt/manuscript.md); test actual peak-switch predictions.|
 |[Physical slack](experiments/square-anonymous-print-equivalence.md#review-colt)|BOLD free lists and the fractional chain program|[Written 2](proofs/physical-slack.md): integrated busy time and terminal holds match|The policy knows the cap|[Abstract and theorem](paper/colt/manuscript.md); test removal of advice.|
 |[Lagged policy replay](experiments/square-heading-necessity-certificate.md#review-colt)|BOLD lists and temporal chains do not price sampled publication|[Written 2](proofs/decoder-replay.md): suffix observability and bit bounds|Private plays are not public; next play can depend on marks|[Polynomial theorem](paper/colt/manuscript.md); challenge matching lower scope.|
@@ -178,7 +180,8 @@ Independent [venue-free ideation and claim map](unassigned/last-iterate-sgd.md).
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
-|[Pooled recourse](experiments/burst-suffix-prediction-separation.md#review-icalp)|Canonical bands and numeric occurrence|[Written 2](proofs/pooled-recourse.md): preserving a constant share costs too many bits|Unrestricted machines may switch answers|[Appendix Q](paper/icalp/comparison-burst.tex); test replacements under one rank allowance.|
+|[Fresh replacement](experiments/colt-square-counter-dependency-cut.md#review-icalp)|Extends pooled recourse to old-key substitutions|[Written 2](proofs/probe-replacement.md): one common reserve fails|Different probes can be incompatible|[Scope](paper/icalp/README.md); test branch-specific charges.|
+|[Pooled recourse](experiments/burst-suffix-prediction-separation.md#review-icalp)|Canonical bands and numeric occurrence|[Written 2](proofs/pooled-recourse.md): preserving a constant share costs too many bits|Unrestricted machines may switch answers|[Appendix Q](paper/icalp/comparison-burst.tex); see the replacement obstruction above.|
 |[Digital band obstruction](experiments/square-print-only-theorem-recovery.md#review-icalp)|Unrestricted digital occurrence lower bound|[Written 2](proofs/canonical-band.md): exact truncation is too costly|No general direct sum|[Appendix Q](paper/icalp/comparison-burst.tex); pool histories.|
 |[Numeric occurrence](experiments/square-anonymous-print-equivalence.md#review-icalp)|Comparison summaries do not price arbitrary codes|[Written 2](proofs/digital-occurrence.md): two cuts force simultaneous exact recovery|One legal delay, deterministic selection only|[Appendix Q](paper/icalp/comparison-burst.tex); seek matching digital upper.|
 |[Opaque selection barrier](experiments/square-heading-necessity-certificate.md#review-icalp)|Cormode–Veselý already give average comparison storage|[Written 2](proofs/comparison-burst.md): paired erasures force cubic-log peak bits|Arbitrary integer access escapes|[Appendix Q](paper/icalp/comparison-burst.tex); abandon comparison lifts.|
@@ -212,6 +215,7 @@ Use the [broader audit agenda](paper/uai/agenda.md) for new decisions. Retain th
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Adaptive price](experiments/colt-square-counter-dependency-cut.md#review-uai)|Common Walsh slices alone suggested no gain|[Written 2](proofs/clustered-audits.md): log r versus r at n squared reports|Inactive halves cluster; count alone is insufficient|[Allocation](paper/uai/README.md); test one report per private block.|
 |[Report count](experiments/burst-suffix-prediction-separation.md#review-uai)|Full Walsh family at one block|[Written 2](proofs/polynomial-audits.md): both hard prices linear in r for all polynomial common slices up to n squared|Not arbitrary half-core incidence|[Agenda](paper/uai/agenda.md); test general overlap at polynomial group count.|
 |[Precision and allocation](experiments/square-print-only-theorem-recovery.md#review-uai)|Screened blocks and simultaneous honesty|[Written 2](proofs/audit-precision.md): adaptive savings vanish at the width floor|Exponential inventory of groups|[Agenda](paper/uai/agenda.md); reduce reports.|
 |[Allocation beyond recovery](experiments/square-anonymous-print-equivalence.md#review-uai)|Gaussian arm separation is not joint interval estimation|[Written 2](proofs/screened-blocks.md): matched Walsh block phase diagram|Precision near one block, no field inference|[Agenda](paper/uai/agenda.md); locate the precision transition.|

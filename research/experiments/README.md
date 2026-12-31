@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [colt-square-counter-dependency-cut](colt-square-counter-dependency-cut.md) — All-cap proof, feedback geometry, digital replacement, audit overlap, list constant, frequency envelope and IID necessity.
+- [colt-square-counter-dependency-cut](colt-square-counter-dependency-cut.md) — All-cap proof, feedback geometry, digital replacement, audit overlap, list constant, frequency envelope and IID necessity. Pass: narrowed geometric credit, direct all-cap manuscript, incidence separation, matched list price and frequency order, fixed IID witness. Fail: common rank reserve; unrestricted question open.
 
 - [burst-suffix-prediction-separation](burst-suffix-prediction-separation.md) — COLT actual burst regret, ICML disclosure, pooled selection, audit incidence, logarithmic gate noise, exponent converse and AS12 reassessment. Pass: actual peak-policy regret, disclosure reconciliation, slow-noise frontier and AS12 separation review. Fail: pooled protection, diverging common-slice audit advantage and linear frequency exponent. See the seven reviews for scope.
 - [square-print-only-theorem-recovery](square-print-only-theorem-recovery.md) — D1 print-only reconstruction, cap adaptation, digital selection, audit precision, intermediate noise, cheap-scale density and AS11. Pass on printed logic, cap adaptation, allocation phases, power-law rescue, polynomial frequency and AS11 classification. Digital canonical-band target fails; unrestricted digital space still open.

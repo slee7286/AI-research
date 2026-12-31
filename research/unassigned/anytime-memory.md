@@ -14,6 +14,8 @@ Measure states, not just bits: different powers of $t$ can both look logarithmic
 
 ## Claim map · a separation at 90 percent coverage
 
+**31 December · [Matching frequency converse](../proofs/frequency-converse.md), written 2.** Every fixed honest machine has at most exponent $\min(1,A\sqrt c)$ for the number of dyadic indices through $J$ at which all-history peak configurations are at most $c$ times sample size (limsup in $J$, then $c$ small). Together with the construction below this pins down the square-root order. The key change is to stop an auxiliary test before copying common transition rows outside an odds band for the original laws. This localizes the graph cost without a penalty for elapsed time. The leading coefficient and the comparison with fixed-horizon estimation remain open.
+
 **31 December · [Partial score scheduling rules out a linear exponent](../proofs/square-root-frequency.md), written 2.** One deterministic public-clock machine for iid Bernoulli observations has simultaneous coverage at least $1-255/16129$ for each mean, pathwise width at most $36w_t$, and, for every fixed $0<c<1$,
 
 $$\liminf_{J\to\infty}\frac{\log(1+\#\{0\le j\le J:P_{2^j}\le c2^j\})}{\log J}\ge b\sqrt c$$
