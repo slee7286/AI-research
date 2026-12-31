@@ -341,11 +341,40 @@ Separately use the uniform $h=\lfloor C/2\rfloor$ terminal holds above. The same
 
 Apply Li and Li (v1, Appendix D.1 (19) and the final lower-bound argument of D.2, pp. 22–23). For a uniform favorite $H$, take independent entries conditional on $H$, fair except for mean $1/2-\delta$ in column $H$, where $\delta=\min(1,\sqrt{x/a})/4$. Against the all-fair law $Q$, each favorite likelihood on $k\le a$ full vectors has second moment $(1+4\delta^2)^k\le d^{1/4}$: only that column changes. Thus the expected mass on $H$ is at most $d^{-1}\mathbb E_Q\max_i\Lambda_i\le d^{-1}(\sum_i\mathbb E_Q\Lambda_i^2)^{1/2}\le d^{-3/8}<4/5$. The current loss is fresh conditional on the favorite and past, giving nonnegative expected excess over that same expert even on the other rounds. Hindsight pays no more. Hence expected regret is at least $T\delta/25\ge\min(T,L\sqrt x)/600$ since $a\le36(q+B)$.
 
-Each law is supported on feasible fixed tables. The worst expectation dominates both averages. The sum of the two truncated numerators dominates the joint truncation, proving the proposition. See the [full argument](../../proofs/many-experts.md). The favorite test is prior work. The physical certificates and transcript count are essential here. We have not established an optimal causal policy for growing $d$.
+Each law is supported on feasible fixed tables. The worst expectation dominates both averages. The sum of the two truncated numerators dominates the joint truncation, proving the proposition. See the [full argument](../../proofs/many-experts.md). The favorite test is prior work. The physical certificates and transcript count are essential here. For full publication the next proposition closes this gap. See the [causal argument and source comparisons](../../proofs/causal-entropy.md).
+
+**Proposition (many experts, full publication).** At $B=T$, for each admissible $(T,d,C)$ there is a single causal mixture policy with regret at most $\min\{T,C\sqrt{\ln d}\}$ on every table of physical cost at most $C$. Together with the first batch construction above this gives the minimax order at full publication. We do not obtain an efficient implementation for growing $d$.
+
+**Proof.** Open a fresh copy each round and publish every vector on return in label order. Under any prior on admissible joint tables, let $p_t$ be the conditional distribution of the least-index hindsight winner given the public record $\mathcal F_t$ through batch $t-1$, including empty batches. Include batch $T$ for analysis. Play $p_t$ for this prior. Since $1_{\{b_s=k\}}\ell_s$ is measurable after batch $k$, we may replace the winner's unit vector by $p_{k+1}$ in expectation against this product. Thus
+$$
+ \mathbb E R_T=\sum_s\mathbb E\langle p_s-p_{b_s+1},\ell_s\rangle
+ \le\sum_s\mathbb E\operatorname{tv}(p_{b_s+1},p_s),\qquad \operatorname{tv}(q,p)=\tfrac12\|q-p\|_1.
+$$
+Write $K(q,p)=\sum_{i:q_i>0}q_i\ln(q_i/p_i)$ and $H(p)=-\sum_{i:p_i>0}p_i\ln p_i$. Zero posterior coordinates stay zero almost surely. The charge
+$$
+ a_k=\mathbb E[K(p_{k+1},p_k)\mid\mathcal F_k]
+ =H(p_k)-\mathbb E[H(p_{k+1})\mid\mathcal F_k]
+$$
+is known before batch $k$ under the prior, and $\mathbb E\sum_k a_k\le\ln d$. We use $K(q,p)\ge2\operatorname{tv}(q,p)^2$: on the support of $p$ the function $K(p+u(q-p),p)$ starts with value and derivative zero and has second derivative $\sum_i(q_i-p_i)^2/(p_i+u(q_i-p_i))\ge\|q-p\|_1^2$ for $0\le u<1$ by Cauchy–Schwarz. Take the limit at one.
+
+Fix $s$. Put $Y_{s-1}=0$, $Y_k=K(p_{k+1},p_s)$ for $k\ge s$ and $r_k=(\varepsilon+\sum_{j=s}^k a_j)^{1/2}$, $r_{s-1}=\sqrt\varepsilon>0$. The posterior martingale property cancels the linear term involving $\ln p_s$, giving $\mathbb E[Y_k-Y_{k-1}\mid\mathcal F_k]=a_k$. Although $Y_k$ may decrease, it is nonnegative and $1/r_k$ is nonincreasing. Summation by parts, followed by conditioning, gives
+$$
+ \mathbb E\frac{Y_{b_s}}{r_{b_s}}
+ \le \mathbb E\sum_{k=s}^{b_s}\frac{Y_k-Y_{k-1}}{r_k}
+ =\mathbb E\sum_{k=s}^{b_s}\frac{a_k}{r_k}
+ \le 2\mathbb E(r_{b_s}-\sqrt\varepsilon).
+$$
+Indeed $1_{\{b_s\ge k\}}/r_k$ is known before batch $k$ for $k\ge s$, and $a_k/r_k\le2(r_k-r_{k-1})$. Cauchy–Schwarz bounds expected total variation by $[\mathbb E(Y_{b_s}/r_{b_s})\,\mathbb E r_{b_s}/2]^{1/2}\le\mathbb E r_{b_s}$. Letting $\varepsilon\downarrow0$ yields
+$$
+ \mathbb E\operatorname{tv}(p_{b_s+1},p_s)\le\mathbb E Q_s,\qquad Q_s=\left(\sum_{k=s}^{b_s}a_k\right)^{1/2}.
+$$
+This keeps the square root inside the expectation. Compare the predictable square-function estimates of Zorin-Kranich (§1.1, Lemma 1.17 and Corollaries 1.18–1.19); here the charge is conditional information about a single winner.
+
+Only now use the realized allocation. On each chain the closed intervals $[s,b_s]$ are disjoint, so $\sum_{s\in D}Q_s^2\le\sum_k a_k$. Pairing with the fractional rows and applying Cauchy–Schwarz gives $\sum_s Q_s\le UB(S)\sqrt{\sum_k a_k}$ pathwise. Averaging costs at most $C\sqrt{\ln d}$. The same finite minimax argument as for two experts applies: the rows now specify one of $d$ actions at every public record, and the publisher is fixed. Presample each prior response at all records, with arbitrary choices on null records. One lottery then works for all tables. As the records do not depend on play, using its action marginals at each record gives a deterministic mixture policy with the same losses in expectation. Finally regret never exceeds $T$. $\square$
 
 ## AI usage (draft for author review)
 
-For the many-expert extension, Hermes with gpt-6.3-astra was asked to test the saturated lower bound in the same transcript model. It drafted the batch construction and adapted a published likelihood argument. AI review reconstructed the cap, predictable counting and comparator bounds and checked the original full-vector test. The extension is a lower bound only.
+For the many-expert extension, Hermes with gpt-6.3-astra was asked to test the saturated lower bound in the same transcript model. It drafted the batch construction and adapted a published likelihood argument. AI review reconstructed the cap, predictable counting and comparator bounds and checked the original full-vector test. For the full-publication upper bound, Hermes with gpt-6.3-astra was prompted to check whether conflicting requirements on identical histories obstruct a causal reduction to the physical chain bound. It derived and drafted the stopped entropy argument and checked variants. An AI integrator reconstructed the predictable weighting and independently checked the minimax step by separation. These are not human or formal checks.
 
 AI assistance extended to the research and proofs, not just prose. In the local replay audit, Hermes using gpt-6.3-astra was prompted to work from the fixed policy, reconstruct each predictor from its timed observations, seek indistinguishable histories requiring different decisions, and check the batch, budget and computation bounds. This produced candidate derivations, a finite stress test and manuscript text. An AI integrator separately traced dependencies, rederived the regret charges by issuing label, compared the primary sources and edited the proof. Neither the test nor agreement between these readings verifies the theorem. Before submission the authors must reconcile earlier and later uses, prompting, substantive human guidance, verification and responsibility. This is not an attestation that these checks are complete.
 

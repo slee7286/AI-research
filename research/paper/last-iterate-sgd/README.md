@@ -1,6 +1,8 @@
 # A Sharp Summability Criterion for Almost-Sure Last-Iterate Convergence of Projected SGD
 
-**31 December · [anonymous candidate rejected](anonymous-audit.md).** Last main word on p. 5, both quantifier orders retained, but disclosure after references violates the example paper's stricter rule. Use the intersection of the call, author policy and template, not the permissive placement in the earlier credit note alone. No corrected print. Do not use the rejected file as the referral. Source order and author approval remain open.
+**31 December · [D1 placement certificate](placement-certificate.md), comparative pass.** Keep the failed print below. The same test rejects the disclosure after References and accepts one byte-preserving move to just before the bibliography. The numbered account of AI-assisted proof work stays in main. The proof and public credit record stand, including both fixed-witness orders and the short sufficiency comparisons. Vural et al. Theorem 6 controls an expected average, not this objective at the last query. No priority inference. Audit only the certified order next; neither corrected layout nor author or specialist approval exists here. Keep the map-only referral separate.
+
+**31 December · [anonymous candidate rejected](anonymous-audit.md).** Last main word on p. 5, both quantifier orders retained, but disclosure after references violates the example paper's stricter rule. Use the intersection of the call, author policy and template, not the permissive placement in the earlier credit note alone. No corrected print. Do not use the rejected file as the referral. At rejection, source order and author approval were open.
 
 **31 December · human review required.** [Public passage and AI-use record](public-contribution.md). The joint source lacks the final disclosure and impact sections. Keep it separate from the referral. Check contributions personally before approving any wording.
 

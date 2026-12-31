@@ -1,5 +1,11 @@
 # Group calibration with a fixed audit budget · UAI
 
+**31 December · [Minimax allocation for growing groups](../../proofs/uniform-fractions.md), written 2.** On the [common benchmark](agenda.md), require two memberships for each missing label and $0<a_i=\epsilon h_i\le m_i/8$ (here $a_i$ denotes count tolerance). For positive error shares totaling at most .1 set $f_i=\min(1,m_i\log(1/\alpha_i)/a_i^2)$. At 90% joint coverage, worst expected maximum width at most $\epsilon$ in the minimax sense costs, to universal factors,
+
+$$B_U\asymp M\inf_\alpha\max_i f_i,\qquad B_A\asymp B_N\asymp\inf_\alpha\sum_i m_i f_i.$$
+
+Uniform sampling must match the largest required sampling fraction. A targeted design buys local counts, with no order gain from adaptation under these hypotheses. Optimize shares separately. Uniform cost reaches census order as the root of $\sum_i\exp(-\lambda a_i^2/m_i)=.1$ reaches constant scale. This is not exact census. The next distinction is how many labels may remain unseen, not which special interval to use. The total-cost comparison is inherited; the maximum-fraction result uses coordinate tests before summing and covers all honest reports. The three-group example below illustrates the price, not the theorem's scope.
+
 **31 December · [Sharp cost of uniform allocation](../../proofs/uniform-audit-penalty.md), written 2.** Optimize over all reports in both designs. For three groups, missing cell sizes $x<y<z$ on pairs 12,13,23 and full sizes $i m_i$, let $s=x+y$, $M=x+y+z$, $t=\epsilon^{-2}$ with $0<\epsilon\le1/24$. At simultaneous 90% coverage, paying for distinct people, the budgets for worst expected maximum width at most $\epsilon$ are
 
 $$B_N\asymp\min(M,t),\qquad B_U\asymp M\min(1,t/s).$$

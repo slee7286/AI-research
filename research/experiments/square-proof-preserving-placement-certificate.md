@@ -140,3 +140,159 @@ Fail: Prove an incompatibility for every such construction, including summabilit
 Stop: Stop on construction, obstruction or first missing compatibility step. No AS06, unrestricted impossibility or rate conclusion.
 
 ## Outcomes
+
+## Review: last-iterate-sgd
+
+**PASS · comparative.** D1 source only. Disclosure after References fails the stricter 2027 example. Moving that block once before the bibliography satisfies the intersection and recovers both controls exactly. Advance to print audit, not clearance.
+
+**Independent check.** My independent anonymous root walk found References at 147 before disclosure 156, then disclosure 147 before References 149. I reversed the splice, matched joint bytes and checked all-query crossings, fixed witnesses, target switch and primary credit. [Argument, scope and primary comparisons](../paper/last-iterate-sgd/placement-certificate.md).
+
+A permissive policy alone admits the negative. The example does not. The anonymous style activates the unnumbered heading through natbib, not a literal section command. Only the exact block order in the certificate passed; no candidate was typeset.
+
+**ICML handoff.**
+
+1. Established? Written level 2 unchanged. Deterministic finite nonnegative horizon-free steps, Euclidean projection onto the unit square from (1,0), globally convex 1-Lipschitz objective, pre-response conditional global subgradient and raw second moment at most two at each query. For positive nondecreasing L with L_n/n eventually nonincreasing to zero, finite sum of 1/(n L_n) characterizes attainable almost-sure big-O and little-o at (L_n/n)^(1/4), per instance. For divergent mass each schedule has one fixed instance of almost-sure infinite normalized limsup. Fix the schedule first and some admissible finite-mass profile and one fixed instance also have that event. No adaptive assertion.
+2. Demonstrably original? No priority finding. Preserve joint synthesis and fixed-witness converse as candidate contribution, not independent novelty for a short upper deduction. The reviewed map traces Asi–Duchi v2 Lemmas 3.1 and 3.3, OPW v1 Appendix B and the reverse argument to the approved editions. Vural et al., COLT 2022, Theorems 6 and 9, align in part on moments but not output, probability or fixed-instance quantifiers.
+3. Strongest objection? Even the converse may be considered a short assembly of existing ingredients. The switch of target and the simultaneous witness, not a separate hard function per horizon, must withstand that objection. Good typography alone cannot answer it.
+4. Highest value? Try to falsify one certified artifact in print before the Jan 5 evidence gate. A missed order or unreadable binder would still stop the manuscript. Keep the map-only referral separate and preserve the prior negative.
+5. Better than consolidation? No. This is consolidation. Protect Jan 10 dependencies and specialist review, Jan 12 readiness, Jan 14 at 23:59 AoE title, abstract and authors, Jan 17 audit, Jan 20 handoff and Jan 22 paper. Human checks remain for profile activation and completeness including affiliations and publications, contributions, responsibility and consent. No contact, attestation or submission.
+
+**Limits and reversal.** No print, priority, formal or specialist verdict. Asi and Duchi v2 and OPW v1 make the upper implication short. Vural et al. Theorem 6 controls an expected average, not this last query. Reopen for a conflicting instruction, a missed active reference or scope change, an unsupported contribution statement or a verified prior implication.
+
+**Impact.** Add a source certificate and advance D1 to reserved artifact audit. Preserve rejected file, joint mathematics, contribution record and separate map-only referral. Hermes gpt-6.3-astra worker and AI integrator: worker traced the example and proofs; integrator checked official rules, anonymous branch, contribution record, exact source permutation and inverse. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 721.068 s; 2167068 input, 32521 output, 1988094 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches by researcher: 2. No worker web calls. Zero consecutive stagnant turns after this decision.
+
+**Unstarted.** D1: Does one anonymous artifact from the certified source order preserve both theorem orders and credit in print within the ICML main-text limit? Before rendering, pin the kit and rule intersection and verify the source digest. Audit one print in both directions for readability, page boundaries, references, disclosure, anonymity, all-query and fixed-witness dependencies.
+
+## Review: colt
+
+**PASS · proof, written 2.** At full publication one causal mixture achieves min(T,C sqrt(ln d)) on the entire cap class. The inherited block law matches within factor 12. A future-dependent row optimizer is not necessary.
+
+**Independent check.** I checked the fork, entropy increment through the returning batch and Abel weights before it, then derived minimax independently by convex separation of fixed-record regrets. I rechecked the bit strings and cap including saturation. [Argument, scope and primary comparisons](../proofs/causal-entropy.md).
+
+The indistinguishable prefix defeats a particular known-graph implementation but not all causal policies. Conditional KL costs, not realized shifts, are predictable. Publication must not depend on past play. Neither a new scalar lower bound nor a polynomial response is claimed.
+
+For all integers T at least 256 and d at least 2 and real 2 sqrt(T) through T caps C, one policy has regret at most D=min(T,C sqrt(ln d)) for every legal table; each policy incurs at least D/12 in expectation on some table. Fixed binary vector losses and integer returns after play through T; physical UB at most C; B=T, public vector publication and mixtures. No future dates supplied.
+
+Gatmiry and Schneider 2407.00571v1 section 3.2 Algorithm 1 uses the temporal graph. many-experts.md:16–28 supplies the lower law, not a causal upper.
+
+**Limits and reversal.** Existence, not polynomial time, partial sharing or adaptive tables. Known-graph chain credit retained. A hidden action dependence of the record, a nonpredictable weight, or a violation of the chain inequality on a legal table reopens the proof.
+
+**Impact.** Insert endpoint theorem and proof in the COLT draft, with AI attribution and a separate full derivation. Preserve the two-expert scope elsewhere. Hermes gpt-6.3-astra worker and AI integrator: worker developed posterior localization and drafted the proposition; integrator reconstructed timing, separation and lower control. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 389.747 s; 1048276 input, 17018 output, 939745 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches by researcher: 5. No worker web calls. Zero consecutive stagnant turns after this decision.
+
+**Unstarted.** Can a polynomial-time causal policy attain the many-expert rate under full publication without a table enumeration? Specify a computable response at public histories and audit its accumulated approximation error, runtime and dependence on future dates.
+
+## Review: icalp
+
+**PASS · proof, written 2.** A reverse ledger verifies the two-thirds delay extension for forward two-key ranks. A stale snapshot can point at a deleted end, but current routing and one outstanding transfer pay the discrepancy.
+
+**Independent check.** I traced the last original input through a suspended vector and the pre-deletion split, checked aligned dyadic ends, the burst counts, propagation constants and simultaneous residents. The simplification that snapshot ends remain current fails. [Argument, scope and primary comparisons](../proofs/strip-replay.md).
+
+A sleeping snapshot genuinely becomes stale in the burst. Requiring it to stay current would reject a valid rule. Routing rechecks destinations; the outstanding vector is charged separately. The ordered step is rederived, not a fresh verification of the DGIM edition. Initial prefixed lookup missed the flat copy; verified CKMS against the pin. Blocked inline arithmetic probes were replaced by saved arithmetic checks.
+
+For every sufficiently large W and known integer L from 1 through 2^((log2 W)^(2/3)), there is a deterministic one-pass O(log² W) peak-bit algorithm with error at most 65/1024 times each completed-window forward rank, including zero. At most W two-key records; integer event and arrival times s and a with 1 ≤ s ≤ a ≤ min(s+L,2W+L); after arrivals at t from W+L through 2W+L, query (t-L-W,t-L]. No output readback.
+
+strip-extension.tex:4–10,54–110 states the strengthening. CKMS PODS 2006 Lemma 1 and Theorem 3 bound rank uncertainty and nodes, not this moving-cut peak.
+
+**Limits and reversal.** Only the written extension. No inverse quantile selection, matching lower, general universe, time guarantee or transfer of old PDF checks. STACS comparison open. Reopen on a missed strip change, live split, stale destination, duplicate transient, or a sharper applicable primary result.
+
+**Impact.** Add proof ledger and scope note to ICALP. Keep the old root and separate extension immutable pending source integration. Hermes gpt-6.3-astra worker and AI integrator: worker derived the reverse ledger and burst; integrator reconstructed peak, constants and window assembly. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 546.658 s; 1215947 input, 24398 output, 1099740 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches by researcher: 2. No worker web calls. Zero consecutive stagnant turns after this decision.
+
+**Unstarted.** Can one integrated source state the two-thirds delay theorem without retaining a hidden square-root restriction? Build one source candidate and trace every changed abstract and theorem dependency backwards through strip events, transients, window assembly and the old root.
+
+## Review: uai
+
+**PASS · proof, written 2.** For arbitrary numbers of groups with two memberships per missing label, uniform minimax budget is of order M times the optimal maximum capped fraction. Targeted and adaptive budgets instead scale as optimized total local cost. Their ratio quantifies the allocation penalty.
+
+**Independent check.** I checked the two alternative cut priors, disjoint singleton errors, equality at the decoding threshold, censored supports including small cells, and both hit-count tails without conditioning on simultaneous counts. [Argument, scope and primary comparisons](../proofs/uniform-fractions.md).
+
+A report may make all its errors on a common event. Marginal errors need not sum to the familywise target. Use disjoint single-flip errors from each cut side instead. Keep the same rule on the two priors and only use fixed exposure for U. This addresses the agenda rather than a procedure-specific width.
+
+For every eligible cohort let H minimize the maximum f_i and F minimize the sum m_i f_i over positive shares totaling at most .1, with f_i=min(1,m_i log(1/share_i)/a_i²). Then MH/1280000 ≤ B_U ≤ 33MH and F/2560000 ≤ B_A ≤ B_N ≤ 3F. Known group incidence, scores and observed labels; M fixed missing bits each in two groups; positive a_i = epsilon h_i ≤ m_i/8. Joint 90 percent coverage on each completion and worst expected maximum width at most epsilon in the minimax sense. Distinct hard budget.
+
+two-incidences.md:13–27 gives a total-cost test. Blais and Brody CCC 2019 Lemma 16 does not give the uniform coordinate exposure for shared finite labels.
+
+**Limits and reversal.** Fixed confidence, two memberships, small tolerances. Census order is not exact census. No new adaptive advantage or arbitrary-incidence claim. Reopen if a valid rule escapes the joint spending vector, censoring loses support, or a uniform tail fails on a fixed completion.
+
+**Impact.** Promote the growing-group minimax and allocation comparison to the UAI dossier and proof map. Do not specialize the agenda to one estimator. Hermes gpt-6.3-astra worker and AI integrator: worker derived maximum-fraction characterization and reconstructed targeted benchmark; integrator checked risk, testing and allocation constants. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 362.945 s; 949250 input, 16202 output, 846471 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches by researcher: 3. No worker web calls. Zero consecutive stagnant turns after this decision.
+
+**Unstarted.** How many labels may remain unaudited under uniform allocation just inside the census-order phase? Compare M minus optimal uniform budget to M a²/(m log K) via simultaneous uncertainty in the unseen complement; test matching achievable and necessary deficits.
+
+## Review: reward-blind-rl
+
+**PASS · proof, written 2.** For three actions, contrast transfer has cutoff 3 epsilon/2. Squared positive slack gives the blind coefficient, with targeted coefficient one on both sides. A common mixed decision, not three independent tests, preserves the cutoff.
+
+**Independent check.** I derived the safe output by the projection inequality against each vertex. I checked ties, zero weights, the count transform and a strict perturbed alternative chosen using only null expectations, including mixed outputs and all later sampling. [Argument, scope and primary comparisons](../proofs/three-actions.md).
+
+A pure tie break cannot use the full transfer radius. The projection argument saves the diagonal. A strict shift before taking the numerical limit avoids a false lower bound at equality. Do not union over tasks or identify an exact residual budget by subtraction.
+
+For every finite K at least 2 and known pseudometric d, let rho maximize over blind distributions the minimum column mean of squared positive parts of 1-d(i,j)/(1.5 epsilon). With L=epsilon^-2 log(1/delta), m+n rho ≥ 4L suffices and m+n rho ≥ 5L/108 is necessary. Contrast-Lipschitz Bernoulli branches, three actions, n blind and m targeted episodes, task and table fixed before draws, mixed policy allowed, epsilon in (0,1/16], delta in (0,.1].
+
+metric-frontier.md:21–54 treats two actions. Li et al. 2305.10282v1 Theorem 1 treats historical behavior and reward-agnostic collection, not designed then task-directed budgets.
+
+**Limits and reversal.** Fixed-task branch experiment; not an arbitrary MDP or exact residual cost near cancellation. Growing number of actions unresolved. Reopen if a valid contrast table breaks the common decision or an adaptive policy defeats the null likelihood calculation.
+
+**Impact.** Add three-action frontier and limitations to the independent venue-neutral RL claim map. Hermes gpt-6.3-astra worker and AI integrator: worker designed the threshold rule and cone tests; integrator checked the projection dual, divergence constants and comparators. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 387.016 s; 865495 input, 17223 output, 770982 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches by researcher: 4. No worker web calls. Zero consecutive stagnant turns after this decision.
+
+**Unstarted.** Does a deterministic schedule of blind branch visits preserve the three-action minimax frontier uniformly in the task geometry? Test simultaneous integer allocation against the worst column, including rare columns near the cutoff, and challenge it with a null exposure lower bound.
+
+## Review: anytime-memory
+
+**FAIL · counterexample, written 2.** The proposed eventual divergence is false. One public-clock Bernoulli confidence sequence with width multiplier 36 has P_n L_n/n bounded on an unbounded subsequence. Infinitely often linear peaks remain necessary.
+
+**Independent check.** I reconstructed the pathwise last-passing-group guarantee, modulo range and total error 159/4064. I charged the held label, residue, transient and every earlier epoch at the exceptional endpoints. [Argument, scope and primary comparisons](../proofs/rare-refresh.md).
+
+Atypical endpoints do not refute linear peaks infinitely often. Crediting only persistent registers would be unsafe; offset verification needs bounded additional phases even during display. Inline computation restrictions were respected; finite checks support but do not replace the construction.
+
+There exists one deterministic machine for all Bernoulli parameters with simultaneous coverage at least 1-159/4064, pathwise widths at most 36 min(1,sqrt(L_t/t)) and P_n L_n/n bounded along n=2^(2^(16·4^k)+2k)-1 for every k at least 8. Independent Bernoulli inputs, free public time, no horizon or output readback, L_t=log(e+log t)+log 10, peak configurations through t including reporting and updates.
+
+sparse-peaks.md:5–43 dilutes P_n/n only. Wu, Wang and Deng 2610.39540v1 Appendix A Lemma A.3 uses a clocked test, not this simultaneous Bernoulli display.
+
+**Limits and reversal.** Rare endpoints only. No sublinear bound at all horizons or sharp lower envelope. Requires time-dependent maps. Reopen if offset wrap is possible on the good event, acceptance biases the error beyond the bound, or a hidden clock or joint state increases the peak.
+
+**Impact.** Retire eventual divergence in the venue-free memory dossier. Preserve the separate linear peaks and fixed-horizon comparisons. Hermes gpt-6.3-astra worker and AI integrator: worker constructed grouped refreshes; integrator checked selection, coverage, width and storage. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 303.867 s; 876071 input, 12595 output, 773974 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches by researcher: 3. No worker web calls. Zero consecutive stagnant turns after this decision.
+
+**Unstarted.** Does every valid public-clock machine have strictly positive liminf of P_n L_n/n? Test the cost of a single refinement against repeated narrow counters and the available sample time. Charge all earlier layers without assuming steady refresh frequency.
+
+## Review: adaptive-sgd
+
+**FAIL · proof, written 2.** AS05: compulsory travel charges on a single nested horizontal objective are summable even with perfect prefix coupling. Retire this method of forcing divergent energy, not the feedback question.
+
+**Independent check.** I charged both sides of each sublevel difference on the actual run, checked clipping, jumps and flat minimizers, and compared with a second supporting-line integral bound. A coupling cannot change an empty event. [Argument, scope and primary comparisons](../proofs/nested-travel.md).
+
+The changing AS04 objectives cannot be restarted on one path. Even granting every proposed start and both sides leaves finite charges. The obstruction applies before statistical coupling; energy may still diverge for other reasons. AS05 only, fifth slot upon verification. Act on the AS04 reassessment: redirect to policies, preserving AS08 and AS12 checkpoints.
+
+For every eligible objective, schedule of doubling or slower-frequency blocks and actual path, the sum from index r at least two of d_j² B_j²/(s_j² log(e+N_j)) is at most 1/(c² log(e+N_r)), with B_j denoting the target at N_j. Fixed convex 1-Lipschitz horizontal loss, predictable scalar steps, fresh signs; successive nested A B_j sublevels, compulsory intervals of length d_j with slope cap s_j and drop at least c B_j, A,c positive fixed.
+
+block-travel.md gives AS04 costs from specified starts, not repeated obligations. OPW 2611.24151v1 Theorem 4.1 treats smaller scales, not this accumulation.
+
+**Limits and reversal.** Not an upper bound on actual energy or a lower bound against unrestricted feedback. No ICML core result. Reopen for a genuine required displacement outside the charged strips under these binders or a defect in the drop inequality.
+
+**Impact.** Record AS05 once on verification in the separate unassigned dossier; change direction to AS06 probes, not further nesting. Hermes gpt-6.3-astra worker and AI integrator: worker found the geometry obstruction and integral cross-check; integrator checked endpoint and quantifier logic against AS04. No human or formal verification.
+
+**Resources.** Local CPU only, no paid compute. Worker duration 308.895 s; 819850 input, 13611 output, 729247 cache read, 0 cache write tokens. CPU minutes, peak scratch, integrator tokens, billing and quota unknown. Local PMLR searches by researcher: 4. No worker web calls. Zero consecutive stagnant turns after this decision.
+
+**Unstarted.** D6: AS06 Can zero-step probing and sparse movements achieve dyadic terminal accuracy with finite normalized energy on the horizontal sign family? Test one predictable horizon-free rule on inherited states against every allowed loss and kernel. Count probe information and all movement energy.
+
+## Integration and routing
+
+One production launch at `deccbaa594ed0168396bf92b1030668f53de011b`. All seven gpt-6.3-astra runs overlapped for 303763 ms by recorded endpoints. I checked the assignments, plans, supporting evidence, reports, input order, receipt and event integrity, and 36 staged source entries including repeated editions. Worker evidence digest `d7398b40f9626c34ee3497441bf2c6d76774326ef206c03136706dabcab06c30`. The linked proof and comparison records preserve the researchers’ mathematical contributions, edited and independently challenged by the AI integrator. None is formal, human or specialist approval. No blind escalation, parked route revived, completed measurement repeated or successor tested.
+
+**Discovery.** See the registered public queries and source pins above and the linked proof records for the edition, theorem, proof and hypothesis comparisons. Read primary passages twice, using separate text orders where needed. Group editions of one work (including Gatmiry–Schneider and the Zhou copies); do not count separate routes as corroboration. Vural et al. is a newly verified comparison from an existing planning lead, not a new discovery from broad search. No new verified aligned work from screening. Broader priority unresolved. Do not infer absence from inaccessible sources, including the held ICLR and STACS comparisons. For any reversal require the actual aligned version and proof.
+
+14 local queries followed by 11 OpenAlex papersearch requests (33 rows, no provider failure); 23 additional worker local searches, no worker web, 8075525 worker tokens. Previous trial: 15 plus 24 local, 11 OpenAlex for 33 rows, no worker web, 9356530 worker tokens. Favor direct checks of competing primary arguments over repeated broad hits. Parent usage, billed cost and quota unknown; advisory discovery and usage separate.
+
+**Transfer.** The COLT proof pairs random physical intervals with predictable charges before averaging. RL also avoids substituting expected counts inside a tail, while UAI can use constant coordinate exposure only because the design is uniform. These are different information constraints, not one imported lemma. Both streaming audits count states during a change, not just afterward. In both SGD projects the same trajectory must support every claimed violation. The fixed core witness is not a feedback result; the new geometry obstruction cannot be counted there.
+
+**Routing.** Five passes, two substantive negative answers. No project is stagnant. Keep D1 first because of evidence slack, not a priority claim. Protect COLT scope and credit review now and Jan 12 evidence before Jan 19 writing and Jan 29 deadline: the many-expert endpoint is more significant than incremental constants but warrants hostile proof review. Integrate ICALP's checked extension before widening the scope; Jan 6 scope, Jan 21 evidence and Feb 10 deadline. UAI now has a general comparison within two memberships. Test practical scope Jan 12 and protect Feb 4 evidence and Feb 26 deadline. None is submission-ready here. Keep the three exploratory dossiers unassigned. RL has a clear information tradeoff but restricted dynamics; memory has a real quantifier separation, not an all-time improvement. Drop nested travel as an accumulation strategy; require a feedback-specific contribution. All proposals remain unstarted.
