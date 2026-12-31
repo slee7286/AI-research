@@ -264,9 +264,10 @@ def select(tx: Transition, search: Invocation | None) -> Record:
         stage = previous
     if search is None:
         briefs = result['team']['evidence']['projects'] if 'team' in result else None
+        previous_owner = portfolio.icml_for(result, tx.plan.raw) == publication.PREVIOUS_ICML_ID
         response = committee.select(journal, stage + "\n" + context, frozen, list(result["next_papers"]),
                                     lambda row: candidate(dict(row, **inputs)), stalled=committee.redirects(result),
-                                    briefs=briefs)
+                                    briefs=briefs, previous=previous_owner)
     else:
         # Offline integration fixtures exercise the legacy single-planner contract.
         response = journal.run("planner", context, lambda _: search(context),

@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 from . import publication, roster
-from .common import ROOT, local, need
+from .common import ROOT, local, need, sha
 from .gitops import git
 from .models import Portfolio, Record, SLUG, study, text
 
@@ -16,8 +16,8 @@ def paper_ids(plan: bytes, *, fixed: bool = False, known: set[str] | None = None
     if not rows:
         # The existing ICML plan predates labels. Never rewrite its frozen bytes.
         if fixed and known is not None:
-            need(publication.ICML_ID in known, 'missing frozen ICML project')
-        return [publication.ICML_ID] if fixed else []
+            need(publication.PREVIOUS_ICML_ID in known, 'missing frozen ICML project')
+        return [publication.PREVIOUS_ICML_ID] if fixed else []
     ids: list[str] = rows[0].strip().split(", ")
     need(len(rows) == 1 and all(re.fullmatch(SLUG, p) for p in ids)
          and len(ids) == len(set(ids)), "invalid frozen paper IDs")
@@ -27,26 +27,53 @@ def paper_ids(plan: bytes, *, fixed: bool = False, known: set[str] | None = None
 
 
 def active_papers(lab: Path, plan: bytes, *, root: Path = ROOT) -> list[str]:
-    known = set(publication.TRACKS)
-    if local(lab / roster.CONFIG).exists():
-        known.update(roster.load(lab))
+    # A checkout without a roster predates the configurable team.
+    owner, projects = (roster.configured(lab) if local(lab / roster.CONFIG).exists()
+                       else (publication.PREVIOUS_ICML_ID, {}))
+    known = set(publication.tracks(owner)) | set(projects)
+    if not paper_ids(plan):
+        known.add(publication.PREVIOUS_ICML_ID)
     return paper_ids(plan, fixed=lab == root / "research", known=known)
 
 
 def check_manuscripts(lab: Path, *, root: Path = ROOT) -> None:
     if lab != root / "research":
         return
+    config = local(lab / roster.CONFIG)
+    owner = roster.configured(lab)[0] if config.exists() else publication.PREVIOUS_ICML_ID
     folder = local(lab / "paper")
     if folder.exists():
         for path in folder.iterdir():
             if path.name == "README.md" and local(path).is_file():
                 continue
-            need(path.name in publication.TRACKS and local(path).is_dir(),
+            if owner == publication.ICML_ID and path.name == publication.PREVIOUS_ICML_ID:
+                # Historical citations point here. Permit only the frozen flat archive,
+                # not a fifth manuscript or an alternative destination for new grades.
+                need(local(path).is_dir(), "expected historical manuscript directory")
+                files = sorted(path.iterdir())
+                need(all(local(p).is_file() for p in files), "unexpected historical manuscript entry")
+                digest = sha(b''.join(p.name.encode() + b'\0' + sha(p.read_bytes()).encode() for p in files))
+                need(digest == '8da030af5d6b880ce382fa61760715fb446d19f100c7589bc8e19630f3059514',
+                     "changed historical manuscript; use the unassigned dossier")
+                continue
+            need(path.name in publication.tracks(owner) and local(path).is_dir(),
                  "put manuscript material under a conference track; use unassigned/ for exploratory projects")
 
 
-def validate_portfolio(result: Record, before: bytes, *, required: bool = False) -> None:
-    known = set(publication.TRACKS)
+def icml_for(result: Record, before: bytes) -> str:
+    if mode := roster.mode(result):
+        return roster.owner(result[mode]['evidence'])
+    # The only historical unlabelled study predates the team and the transfer.
+    return publication.ICML_ID if paper_ids(before) else publication.PREVIOUS_ICML_ID
+
+
+def validate_portfolio(result: Record, before: bytes, *, required: bool = False, archived: bool = False) -> None:
+    owner = icml_for(result, before)
+    if archived and not roster.mode(result) and any(
+            isinstance(result.get(field), dict) and publication.PREVIOUS_ICML_ID in result[field]
+            for field in ('stalled_turns', 'next_papers', 'deadlocks', 'reopened')):
+        owner = publication.PREVIOUS_ICML_ID
+    known = set(publication.tracks(owner))
     if roster.mode(result) == 'team':
         known = set(roster.topics(result['team']['evidence']['projects']))
     frozen = paper_ids(before, fixed=required, known=known)
@@ -114,9 +141,10 @@ def review_backlog(notes: str, before: bytes, result: Record, *,
     prefix = f"- [{name}](experiments/{name}.md) — "
     rows = [line for line in log if line.startswith(prefix)]
     tag = "deferred"
-    if publication.ICML_ID in result.get("stalled_turns", {}):
+    owner = icml_for(result, before)
+    if owner in result.get("stalled_turns", {}):
         header = before.decode().partition("## One bounded goal")[0]
-        frozen = re.search(rf"^- {publication.ICML_ID}: (D[1-9]): ", header, re.M)
+        frozen = re.search(rf"^- {owner}: (D[1-9]): ", header, re.M)
         tag = frozen[1] if frozen else r"D[1-9]"  # Pre-backlog plans have no direction.
     need(len(rows) == 1 and re.fullmatch(tag + r": \S.*", rows[0][len(prefix):]),
          f"update the ICML cycle log once for {name} ({tag}) before grading")
@@ -128,6 +156,6 @@ def review_backlog(notes: str, before: bytes, result: Record, *,
             # The initial log may include instructions and an unkeyed baseline.
             prior = [line for line in log if not line.startswith("- [")]
         need(log == prior + rows, f"only append the {name} entry to the ICML cycle log")
-    if publication.ICML_ID in result.get("next_papers", {}):
-        need(question != "hold" and result["next_papers"][publication.ICML_ID] == question,
-             "copy the reviewed Next ICML question into next_papers for last-iterate-sgd")
+    if owner in result.get("next_papers", {}):
+        need(question != "hold" and result["next_papers"][owner] == question,
+             f"copy the reviewed Next ICML question into next_papers for {owner}")

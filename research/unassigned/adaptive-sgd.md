@@ -1,5 +1,7 @@
 # Does feedback improve the almost-sure last iterate of SGD?
 
+**Archive only.** For new research use the [adaptive SGD ICML manuscript and claim map](../paper/adaptive-sgd/README.md) and the [current backlog](../icml-backlog.md). The twelve decisions and reassessments below remain evidence. Their venue, scheduling, credit-routing and authorization instructions applied to that completed allocation only. Both SGD projects now participate normally with independent decisions and attribution.
+
 **Project:** `adaptive-sgd` · **Venue:** Unassigned · **Allocation:** 12 dedicated SGD cycles, AS01–AS12. This is a research agenda, not twelve registrations or results.
 
 ## The mathematical question

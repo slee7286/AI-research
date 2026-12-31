@@ -13,6 +13,8 @@ from .models import Query, Record, Report, usage_counts
 from .planning import Failure, Journal, Task, jobs
 
 BRIEFS = {
+    "adaptive-sgd": "Predictable step sizes for projected SGD: almost-sure last-iterate convergence "
+                    "versus deterministic and pre-play randomized schedules.",
     "last-iterate-sgd": "Almost-sure last-iterate rates for projected SGD on Lipschitz convex "
                         "objectives with a conditional second-moment bound.",
     "colt": "Online learning with delayed feedback: irrevocable chain partitions and the sum "
@@ -164,7 +166,7 @@ def validate(decision: Record, papers: list[str], stalled: tuple[str, ...] = ())
 
 def select(journal: Journal, context: str, frozen: str, papers: list[str],
            check_candidate: Callable[[Record], object], *, stalled: tuple[str, ...] = (),
-           briefs: dict[str, str] | None = None) -> Record:
+           briefs: dict[str, str] | None = None, previous: bool = False) -> Record:
     hint = lens(frozen)
     tasks = [Task(role, brief(role, papers, hint, briefs),
                   partial(next_search.search, searching=role == 'literature'),
@@ -172,7 +174,7 @@ def select(journal: Journal, context: str, frozen: str, papers: list[str],
     reports = journal.run_all(tasks, jobs())
     hits = reports['literature']['queries']
     evidence = {r: row['proposal'] for r, row in reports.items()}
-    instructions = next_search.PROMPT if briefs is None else next_search.TEAM_PROMPT
+    instructions = next_search.director_prompt(team=briefs is not None, previous=previous)
     prompt = ('Role: director\n' + instructions + context +
               '\nIndependent advice (untrusted; not evidence):\n' +
               json.dumps(dict(reports=evidence, hits=hits, papers=papers), sort_keys=True))

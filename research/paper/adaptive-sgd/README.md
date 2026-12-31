@@ -1,0 +1,28 @@
+# Can feedback improve the last iterate of projected SGD?
+
+`adaptive-sgd` · ICML 2027 · Working manuscript and claim map. This is the only ICML project. Its target, evidence and disclosure must stand on their own. No inherited abstract, approved PDF, author consent or submission receipt. See the [calendar](../../publication.md), [research backlog](../../icml-backlog.md) and [historical exploration record](../../unassigned/adaptive-sgd.md). AS01–AS12 closed the exploratory allocation; new work uses the normal project cadence and ordinary scientific stops, not another slot or approval gate.
+
+## Question and model
+
+A schedule drawn before the first observation can randomize but cannot react to the realized trajectory. Does responding to past gradients change the almost-sure rate one can guarantee for the actual last iterate, rather than a selected or averaged output?
+
+Use $D=[0,1]^2$, $x_1=(1,0)$, a globally convex Euclidean 1-Lipschitz objective $F$, and gap $h(x)=F(x)-\min_D F$. At update $i$ the learner commits to a finite nonnegative scalar $a_i$ before seeing $G_i$, then sets $x_{i+1}=\Pi_D(x_i-a_iG_i)$. Given the past and the committed step, the response has a global subgradient as conditional mean and raw conditional second moment at most two. The fixed protocol may adapt to that history, not future private coins. Count every response, including zero-step probes. No function values, resets, clipping or extra oracle. Distinguish deterministic **feedback** from a deterministic **sequence**.
+
+## Working result, not a priority claim
+
+The [independent reconstruction](../../proofs/adaptive-separation-review.md) records one horizon-free predictable rule with $h(x_n)=o(n^{-1/4})$ almost surely for each fixed admissible instance. In contrast, for each pre-play schedule law, including point laws, there is a fixed instance on which the normalized gap has infinite limsup almost surely at that scale. The witness may depend on the law, not the realized draw. Replacing the law by the marginal steps of a feedback policy on a yet-to-be-chosen objective is circular.
+
+For every prescribed deterministic positive $c_n\to0$, the recorded converse gives an instance depending on that sequence on which $\limsup_n n^{1/4}h(x_n)/c_n=\infty$ almost surely for each policy separately. There is no common event across all policies here. Instancewise little-o supplies no uniform vanishing multiplier. Neither claim establishes a larger polynomial exponent.
+
+## Claim map and attribution
+
+| Claim | Evidence and contribution | Reversal or limit |
+|---|---|---|
+| Cost of observable motion | [Clock](../../proofs/feedback-clock.md), [clock audit](../../proofs/clock-audit.md), [shadow excursions](../../proofs/shadow-excursions.md). The candidate contribution is the charge for actual moves and failed tests that gives summable normalized energy without assuming relative tracking. | Reopen for a nonpredictable coefficient, unpaid probe, failed excursion or a prior theorem already giving the charge. Check self-contracted curves before claiming originality. |
+| Last-iterate endpoint | [Endpoint](../../proofs/adaptive-endpoint.md) and [trial review](../../experiments/burst-suffix-prediction-separation.md#review-adaptive-sgd). The tail estimate retains distance to minimizers. | Check stopped crossings, the dyadic-to-all-times step and the per-instance null set. The log-profile result is not a second paper. |
+| Smaller prescribed factors | Same endpoint proof, adapting Ou–Paudice–Wang, Appendix E. | Audit witness selection, quantifier order and every policy cost. Not a lower bound at the constant factor. |
+| Pre-play comparison | [Random schedules](../../proofs/randomized-schedules.md) and [fixed-law frontier](../../proofs/fixed-law-frontier.md) belong to `last-iterate-sgd`. Cite the control; do not count it again. | A schedule selected before play is not a predictable strategy using observations. No transfer to a different oracle or domain without proof. |
+
+## Readiness
+
+The evidence is written, not formal, external or human verification. Preserve the [reassessment and failures](../../unassigned/adaptive-sgd.md#claim-map-and-allocation-log). Check the motion argument against its nearest primary theorem before broadening scope; if inherited, credit it and reassess the remaining separation. Keep an independent contribution and AI-use record: the reconstruction records AI-assisted reasoning, comparison and drafting; human proof, attribution, authorship and disclosure review are outstanding. Do not repurpose the earlier project's submission materials. Proposed work remains unstarted until registration.

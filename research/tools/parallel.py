@@ -35,17 +35,18 @@ def preview(lab: Path = handoff.LAB) -> Record:
 
 def specification(lab: Path, key: str, focus: dict[str, str], *, legacy: bool = False) -> Record:
     _, parked, turns = handoff.history(lab, key.split(':')[0])
-    projects = {} if legacy else roster.load(lab)
-    selected = list(publication.TRACKS) if legacy else list(projects)
+    owner, projects = (publication.PREVIOUS_ICML_ID, {}) if legacy else roster.configured(lab)
+    tracks = publication.tracks(owner)
+    selected = list(tracks) if legacy else list(projects)
     need(focus.keys() == set(selected), 'expected one brief per active project')
     need(not parked.intersection(selected) and all(turns.get(p, 0) < 3 for p in selected),
          'resolve parked projects or stalls in the normal cycle')
-    reserved = handoff.active_papers(lab, (lab / 'next.md').read_bytes()) or [publication.ICML_ID]
+    reserved = handoff.active_papers(lab, (lab / 'next.md').read_bytes()) or [publication.PREVIOUS_ICML_ID]
     need(set(reserved) <= focus.keys(), 'team must include every frozen project')
     overview = (lab / 'README.md').read_text().splitlines()
     assignments = {}
     for paper in selected:
-        if paper in publication.TRACKS:
+        if paper in tracks:
             rows = [line for line in overview if line.startswith(f'|[{paper}](#{paper})|')]
             need(len(rows) == 1, f'missing or duplicate portfolio row: {paper}')
             summary = rows[0]
@@ -57,13 +58,15 @@ def specification(lab: Path, key: str, focus: dict[str, str], *, legacy: bool = 
                         calendar=publication.stage(), minutes=None)
     if not legacy:
         spec['projects'] = projects
+        if owner == publication.ICML_ID:
+            spec['icml'] = owner
         root = lab.parent
         need(checkpoint.head_matches(root, 'research/' + roster.CONFIG, (lab / roster.CONFIG).read_bytes()),
              'commit the reviewed team configuration before dispatch')
         for paper in selected:
-            path = 'research/' + roster.material(paper)
+            path = 'research/' + roster.material(paper, owner)
             material = handoff.local(root / path)
-            exists = material.is_dir() if paper in publication.TRACKS else material.is_file()
+            exists = material.is_dir() if paper in tracks else material.is_file()
             need(exists and checkpoint.git(root, 'ls-files', '--', path),
                  f'{paper}: missing tracked research material')
     return spec
@@ -78,11 +81,15 @@ def prepare(root: Path, lane: Path, paper: str, spec: Record) -> str:
     work.mkdir(parents=True)
     # A separate empty Git directory stops accidental discovery of the parent's origin.
     checkpoint.git(work, 'init', '-q', '--template=')
+    owner = roster.owner(spec)
     inputs = ['research/README.md', 'research/next.md', 'research/icml-backlog.md',
               'research/publication.md', 'research/agent-lab.md', 'research/literature.md',
-              'research/examples', 'research/proofs', 'research/experiments', 'research/' + roster.material(paper),
+              'research/examples', 'research/proofs', 'research/experiments', 'research/' + roster.material(paper, owner),
               'research/__init__.py', 'research/tools/__init__.py', 'research/tools/common.py',
               'research/tools/literature.py', 'research/tools/metrics.py']
+    # Historical sources stay with their own project. Neither replaces the required current read.
+    if owner == publication.ICML_ID and paper in (owner, publication.PREVIOUS_ICML_ID):
+        inputs.append('research/' + roster.material(paper, publication.PREVIOUS_ICML_ID))
     entries = checkpoint.git(root, 'ls-files', '--stage', '-z', '--', *inputs).split('\0')
     names = []
     for row in filter(None, entries):
@@ -149,7 +156,8 @@ def finish_lane(lane: Path, job: subprocess.Popen[bytes], spec: Record, expected
         need(fingerprint(lane / 'work/research') == expected, 'research inputs changed')
         if 'registration' in spec:
             need(fingerprint(lane / 'work/data/sources') == spec['sources'][lane.name], 'changed local sources')
-        result = collect(lane, spec['model'], registered=spec['key'] if 'registration' in spec else None)
+        result = collect(lane, spec['model'], icml=roster.owner(spec),
+                         registered=spec['key'] if 'registration' in spec else None)
     except subprocess.TimeoutExpired:
         job.kill()
         job.wait()
@@ -225,7 +233,7 @@ def status(lab: Path = handoff.LAB) -> dict[str, str]:
     if batch.exists():
         manifest = decode_object(handoff.local(batch / 'manifest.json').read_bytes())
         need(manifest['key'] == key, 'wrong candidate round')
-        projects = roster.topics(manifest['projects']) if 'projects' in manifest else publication.TRACKS
+        projects = roster.topics(manifest['projects']) if 'projects' in manifest else publication.LEGACY_TRACKS
         need(manifest['inputs'].keys() == manifest['assignments'].keys() == projects.keys(), 'changed roster')
     else:
         projects = roster.load(lab)
@@ -252,13 +260,14 @@ def review(lab: Path = handoff.LAB) -> str:
     need(set(status(lab).values()) == {'candidate'}, 'incomplete or changed round; inspect individual receipts')
     manifest = decode_object(handoff.local(batch / 'manifest.json').read_bytes())
     check_source(lab, manifest)
+    need(roster.owner(manifest) == roster.owner(spec), 'changed ICML assignment')
     sessions, reports = set(), []
     need(manifest['inputs'].keys() == spec['assignments'].keys(), 'changed roster')
     for paper in spec['assignments']:
         lane = batch / paper
         need(fingerprint(lane / 'work/research') == manifest['inputs'][paper], 'changed inputs')
         receipt = decode_object((lane / 'receipt.json').read_bytes())
-        result = collect(lane, spec['model'])
+        result = collect(lane, spec['model'], icml=roster.owner(manifest))
         need(all(receipt[k] == v for k, v in result.items()), 'stream and receipt differ')
         sessions.add(receipt['session'])
         reports.append(str(lane / 'work/out/report.md'))

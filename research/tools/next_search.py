@@ -10,7 +10,7 @@ from typing import Never
 from .common import SchemaError, need
 from .models import Record, Usage, Query, decode_object, usage_counts
 from .planning import Failure, diagnose, transport
-from .publication import GOAL, TEAM_GOAL
+from .publication import GOAL, ICML_ID, PREVIOUS_ICML_ID, TEAM_GOAL
 
 MODEL = "gpt-6.3-astra"
 MODES = ("benchmark", "bound", "diagnose", "instrument", "review", "derive", "reproduce", "test")
@@ -26,7 +26,7 @@ that a result or novelty has been established by an agent. Never start work.
 If no scientifically defensible successor exists, return just {"decline":"reason"}.
 
 Plan only for the terminal grade's Next papers, not necessarily the outgoing topic.
-When last-iterate-sgd is selected, scope its winning task to the named backlog
+When """ + ICML_ID + """ is selected, scope its winning task to the named backlog
 question. D1 through D9 are directions within that manuscript, not paper IDs.
 Check the exact oracle and quantifier order. Never treat a target as a result.
 Respect their IDs and venue deadlines. Reserve time for proof audit and writing.
@@ -84,10 +84,15 @@ write less than or at most, never the ASCII comparison operators. Reorder the ra
 Evidence packet follows:\n"""
 
 
-# Unchanged single-study/legacy prompts remain reproducible across recovery.
+# The committee must reconstruct the original Director prompt during recovery.
 TEAM_PROMPT = (PROMPT.replace(GOAL, TEAM_GOAL)
                .replace('switch within the four', 'switch to an eligible project')
                .replace('the manuscript and claim', 'the manuscript or dossier and claim'))
+
+
+def director_prompt(*, team: bool, previous: bool) -> str:
+    prompt = TEAM_PROMPT if team else PROMPT
+    return prompt.replace(ICML_ID, PREVIOUS_ICML_ID) if previous else prompt
 
 
 def normalized(value: str) -> str:

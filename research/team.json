@@ -1,20 +1,21 @@
 {
+  "icml": "adaptive-sgd",
   "active": [
-    "last-iterate-sgd",
+    "adaptive-sgd",
     "colt",
     "icalp",
     "uai",
     "reward-blind-rl",
     "anytime-memory",
-    "adaptive-sgd"
+    "last-iterate-sgd"
   ],
   "projects": {
-    "last-iterate-sgd": "Sharp almost-sure last-iterate rates for projected SGD with deterministic schedules under a conditional second-moment bound.",
+    "last-iterate-sgd": "Sharp almost-sure last-iterate rates for projected SGD with deterministic and pre-play randomized schedules under a conditional second-moment bound.",
     "colt": "Minimax regret in online learning with delayed feedback and limited sharing of returned reports.",
     "icalp": "Streaming space complexity of event-time sliding-window quantiles with bounded out-of-order arrivals.",
     "uai": "Minimax simultaneous calibration intervals under selective labels: budget phase transitions and optimal audit allocation.",
     "reward-blind-rl": "Minimax tradeoffs between reward-blind exploration and targeted episodes after task disclosure in unknown finite-horizon MDPs.",
     "anytime-memory": "Persistent memory needed for time-uniform confidence sequences versus fixed-time estimation.",
-    "adaptive-sgd": "Predictable step sizes and almost-sure last-iterate convergence of projected stochastic gradient descent."
+    "adaptive-sgd": "Can predictable step sizes improve almost-sure last-iterate convergence of projected SGD over deterministic and pre-play randomized schedules?"
   }
 }

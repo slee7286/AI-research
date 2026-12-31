@@ -1,10 +1,65 @@
-# Almost-sure last-iterate SGD · ICML 2027 research backlog
+# Adaptive step-size SGD · ICML 2027 research backlog
+
+**One manuscript:** [adaptive-sgd](paper/adaptive-sgd/README.md). D1–D9 are directions, not quotas, registrations or extra workers. Follow the [frozen decision](next.md) first. [Last-iterate SGD](unassigned/last-iterate-sgd.md) is an independent venue-free project. The [AS01–AS12 record](unassigned/adaptive-sgd.md) is closed history, not an eligibility gate. The transfer neither starts a study nor resets stalls.
+
+Next ICML: D1: Does a primary self-contracted trajectory theorem already imply the observed-motion charge for stopped shadow excursions under the exact feedback oracle?
+
+## What to work on
+
+First challenge the originality and validity of the motion charge. The [AS12 reconstruction](proofs/adaptive-separation-review.md) identified this as the first unresolved comparison, not a priority finding. Then check the endpoint and converse against a full dependency map before broadening the model. Prefer a decisive objection over formatting. Protect the [ICML gates](publication.md#icml-intermediate-checks); no previous manuscript milestone transfers by default. All proposed checks are unstarted.
+
+## Deciding what the evidence settles
+
+Keep the same instance class and cost clock on both sides. A deterministic function of observations is not an exogenous sequence. Distinguish a failed proof, a counterexample to one rule, an obstruction for every policy and an implication from a known theorem. Identify who chooses the instance, when coins are drawn and where the probability-one event can depend on the policy. Never turn instancewise little-o into a prescribed uniform improvement. Record a falsifier, primary locator and manuscript impact for each decision. Follow the usual [closeout rules](agent-lab.md#icml-backlog-at-closeout).
+
+## D1 Originality of the feedback mechanism
+
+Compare the stopped, perturbed excursions in [shadow excursions](proofs/shadow-excursions.md) to the exact hypotheses of primary geometric length bounds. Test whether they control the actual run across restarts and a failed test, without relative tracking as an assumption. If inherited, narrow credit and reassess the residual theorem.
+
+## D2 Predictability and query costs
+
+Audit the pre-response filtration, private coins, zero-step calls and moving tests against the [clock audit](proofs/clock-audit.md). A coefficient selected after its reply or an unpaid call invalidates the comparison.
+
+## D3 Endpoint sufficiency
+
+Try to break the [distance-weighted tail argument](proofs/adaptive-endpoint.md) at a stopped crossing or between dyadic starts. Keep all late iterates, not just endpoints. A surviving bound must retain the correct instancewise event.
+
+## D4 Converse and quantifier order
+
+Test the prescribed vanishing factor construction against randomized feedback on one fixed instance. Track its debt to Ou–Paudice–Wang, Appendix E. Reject any selection of the objective after the transcript or simultaneous null-set claim without proof.
+
+## D5 Sharpness of the comparison
+
+Use the [fixed-law frontier](proofs/fixed-law-frontier.md) as a cited control only. Check the domain, oracle timing, normalization and probability quantifiers side by side. A comparison with two convenient tuning rules is insufficient.
+
+## D6 Information needed for improvement
+
+Only if consequential, isolate which observable information or probing ability drives the separation. Require a matched lower bound or a construction under the identical cost convention. This is not a new AS allocation.
+
+## D7 Scope and robustness
+
+Identify the dimension and geometry dependence of the motion charge. Expand only with a new principle or counterexample; do not claim general domains from the square.
+
+## D8 Manuscript and attribution
+
+Write the strongest supported theorem, proof, limitations and competing result together. Maintain the [contribution map](paper/adaptive-sgd/README.md#claim-map-and-attribution), source versions and AI disclosure. Check the new manuscript's own title, abstract and anonymized draft rather than recycling the former paper.
+
+## D9 Independent verification
+
+Prioritize a genuinely independent derivation, falsifier or formal check of the critical dependency. Follow the [proof policy](proofs/README.md). An informal argument is not human verification, and a formal component is not a replay of the whole theorem.
+
+## Historical directions · last-iterate-sgd
+
+<details>
+<summary>Pre-transfer record only. Its priorities, allocation and venue instructions are superseded. Original direction anchors are retained for evidence links.</summary>
+
+### Almost-sure last-iterate SGD · ICML 2027 research backlog
 
 **One manuscript:** `last-iterate-sgd`. D1–D9 are questions for this manuscript, not papers, trials or authorization to replace the [frozen decision](next.md). This record survives the submission. The goal is a sharp boundary between possible and impossible rates, not a longer list of lemmas.
 
-Next ICML: D1: Can every proposed registration claim be supported by the Jan 5 evidence freeze using only the displayed joint argument and its credited dependencies?
+> Next ICML: D1: Can every proposed registration claim be supported by the Jan 5 evidence freeze using only the displayed joint argument and its credited dependencies?
 
-## What to work on
+### What to work on
 
 **Dec 31 priority.** [Disclosure reconciliation](paper/last-iterate-sgd/disclosure-reconciliation.md) supports the material AI-use categories in the retained copy. Check the proposed registration claims against the displayed proof and credited primary dependencies; do not change the print, circulate the referral or expand scope. Jan 5 evidence, Jan 10 dependency and specialist review, Jan 12 readiness, Jan 14 23:59 AoE title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 manuscript. Profile activation, completeness, contributions and consent remain human checks. AS01–AS12 belong only to the unassigned adaptive project.
 
@@ -32,7 +87,7 @@ Resolve threats to **correctness** first, then defensible originality, completen
 
 The [calendar](publication.md) and [lab rules](agent-lab.md) take precedence. The Dec 28 comparison, Dec 31 closest-proof reconstruction and [reviewer eligibility check](publication.md#icml-administrative-readiness) are complete. Protect the Dec 31 profile and contribution checks, Jan 5 evidence freeze, Jan 10 complete theorem and dependency chain and Jan 12 full draft readiness. ICML title, abstract and authors lock **Jan 14, 23:59 AoE**; independent audit Jan 17, anonymous handoff Jan 20, full paper Jan 22, 23:59 AoE. Do not pivot a locked claim. Defer incompatible work explicitly; never move it to another conference automatically. Compare all four tracks at every handoff. Deferral is not stagnation; a manuscript deadlock cannot be reset by changing D numbers.
 
-## Deciding what the evidence settles
+### Deciding what the evidence settles
 
 For each target $B$, distinguish two different claims in the **same** model:
 
@@ -50,7 +105,7 @@ In [Corollary 3](proofs/randomized-schedules.md) replace the chosen schedule by 
 
 Use these rules to plan the successor, not to add an unregistered arm. Resolve an apparent contradiction by checking the scale, schedule class, instance order, oracle and event first. Normally audit the characterization before D6–D8. The early D6 exception has been used; it did not waive attribution or independent review. Prioritize a D9 check sooner if a missing implication threatens the result.
 
-## Baseline and evidence boundary
+### Baseline and evidence boundary
 
 The [single-log reconstruction](proofs/fixed-instance-audit.md) and [combined grade](experiments/recurrent-projected-shock-certificate-result.json) are the historical baseline below. The [current theorem](paper/last-iterate-sgd/README.md) pairs D4 with [D3's lower bound](paper/last-iterate-sgd/lower-bound.md#theorem) **at an enlarged scale**; it does not require D2 separately. Put $\ell_n=\log(e+n)$, $b_n=(\ell_n/n)^{1/4}$, $S_n=\sum_{1\le k<n}a_k$ and $E(B)=\sum_{k\ge1}(a_k/B_k)^2$. All indices are positive. The [ledger](experiments/README.md) records earlier decisions; later work supersedes historical open-step labels, never historical receipts.
 
@@ -58,7 +113,7 @@ The [single-log reconstruction](proofs/fixed-instance-audit.md) and [combined gr
 - **Model:** Euclidean projection $x_{k+1}=\Pi_D(x_k-a_k g_k)$, $D=[0,1]^2$, $x_1=(1,0)$. Globally convex, nonsmooth, 1-Lipschitz objective. The pre-response history $\mathcal F_k$ includes the step; $\mathbb E[g_k\mid\mathcal F_k]\in\partial f(x_k)$ and $\mathbb E[\|g_k\|^2\mid\mathcal F_k]\le2$. A fixed protocol need not be stationary. Do not silently strengthen this oracle, randomize the schedule, interchange quantifiers, average iterates or substitute expectation, finite-horizon or high-probability statements.
 - **Branches:** finite $E(b)$ uses arbitrarily late small $b_nS_n$ to choose all times before a single staircase. Divergent $E(b)$ uses independent designated shocks for deterministic steps, yielding a gap at least $b_{k+1}$ infinitely often. These are distinct instances; the choice of branch is made once. Overall [maturity](proofs/README.md) **2**, not 5. No full human audit or novelty claim. Consult each direction for scope and status.
 
-## D1 Independent proof and novelty audit
+### D1 Independent proof and novelty audit
 
 **Pass, comparative · 31 December 2026.** [Trial and five answers](experiments/square-reversible-attribution-certificate.md#review-last-iterate-sgd) · [reversible dependency ledger](paper/last-iterate-sgd/reversible-credit.md). Twenty-one dated calls, an undated alias and six primary identities reconcile. Reject both earlier prints on independent predicates. The intersected rule uses year alone at I2, retains the full locator and assigns the supplied style, not an unverified manual bibliography. The protected theorem still fixes profile before schedule for the mass characterization and schedule before a defeating finite-mass profile for the diagonal; fixed square start, every permissible query, conditional raw moment at most two, one fixed witness before sampling and an almost-sure event per instance. HAL v1 Theorem 2.3 concerns the recursive average. Preserve OPW v1 and Asi–Duchi v2 credits and the priority objection. No change to mathematical maturity. Reopen on a conflicting edition, noninvertible span or altered proof edge; source reasoning cannot establish final output.
 
@@ -204,7 +259,7 @@ Entry alone and deletion of the crossing update fail. U3–U5 charge the oversho
 
 **Reopen.** A concrete failed implication, valid witness, new version, closer theorem or unexamined reduction triggers re-audit. A citation gap alone is not a counterexample; an empty search is not priority evidence.
 
-## D2 Iterated-logarithm lower bound
+### D2 Iterated-logarithm lower bound
 
 **Status / significance.** [2026-12-26 trial](experiments/iterated-log-staircase-transfer.md) passed, written level 2. For each deterministic schedule in the baseline model, one fixed instance chosen before randomness yields $\Delta_n\ge B_n/2$ infinitely often almost surely. Thus $\limsup_n\Delta_n/(\log n/n)^{1/4}=+\infty$ almost surely on that instance. This excludes big-O at the single-log endpoint, not at $B_n$. No adaptive, universal, IID, optimality or priority claim.
 
@@ -220,7 +275,7 @@ Finite $E(B)$ gives $\sum_{n\le N}w_nB_n S_n\le4\sqrt{E(B)\sum_{n\le N}w_n}$. Jo
 
 **Reopen.** Revisit on a failed coefficient, clock, oracle or selection step, an admissible contrary upper bound or a closer prior implication. Record any exact violating sequence. A failed estimate blocks that proof, not the target.
 
-## D3 General summability characterization
+### D3 General summability characterization
 
 **Direct version, 2026-12-30.** [Square proof](paper/last-iterate-sgd/square-proof.md) · [D1 check](proofs/square-proof-cut.md). One strict-prefix estimate bounds $\sum A_n^2/(n^{3/2}\sqrt{L_n})$ by $16 E(B)$. Finite pilot mass alone cannot force a zero liminf. Reweight the same sum at the pilot by $1/(n\log n\log\log n)$ for the squared product with $(\log n/n)^{1/4}$. Now arbitrary sparse indices suffice. Fix the reciprocal profile before choosing the translated ramps; the second energy need not be finite. This is preferred to the dyadic proof below for the square, with no change in scope. The [alternative prefix transfer](proofs/common-schedule-credit.md) needs a shifted input and kernel lower bound. It does not replace the weight change or second target, nor improve the constant. The [D1 transfer](proofs/tail-capacity-attribution.md) now also identifies the minimum energy for a fixed normalized tail barrier via Sinnamon. This concerns movement only. Keep the direct strict-prefix estimate for the pilot and do not promote a scalar witness to a guarantee on gaps.
 
@@ -254,7 +309,7 @@ Stress-test each proposed reduction on finite iterated-log products, slowly vary
 
 **Reopen.** A violating scale, weaker sufficient hypothesis, sharp weighted inequality or aligned upper/lower theorem changes the boundary. Restrict the class explicitly rather than discarding irregular counterexamples.
 
-## D4 Matching upper bound
+### D4 Matching upper bound
 
 **Current proof from D1, 2026-12-30.** [Full class](proofs/stopped-sublevel.md#proof-on-the-full-class) after the [square calculation](proofs/square-criterion-coverage.md#what-survives-before-taking-expectations). Written 2, same scope as the diameter-free result below. For fixed positive rational $\epsilon$ each eventual dyadic window enters the feasible $\epsilon B_N$ sublevel: a miss would cost at least $\epsilon/2$ from a vanishing weighted tail. Projection onto this set is controlled by distance to a minimizer. Stop from entry through exit; normalized noise costs sum with overlap two. Lipschitz transfer covers every index from $2N$ through $4N$. [Terminal shock](proofs/stopped-sublevel.md#second-derivation-and-boundary-tests) refutes capping the crossing, not the estimate with actual overshoot. No compactness or independence. Keep the moving envelope and noiseless comparison as alternatives. [Maximal comparison](proofs/sublevel-credit.md#what-transfers): the combined-error maximum recovers the same probability bound without exit localization. Credit the ingredients; no change to assumptions or displayed rate. The [square extract](paper/last-iterate-sgd/square-proof.md#sufficiency) now uses this stop; keep the full D4 integrability argument for unbounded sets. [AJ comparison](proofs/anytime-stopped-crossing.md): the residual cap for the optional grid repair uses the square diameter. Only the drift-based exit argument is used here.
 
@@ -276,7 +331,7 @@ Stress-test each proposed reduction on finite iterated-log products, slowly vary
 
 **Reopen.** A failed predictability, stopping, suffix or coverage step, a conflicting admissible example or an earlier implication. Reconsider other schedules or maximal estimates only for a specific defect or changed hypothesis.
 
-## D5 Stronger logarithmic lower bounds toward 1/2
+### D5 Stronger logarithmic lower bounds toward 1/2
 
 **Status / significance.** Ruled out in the baseline model by the [D4 written upper bound](proofs/dyadic-shadow.md#7-adversarial-checks-and-scope), level 2, not a separate trial. An all-schedule positive-limsup lower bound at any log power strictly above $1/4$ contradicts an explicit schedule with limit zero for every instance at that power.
 
@@ -288,7 +343,7 @@ Stress-test each proposed reduction on finite iterated-log products, slowly vary
 
 **Reopen.** A concrete gap in both upper routes or a genuinely different, explicitly justified model. Different geometry within the same class is not sufficient.
 
-## D6 Adaptive and randomized learning rates
+### D6 Adaptive and randomized learning rates
 
 **Pre-play laws — pass, written level 2, 2026-12-28.** [Trial](experiments/law-selected-sparse-clocks.md) · [proof](proofs/randomized-schedules.md) · [primary checks](experiments/law-selected-sparse-clocks-sources.json) · [Corollary 3](paper/last-iterate-sgd/README.md#corollary-3-private-randomization-before-play). For Theorem 1 targets with divergent mass, for each Borel law of finite nonnegative steps drawn privately before play independently of oracle innovations, one objective and one current-step kernel fixed from the law before draws force $\limsup\Delta_n/B_n=+\infty$ jointly almost surely. Arbitrary dependence among steps. The deterministic point mass suffices at finite mass, so neither the series criterion nor the logarithmic infimum changes.
 
@@ -312,7 +367,7 @@ AS01–AS12 used one adaptive decision per distinct key. See the independent dos
 
 In team mode, when `adaptive-sgd` is active, keep `last-iterate-sgd` on distinct core work. Log the slot token with the adaptive question and dossier outcome. Use the normal D6 log row only when the core arm owns the adaptive decision. Never duplicate an AS slot. Count a slot once only for a substantively attempted SGD decision with a verified archived grade, including a checked negative. Do not count the earlier pre-play result, unrelated work, deferrals, not-run records or recovery twice. When proposing the successor at grading, account for the current attempt provisionally; confirm it only after verification. Retain the stall and deadlock rules. Review the research direction after AS04 and AS08 and the separation case at AS12.
 
-## D7 Universal hard instance
+### D7 Universal hard instance
 
 **Status / significance.** Queued, conjecture (0). Decide whether schedule dependence is essential, separately from allowing random policies.
 
@@ -326,7 +381,7 @@ In team mode, when `adaptive-sgd` is active, keep `last-iterate-sgd` on distinct
 
 **Reopen.** A uniform selection argument, a valid simultaneous-event construction or a theorem giving an escaping policy for every proposed instance.
 
-## D8 Fixed IID sample-loss oracle
+### D8 Fixed IID sample-loss oracle
 
 **Status / significance.** Queued, conjecture (0). Identify which oracle freedoms create the obstruction and whether it applies to conventional stochastic optimization.
 
@@ -342,7 +397,7 @@ In team mode, when `adaptive-sgd` is active, keep `last-iterate-sgd` on distinct
 
 **Reopen.** A time-independent sample construction, a tail obstruction or a matching upper theorem in a precisely identified subclass. Failure of the current two-point law does not rule out other IID models.
 
-## D9 Complete formal verification
+### D9 Complete formal verification
 
 **Status / significance.** Partial coverage. Three supporting propositions have level-5 records; the combined theorem and the private-law corollary remain level 2. The law selection, interior restart and product-space transfer are external to Lean. Prioritize bridges that could change the theorem's validity. Formal correctness does not decide priority.
 
@@ -368,6 +423,10 @@ The [fixed-witness comparison](proofs/criterion-implication.md#5-stronger-test-t
 Follow the [freeze and replay rules](proofs/README.md); record exact imported types, open dependencies, axioms and manuscript correspondence. Do not report full verification until the composed implication replays and its meaning has been checked.
 
 **Reopen.** A type mismatch, changed scale, failed replay, uncovered assumption or a stable new bridge. Use new names and receipts for changed targets.
+
+</details>
+
+The log below is append-only across the transfer. Entries through `burst-suffix-prediction-separation` concern the former ICML assignment. After the transfer log only `adaptive-sgd` or deferral, once per new study.
 
 ## Cycle log
 

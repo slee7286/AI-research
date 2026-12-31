@@ -243,8 +243,10 @@ class Committee(unittest.TestCase):
         from research.tools import planning
         with tempfile.TemporaryDirectory() as root:
             journal = planning.Journal(Path(root).resolve(), {}, Mock())
-            context = director_prompts[0].split(next_search.PROMPT, 1)[1].split('\nIndependent advice', 1)[0]
-            sequential = committee.select(journal, context, decision['plan_sha256'], ['icalp'], Mock())
+            # This fixture starts from the unlabelled, pre-team ICML plan.
+            original = next_search.director_prompt(team=False, previous=True)
+            context = director_prompts[0].split(original, 1)[1].split('\nIndependent advice', 1)[0]
+            sequential = committee.select(journal, context, decision['plan_sha256'], ['icalp'], Mock(), previous=True)
         self.assertEqual(self.calls[-1][1], director_prompts[0])
         self.assertEqual(tuple(sequential['committee']), self.roles)
         self.assertEqual(sequential['committee'], decision['committee'])

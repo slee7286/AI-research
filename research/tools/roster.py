@@ -24,22 +24,39 @@ def topics(value: object) -> dict[str, str]:
     return {name: text(value[name]) for name in ids(list(value))}
 
 
-def selected(raw: bytes) -> dict[str, str]:
-    config = fields(decode_object(raw), {'active', 'projects'}, 'team', exact=True)
+def owner(record: dict[str, object]) -> str:
+    """Only pre-transfer configurations, manifests and evidence omit the assignment."""
+    if 'icml' not in record:
+        return publication.PREVIOUS_ICML_ID
+    need(record['icml'] == publication.ICML_ID, 'unexpected ICML assignment')
+    return publication.ICML_ID
+
+
+def configuration(raw: bytes) -> tuple[str, dict[str, str]]:
+    config = fields(decode_object(raw), {'active', 'projects'}, 'team')
+    need(config.keys() <= {'active', 'projects', 'icml'}, 'unexpected team fields')
     projects = topics(config['projects'])
     active = ids(config['active'])
     need(set(active) <= projects.keys(), 'unknown active project')
-    return {name: projects[name] for name in active}
+    return owner(config), {name: projects[name] for name in active}
+
+
+def selected(raw: bytes) -> dict[str, str]:
+    return configuration(raw)[1]
+
+
+def configured(lab: Path) -> tuple[str, dict[str, str]]:
+    return configuration(local(lab / CONFIG).read_bytes())
 
 
 def load(lab: Path) -> dict[str, str]:
-    return selected(local(lab / CONFIG).read_bytes())
+    return configured(lab)[1]
 
 
-def material(project: str) -> str:
+def material(project: str, icml: str = publication.ICML_ID) -> str:
     """Relative to research/. A venue-free dossier is not a manuscript slot."""
     need(re.fullmatch(SLUG, project), 'invalid project ID')
-    return f'paper/{project}' if project in publication.TRACKS else f'unassigned/{project}.md'
+    return f'paper/{project}' if project in publication.tracks(icml) else f'unassigned/{project}.md'
 
 
 # Never infer the wire format from today's roster or the number of workers.

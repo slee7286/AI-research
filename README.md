@@ -3,11 +3,11 @@
 > **All rights reserved. No human, AI or LLM use without prior written permission.**
 > This public repository is not open source. Do not reuse, scrape, mine, train on or supply its contents to AI systems. See [LICENSE](LICENSE) for scope and exceptions, including rights under law and GitHub's terms. The [crawler declaration](robots.txt) does not control access on GitHub.
 
-The 2027 goal is exactly four submission-ready papers: the current ICML paper and one each for COLT, ICALP Track A and UAI. The default cycle makes one decision. A [team cycle](research/team.md) runs one independent researcher per active project, including [projects without venues](research/unassigned/README.md). New studies stop on evidence or stagnation rather than a fixed time or token allocation. Start with the [paper portfolio](research/README.md#paper-portfolio), [next question](research/next.md) and [four-venue calendar](research/publication.md).
+The 2027 goal is exactly four submission-ready papers: [adaptive step-size SGD](research/paper/adaptive-sgd/README.md) for ICML and one each for COLT, ICALP Track A and UAI. The default cycle makes one decision. A [team cycle](research/team.md) runs one independent researcher per active project, including [projects without venues](research/unassigned/README.md). New studies stop on evidence or stagnation rather than a fixed time or token allocation. Start with the [paper portfolio](research/README.md#paper-portfolio), [next question](research/next.md) and [four-venue calendar](research/publication.md).
 
 Focus on theoretical machine learning, optimization and statistical learning theory. Seek a useful theorem, separation, impossibility result or counterexample with a checkable proof. No training infrastructure required.
 
-The [ICML research backlog](research/icml-backlog.md) tracks nine directions for the same last-iterate SGD manuscript. It supplies the next eligible ICML question, not a replacement for the frozen decision. Review it every cycle and [record progress or deferral before grading](research/agent-lab.md#icml-backlog-at-closeout).
+The [ICML research backlog](research/icml-backlog.md) tracks nine directions for the adaptive SGD manuscript. The [original last-iterate project](research/unassigned/last-iterate-sgd.md) continues independently without a venue. It supplies the next eligible ICML question, not a replacement for the frozen decision. Review it every cycle and [record progress or deferral before grading](research/agent-lab.md#icml-backlog-at-closeout).
 
 ## Owner's workflow
 
@@ -24,7 +24,7 @@ The [author research](research/author-practices.md) explains why the loop freeze
 
 ### Autonomous team cycle
 
-`make team-roster` shows the configured researchers without starting anything. The initial [roster](research/team.json) has seven projects: the four conference manuscripts, reward-blind exploration in reinforcement learning, memory for anytime inference and adaptive step-size SGD. To change team size, change `active` at a fresh boundary. Add a public topic and dossier for a new project following [Configure the team](research/team.md#configure-the-team). No worker count is hard-coded. This does not add submissions or planner roles.
+`make team-roster` shows the configured researchers without starting anything. The current [roster](research/team.json) has seven projects: the four conference manuscripts, reward-blind exploration in reinforcement learning, memory for anytime inference and nonadaptive last-iterate SGD. All seven follow the same research cycle. To change team size, change `active` at a fresh boundary. Add a public topic and dossier for a new project following [Configure the team](research/team.md#configure-the-team). No worker count is hard-coded. This does not add submissions or planner roles.
 
 In **one existing Hermes session**, paste the output of `make team-prompt`. Or, from a shell, run **`make team-auto`** once to start the integrator. Do not do both. `make team-cycle` is a read-only intake check. Use a reviewed, committed setup on `main` in sync with `origin/main` and an authenticated Hermes CLI.
 

@@ -67,12 +67,12 @@ class Portfolio(HandoffFixture):
         self.search.assert_called_once()
 
     def test_backlog_records_frozen_direction_not_new_question(self) -> None:
-        plan = self.original + (b"**Papers:** last-iterate-sgd\n\n"
-                                b"- last-iterate-sgd: D1: Is the proof valid?\n\n## One bounded goal\n")
+        plan = self.original + (b"**Papers:** adaptive-sgd\n\n"
+                                b"- adaptive-sgd: D1: Is the proof valid?\n\n## One bounded goal\n")
         self.plan.write_bytes(plan)
         question = "D2: Does the tail estimate hold?"
-        grade = dict(self.result, plan_sha256=handoff.sha(plan), stalled_turns={"last-iterate-sgd": 0},
-                     next_papers={"last-iterate-sgd": question})
+        grade = dict(self.result, plan_sha256=handoff.sha(plan), stalled_turns={"adaptive-sgd": 0},
+                     next_papers={"adaptive-sgd": question})
         backlog = self.lab / "icml-backlog.md"
         notes = f"Next ICML: {question}\n" + ''.join(f"## D{i} Topic\n" for i in range(1, 10))
         notes += "## Cycle log\n- [control](experiments/control.md) — D1: audited the first step.\n"

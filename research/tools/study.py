@@ -14,7 +14,7 @@ from .models import Identity
 
 PORTFOLIO = (publication.TEAM_GOAL + " Check all four milestones in research/publication.md; prioritize the least slack. "
              "Read research/icml-backlog.md and update its cycle log before grading, even on deferral. "
-             "Keep the frozen plan first. When last-iterate-sgd is next, route its Next ICML question. "
+             f"Keep the frozen plan first. When {publication.ICML_ID} is next, route its Next ICML question. "
              "After 3 stagnant turns on a paper stop the route, use one eligible fresh-context review, "
              "and ask the planning council for a different direction at grade. "
              "Keep the plan's seeded assignment (neutral or one proof hint); no rerolls. "

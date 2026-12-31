@@ -43,6 +43,11 @@ seeds. Never import them from orchestration or require them in offline checks.
   `literature` builds and queries a disposable FTS5 index, not an evidence store.
 - `roster` validates the [team configuration](team.json), safe project IDs, input paths
   and versioned trial markers. Conference slots remain in `publication`.
+  The committed `icml` assignment travels with the worker manifest and evidence.
+  Absence in a pre-transfer roster means the original calendar, not today's ID.
+  Replay uses the registered assignment for material paths, briefs and the Director.
+  The old `paper/last-iterate-sgd/` directory is a frozen citation archive, not
+  a fifth manuscript. Its contents cannot satisfy a new dossier read or edit.
 - `portfolio` owns eligibility checks, stagnation, deadlocks,
   reopening and backlog consistency. `validation` checks findings, per-project
   composition, decision versions and proposals. `render` deterministically

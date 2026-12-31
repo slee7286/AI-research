@@ -9,7 +9,8 @@ from .models import Record
 
 AOE = timezone(timedelta(hours=-12))
 THEORY = ('proof', 'counterexample')
-ICML_ID = 'last-iterate-sgd'
+ICML_ID = 'adaptive-sgd'
+PREVIOUS_ICML_ID = 'last-iterate-sgd'
 ICML_ABSTRACT = '2027-01-14'
 # Stable manuscript IDs, not study slugs. See research/publication.md for the calls.
 TRACKS = {
@@ -18,12 +19,21 @@ TRACKS = {
     'icalp': ('ICALP Track A', '2027-02-10'),
     'uai': ('UAI', '2027-02-26'),
 }
+# Prior registrations retain their IDs, including when both SGD projects ran.
+LEGACY_TRACKS = {PREVIOUS_ICML_ID if name == ICML_ID else name: slot for name, slot in TRACKS.items()}
+
+
+def tracks(owner: str) -> dict[str, tuple[str, str]]:
+    need(owner in (ICML_ID, PREVIOUS_ICML_ID), 'unknown ICML assignment')
+    return TRACKS if owner == ICML_ID else LEGACY_TRACKS
+
+
 CONFERENCE_GOAL = (
     'Across cycles, produce exactly four distinct submission-ready manuscripts, one per track. Paper deadlines (AoE): '
     + '; '.join(f'{venue} ({paper}) {due}' for paper, (venue, due) in TRACKS.items())
     + f'. ICML abstract and authors: {ICML_ABSTRACT} AoE. '
 )
-# Preserve the exact legacy Director prefix for sealed planner journal replay.
+# Ordinary studies and teams have different scopes.
 GOAL = CONFERENCE_GOAL + 'Extra topics must support one of these papers; never start a fifth.'
 TEAM_GOAL = (CONFERENCE_GOAL + 'Independent research projects are venue-free. '
              'Keep them separate; never infer a submission or deadline from a team assignment.')
