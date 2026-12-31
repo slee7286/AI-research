@@ -88,3 +88,4 @@
 - 2026-12-31 · [burst-suffix-prediction-separation](burst-suffix-prediction-separation/next.md) · [pass](../burst-suffix-prediction-separation-result.json) · [search](burst-suffix-prediction-separation/decision.json) → colt-square-counter-dependency-cut
 - 2026-12-31 · [colt-square-counter-dependency-cut](colt-square-counter-dependency-cut/next.md) · [pass](../colt-square-counter-dependency-cut-result.json) · [search](colt-square-counter-dependency-cut/decision.json) → square-paid-prefix-certificate
 - 2026-12-31 · [square-paid-prefix-certificate](square-paid-prefix-certificate/next.md) · [pass](../square-paid-prefix-certificate-result.json) · [search](square-paid-prefix-certificate/decision.json) → paid-destination-tail-transfer
+- 2026-12-31 · [paid-destination-tail-transfer](paid-destination-tail-transfer/next.md) · [pass](../paid-destination-tail-transfer-result.json) · [search](paid-destination-tail-transfer/decision.json) → square-oracle-multiplier-audit
