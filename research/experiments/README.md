@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [square-oracle-multiplier-audit](square-oracle-multiplier-audit.md) — Paid lower certificate, efficient FIFO, one burst, audit prices, disclosure phases, watch windows and differentiable losses.
+- [square-oracle-multiplier-audit](square-oracle-multiplier-audit.md) — Paid lower certificate, efficient FIFO, one burst, audit prices, disclosure phases, watch windows and differentiable losses. [Reviews](square-oracle-multiplier-audit.md#integration--31-december-2026) and [grades](square-oracle-multiplier-audit-result.json).
 
 - [paid-destination-tail-transfer](paid-destination-tail-transfer.md) — Last-gap transfer, FIFO regret, first spill, robust allocation, pre-disclosure exposure, deterministic reporting and uniform tails. [Reviews](paid-destination-tail-transfer.md#integration--31-december-2026) and [grades](paid-destination-tail-transfer-result.json).
 
