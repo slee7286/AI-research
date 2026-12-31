@@ -10,7 +10,7 @@ For projected SGD on the unit square from $(1,0)$ with a convex globally 1-Lipsc
 
 | Scope | Current evidence | Limit or reopening test |
 |---|---|---|
-
+| Uniformly integrable selected squares, A.4 | [Fixed IID counterexample](../proofs/uniform-shocks.md), written 2. Thinning the squared charge to $1/(4\sqrt j)$ still permits recurrent hits and an infinite normalized limsup almost surely. [Review and AI credit](../experiments/paid-destination-tail-transfer.md#review-last-iterate-sgd). | No common integrable square envelope. The selection uses a nonsmooth face, not the step-dependent shocks of Ou–Paudice–Wang Appendix E. No adaptive claim. |
 | Common envelope, irregular A.4 pair | [Accumulation proof](../proofs/enveloped-accumulation.md), written 2. For every fixed admissible IID loss and selection dominated simultaneously by one square-integrable envelope, the normalized gap vanishes almost surely. The two series still diverge. | Shock conjecture fails. Credit proximal descent to Ou–Paudice–Wang Lemma B.7; the uniform compensated return estimate is the added step. See [review and AI credit](../experiments/square-paid-prefix-certificate.md#review-last-iterate-sgd). |
 | IID sample losses | [Boundary selection](../proofs/iid-selection.md), written 2. For every deterministic schedule with divergent sum of squares, one fixed IID law and measurable selection force gaps bounded away from zero infinitely often almost surely. Divergent normalized energy alone yields the normalized obstruction. | The lookup uses an exact clock coordinate. A pointwise second moment is not an integrable squared envelope. No feedback theorem or full IID necessity claim. |
 | Deterministic schedules | [Square proof](../paper/last-iterate-sgd/square-proof.md). For positive finite nondecreasing $L_n$ with $L_n/n$ eventually nonincreasing to zero, convergence of $\sum 1/(nL_n)$ characterizes attainability at $(L_n/n)^{1/4}$, for either almost-sure big-O or little-o. | Synthesis, not a new mechanism by default. Challenge a quantifier, a stopped exit, a support assumption or a direct predecessor. |
@@ -19,4 +19,4 @@ For projected SGD on the unit square from $(1,0)$ with a convex globally 1-Lipsc
 
 ## Proposed direction — unstarted
 
-On the irregular pair, can uniformly integrable selected squares without a common envelope still produce an infinite normalized limsup almost surely? Keep the [pair and pointwise model](../proofs/iid-selection.md) and [earlier failed transfers](../icml-backlog.md#d8-fixed-iid-sample-loss-oracle). Change only the uniform tail condition. No feedback claim.
+Can a fixed IID law of everywhere differentiable convex sample losses still break the irregular rate under uniform integrability? Keep the [pair and pointwise model](../proofs/iid-selection.md), replace the free choice of supporting slope by the actual gradient, and retain the [earlier failed transfers](../icml-backlog.md#d8-fixed-iid-sample-loss-oracle).

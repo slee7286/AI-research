@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [paid-destination-tail-transfer](paid-destination-tail-transfer.md) — Last-gap transfer, FIFO regret, first spill, robust allocation, pre-disclosure exposure, deterministic reporting and uniform tails.
+- [paid-destination-tail-transfer](paid-destination-tail-transfer.md) — Last-gap transfer, FIFO regret, first spill, robust allocation, pre-disclosure exposure, deterministic reporting and uniform tails. [Reviews](paid-destination-tail-transfer.md#integration--31-december-2026) and [grades](paid-destination-tail-transfer-result.json).
 
 - [square-paid-prefix-certificate](square-paid-prefix-certificate.md) — Paid feedback clock, timing-only publication, branch-specific summaries, one-view audits, terminal risk, marginal memory and IID accumulation. D2, FIFO, one-view, fixed rescue and marginal pass. Branch repair inconclusive; accumulation fails by a universal upper bound.
 - [colt-square-counter-dependency-cut](colt-square-counter-dependency-cut.md) — All-cap proof, feedback geometry, digital replacement, audit overlap, list constant, frequency envelope and IID necessity. Pass: narrowed geometric credit, direct all-cap manuscript, incidence separation, matched list price and frequency order, fixed IID witness. Fail: common rank reserve; unrestricted question open.

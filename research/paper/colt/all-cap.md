@@ -159,15 +159,72 @@ Use the bounded-query test of Li and Li (Appendix D.1), with the following const
 
 ## Appendix: silence can convey a prediction
 
-The restriction on publication timing is substantive. Keep routing blind. Let a publisher see returns and, at tick end, print the oldest unprinted returned vector once or remain silent. With two experts, $C=2\sqrt T$ and $B=\lfloor T^{3/5}\rfloor$, the direct result gives order $T^{7/10}$ under the original restriction. The informed publisher can attain $O(T^{2/3})$ even under this FIFO constraint.
+The restriction on publication timing is substantive. Keep the oblivious table, public end-of-tick arrival sets, private deliveries, blind routing and prohibition on relaying information. Change only publication: a central publisher sees all deliveries through the current tick and can then print the oldest unprinted returned vector (delivery time, then label), or remain silent. Repetition and other messages are forbidden. In particular, the publisher cannot choose the payload to encode a prediction.
 
-Here is the mechanism. Ignore waits above a dyadic $H$ of order $T^{2/3}$. Clip $1/2$ minus the retained returned loss difference divided by $2H$ to the unit interval. The physical charge bounds the sum of square roots of waits by $2T$, so omissions and delay together cost at most $2T/\sqrt H$ beyond the undelayed quadratic regularizer cost. Round the resulting probability against a common uniform threshold refreshed every $\lceil\sqrt T\rceil$ nonempty batches. A fresh issuer reads the parity of the public print count (play half before the first delivery). Each new batch supplies stock to toggle parity if needed. Silence during a stall preserves the bit.
+**Proposition (informed FIFO).** Let $T\ge256$ be an integer, $d=2$, $C=2\sqrt T$, $B=\lfloor T^{3/5}\rfloor$. Let $V_{\rm FIFO}$ denote the minimax expected regret in this variant on the same class $U\le C$, against the better single expert on all $T$ labels. Put $L=\lceil\sqrt T\rceil$ and $K=\tfrac83\exp(1/(4\ln 2))$. Then
+$$
+\frac{\lfloor\sqrt T\rfloor}{2}\le V_{\rm FIFO}\le 6\sqrt T+KT\,2^{-(B+1)/L}+1=O(\sqrt T).
+$$
+One policy per horizon works for every table and respects the cap on every tape. This is an existence result, not a polynomial-time guarantee. Under the original value-blind rule the main theorem gives order $T^{7/10}$ for these parameters. Restricting a blind publisher to one-use FIFO cannot improve that rate.
 
-Count frame boundaries separately. Without a cutoff, the independent within-frame counts have summed mean at most $T/(2H)$ and summed variance at most that mean times frame length. Enforcing the hard budget by stopping therefore costs at most $O(T^{19/30})$ additional expected regret. The [complete calculation and suffix lower bound](../../proofs/fifo-timing.md) leave the optimal informed order open. This is a change to the information model, not an improvement to the main rate.
+**Proof.** We first respond to an arbitrary distribution on admissible joint tables, then remove the distribution by a finite game argument. Write $g_s=\ell_{s1}-\ell_{s2}$ and $I=\mathbf1\{\sum_s g_s\le0\}$. Regret at first-expert weights $x_s$ is $\sum_s g_s(x_s-I)$. Reports do not depend on play.
+
+**Smooth only at arrivals.** Let $0=a_0<a_1<\cdots<a_m=T$ be the times of the nonempty batches. For analysis pad to $T$ batches with time $T$ and null records. Let $\mathcal H_j$ record the first $j$ batches, including their times, labels and returned values, with $\mathcal H_0$ trivial. This is publisher information, not issuer information. Define
+$$
+ M_j=\mathbb E[I\mid\mathcal H_j],\qquad D_j=M_j-M_{j-1},\qquad Q^2=\sum_{j=1}^T D_j^2.
+$$
+Use arbitrary fixed values in $[0,1]$ at null histories. $M_T=I$ almost surely; orthogonality of the increments, also conditional on an earlier record, gives
+$$
+ \mathbb E\left[\sum_{j>i}D_j^2\mid\mathcal H_i\right]=M_i(1-M_i)\le1/4. \tag{F1}
+$$
+In particular $\mathbb E Q\le1/2$. For issue $s$ let $r_s$ be the first batch index with $a_{r_s}\ge s$ and $k_s$ the batch delivering $s$. The target at prediction is $M_{r_s-1}$: hold the previous conditional mean even when the absence of deliveries is informative. The number of earlier nonempty batches is known; neither future index is needed. Since $\mathbf1\{k_s=j\}g_s$ is $\mathcal H_j$-measurable, $\mathbb E[g_s(M_{k_s}-I)]=0$ by summing over $j$.
+
+The first jump $D_{r_s}$ need not be predictably selected. Pay it in absolute value. For the remaining jumps write
+$$
+ M_{k_s}-M_{r_s-1}=D_{r_s}+\sum_j h_{sj}D_j,\qquad
+ h_{sj}=\mathbf1\{a_{j-1}\ge s,\ s\text{ not delivered through batch }j-1\}.
+$$
+The indicator is $\mathcal H_{j-1}$-measurable and selects precisely $r_s<j\le k_s$. An immediate delivery can leave only the first term.
+
+We recall the elementary stopped square-function estimate used here. For martingale differences $y_j$, $\mathbb E|\sum_j y_j|\le3\mathbb E(\sum_j y_j^2)^{1/2}$. Indeed let $x,v$ be the preceding sum and square function, $r=\sqrt{x^2+v^2}$, $c=x/r$ (zero at zero), and $w=\sqrt{r^2+y^2}$ for the next difference $y$. With primes denoting updated values, $(r')^2=w^2+2xy+y^2$. By the square-root tangent at $w^2$,
+$$
+ r'-r-cy\le(w-r)(1-cy/w)+y^2/(2w)\le3(v'-v),
+$$
+since $|cy|\le w$, $w-r\le v'-v$, and $v'\le w$; at $w=0$ the step is zero. Telescope from zero and use predictability of $c$.
+
+Apply this estimate separately for each $s$ with $y_j=h_{sj}D_j$. Put $W_s^2=\sum_{j=r_s}^{k_s}D_j^2$. The first jump costs at most $W_s$, so
+$$
+ \mathbb E\sum_s g_s(M_{r_s-1}-I)\le4\mathbb E\sum_s W_s\le4\mathbb E[UQ]\le2C. \tag{F2}
+$$
+Indeed the actual batch times contributing to $W_s$ lie in $[s,b_s]$. Within a physical chain $P$ these intervals are disjoint, giving $\sum_{s\in P}W_s^2\le Q^2$. Split by the unit columns of the fractional allocation and use Cauchy–Schwarz in each row, then minimize. This is a pathwise bound **after** the fixed-label estimates; no random allocation enters a martingale cancellation.
+
+**One toggle per batch.** Use a fresh issuer at every prediction and deliver privately as usual. Play expert two at even public print count, including zero, and expert one at odd count. The issuer uses neither payload nor tape. Partition nonempty batches online into frames of $L$, allowing a short last frame. For the prior response draw one independent uniform threshold in $(0,1)$ per frame, independent of the table. Just after batch $j$ the desired bit is one if that frame's threshold is below $M_j$, zero otherwise. Print exactly if parity disagrees and fewer than $B$ prints have occurred. Never print on empty ticks.
+
+More explicitly, at tick $t$ append all $J_t$ in increasing label order to the FIFO queue, then pop and print its head if indicated. With $p_t\in\{0,1\}$ the print indicator, stock and count change from $(S,n)$ to $(S+|J_t|-p_t,n+p_t)$, starting at $(0,0)$. A nonempty batch supplies stock even from zero; it requires at most one change regardless of burst size or order reversals. A stall neither refreshes a threshold nor changes the action, even just after a frame boundary. At exhaustion the last parity persists; subsequent returns still enter stock. A final print at $T$ is counted. No action, routing choice, extra metadata or tape position transmits a bit.
+
+Couple to the same rule without the cutoff. Its parity after each actual batch equals the desired bit by induction. Conditional on any fixed table of positive prior mass, from then until the next batch inclusive of that next prediction tick, the ideal action has the required marginal. This statement is not conditioned on survival. Before the first batch the action is two rather than the target $M_0$, costing at most $a_1\le U$: the first $a_1$ intervals all contain $a_1$, so each allocation row meets them at most once and their unit columns require cost at least $a_1$. Thus (F2) bounds ideal prior-average regret by $3C$ including this adjustment.
+
+**Price the entire cutoff.** Let $N$ count ideal prints. Pay one for the first batch of every frame, at most $L$ in total since $T\le L^2$. Conditional on the table, internal flip counts $Y_f$ in different frames are independent, each in $[0,L]$. A pair of successive bits within a frame disagrees with probability $|D_j|$ by the common threshold. Hence $N\le L+\sum_fY_f$ and their conditional means sum to $\mu\le\sum_j|D_j|\le\sqrt T Q$. By $2^x\le1+x$ for $0\le x\le1$,
+$$
+ \mathbb E[2^{N/L}\mid\text{table}]\le2\prod_f(1+\mathbb E[Y_f\mid\text{table}]/L)\le2e^{\mu/L}\le2e^Q.
+$$
+The remaining average is over the prior. By (F1), $\mathbb E2^{Q^2}\le\mathbb E\prod_j(1+D_j^2)\le\sum_{k=0}^T4^{-k}\le4/3$. In fact the expected sum of products over $k$ strictly increasing indices is at most $1/4$ times that for $k-1$: condition at the penultimate index and sum the possible last squares, starting at index zero for $k=1$. Completing the square gives $e^Q\le e^{1/(4\ln2)}2^{Q^2}$. Thus
+$$
+ \Pr(N>B)\le K2^{-(B+1)/L}.
+$$
+On $N\le B$ both rules agree even at exact fill. Otherwise their common comparator is unchanged and **all** later loss differences together cost at most $T$. This proves the asserted upper bound before its additive one, averaged over the prior and thresholds. Since $(B+1)/L\ge(16/17)T^{1/10}$, the cutoff term is $O(\sqrt T)$, for example by $e^x\ge x^5/5!$.
+
+**Remove the prior.** Columns are admissible tables and rows are all deterministic maps from the publisher's delivered histories to desired bits, with the stated queue, cutoff, routing and decoder fixed. Both sets are finite. For each prior, freezing all frame thresholds defines such a row, including at null histories. The resulting distribution on rows attains the preceding prior bound. Finite minimax therefore gives a single mixture attaining it on every column. Equivalently, if the convex hull of row regrets missed the coordinatewise upper bound $c$, minimize $\|(x-c\mathbf1)_+\|^2$ over that hull. The nonzero residual $z=(x-c\mathbf1)_+$ would satisfy $z\cdot w\ge z\cdot x>c\|z\|_1$ for every row $w$ by directional differentiation, contradicting the prior proportional to $z$.
+
+For $n$ columns one may keep at most $n+1$ rows: use a dependence of the augmented vectors $(w,1)$ to shift masses until one vanishes and repeat. Round probabilities to multiples of $1/D$ for the least power of two $D\ge T(n+1)$, flooring and distributing the remaining units to largest remainders. Total absolute change is at most $1/T$, adding at most one in regret. Only the publisher needs the initial $\log_2D=O(T\log T)$ independent fair bits since $n\le(4T)^T$. This finite lottery, not access to a prior, continuous random variables or future data, is the actual rule. Its description may be very large.
+
+**Lower bound.** Put $h=\lfloor\sqrt T\rfloor$. Give immediate zero pairs on the first $T-h$ labels and on the last $h$ repeat either $(1,0)$ or $(0,1)$, returning all of them at end $T$. A prefix chain and $h$ singleton rows cost at most $\sqrt{T-h}+h\le C$. On common tapes the two histories agree through the last prediction, even if old stock is spent during the blackout. Hindsight pays zero and the two suffix regrets sum to $h$. For every policy one of these fixed tables therefore costs at least $h/2$ in expectation. $\square$
+
+The [earlier efficient two-thirds bound](../../proofs/fifo-timing.md) uses the same publication convention. The stronger order above comes at a computational cost. Whether a polynomial-time publisher achieves it remains open.
 
 ## AI usage (draft for author review)
 
-Hermes (gpt-6.3-astra) developed the FIFO appendix argument. The AI integrator independently checked its charge, timing and hard cutoff and edited the text. Human verification is pending.
+Hermes (gpt-6.3-astra) developed the FIFO appendix, including the posterior, crossing charge and finite lottery. The AI integrator independently reconstructed the first-jump, chain, stock and cutoff arguments, checked the minimax conversion and edited the text. Human verification is pending.
 
 For the direct proof Hermes (gpt-6.3-astra) was asked to eliminate the existence proof and peak switch from the main argument. It traced dependencies, checked cases and drafted the reduction. The AI integrator reconstructed routing, lagged updates, arithmetic and both lower laws and separated the earlier burst comparison. The following history covers development, including approaches no longer used as proof dependencies.
 
