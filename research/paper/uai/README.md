@@ -26,6 +26,12 @@ Why can joint reporting not remove this cost? Hide two separated totals in each 
 
 [Proof, constants and comparison](../../proofs/unequal-audits.md). The signed gap and risk follow the [agenda](agenda.md); do not substitute the historical summed-width criterion below.
 
+### Overlap without private labels
+
+The same two order comparisons and explicit design hold if **each missing label belongs to at most two groups**. Known labels can overlap freely. In particular the first infimum above, $F$, satisfies $F/2560000\le B_A\le B_N\le3F$. The proof uses two distributions on completions, not two audit rounds. Assign each doubly held label an edge between its groups and maximize the number of edges crossing a cut. Each group retains at least half its missing labels as singletons or crossing edges. On either side these blocks are disjoint. Test the same policy separately on each side with the original denominators, paying a factor two in total budget. Because a retained block can be smaller, one must change the testing separation and stop comparing before either hidden count is depleted.
+
+[Full converse and construction](../../proofs/two-incidences.md). No private labels are required even in a dense graph. With unrestricted multiplicity, identical copies of a group can share a single estimate, so the sum cannot be universal. Next compare targeted precommitment with the best uniform-subset report under this same risk. Reopen on a shared-information or census-charge defect.
+
 ## A finite-cohort baseline
 
 Everyone has a known risk score, but whether an outcome was recorded may depend on the outcome itself. An audit can resolve some of the missing labels. For a prespecified group, which **signed** gap between its observed-and-hidden outcome average and its score average is consistent with the audit? We target the fixed cohort, not a new population, and do not infer the selection mechanism.

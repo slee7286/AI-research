@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [colt-transcript-local-replay](colt-transcript-local-replay.md) — Registered: local replay, contribution record, extended Track A proof, shared audits, spread slack, peak states and AS03.
+- [colt-transcript-local-replay](colt-transcript-local-replay.md) — Pass: legal COLT replay, public ICML credit, wider Track A print, two-incidence minimax budgets, the slack frontier and AS03 conditional recurrence. Fail: sublinear anytime peak states are impossible. [Grades](colt-transcript-local-replay-result.json).
 
 - [square-integrated-sufficiency-credit](square-integrated-sufficiency-credit.md) — Pass: integrated ICML credit, efficient COLT policy for all budgets, wider delay range, unequal audit allocation and the spread boundary. Fail: the proposed anytime peak is impossible and AS02 direct transfers fail. [Grades](square-integrated-sufficiency-credit-result.json).
 - [square-iclr-direct-transfer-audit](square-iclr-direct-transfer-audit.md) — ICML blocked before plan freeze, no transfer verdict. Efficient full publication, reachable rank states, private audit blocks, two exploration thresholds and AS01 pass. Display-scale sufficiency fails: anytime working memory separates from terminal estimation.
