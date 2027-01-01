@@ -6,7 +6,7 @@
 
 For projected SGD on the unit square from $(1,0)$ with a convex globally 1-Lipschitz objective and a conditional raw second moment bounded by two, compare deterministic sequences and private laws sampled **before** optimization. Evaluate the actual last-iterate objective gap. What is essential to the sharp criterion and what survives a change to the noise model? Keep schedule choice, instance choice and observation order explicit. Feedback is led by `adaptive-sgd`. Use its arguments and negative results here and export nonadaptive results directly for ICML, preserving maturity and provenance. Keep distinct questions and independent checks. Never double-count a contribution.
 
-P0: fundamental nonadaptive characterization and mathematical inputs to the feedback comparison. P1: exact dimension dependence, minimizer geometry and stochastic perturbations, fixed IID losses and noise assumptions. P2: broader summability criteria and independently publishable discoveries. Keep any future paper contingent on distinct scientific value.
+Use the [common ascending roadmap](../proofs/sgd-programme.md#ascending-roadmap) at selection and closeout. L0 protects the deterministic criterion, private-law lower bound and paid baseline; finish the frozen work before redirecting. L1 prioritizes the matched A/B/C separation. Prefer impossibility results and nonadaptive controls here. Then L2 finite cubes, L3 domain geometry, L4 hidden steps, L5 fixed IID constructions, L6 information limits, L7 Hilbert obstructions and L8 rate synthesis. Take a distinct, productive test; justify independent higher work by a blocker or complement. Preserve every verified lower result, record transfers both ways, and keep a separate paper contingent on distinct scientific value.
 
 ## Claim map
 
@@ -30,7 +30,11 @@ P0: fundamental nonadaptive characterization and mathematical inputs to the feed
 
 ## Proposed direction — unstarted
 
-**Complement to the paid comparison.** Can the L=1 obstruction survive if the kernel sees past steps but not the current announcement? For each independent pre-play law require one instance before the draw, with support and raw moment on every allowed prefix. Test dispersed conditional step sizes against multiscale shocks; failure of one shock recipe is not an escape theorem. Keep the feedback worker's endpoint, paid retention and direct appendix checks separate.
+**Complementary selection, not an assignment.** First resolve any concrete L0/1 obstacle on the nonadaptive side that the paid worker is not testing. For example, if a closest primary is identified, does its hard instance for predetermined schedules actually force joint divergence for every exogenous law with one kernel per law? Exhibit the exact implication or a separating law. Respect the existing [fixed-example escape](../proofs/opw-escape-credit.md); no repeat without a new premise. Do not duplicate adaptive's paid retention or reconstruction of the direct appendix.
+
+**L2 independent option.** If L1 is already covered or blocked, determine whether a single scalar coordinate suffices for the nonadaptive endpoint obstruction. Can one fixed convex profile force both slow movement and recurrent shocks under a mixed-energy pre-play law, or can a law escape every scalar instance? Distinguish failure of a particular two-coordinate construction from a one-dimensional theorem. Treat embedding into larger cubes separately. This is not the A.4 dimension gap.
+
+**L4 option, retained for its turn.** Can the L=1 obstruction survive if the kernel sees past steps but not the current announcement? For each independent pre-play law require one instance before the draw, with support and raw moment on every allowed prefix. Test dispersed conditional step sizes against multiscale shocks; failure of one shock recipe is not an escape theorem.
 
 **Prior proposal, superseded by the stronger four-dimensional result above.** Do not repeat it. The next dimensional boundary is five; preserve the A.4 clock and sign conditions.
 

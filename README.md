@@ -7,7 +7,7 @@ The 2027 goal is exactly four submission-ready papers: [adaptive step-size SGD](
 
 Focus on theoretical machine learning, optimization and statistical learning theory. Seek a useful theorem, separation, impossibility result or counterexample with a checkable proof. No training infrastructure required.
 
-[One SGD programme](research/proofs/sgd-programme.md) has two independently tested directions. Adaptive SGD owns ICML; [last-iterate SGD](research/unassigned/last-iterate-sgd.md) remains active without a venue. Read the shared map before either plan. Reuse the mathematics in both directions, not the grade or novelty claim. The [ICML backlog](research/icml-backlog.md) supplies the next eligible ICML question, not a replacement for the frozen decision. Review it every cycle and [record progress or deferral before grading](research/agent-lab.md#icml-backlog-at-closeout).
+[One SGD programme](research/proofs/sgd-programme.md) has two independently tested directions. Adaptive SGD owns ICML; [last-iterate SGD](research/unassigned/last-iterate-sgd.md) remains active without a venue. Read the [L0–L8 roadmap](research/proofs/sgd-programme.md#ascending-roadmap) before either plan and update it at each SGD closeout. Secure the baseline first, then prioritize a self-contained separation. Reuse the mathematics in both directions, not the grade or novelty claim. The [ICML backlog](research/icml-backlog.md) supplies the next eligible ICML question, not a replacement for the frozen decision. Review it every cycle and [record progress or deferral before grading](research/agent-lab.md#icml-backlog-at-closeout).
 
 ## Owner's workflow
 

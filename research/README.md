@@ -6,7 +6,7 @@ Produce **exactly four distinct, submission-ready manuscripts** for 2027, one pe
 
 |Paper ID and claim map|Status and venue|Last progress|Next internal milestone (AoE) or reopening trigger|
 |---|---|---|---|
-|[adaptive-sgd](#adaptive-sgd)|Active · ICML 2027, pre-abstract, at risk|[Motion charge proved in working text](experiments/paid-motion-stopped-telescope.md#independent-reconciliation). Written pair stands; no complete edition.|[Check authors and contributions](publication.md#icml-administrative-readiness). Jan 5 evidence, Jan 10 dependencies, Jan 12 readiness, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
+|[adaptive-sgd](#adaptive-sgd)|Active · ICML 2027, pre-abstract, at risk|[Motion charge proved in working text](experiments/paid-motion-stopped-telescope.md#independent-reconciliation). Written pair stands; no complete edition.|[Check authors and contributions](publication.md#icml-administrative-readiness). Jan 5 central dependencies, Jan 10 scope freeze, Jan 12 full draft, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
 |[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[A logarithmic tape suffices for two experts](proofs/four-wise-service.md) but not uniformly in dimension.|Dec 31 human scope and credit review unconfirmed. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
 |[icalp](#icalp)|Draft review · ICALP 2027 Track A|[One late tie](proofs/late-tie.md) defeats total variation, not actual occupancy.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
 |[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Equality at .0525](proofs/packing-endpoint.md) is sublinear. Worst order unresolved.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
@@ -16,6 +16,10 @@ Count a paper only after the [promotion checks](publication.md#promotion-criteri
 ## SGD programme
 
 Read the [shared mathematical map](proofs/sgd-programme.md) before planning either direction. One investigation, two complementary assignments. The former ICML manuscript is a protected source, not a forbidden one. Review transfers independently; synchronize changed claims and credit through the map at integration, never through live workers.
+
+## SGD roadmap
+
+Use the [ascending priorities and live records](proofs/sgd-programme.md#ascending-roadmap) for either SGD direction. Finish the frozen decision first. Secure the L0 baseline, then prioritize the L1 matched separation. Protect the strongest independently defensible package at the [ICML checkpoints](publication.md#icml-intermediate-checks). At each eligible handoff put the level and decisive obstacle in the existing context for the selected SGD question. Update the map and [report progress](agent-lab.md#icml-backlog-at-closeout) even if the fallback is unchanged.
 
 ## ICML priorities
 

@@ -51,6 +51,26 @@ not an adviser input or an extra Director file. No new search terms, files or to
 for any seat. At proposal review check transfers and prior negatives against the
 map, require a distinct falsifier and apply the same stagnation rules per ID.
 
+For new snapshots retain `## SGD roadmap` alongside the programme heading
+outside the card. This versions the Director's L0–L8 priority instruction;
+do not retrofit a past packet. At every eligible SGD handoff the integrator:
+
+1. Honor the frozen decision and actual venue slack first. Choose the highest-priority
+   unresolved [roadmap objective](proofs/sgd-programme.md#ascending-roadmap) with
+   a consequential test. Secure genuine L0 dependencies, then favor the complete
+   L1 separation. Do not repeat an audit without a material objection or gate.
+   Justify higher work by a blocker or independent complementary opportunity.
+2. In the existing six rows for the next focus, convey level, dependency or
+   obstacle, strongest control, decisive test, contrary evidence and fallback
+   or freeze risk as relevant. Fit the existing limit; do not add fields or
+   change the exact ICML question. Give different arms distinct falsifiers.
+   If blocked, document eliminated routes and reopening evidence in the trial;
+   select only a genuinely independent eligible alternative, never evade a park.
+3. Check the Director's choice and dissent against both directions' evidence,
+   originality, the [scope freeze](publication.md#icml-intermediate-checks) and
+   the strongest supported fallback. Decline a mismatch through normal review;
+   do not rewrite frozen work. No quota by level or automatic next execution.
+
 Non-search roles use safe mode; any observed tool event fails
 validation. Literature disables injected rules and memory, requests only the
 search toolset and rejects other tools. No planning seat receives a study worker
