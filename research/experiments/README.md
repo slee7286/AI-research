@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [paid-motion-stopped-telescope](paid-motion-stopped-telescope.md) — ICML D8: derive the stopped motion charge from the executed rule and exact geometry.
+- [paid-motion-stopped-telescope](paid-motion-stopped-telescope.md) — ICML D8 pass, written 2: [weighted motion proof](../proofs/paid-motion-stopped-telescope.md) and [call-index check](paid-motion-stopped-telescope.md#independent-reconciliation). The crossing and failed slot are paid; post-reply masking fails. No new rate or edition.
 
 - [closed-structural-trace-correspondence](closed-structural-trace-correspondence.md#outcomes) — 1 January 2027. D8 blocked on ordered public observations. Two-expert logarithmic tape, closed packing threshold, shortlist premium and four-dimensional occupation pass. Late ties refute the variation certificate; a forward cut excludes sparse display cost under a global square-root peak. [Seven grades](closed-structural-trace-correspondence-result.json).
 

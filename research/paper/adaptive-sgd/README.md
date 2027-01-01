@@ -14,11 +14,37 @@ Use $D=[0,1]^2$, $x_1=(1,0)$, a globally convex Euclidean 1-Lipschitz objective 
 
 ## Working result, not a priority claim
 
-**How to account for a failed test.** The algorithm never sees a proximal iterate. For each dyadic block compare it, starting from its actual position, to exact proximal moves with the very same predictable steps. The conditional comparison uses one committed step at a time. Fixing the entire step sequence in advance in that calculation would condition on future noise. The [proof and falsification](../../proofs/feedback-geometry.md) distinguish the stopped tracking error $R_j$ from the largest observed excursion $D_j$. The former has summable expectation already from ordinary energy. The latter satisfies $D_j\le 8W_j+9R_j$, where $W_j$ sums increases of eight directional minima of the **actual** future path. These telescope even though the shadows restart. The last successful prefix pays for all but at most one chunk, so the expected sum of $\sqrt i\,a_i^2$ is finite. This is the input to the endpoint argument, not by itself a last-gap estimate.
+**Rule.** Set $a_1=0$. In each dyadic block $[M,2M)$, $M\ge2$, put $b=M^{-1/4}$, $P=M/2$, $m=\lceil M^{5/8}\rceil$ and $J=\lfloor P/m\rfloor$. Probe at $x_M$ for $P$ zero steps. Open exactly when the norm of the average reply exceeds $b/4$. If open, run $J$ consecutive slots of $m$ calls at step $32/(Mb)$ unless a test fails. Stop after the first slot $l$ with $\|x_{M+P+lm}-x_M\|<2lm/M-b/4$. Use zero for every remaining call in the block. The active indicator $L_i$ depends only on opening and **earlier** tests; a failure costs its entire slot. All holds count, including when $J=0$.
 
-**Which tests can be paid for?** Let $M$ be a dyadic start, $P=M/2$, $m=\lceil M^{5/8}\rceil$. Opening uses the strict probe inequality. In slot $l$ the active indicator is opening times the product of successes **through slot $l-1$**. A tie on motion passes. Thus even the last reply of a failing slot gets the old step. Stopping a shadow comparison at its first exit similarly keeps the edge into that exit. Masking by survival after the edge can change a zero conditional mean to $-1/128$ in the [two-sign example](../../proofs/paid-prefix.md#stress-test).
+**Motion lemma.** On each instance, $\mathbb E\sum_{i\ge1}\sqrt i\,a_i^2<\infty$. Fix a deterministic paid cut $n$. For each $M\le n$ put $e=\min(2M,n+1)$, $D_M^n=\max_{M\le s\le e}\|x_s-x_M\|$, $K=\sum_{i=M}^{e-1}L_i$ and $r=K/M$. When $K>0$, the $q=\lfloor(K-1)/m\rfloor$ slots before the last touched slot passed. Hence $qm/M\le D_M^n/2+b/8$ (trivial for $q=0$), and $1\le K-qm\le m$ even at a failure or unfinished cut. Including $K=0$,
 
-At a cut with $K>0$ active calls there have been at least $q=\lfloor(K-1)/m\rfloor$ fully successful slots; charge $1\le K-qm\le m$ more calls, not merely $K\bmod m$. With zero active calls there is nothing to charge. Pay the $P$ probes and every idle call in calendar time regardless. The [ledger](../../proofs/paid-prefix.md) proves equality of the observable decisions on equal paid prefixes, not equality of the analysis paths for different objectives.
+$$r\le\min\{1/2,D_M^n/2+b/8+m/M\},\qquad \sum_{i=M}^{e-1}a_i^2=1024r/\sqrt M\le512/\sqrt M.$$
+
+For every dyadic $N\ge2$ start a comparison at $y_N=x_N$ and continue through all later blocks, using $y'=y_{i+1}=\arg\min_{w\in D}\{a_i F(w)+\|w-y_i\|^2/2\}$. This comparison is not an oracle input. The minimizer is continuous in step and center by compactness and uniqueness, hence known before each reply for a fixed objective. Strong convexity gives, for $w\in D$,
+
+$$\|y'-w\|^2+\|y'-y_i\|^2+2a_i(F(y')-F(w))\le\|y_i-w\|^2.$$
+
+Write $Z_i=\|x_i-y_i\|^2$, $\xi_i=G_i-\mathbb E_i G_i$, conditioning on the public past and announced step. Projection bounds $Z_{i+1}$ by $\|x_i-y'-a_iG_i\|^2$. Expand, use the preceding display at $w=x_i$ and cancel the function difference by support at $x_i$. Thus
+
+$$Z_{i+1}-Z_i+\|y'-y_i\|^2\le a_i^2\|G_i\|^2-2a_i\langle x_i-y',\xi_i\rangle.$$
+
+For $u>0$ stop at $\tau=\inf\{s\ge N:Z_s>u^2\}$, with $\inf\varnothing=\infty$. Sum through $n\ge N$ with $I_i=1_{\{\tau>i\}}$. The signed term has zero expectation by bounded predictable coefficients and the moment assumption. The differences give $Z_{\tau\wedge(n+1)}$ from zero. The crossing reply stays in, even on a failed test: replacing $I_i$ by $I_{i+1}$ subtracts the [generally noncentered exit term](../../experiments/paid-motion-stopped-telescope.md#after-evidence). Consequently
+
+$$u^2\Pr(\tau\le n+1)\le2\mathbb E\sum_{i=N}^n I_i a_i^2\le2Q_N,\qquad Q_N=\mathbb E\sum_{i\ge N}a_i^2\le\frac{512N^{-1/2}}{1-2^{-1/2}}.$$
+
+Let $n$ increase and integrate $\min(1,2Q_N/u^2)$, splitting at $\sqrt{2Q_N}$ (zero case immediate). For $R_N=\sup_{s\ge N}\|x_s-y_s\|$ we obtain $\mathbb E R_N\le2\sqrt{2Q_N}$, summable over dyadic starts. This uses only ordinary square cost.
+
+**Why the comparisons can restart.** At the common cut define $p_i(v)=\min_{i\le s\le n+1}\langle v,x_s\rangle$ in eight equally spaced unit directions, and $W_M=\sum_v(p_e(v)-p_M(v))$. Use the comparison from $M$. Taking $w=y_i$ above shows that $F(y_i)$ never increases (zero steps hold); taking $w=y_s$ and summing pathwise gives $\|y_j-y_s\|\le\|y_k-y_s\|$ for $M\le k\le j\le s$. No future point enters a conditional expectation.
+
+At a maximizer $j$ of $D_M^n$ set $d=\|y_j-x_M\|\ge D_M^n-R_M$. For $e\le s\le n+1$, self-contraction and the triangle inequality give $\|v_s\|\ge d/2$ for $v_s=y_s-x_M$. For $e\le r'\le s$, expanding the same comparison gives $2\langle v_{r'},v_s\rangle\ge\|v_{r'}\|^2$. If $d>0$, unwrap the directions within a semicircle centered on one of them: the extreme angles differ by at most $\pi/2$. A grid direction within $\pi/8$ of their midpoint projects every vector by at least $d\cos(3\pi/8)/2\ge d/8$. Its actual minimum therefore rises by at least $d/8-R_M$ since $p_M(v)\le\langle v,x_M\rangle$. All increments are nonnegative. Including $d=0$ directly,
+
+$$D_M^n\le8W_M+9R_M,\qquad \sum_{M\le n}W_M\le8\sqrt2.$$
+
+The sum telescopes on identical **actual** suffixes, not joined comparisons. Only now set $\omega_M=(1024/K)\sum_{i=M}^{e-1}L_i\sqrt{i/M}$ (zero for $K=0$), bounded by $C=1024\sqrt2$. The weighted bill is exactly $\sum_M\omega_M r_M$, where $r_M=K/M$ in its block. For $n\ge2$ write $V_i=\sum_v(p_{n+1}(v)-p_i(v))$. Since $W_M=V_M-V_e$,
+
+$$\sum_M\omega_M W_M=\omega_2 V_2+\sum_{M>2}(\omega_M-\omega_{M/2})V_M-\omega_{M_{\rm last}}V_{n+1}=CV_2-\sum_M(C-\omega_M)W_M.$$
+
+Here $M_{\rm last}$ is the last dyadic start through $n$ and $V_{n+1}=0$. Thus price increases are accounted for, not dropped. The bill is at most $4CV_2+C\sum_M(9R_M/2+b_M/8+m_M/M)$ with block subscripts restored. This has uniformly bounded expectation since $V_2\le8\sqrt2$ and $m_M/M\le M^{-3/8}+M^{-1}$. Call one costs zero energy. Monotone convergence of the actual bills proves the lemma; neither prices nor minima need converge. See the [full boundary accounting](../../proofs/paid-motion-stopped-telescope.md) and [observable prefix ledger](../../proofs/paid-prefix.md).
 
 **Every paid destination.** Index the actual state after $t$ calls by $X_t=x_{t+1}$. Holding a point costs time even when the last move is very old. Renew the comparison instead of using the date of that move. For a dyadic $N$ put $b=N^{-1/4}$ and start a shadow from $x_N$. Its uniform forward error $R_N$ is $o(b)$ almost surely: stop at the first strict exit, **including** the crossing step, and sum the resulting maximal bounds using the weighted energy above. Take the event of simultaneous prefix control before choosing a last success or failure. Closed, failed and exhausted blocks all give the [same bound](../../proofs/paid-destinations.md) for every sufficiently large dyadic $N$, with $S$ the constrained minimizers:
 
@@ -29,7 +55,7 @@ $$
 
 First use the diameter bound. The windows cover all late calls, so the unscaled gaps tend to zero. Only now use compactness: any subsequence staying away from $S$ would have an optimal limit point outside $S$. Thus the same display tends to zero, with no assumed rate of return and no common null set over instances.
 
-The geometric step is inherited in substance from the proof of Theorem 3.3 of Daniilidis et al. The observed path can even reverse, violating the relative triple test of Durand Cartagena and Tyson for every constant below one. The remaining contribution to assess is how noisy observations pay for motion without assuming relative tracking.
+The geometric step specializes Daniilidis et al., Theorem 3.3 proof (3.6), (3.22), to the exact comparison. The [observed path can reverse](../../proofs/feedback-geometry.md), violating the relative triple test of Durand Cartagena and Tyson for every constant below one. The stopped error and the transfer to common observed suffixes are essential to this argument, not a new exact length theorem.
 
 **Standalone theorem.** Set $S_t=t^{1/4}h(X_t)$ (the [full derivation](../../proofs/paid-standalone.md) calls this $R_t$, reserving $E_N^*$ for the tracking error). Under the model above:
 
@@ -38,7 +64,7 @@ The geometric step is inherited in substance from the proof of Theorem 3.3 of Da
 
 Both conclusions hold together for the fixed instance in 2 and the rule in 1. The second clause cannot be strengthened by choosing the instance before the factor: for each fixed instance under that rule, take increasing deterministic $n_j$ with probability at most $2^{-j}$ of any $S_t>j^{-2}$ after $n_j$. The factor $1/j$ on successive such intervals then gives a ratio tending to zero almost surely. Quantifier order, rather than a change in the polynomial exponent, is decisive.
 
-**Proof route for 1.** Ordinary square cost first bounds the *absolute* expected error of each whole forward comparison by a constant times $N^{-1/4}$. These errors sum over dyadic starts. In eight fixed directions, nested suffix minima of the actual path have nonnegative increments. A comparison excursion of size $d$ puts the later comparison tail in a right-angle cone at distances at least $d/2$, so one direction gains at least $d/8$ before tracking error. Transfer back to the same actual suffixes, then bound each varying price by its maximum. The resulting weighted bill above makes tracking *relative* to $b$ vanish. The calendar estimate completes 1. Exact rectifiability alone does not pay for noisy restarts; a local envelope can replace part of the last step only after the bill is established.
+**Proof route for 1.** The motion lemma pays for relative tracking: Tonelli gives $\sum_N\sqrt N Q_N\le\mathbb E\sum_i\sqrt i\,a_i^2/(1-2^{-1/2})$ by a geometric sum. Apply the exit bound at $u=\epsilon N^{-1/4}$ for each positive rational $\epsilon$ and use Borel–Cantelli. The separate calendar argument above still needs progress, not just small steps.
 
 **Proof route for 2.** The [proof](../../proofs/paid-multiplier.md) adapts Ou, Paudice and Wang, Theorem 4.1 and Appendix E. Center the square, put an absolute value in the horizontal coordinate and use vertical plateaus of slope $\rho_j/A_j$ with $\rho_j=8^{-j}$ before scaling both by one half. If $\sum_i\sqrt i\,a_i^2$ is finite, movement is too slow to clear those plateaus. Choose $A_j$ so the **whole** tail from $A_j^4-1$ has $c_t\le\rho_j^3$: the state indexed by $A_j^4$ has had one fewer call. The normalized ratio there eventually is at least $1/(8\rho_j)$. On divergent energy the very same kernel, seeing only public history and the current commitment, produces recurrent projected shocks. The count includes the crossing edge and never conditions on a future energy event. Neither branch asserts a larger attainable polynomial exponent. The spacing idea also has an expectation precedent: [Ou and Wang](https://arxiv.org/abs/2609.32729v1), Theorem 3.1 and (A.4), handle arbitrary prescribed rates for two AdaGrad updates. Here the new step would have to be the transfer to every predictable policy with all paid indices, not pulse selection.
 
@@ -46,6 +72,7 @@ Both conclusions hold together for the fixed instance in 2 and the rule in 1. Th
 
 | Claim | Evidence and contribution | Reversal or limit |
 |---|---|---|
+| Main-text motion lemma, D8 | [Derivation](../../proofs/paid-motion-stopped-telescope.md) and [coefficient audit](../../experiments/paid-motion-stopped-telescope.md#independent-reconciliation). Li and Orabona (2) precedes the timing; Daniilidis et al. (3.6) precedes the geometry. Project about the new predictable proximal point before charging actual suffixes. | Survival after crossing biases the noise. No new endpoint, priority, page-fit or structural verdict. |
 | Independent structural comparison, D8 | [Authority verified, observation missing](../../experiments/closed-structural-trace-correspondence.md#review-adaptive-sgd) | Digests identify bytes, not an authorized stream of scoped operations. Neither a collision nor a fidelity result. |
 | Structural preflight, D8 | [Active math prime](active-prime.md), rejected at reconciliation | A real implicit script is absent from the primary projection. No fixture verdict or mathematical change. |
 | Distinct edition, D8 | [Notice works; assembly fails](notice-build.md). No PDF from the fixed sequence. | Separate style sentinel from display grammar. Neither source defect refutes the theorem. |
@@ -63,6 +90,8 @@ Both conclusions hold together for the fixed instance in 2 and the rule in 1. Th
 | Excluded pre-play comparison | [Random schedules](../../proofs/randomized-schedules.md) and [fixed-law frontier](../../proofs/fixed-law-frontier.md) belong to `last-iterate-sgd`. Cite the control; do not count it again. | A schedule selected before play is not a predictable strategy using observations. No transfer to a different oracle or domain without proof. |
 
 ## Readiness
+
+**1 January 2027 · D8 motion dependency passed, written level 2.** The working text now derives the weighted bound without borrowing a tracking lemma. The mathematical pair is unchanged. Retain the existing calendar proof unless a direct actual-state proof removes a dependency. No approved edition, page count, access clearance or abstract lock follows. The structural stop below still applies.
 
 **1 January 2027 · D8 blocked before trace construction.** Both official kit copies agree. The stock notice and the active-prime rule are identifiable; a count and a site do not give ordered scopes, next-token effects and resolved uses for both carriers. No independent occurrence feed was available under the read boundary. Do not generate one from the candidate or use a failed edition as truth. Reopen only with an independently authenticated payload-free observation interface covering both pins. [Checks and AI credit](../../experiments/closed-structural-trace-correspondence.md#review-adaptive-sgd). Written pair unchanged; no build or clearance. Meanwhile prioritize an independent main-text proof of the motion charge from the paid rule, not a fourth source repair.
 
