@@ -6,10 +6,10 @@ Produce **exactly four distinct, submission-ready manuscripts** for 2027, one pe
 
 |Paper ID and claim map|Status and venue|Last progress|Next internal milestone (AoE) or reopening trigger|
 |---|---|---|---|
-|[adaptive-sgd](#adaptive-sgd)|Active · ICML 2027, pre-abstract, at risk|[Preflight rejected](paper/adaptive-sgd/active-prime.md). Lost implicit scripts. Written pair stands; no complete edition.|[Check authors and contributions](publication.md#icml-administrative-readiness). Jan 5 motion-charge evidence, Jan 10 dependencies, Jan 12 readiness, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
-|[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[Short tapes fail](paper/colt/all-cap.md#why-a-logarithmic-tape-cannot-suffice-uniformly-in-the-number-of-experts) in growing dimension even with a perfect expert. Fresh-bit guarantee stands.|Dec 31 human scope and credit review. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
-|[icalp](#icalp)|Draft review · ICALP 2027 Track A|[Adaptive labels](proofs/nested-overlap.md) cannot always certify small overlap. Actual-level problem open.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
-|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Fractional cover](proofs/fractional-cover.md) suffices below .0525. Linear price possible at coarser packing scales.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
+|[adaptive-sgd](#adaptive-sgd)|Active · ICML 2027, pre-abstract, at risk|[No independent occurrence feed](experiments/closed-structural-trace-correspondence.md#review-adaptive-sgd). Written pair stands; no complete edition.|[Check authors and contributions](publication.md#icml-administrative-readiness). Jan 5 motion-charge evidence, Jan 10 dependencies, Jan 12 readiness, Jan 14 title, abstract and authors, Jan 17 audit, Jan 20 handoff, Jan 22 deadline.|
+|[colt](#colt)|Scientific draft · COLT 2027, no separate abstract date listed|[A logarithmic tape suffices for two experts](proofs/four-wise-service.md) but not uniformly in dimension.|Dec 31 human scope and credit review unconfirmed. Jan 12 evidence and portal recheck, Jan 19 draft, Jan 24 audit, Jan 27 handoff, Jan 29 deadline.|
+|[icalp](#icalp)|Draft review · ICALP 2027 Track A|[One late tie](proofs/late-tie.md) defeats total variation, not actual occupancy.|Jan 6 scope, Jan 21 evidence. Feb 1 draft, Feb 5 audit, Feb 8 handoff, Feb 10 deadline.|
+|[uai](#uai)|At risk · UAI 2027, no separate abstract date found|[Equality at .0525](proofs/packing-endpoint.md) is sublinear. Worst order unresolved.|Jan 12 scope: qualify practical relevance. Jan 25 portal/account, Feb 4 evidence, Feb 15 draft, Feb 20 audit, Feb 24 handoff, Feb 26 deadline.|
 
 Count a paper only after the [promotion checks](publication.md#promotion-criteria) and a complete, independently audited manuscript with a dated handoff. A scoped question, negative study, checked lemma, abstract or empty directory is not a paper. Never count the same central result twice.
 
@@ -17,7 +17,9 @@ Count a paper only after the [promotion checks](publication.md#promotion-criteri
 
 Protect the [two-clause paid theorem](proofs/paid-standalone.md). The noisy motion charge and progress certificate survive deletion of the conditional comparison. The factor-dependent lower adapts Ou, Paudice and Wang rather than establishing a new shock mechanism. No polynomial improvement or priority claim. Keep [the conditional comparison](proofs/paid-comparison.md) and [D9](proofs/paid-reconstruction.md) outside the candidate. Independent access remains unverified. The [mathematical pair](paper/adaptive-sgd/anonymous.md) retains both clauses. The [first print](paper/adaptive-sgd/first-print.md) failed before mathematical reconciliation. The [distinct source](paper/adaptive-sgd/notice-build.md) then failed on an untested appendix interface. The [first independent inventory comparison](paper/adaptive-sgd/active-prime.md) now fails before synthesis. Require a closed typed structure and independent recovery of operations and bindings before any further edition. Do not infer clearance from counting commands.
 
-Venue-free findings: [locking the route](proofs/locked-contact.md) costs a diverging correction, [cheap watch endpoints](proofs/growing-endpoints.md) coexist with a square-root limsup lower bound, and [nineteen-dimensional pulses](proofs/high-dimensional-pulses.md) break the noisy three-dimensional conclusion. Separate models; no venue or transferred credit.
+The independent comparison stopped before a trace could be frozen. Hold that route for an authenticated public observation interface. The nearest useful gate is now a main-text derivation independent of the carrier encoding.
+
+Venue-free findings: [a shortlist](proofs/shortlist-contact.md) pays half the lock premium to leading order, [a forward cut](proofs/forward-cut.md) excludes cheap sparse reports under a global square-root peak, and [dimension four](proofs/four-occupation.md) retains the noisy A.4 guarantee that fails at nineteen. Separate models; no venue or transferred credit.
 
 <details>
 <summary>Earlier last-iterate-sgd priorities, retained for provenance only. No longer the ICML agenda.</summary>
@@ -40,12 +42,12 @@ The [map-only check](paper/last-iterate-sgd/embedding-audit.md) clears that barr
 
 ## Decision context
 
-- Claim: ICML. D8: Can one closed, typed intermediate representation account for every public structure and binding in both directions without consulting payloads or producing an edition?
-- Control: ICML 2027 review kit, public grammar and both pinned carriers via structural filtering only. Neither failed article is a control. Keep the paid unit-square claim and grade 2 fixed.
+- Claim: ICML. D8: Can the paid rule and exact geometric inequality alone support a self-contained main-text derivation of the noisy motion charge without a shadow-tracking lemma imported from the supplement?
+- Control: Executed rule and original geometric inequality, not a carrier trace. Square from (1,0), globally convex Euclidean 1-Lipschitz objective, predictable scalar, public step-visible supporting mean, raw second moment at most two. Count all calls.
 - Venue: Jan 5 evidence, Jan 10 dependencies, Jan 12 readiness, Jan 14 23:59 AoE title/abstract/authors, Jan 22 paper. One anonymous PDF, eight counted pages; unnumbered Impact and AI disclosure before References.
-- Lead: Use a closed typed source with explicit expansions and target namespaces as sole structural authority. Check bidirectional correspondence with an independently frozen trace, not a permissive lexer plus patches.
-- Blocker: The notice fixture missed a tagged display failure. The next inventory erased fourteen implicit math scripts. No assembly, payload reading, proof reassessment or D9 access check.
-- Counterevidence: A missed active transition, silently swapped target or unrecoverable context defeats adequacy. Fail closed on unknowns; missing classification alone is inconclusive. No priority, anonymity, pagination or readiness inference.
+- Lead: Start from the executed rule and a one-step inequality. Derive the stopped comparison and telescope actual tails across restarts. Audit a failed final slot and crossing edge before comparing the new proof to the existing ledger.
+- Blocker: No independent authorized ordered trace of the two carriers. Hold structural comparison. Focus on the Jan 5 mathematical dependency; no carrier access, assembly, D9 test or editing failed editions.
+- Counterevidence: Relative contraction fails on reversals. Conditioning on future steps or masking after a failed reply can destroy cancellation. A legal unpaid excursion or invalid conditioning defeats the derivation, not necessarily the endpoint.
 
 ## Paper map
 
@@ -57,6 +59,7 @@ Maintain the [manuscript and credit map](paper/adaptive-sgd/README.md). The expl
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|Independent D8 comparison|Public rules specify effects, not their occurrences|Blocked before trace freeze. Pair unchanged|No authorized resolved uses at both pins|[Review](experiments/closed-structural-trace-correspondence.md#review-adaptive-sgd)|
 |[Structural gate](paper/adaptive-sgd/active-prime.md)|Active math prime creates a script and inspects the next token|Fail before synthesis. No article claim|A matching position need not be the same operation|[Review](experiments/paid-square-structural-preflight.md#review-adaptive-sgd)|
 |[New source](paper/adaptive-sgd/notice-build.md)|Mandatory correspondence and tagged display syntax independent|D8 fail before PDF. No reconstruction or theorem downgrade|Does a style-only fixture cover appendix transformation?|[Review](experiments/notice-safe-paid-proof-recovery.md#review-adaptive-sgd)|
 |[First print](paper/adaptive-sgd/first-print.md)|Stock 2027 anonymous notice requires a corresponding marker|Fail p.1 lines 050–051; later checks unreached, not a theorem failure|Could the proof still rely on the appendix for a critical point?|D8 · [Review](experiments/paid-endpoint-first-print-audit.md#review-adaptive-sgd)|
@@ -77,6 +80,7 @@ Independent [venue-free ideation and claim map](unassigned/last-iterate-sgd.md).
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Three horizontal coordinates](proofs/four-occupation.md)|A.4, one fair tangential sign per draw|Written 2. Actual gap o(B_n) a.s. per law|Do not select a successful entry before analyzing its noise|[Review](experiments/closed-structural-trace-correspondence.md#review-last-iterate-sgd)|
 |[Higher-dimensional pulse](proofs/high-dimensional-pulses.md)|Fixed smooth IID law, same sign, A.4|Counterexample 2 in dimension 19 and above|Reachability and occupation before the real hit, not just a large gradient|[Review](experiments/paid-square-structural-preflight.md#review-last-iterate-sgd)|
 |[D1 disclosure](experiments/burst-suffix-prediction-separation.md#review-last-iterate-sgd)|Current policy, printed statement and proof history|[Comparative pass](paper/last-iterate-sgd/disclosure-reconciliation.md): material reasoning and limitations named|Not author consent or a priority check|[Readiness](paper/last-iterate-sgd/README.md); check registration claims against frozen evidence.|
 |[D1 printed logic](experiments/square-print-only-theorem-recovery.md#review-last-iterate-sgd)|Old proximal and affine deductions; OPW and Hardy|[Comparative pass](paper/last-iterate-sgd/print-recovery.md): reset and diagonal close|No certification of originality or disclosure|Trace material contributions; keep the copy fixed.|
@@ -150,6 +154,7 @@ Independent [venue-free ideation and claim map](unassigned/last-iterate-sgd.md).
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Four-wise service](proofs/four-wise-service.md)|Fixed marks, no conditional freshness|Written 2. Logarithmic bits suffice at d=2|Uniform control before averaging over the history|[Review](experiments/closed-structural-trace-correspondence.md#review-colt)|
 |[Randomness](paper/colt/all-cap.md#why-a-logarithmic-tape-cannot-suffice-uniformly-in-the-number-of-experts)|Bounded schedule support, blind service|Written 2, almost maximal regret for growing d|Cross-tape chains need a single fixed table|[Review](experiments/paid-square-structural-preflight.md#review-colt)|
 |[Every dimension](paper/colt/all-cap.md#selectable-service-with-arbitrarily-many-experts)|Private lists or lagged lifted motion plus fresh job words|Written 2. U≤2√T, all d,B and saturation; polynomial bit time|Sampling affects next play: split at the preceding prediction|[Review](experiments/notice-safe-paid-proof-recovery.md#review-colt)|
 |[All allowances](paper/colt/all-cap.md#selectable-service-at-every-allowance)|Block representatives after delivery vs admission before seeing delays|Written 2. Two experts, U≤2√T, every B. Not FIFO or a graphwise claim|Is the next prediction correlated with the sampled residual?|S5 and release identity · [Review](experiments/paid-endpoint-first-print-audit.md#review-colt)|
@@ -203,6 +208,7 @@ Independent [venue-free ideation and claim map](unassigned/last-iterate-sgd.md).
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Late tie](proofs/late-tie.md)|Old cuts restrict mergers even after later jumps|Written 2. Weighted variation conjecture false|Many skipped powers need not occupy cells|[Review](experiments/closed-structural-trace-correspondence.md#review-icalp)|
 |[Overlap obstruction](proofs/nested-overlap.md)|Nested cuts; hull or enclosure-only payment|Partial 2. Sharp on these bursts; actual-only escapes|Sound for all placements is stronger than safe on reached levels|[Review](experiments/paid-square-structural-preflight.md#review-icalp)|
 |[Same-level pooling](proofs/pooled-levels.md)|Enclosing tag transfers and weighted endpoint variation|Partial 2. Sharp for fixed paths only|Guarded chunks avoid both restrictions on the hard grids|[Review](experiments/notice-safe-paid-proof-recovery.md#review-icalp)|
 |[Current levels](proofs/current-level.md)|Pad a repaired path, branch on physical minima not a state fiber|Written 2 only for level obstruction; pooled target open|Are there simultaneous witnesses or just different bad histories?|Numeric boxes only · [Review](experiments/paid-endpoint-first-print-audit.md#review-icalp)|
@@ -248,6 +254,7 @@ Use the [broader audit agenda](paper/uai/agenda.md) for new decisions. Retain th
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
+|[Closed threshold](proofs/packing-endpoint.md)|Translated sign lists, not constant size|Written 2. Predesign gives sublinear cost at equality|Neither a matching bound nor practical finite-size efficiency|[Review](experiments/closed-structural-trace-correspondence.md#review-uai)|
 |[Two short lists](proofs/fractional-cover.md)|Fractional centers, separated halves and d below .0525 but above .05|Written 2. N and A logarithmic worst order with polynomial packing|Only true exceptional signs need accuracy; cover failures count|[Review](experiments/paid-square-structural-preflight.md#review-uai)|
 |[Packing failure](proofs/small-packing.md)|A tagged code inside cover cells; not the public inventory alone|Written 2. At 25/256 packing ≤50 allows linear adaptive price|Can a failed report fund the unseen private endpoints?|[Review](experiments/notice-safe-paid-proof-recovery.md#review-uai)|
 |[Typical halves](proofs/typical-halves.md)|Binary packing and variable-size lists, not real linear measurements|Written 2. Both prices Θ(r) with high conditional probability|Can private exceptions and correlated failures circumvent identification?|Typical vs extremal · [Review](experiments/paid-endpoint-first-print-audit.md#review-uai)|

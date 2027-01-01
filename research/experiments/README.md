@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [closed-structural-trace-correspondence](closed-structural-trace-correspondence.md) — Registered: D8 structural correspondence and six independent mathematical decisions.
+- [closed-structural-trace-correspondence](closed-structural-trace-correspondence.md#outcomes) — 1 January 2027. D8 blocked on ordered public observations. Two-expert logarithmic tape, closed packing threshold, shortlist premium and four-dimensional occupation pass. Late ties refute the variation certificate; a forward cut excludes sparse display cost under a global square-root peak. [Seven grades](closed-structural-trace-correspondence-result.json).
 
 - [paid-square-structural-preflight](paid-square-structural-preflight.md) — Structural gate fails. Short tapes, universal linear audits, square-root liminf and high-dimensional protection refuted. Enclosure obstruction only; lock premium proved. [Seven grades](paid-square-structural-preflight-result.json).
 

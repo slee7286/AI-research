@@ -474,9 +474,15 @@ The entropy debit is used just once. Taking expectations gives at most $150\sqrt
 
 [Review and AI credit](../../experiments/notice-safe-paid-proof-recovery.md#review-colt).
 
+### Logarithmic randomness for two experts
+
+**Theorem.** With the hypotheses of Selectable service at every allowance, the same order holds with at most $4\lceil\log_2(T+1)\rceil$ fair bits, including setup, on every tape. Time in bits is polynomial. The next section shows why the restriction to two experts matters.
+
+Keep the silent small-budget rule. Otherwise reserve one job per complete block of $K$ returns as in (S5), but select with four-wise independent words. The old conditional-expectation step is no longer justified: a history of prints can determine future words. Instead use a deterministic clock computed from the pending sets. Recursively bisect by the number of service marks. On each interval expand the smooth prediction map to first order in the internal sampling noise. Bound the correction at a split **uniformly** in the entering history. Only then average: prefix sums require fourth moments and ordered quadratic terms require orthogonality of distinct pairs, including pairs sharing a job. Neither requires freshness given the transcript. [Construction, uniform remainder, grid implementation and proof (S6)–(S13)](../../proofs/four-wise-service.md). This proves sufficiency, not a matching lower bound on bits.
+
 ### Why a logarithmic tape cannot suffice uniformly in the number of experts
 
-**Proposition.** Let $n=2^m$, $T=2^n$, $B=T^{3/4}$, $d=2^{B/n}$ and $L=\lfloor n/(256m)\rfloor$, for sufficiently large integers $m$. Against any blind selectable policy using at most $nL/8$ fair bits, some fixed table with $U\le2\sqrt T$ and a perfect expert gives expected regret $(1-o(1))T$, uniformly over such policies. Yet $R(2\sqrt T)=O(T/\sqrt n)$. In particular no constant times $\log_2(T+1)$ bits suffices for the preceding proposition, even without a computation bound.
+**Proposition.** Let $n=2^m$, $T=2^n$, $B=T^{3/4}$, $d=2^{B/n}$ and $L=\lfloor n/(256m)\rfloor$, for sufficiently large integers $m$. Against any blind selectable policy using at most $nL/8$ fair bits, some fixed table with $U\le2\sqrt T$ and a perfect expert gives expected regret $(1-o(1))T$, uniformly over such policies. Yet $R(2\sqrt T)=O(T/\sqrt n)$. In particular no constant times $\log_2(T+1)$ bits suffices for the arbitrary-dimension proposition, even without a computation bound.
 
 **Proof.** We use only a bound $2^{nL/8}$ on the number of possible blind schedules for any fixed dates. This follows by padding a bounded-bit tape. A schedule includes all assignments and print choices but not the payloads. We construct the dates first, then a single multiset of expert columns against all schedules on those dates.
 
@@ -515,9 +521,11 @@ $$
 $$
 Some one permutation attains this in expectation over the tape. This produces a fixed joint table for the policy. Finally $Q+B\ge B$ and $\ln d=(B/n)\ln2$ give the stated benchmark. The argument used the number of distinct prints, not the one-per-end restriction. $\square$
 
-The proof only requires blindness of assignment and publication, not of predictions. A value-dependent choice that relays information through the public schedule is outside this result. [Review and AI credit](../../experiments/paid-square-structural-preflight.md#review-colt). Proposed, unstarted: For two experts, can a uniform blind selectable policy attain the full-budget curve with only logarithmically many fair bits?
+The proof only requires blindness of assignment and publication, not of predictions. A value-dependent choice that relays information through the public schedule is outside this result. [Lower bound review](../../experiments/paid-square-structural-preflight.md#review-colt). The [two-expert upper bound](../../proofs/four-wise-service.md) leaves open whether a sublogarithmic tape can suffice even there.
 
 ## AI usage (draft for author review)
+
+Hermes (gpt-6.3-astra) developed the four-wise construction, variation argument and proof text. The AI integrator checked the service reduction, dependence on the entering history, moment bounds and implementation and edited the result. [Review and attribution](../../experiments/closed-structural-trace-correspondence.md#review-colt). Human verification outstanding.
 
 For the randomness lower bound Hermes (gpt-6.3-astra) developed the calendar, weighted pruning, tree construction and draft. The AI integrator independently checked the physical cover, cross-schedule chain argument, dimension cost and symmetrization against fixed tables and compared the primary controls. Written proof only; author and priority review outstanding.
 
