@@ -2,6 +2,11 @@
   "icml": "adaptive-sgd",
   "active": [
     "adaptive-sgd",
+    "colt",
+    "icalp",
+    "uai",
+    "reward-blind-rl",
+    "anytime-memory",
     "last-iterate-sgd"
   ],
   "projects": {
