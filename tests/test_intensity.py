@@ -4,8 +4,10 @@ import json
 import os
 from unittest.mock import patch
 
-from research.tools import handoff, parallel, publication, team
+from research.tools import evidence, handoff, parallel, planning, publication, team
 from research.tools.common import sha
+from tests import test_committee
+from tests.test_checkpoint import git
 from tests.test_parallel import WORKER
 from tests.test_team import Lifecycle
 
@@ -48,6 +50,81 @@ class Intensity(Lifecycle):
         support = team.evidence(self.key, self.lab)['support']
         return ''.join(f"Support review: {s} {support[s]['state']} checked scope or excluded failure.\n"
                        for s in SUPPORT)
+
+    def test_broken_ledger_target_stops_before_write_once_grade(self) -> None:
+        self.integrate()
+        for entry in ('[frozen](frozen.md#outcomes)', '[frozen](other.md)', '[frozen](frozen.md#missing)',
+                      '[Frozen](frozen.md#outcomes) ](frozen.md)'):
+            self.ledger.write_text(entry + '\n')
+            git(self.root, 'commit', '-qm', 'Update ledger target', '--', 'research/experiments/README.md')
+            git(self.root, 'push', '-q', 'origin', 'main')
+            for preview in (True, False):
+                with self.subTest(entry=entry, preview=preview), self.assertRaisesRegex(ValueError, 'ledger link'):
+                    team.grade(self.key, self.lab, preview=preview)
+                self.assertFalse(self.grade.exists())
+
+    def test_sealed_outcomes_grade_requires_exact_tooling_merge(self) -> None:
+        self.integrate()
+        # Simulate an already saved pre-fix grade in the disposable lab, not a new submission.
+        self.ledger.write_text('[frozen](frozen.md#outcomes)\n')
+        git(self.root, 'commit', '-qm', 'Link outcomes', '--', 'research/experiments/README.md')
+        git(self.root, 'push', '-q', 'origin', 'main')
+        original = git(self.root, 'rev-parse', 'HEAD')
+        record = dict(evidence=team.evidence(self.key, self.lab), integrated=original,
+                      trial_sha256=sha(self.trial.read_bytes()), focus=self.focus, arms=self.record['arms'])
+        grade = planning.canonical(team.compose(self.plan.read_bytes(), record)) + b'\n'
+        self.grade.write_bytes(grade)
+        backlog, ledger = self.backlog.read_bytes(), self.ledger.read_bytes()
+        pins = (self.key, original, sha(grade), sha(backlog), sha(ledger))
+        self.enterContext(patch.object(evidence, 'OUTCOMES_PINS', pins))
+        committee = test_committee.Committee()
+        self.addCleanup(committee.doCleanups)
+        committee.setUp()
+        committee.focus = self.focus
+        with self.assertRaisesRegex(ValueError, 'ledger link'):
+            handoff.complete(lab=self.lab, preview=True)
+        git(self.root, 'switch', '-qc', 'tooling')
+        files = ('research/tools/evidence.py', 'research/tools/handoff.py', 'tests/test_intensity.py')
+        for path in files:
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / path).write_text('# offline fixture\n')
+        git(self.root, 'add', '--', *files)
+        git(self.root, 'commit', '-qm', 'Fixture tooling')
+        with self.assertRaisesRegex(ValueError, 'checkpoint'):
+            team.check_trial(self.lab, self.plan.read_bytes(), team.read(self.grade), live=True)
+        git(self.root, 'switch', '-qc', 'mixed', original)
+        git(self.root, 'restore', '--staged', '--worktree', '--source=tooling', '--', *files)
+        self.overview.write_text(self.overview.read_text() + 'Altered portfolio.\n')
+        git(self.root, 'add', '--', 'research/README.md')
+        git(self.root, 'commit', '-qm', 'Fixture tooling plus research changes')
+        git(self.root, 'switch', '-qc', 'bad-deployment', original)
+        git(self.root, 'merge', '--no-ff', '-qm', 'Mixed fixture', 'mixed')
+        with self.assertRaisesRegex(ValueError, 'checkpoint'):
+            team.check_trial(self.lab, self.plan.read_bytes(), team.read(self.grade), live=True)
+        git(self.root, 'switch', '-q', 'main')
+        git(self.root, 'merge', '--no-ff', '-qm', 'Deploy fixture tooling', 'tooling')
+        git(self.root, 'push', '-q', 'origin', 'main')
+        self.assertFalse(evidence.outcomes_merge(self.lab, 'other:' + self.key.split(':')[1]))
+        with patch.object(evidence, 'OUTCOMES_PINS', (self.key, original, '0' * 64, sha(backlog), sha(ledger))):
+            with self.assertRaisesRegex(ValueError, 'ledger link'):
+                handoff.complete(lab=self.lab, preview=True)
+        for file in (self.grade, self.ledger, self.backlog, self.root / files[0]):
+            data = file.read_bytes()
+            file.write_bytes(data + b'\n')
+            with self.subTest(path=file.name), self.assertRaises(ValueError):
+                handoff.complete(lab=self.lab, preview=True)
+            file.write_bytes(data)
+        self.assertFalse((self.root / 'build/dispatch/planning' / self.key.split(':')[1]).exists())
+        self.assertEqual(committee.calls, [])
+        self.assertIn('RECOVER grade', team.cycle(self.lab))
+        handoff.complete(lab=self.lab, preview=True)
+        reviewed = sha((self.lab / '.handoff-pending.json').read_bytes())
+        team.finish(self.key, reviewed, self.lab)
+        self.assertEqual(len(committee.calls), 5)
+        self.assertEqual((self.grade.read_bytes(), self.backlog.read_bytes(), self.ledger.read_bytes()),
+                         (grade, backlog, ledger))
+        self.store.rename(self.root.parent / 'offline')
+        self.assertIn('Team decisions verified', team.verify(self.key, self.lab))
 
     def test_sixteen_authenticated_sessions_seven_decisions(self) -> None:
         self.prepare()

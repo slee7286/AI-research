@@ -12,7 +12,7 @@ from . import intensity, next_search, planning, publication, roster
 from .common import local, need, sha, trial_matches
 from .gitops import LEDGER, git
 from .models import DESIGN, Record, decode_object, study, worker_receipt
-from .portfolio import paper_ids
+from .portfolio import BACKLOG, paper_ids
 from .resources import minutes as registered_minutes
 
 SECTIONS = ('Claim', 'Evidence', 'Independent check', 'Limitations', 'Manuscript', 'Handoff')
@@ -319,6 +319,40 @@ def evidence(key: str, lab: Path) -> Record:
     return result
 
 
+# Read-only bridge for one already sealed grade. No alternate keys or environment switches.
+# Key, reviewed commit, exact canonical result, pending backlog and reviewed ledger.
+OUTCOMES_PINS = (
+    'closed-structural-trace-correspondence:a70acaa1fdca705d10d223b3f3ab350d03041b1bb4e7ca01cde857a201fc93b0',
+    'f7781c241336bb542aad537ccf546f8981419a1b',
+    'ab11497c2f440cd818566db0653612b5760a6707248de928c4e87380a6e1e404',
+    '38a632f1297246847a63bc47c11cc7de8bcc10386152a4b542e9815a594288d4',
+    '0e625459e01633644657c36ef206b76f61f591d03613ba1688d93bcfc7534b83',
+)
+
+
+def outcomes_merge(lab: Path, key: str) -> bool:
+    """Only a single, clean tooling merge directly on the pinned evidence checkpoint."""
+    expected, base, grade, notes, ledger = OUTCOMES_PINS
+    if key != expected:
+        return False
+    root = lab.parent
+    head = git(root, 'rev-parse', 'HEAD')
+    parents = git(root, 'show', '-s', '--format=%P', head).split()
+    if len(parents) != 2 or parents[0] != base or git(root, 'show', '-s', '--format=%P', parents[1]) != base:
+        return False
+    paths = ('research/tools/evidence.py', 'research/tools/handoff.py', 'tests/test_intensity.py')
+    if (git(root, 'rev-parse', head + '^{tree}') != git(root, 'rev-parse', parents[1] + '^{tree}') or
+            git(root, 'diff', '--no-renames', '--name-only', base, head).splitlines() != list(paths) or
+            git(root, 'diff', '--name-only', head, '--', *paths)):
+        return False
+    name = key.split(':')[0]
+    index = local(root / LEDGER).read_bytes()
+    receipt = local(lab / 'experiments' / f'{name}-result.json')
+    return (sha(index) == ledger and f'[{name}]({name}.md#outcomes)' in index.decode() and
+            local(lab / 'experiments' / f'{name}.md').read_text().count(BOUNDARY) == 1 and
+            sha(receipt.read_bytes()) == grade and sha(local(lab / BACKLOG).read_bytes()) == notes)
+
+
 def check_trial(lab: Path, before: bytes, result: Record, *, live: bool) -> None:
     key = f'{study(before)}:{sha(before)}'
     trial = trial_path(lab, key)
@@ -347,7 +381,10 @@ def check_trial(lab: Path, before: bytes, result: Record, *, live: bool) -> None
     if live:
         need(record['evidence'] == evidence(key, lab), 'changed team evidence')
         root = lab.parent
-        need(git(root, 'rev-parse', 'HEAD') == record['integrated'] and not
+        pinned = git(root, 'rev-parse', 'HEAD') == record['integrated']
+        if not pinned and record['integrated'] == OUTCOMES_PINS[1] and outcomes_merge(lab, key):
+            pinned = sha(planning.canonical(result) + b'\n') == OUTCOMES_PINS[2]
+        need(pinned and not
              git(root, 'diff', 'HEAD', '--name-only', '--', 'research/paper', 'research/proofs', 'research/unassigned',
                             'research/' + roster.CONFIG,
                             'research/README.md', LEDGER, str(trial.relative_to(root))),

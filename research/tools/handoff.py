@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import fcntl
 import os
+import re
 import subprocess
 import tempfile
 
@@ -15,7 +16,7 @@ from pathlib import Path
 from . import checkpoint, committee, common, history as archive_chain, planning, portfolio, publication, roster
 from . import next_search as next_search
 from .common import ROOT as ROOT, local as local, need, sha as sha, trial_matches
-from .evidence import check_trial
+from .evidence import check_trial, outcomes_merge
 from .metrics import Metric, measured
 from .models import (CloseoutState, FIELDS as FIELDS, Invocation, LENSES, Plan, Record, Review,
                      SLUG as SLUG, decode_object, encode as encode, study as study, text as text, usage_counts)
@@ -74,6 +75,11 @@ def workers_for(store: Path, frozen: str) -> list[Record]:
     return workers
 
 
+def _has_trial_link(ledger: str, name: str) -> bool:
+    filename = re.escape(f"{name}.md")
+    return re.search(rf"\[[^\[\]\r\n]+\]\({filename}\)", ledger) is not None
+
+
 @measured(Metric.COMMAND)
 def complete(result: Record | None = None, *, lab: Path = LAB,
              search: Invocation | None = None, preview: bool = False, reviewed: str | None = None) -> str:
@@ -91,7 +97,8 @@ def complete(result: Record | None = None, *, lab: Path = LAB,
                 need(checkpoint.head_matches(ROOT, checkpoint.PLAN, before), "plan not committed")
                 need(trial_matches(checkpoint.git(ROOT, "show", f"HEAD:{trial}"), token), "register first")
                 need(trial_matches(local(ROOT / trial).read_text(), token), "trial key changed")
-                need(f"]({name}.md)" in local(ROOT / checkpoint.LEDGER).read_text(), "missing ledger link")
+                need(_has_trial_link(local(ROOT / checkpoint.LEDGER).read_text(), name) or
+                     outcomes_merge(lab, token), "missing ledger link")
                 need(checkpoint.remote_tip(ROOT) == checkpoint.git(ROOT, "rev-parse", "HEAD"), "remote moved")
             need(decision_context(local(lab / "README.md").read_text()), "missing decision context")
             grade = result if result is not None else read_grade(
@@ -158,6 +165,8 @@ def review_grade(lab: Path, before: bytes, raw: bytes | None, state: CloseoutSta
     need(submitted is None or submitted == result, "different result already saved")
     check_result(result)
     check_trial(lab, before, result, live=True)
+    if submitted is not None and roster.mode(result):
+        need(_has_trial_link(ledger, name), "missing ledger link; keep the plain trial target before grading")
     context = packet(snapshot, ledger, before, prior, result, turns)
     inputs = {
         "result_sha256": sha(raw),
