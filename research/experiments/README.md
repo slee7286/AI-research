@@ -2,6 +2,8 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
+- [closed-structural-trace-correspondence](closed-structural-trace-correspondence.md) — Registered: D8 structural correspondence and six independent mathematical decisions.
+
 - [paid-square-structural-preflight](paid-square-structural-preflight.md) — Structural gate fails. Short tapes, universal linear audits, square-root liminf and high-dimensional protection refuted. Enclosure obstruction only; lock premium proved. [Seven grades](paid-square-structural-preflight-result.json).
 
 - [notice-safe-paid-proof-recovery](notice-safe-paid-proof-recovery.md) — D8 source rejected. Arbitrary-dimension selectable service, growing paid contact and watch converse proved; pooled path budgets only. Packing criterion and noisy cube obstruction refuted. [Seven grades](notice-safe-paid-proof-recovery-result.json).
