@@ -43,6 +43,11 @@ class Roster(unittest.TestCase):
             self.assertNotIn('When last-iterate-sgd', prompt)
         self.assertIn('last-iterate-sgd', team.prompt(lab))
         self.assertNotIn('AS13', team.prompt(lab))
+        for prompt in (study.PORTFOLIO, team.prompt(lab)):
+            self.assertIn('research/proofs/sgd-programme.md', prompt)
+            self.assertIn('complementary', prompt)
+        self.assertIn('## SGD programme', (lab / 'README.md').read_text().splitlines())
+        self.assertTrue((lab / 'proofs/sgd-programme.md').is_file())
 
     def test_default_open_projects_have_dossiers_not_venues(self) -> None:
         lab = Path(__file__).resolve().parents[1] / 'research'

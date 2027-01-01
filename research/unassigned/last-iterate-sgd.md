@@ -1,10 +1,12 @@
 # Which last-iterate rates are attainable without feedback?
 
-`last-iterate-sgd` · Unassigned · Independent ideation project. Use the same selection, preregistration, full-model worker, independent review, grading, redirection and deadlock rules as other active projects. No conference deadline or D-number requirement. Keep claims and negative results here. The [earlier manuscript](../paper/last-iterate-sgd/README.md), [credit matrix](../paper/last-iterate-sgd/attribution.md) and prior ICML log are historical evidence, not a live submission or instructions to polish a PDF.
+`last-iterate-sgd` · Unassigned · Independent direction in the [SGD programme](../proofs/sgd-programme.md). Read that map before planning. Use the same selection, preregistration, full-model worker, independent review, grading, redirection and deadlock rules as other active projects. No conference deadline or D-number requirement. Keep claims and negative results here. The [earlier manuscript](../paper/last-iterate-sgd/README.md), [credit matrix](../paper/last-iterate-sgd/attribution.md) and prior ICML log are historical evidence, not a live submission or instructions to polish a PDF.
 
 ## Model and question
 
-For projected SGD on the unit square from $(1,0)$ with a convex globally 1-Lipschitz objective and a conditional raw second moment bounded by two, compare deterministic sequences and private laws sampled **before** optimization. Evaluate the actual last-iterate objective gap. What is essential to the sharp criterion and what survives a change to the noise model? Keep schedule choice, instance choice and observation order explicit. Predictable rules that use past responses belong to `adaptive-sgd`; neither project may count the other's result as its own.
+For projected SGD on the unit square from $(1,0)$ with a convex globally 1-Lipschitz objective and a conditional raw second moment bounded by two, compare deterministic sequences and private laws sampled **before** optimization. Evaluate the actual last-iterate objective gap. What is essential to the sharp criterion and what survives a change to the noise model? Keep schedule choice, instance choice and observation order explicit. Feedback is led by `adaptive-sgd`. Use its arguments and negative results here and export nonadaptive results directly for ICML, preserving maturity and provenance. Keep distinct questions and independent checks. Never double-count a contribution.
+
+P0: fundamental nonadaptive characterization and mathematical inputs to the feedback comparison. P1: exact dimension dependence, minimizer geometry and stochastic perturbations, fixed IID losses and noise assumptions. P2: broader summability criteria and independently publishable discoveries. Keep any future paper contingent on distinct scientific value.
 
 ## Claim map
 
@@ -27,5 +29,9 @@ For projected SGD on the unit square from $(1,0)$ with a convex globally 1-Lipsc
 | Novelty and feasibility | [Attribution](../paper/last-iterate-sgd/attribution.md) and [print recovery](../paper/last-iterate-sgd/print-recovery.md). Preserve rejected formulations, inherited estimates and the distinction between proof checking and priority. | A readable draft is not evidence of a new theorem. Retire exhausted proof-polish routes unless a consequential defect is identified. |
 
 ## Proposed direction — unstarted
+
+**Complement to the paid comparison.** Can the L=1 obstruction survive if the kernel sees past steps but not the current announcement? For each independent pre-play law require one instance before the draw, with support and raw moment on every allowed prefix. Test dispersed conditional step sizes against multiscale shocks; failure of one shock recipe is not an escape theorem. Keep the feedback worker's endpoint, paid retention and direct appendix checks separate.
+
+**Prior proposal, superseded by the stronger four-dimensional result above.** Do not repeat it. The next dimensional boundary is five; preserve the A.4 clock and sign conditions.
 
 In dimension four, does the fair constant tangential sign force a finite normalized A.4 limsup almost surely per law? Compare conditional returns with the overlap of large sample gradients at other low-gap sources. Retain the exact initial point, stationary central vertical segment, smooth fixed IID loss law, moment and UI conditions without a common envelope. A loss of packing slack alone is not a proof. No venue assigned.

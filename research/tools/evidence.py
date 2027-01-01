@@ -8,7 +8,7 @@ import hashlib
 import re
 from pathlib import Path
 
-from . import intensity, next_search, planning, publication, roster
+from . import intensity, next_search, planning, publication, roster, sgd
 from .common import local, need, sha, trial_matches
 from .gitops import LEDGER, git
 from .models import DESIGN, Record, decode_object, study, worker_receipt
@@ -37,6 +37,8 @@ Work only on your registered arm above. Choose its highest-value permitted route
 the question, control or stops. Frozen restrictions override generic advice including web use.
 If blocked, report why rather than substituting work. Propose one unstarted follow-up with a
 control, test, pass, fail and stop. Label it as a proposal, not evidence.'''
+    if sgd.shared(spec, paper):
+        task += '\n' + sgd.WORKER
     minutes = spec.get('minutes', 30)
     # Keep historic brief bytes reproducible for review of finite registrations.
     if minutes is None:
@@ -117,7 +119,7 @@ def read_succeeded(output: str) -> bool:
 
 
 def collect(lane: Path, model: str, *, registered: str | None = None,
-            icml: str = publication.ICML_ID) -> Record:
+            icml: str = publication.ICML_ID, programme: bool = False) -> Record:
     work = lane / 'work'
     starts, ends = [], []
     calls: dict[str, tuple[str, Path, Record]] = {}
@@ -127,6 +129,8 @@ def collect(lane: Path, model: str, *, registered: str | None = None,
     required = set()
     if registered:
         required = {work / 'research/next.md', work / 'research/experiments' / (registered.split(':')[0] + '.md')}
+    if programme:
+        required.add(work / sgd.MAP)
     plan = work / 'out/plan.md'
     report = work / 'out/report.md'
     written = {}
@@ -151,6 +155,7 @@ def collect(lane: Path, model: str, *, registered: str | None = None,
                           not any(c[0] == 'write_file' for c in calls.values())),
                          'unauthorized support operation')
                 if plan not in written and name not in ('read_file', 'search_files'):
+                    need(not programme or work / sgd.MAP not in required, 'read SGD programme before plan')
                     need(not required, 'read frozen plan and registration first')
                     need(not drafts and name == 'write_file' and target == plan, 'read manuscript and freeze plan first')
                 calls[event['tool_call_id']] = name, target, args
@@ -283,6 +288,7 @@ def evidence(key: str, lab: Path) -> Record:
         need(manifest.get('projects') == projects and projects.keys() == arms.keys(), 'changed project roster')
     else:
         need('projects' not in manifest and 'icml' not in manifest, 'unexpected legacy roster')
+    sgd.check_binding(manifest, sgd.binding(root, manifest))
     if wide:
         intensity.check_policy(manifest)
         need(all(manifest['sources'][s] == sha(planning.canonical({})) for s in support), 'unexpected support sources')
@@ -303,7 +309,8 @@ def evidence(key: str, lab: Path) -> Record:
         if state == 'candidate':
             need(fingerprint(lane / 'work/research') == manifest['inputs'][paper], 'changed inputs')
             need(fingerprint(lane / 'work/data/sources') == manifest['sources'][paper], 'changed sources')
-            actual = collect(lane, manifest['model'], registered=key, icml=roster.owner(manifest))
+            actual = collect(lane, manifest['model'], registered=key, icml=roster.owner(manifest),
+                             programme=sgd.shared(manifest, paper))
             need(all(row[k] == v for k, v in actual.items()), 'changed worker evidence')
             need(row['session'] not in sessions, 'expected distinct sessions')
             sessions.add(row['session'])

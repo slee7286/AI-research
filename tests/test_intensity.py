@@ -127,6 +127,9 @@ class Intensity(Lifecycle):
         self.assertIn('Team decisions verified', team.verify(self.key, self.lab))
 
     def test_sixteen_authenticated_sessions_seven_decisions(self) -> None:
+        self.programme()
+        self.select(self.active)
+        self.enterContext(patch.dict(os.environ, LANES='16'))
         self.prepare()
         team.run(self.key, self.lab)
         data = team.evidence(self.key, self.lab)
@@ -137,6 +140,16 @@ class Intensity(Lifecycle):
         self.assertEqual(len({r['session'] for r in rows}), 16)
         self.assertEqual(len({r['binding'] for r in rows}), 16)
         self.assertEqual(len(list(self.barrier.iterdir())), 16)
+        for name in self.active + SUPPORT:
+            lane = self.store / name
+            shared = name in ('adaptive-sgd', 'last-iterate-sgd')
+            self.assertEqual((lane / 'work/research/proofs/sgd-programme.md').exists(), shared)
+            brief = (lane / 'brief.txt').read_text()
+            self.assertEqual('sgd-programme.md' in brief, shared)
+            if shared:
+                self.assertIn(f'Question: Test {name}?', brief)
+                self.assertIn('paper/adaptive-sgd/' if name == 'adaptive-sgd'
+                              else 'unassigned/last-iterate-sgd.md', brief)
         with self.assertRaisesRegex(ValueError, 'reserved'):
             team.run(self.key, self.lab)
 

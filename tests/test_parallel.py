@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -29,7 +30,11 @@ assert '--oneshot' in args and '--yolo' not in args
 brief = sys.stdin.read()
 assert paper in brief and 'Check ' + paper + ' milestone.' in brief
 draft = Path(f'research/paper/{paper}/draft.md')
-if draft.exists():
+programme = Path('research/proofs/sgd-programme.md')
+if programme.exists():
+    assert paper in ('adaptive-sgd', 'last-iterate-sgd') and str(programme) in brief
+    if paper == 'last-iterate-sgd': draft = Path(f'research/unassigned/{paper}.md')
+elif draft.exists():
     assert [p.name for p in Path('research/paper').iterdir()] == [paper]
     assert not Path('research/unassigned').exists()
 else:
@@ -65,6 +70,12 @@ def write(name, body):
     path.write_text(body)
     if fault == 'unverified' and name == 'report.md': return
     tool('write_file', dict(path=str(path), content=body), dict(verified=True, resolved_path=str(path.resolve())))
+if paper in ('adaptive-sgd', 'last-iterate-sgd') and programme.exists() and fault != 'skip-map':
+    data = dict(error='read failed') if fault == 'bad-map' else dict(content=programme.read_text())
+    tool('read_file', dict(path=str(programme)), data)
+if fault == 'peer':
+    other = 'adaptive-sgd' if paper == 'last-iterate-sgd' else 'last-iterate-sgd'
+    draft = Path(f'research/paper/{other}/draft.md')
 if fault != 'no-read':
     data = dict(error='failed' * 1000) if fault == 'read-error' else dict(content=draft.read_text())
     tool('read_file', dict(path=str(draft)), data)
@@ -143,9 +154,18 @@ class PaperLab(unittest.TestCase):
         git(self.root, 'commit', '-qm', 'Select research projects')
         git(self.root, 'push', '-q', 'origin', 'main')
 
+    def programme(self) -> None:
+        archive = 'research/paper/last-iterate-sgd'
+        shutil.copytree(Path(__file__).resolve().parents[1] / archive, self.root / archive, symlinks=True)
+        for name in ('proofs/sgd-programme.md', 'paper/adaptive-sgd/README.md',
+                     'unassigned/adaptive-sgd.md', 'proofs/shared-proof.md'):
+            path = self.lab / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('Committed ' + name)
+
 
 class Parallel(PaperLab):
-    def test_sgd_inputs_include_only_their_own_current_and_historical_material(self) -> None:
+    def test_legacy_sgd_inputs_include_only_their_own_current_and_historical_material(self) -> None:
         current = 'adaptive-sgd'
         former = 'last-iterate-sgd'
         (self.lab / 'unassigned').mkdir(exist_ok=True)
@@ -166,6 +186,52 @@ class Parallel(PaperLab):
             self.assertFalse((inputs / f'unassigned/{other}.md').exists())
             self.assertIn(required, (lane / 'brief.txt').read_text())
 
+    def test_sgd_snapshot_uses_revision_not_index_or_live_work(self) -> None:
+        self.programme()
+        self.select(['colt', 'adaptive-sgd', 'last-iterate-sgd'])
+        spec = parallel.preview(self.lab)
+        (self.lab / 'paper/adaptive-sgd/README.md').write_text('Not yet reviewed')
+        git(self.root, 'add', 'research')
+        (self.lab / 'paper/last-iterate-sgd/private.md').write_text('Private')
+        for name in ('adaptive-sgd', 'last-iterate-sgd'):
+            lane = self.store / name
+            parallel.prepare(self.root, lane, name, spec)
+            inputs = lane / 'work/research'
+            for path in ('proofs/sgd-programme.md', 'proofs/shared-proof.md', 'paper/adaptive-sgd/README.md',
+                         'unassigned/adaptive-sgd.md'):
+                self.assertEqual((inputs / path).read_text(), 'Committed ' + path)
+            archive = 'paper/last-iterate-sgd/README.md'
+            self.assertEqual((inputs / archive).read_bytes(), (self.lab / archive).read_bytes())
+            self.assertTrue((inputs / 'unassigned/last-iterate-sgd.md').is_file())
+            self.assertFalse((inputs / 'paper/last-iterate-sgd/private.md').exists())
+            self.assertFalse((inputs / 'paper/colt').exists())
+            (inputs / 'proofs/shared-proof.md').write_text('Local edit')
+            self.assertIn('research/proofs/sgd-programme.md', (lane / 'brief.txt').read_text())
+        self.assertEqual((self.lab / 'proofs/shared-proof.md').read_text(), 'Committed proofs/shared-proof.md')
+
+    def test_missing_sgd_peer_blocks_before_launch_even_if_inactive(self) -> None:
+        self.programme()
+        self.select(['colt', 'adaptive-sgd'])
+        with self.assertRaisesRegex(ValueError, 'SGD'):
+            parallel.preview(self.lab)
+
+    def test_sgd_map_must_be_read_before_freeze_without_replacing_own_material(self) -> None:
+        self.programme()
+        self.select(['colt', 'adaptive-sgd', 'last-iterate-sgd'])
+        with patch.dict(os.environ, {'FAULT_adaptive-sgd': 'bad-map', 'FAULT_last-iterate-sgd': 'peer'}):
+            parallel.run(self.lab)
+        self.assertEqual(parallel.status(self.lab), {'colt': 'candidate', 'adaptive-sgd': 'failed',
+                                                    'last-iterate-sgd': 'failed'})
+        for name, message in [('adaptive-sgd', 'programme'), ('last-iterate-sgd', 'manuscript')]:
+            self.assertIn(message, json.loads((self.store / name / 'receipt.json').read_bytes())['error'])
+
+    def test_legacy_sgd_brief_bytes(self) -> None:
+        paper = 'adaptive-sgd'
+        old = dict(key='old:1', revision='pinned', icml=paper, assignments={paper: 'Original'},
+                   calendar='fixed', minutes=None, registration='proof', reserved=[paper])
+        self.assertEqual(sha(parallel.brief(old, paper).encode()),
+                         '92b83f6e88cacf8098a992490ac2f449abf64814638fa0404ecbc9a56def104a')
+
     def test_former_icml_folder_cannot_be_used_as_an_active_manuscript(self) -> None:
         from research.tools import portfolio
 
@@ -174,6 +240,15 @@ class Parallel(PaperLab):
         (former / 'new.md').write_text('Unregistered manuscript.')
         with self.assertRaisesRegex(ValueError, 'changed historical manuscript'):
             portfolio.check_manuscripts(self.lab, root=self.root)
+
+    def test_legacy_candidate_rejects_spurious_programme_marker(self) -> None:
+        parallel.run(self.lab)
+        path = self.store / 'manifest.json'
+        manifest = json.loads(path.read_bytes())
+        self.assertNotIn('sgd_programme', manifest)
+        path.write_text(json.dumps(dict(manifest, sgd_programme=None)))
+        with self.assertRaisesRegex(ValueError, 'SGD'):
+            parallel.review(self.lab)
 
     def test_custom_team_overlaps_and_keeps_inputs_separate(self) -> None:
         active = ['colt', 'new-idea', 'more']

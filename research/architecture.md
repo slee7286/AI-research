@@ -48,6 +48,16 @@ seeds. Never import them from orchestration or require them in offline checks.
   Replay uses the registered assignment for material paths, briefs and the Director.
   The old `paper/last-iterate-sgd/` directory is a frozen citation archive, not
   a fifth manuscript. Its contents cannot satisfy a new dossier read or edit.
+
+- `sgd` defines the [shared map](proofs/sgd-programme.md) and paired inputs, not
+  extra roles. For new SGD researchers `parallel` checks both dossiers and manuscript
+  entry points, records the map blob as `sgd_programme` and checks out a private
+  index from the source revision. `evidence` verifies this binding against the
+  registration tree and replays the successful pre-plan map read alongside the
+  original own-material check. Revisions predating module and map retain their
+  exact briefs. The roster, arm IDs, archive schema and support bindings do not
+  change. `render` gates Director-only transfer guidance on the bound overview
+  heading and selection; no current filesystem reads during packet rendering.
 - `portfolio` owns eligibility checks, stagnation, deadlocks,
   reopening and backlog consistency. `validation` checks findings, per-project
   composition, decision versions and proposals. `render` deterministically

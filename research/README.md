@@ -13,9 +13,13 @@ Produce **exactly four distinct, submission-ready manuscripts** for 2027, one pe
 
 Count a paper only after the [promotion checks](publication.md#promotion-criteria) and a complete, independently audited manuscript with a dated handoff. A scoped question, negative study, checked lemma, abstract or empty directory is not a paper. Never count the same central result twice.
 
+## SGD programme
+
+Read the [shared mathematical map](proofs/sgd-programme.md) before planning either direction. One investigation, two complementary assignments. The former ICML manuscript is a protected source, not a forbidden one. Review transfers independently; synchronize changed claims and credit through the map at integration, never through live workers.
+
 ## ICML priorities
 
-Protect the [two-clause paid theorem](proofs/paid-standalone.md). The noisy motion charge and progress certificate survive deletion of the conditional comparison. The factor-dependent lower adapts Ou, Paudice and Wang rather than establishing a new shock mechanism. No polynomial improvement or priority claim. Keep [the conditional comparison](proofs/paid-comparison.md) and [D9](proofs/paid-reconstruction.md) outside the candidate. Independent access remains unverified. The [mathematical pair](paper/adaptive-sgd/anonymous.md) retains both clauses. The [first print](paper/adaptive-sgd/first-print.md) failed before mathematical reconciliation. The [distinct source](paper/adaptive-sgd/notice-build.md) then failed on an untested appendix interface. The [first independent inventory comparison](paper/adaptive-sgd/active-prime.md) now fails before synthesis. Require a closed typed structure and independent recovery of operations and bindings before any further edition. Do not infer clearance from counting commands.
+Protect the [two-clause paid theorem](proofs/paid-standalone.md). The noisy motion charge and progress certificate survive deletion of the conditional comparison. The factor-dependent lower adapts Ou, Paudice and Wang rather than establishing a new shock mechanism. No polynomial improvement or priority claim. Keep [the conditional comparison](proofs/paid-comparison.md) and [D9](proofs/paid-reconstruction.md) outside the existing two-clause edition. Test the [direct pre-play appendix](paper/adaptive-sgd/preplay-appendix.md) separately for the matched separation; do not require external publication for a self-contained proof. Independent access remains unverified. The [mathematical pair](paper/adaptive-sgd/anonymous.md) retains both clauses. The [first print](paper/adaptive-sgd/first-print.md) failed before mathematical reconciliation. The [distinct source](paper/adaptive-sgd/notice-build.md) then failed on an untested appendix interface. The [first independent inventory comparison](paper/adaptive-sgd/active-prime.md) now fails before synthesis. Require a closed typed structure and independent recovery of operations and bindings before any further edition. Do not infer clearance from counting commands.
 
 The independent comparison stopped before a trace could be frozen. Hold that route for an authenticated public observation interface. The [working text](paper/adaptive-sgd/README.md) now pays for motion directly. Keep the established calendar proof unless actual-state bounds suffice after the energy estimate. Do not trade the last iterate for an average.
 
@@ -55,7 +59,7 @@ Maintain one row per claim, including failures, with a link to its trial, eviden
 
 ### adaptive-sgd
 
-Maintain the [manuscript and credit map](paper/adaptive-sgd/README.md). The exploratory allocation and its three reassessments are complete; new decisions use the standard team process.
+Maintain the [manuscript and credit map](paper/adaptive-sgd/README.md). The exploratory allocation and its three reassessments are complete; new decisions use the standard ordinary or team process. The shared goal is the power and limits of feedback, not a standalone formatting project.
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|
@@ -77,7 +81,7 @@ Maintain the [manuscript and credit map](paper/adaptive-sgd/README.md). The expl
 
 ### last-iterate-sgd
 
-Independent [venue-free ideation and claim map](unassigned/last-iterate-sgd.md). The following table preserves historical claims and paper references, not live venue instructions. Use the dossier for new work.
+Complementary [venue-free direction and claim map](unassigned/last-iterate-sgd.md). The following table preserves historical claims and paper references, not live venue instructions. Use the dossier for new work and the programme map for transfers.
 
 |Claim and scope|Nearest work and difference|Evidence and limits|Reviewer objection|Section / decision|
 |---|---|---|---|---|

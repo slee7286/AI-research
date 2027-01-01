@@ -2,7 +2,7 @@
 
 | Project | Venue | Commitment |
 |---|---|---|
-| [Last-iterate SGD without feedback](last-iterate-sgd.md) | Unassigned | Independent exploratory decision when active. |
+| [Last-iterate SGD without feedback](last-iterate-sgd.md) | Unassigned | Independent decision in the [shared SGD programme](../proofs/sgd-programme.md). |
 | [Exploration before the task is known](reward-blind-rl.md) | Unassigned | Independent exploratory decision when active. |
 | [Memory for anytime inference](anytime-memory.md) | Unassigned | Independent exploratory decision when active. |
 

@@ -475,6 +475,84 @@ class Team(Lifecycle):
         self.active = list(projects)
         self.select(self.active)
 
+    def test_programme_prompts_respect_selection_and_read_only_review(self) -> None:
+        self.programme()
+        self.choose('colt', 'adaptive-sgd', 'last-iterate-sgd')
+        parallel.run(self.lab)
+        review = parallel.review(self.lab)
+        self.assertIn('research/proofs/sgd-programme.md', review)
+        self.assertIn('propose map updates', review)
+        self.assertNotIn('update the map', review)
+        self.assertIn('last-iterate-sgd is venue-free when selected', team.prompt(self.lab))
+
+    def test_map_advance_before_registration_preserves_reservation(self) -> None:
+        self.programme()
+        self.choose('colt', 'adaptive-sgd', 'last-iterate-sgd')
+        self.prepare()
+        base = git(self.root, 'rev-parse', 'HEAD')
+        ready = team.reservation(self.lab, self.key)
+        register = checkpoint.register
+        original = b''
+
+        def advance(key: str, *, lab: Path) -> str:
+            nonlocal original
+            original = ready.read_bytes()
+            (lab / 'proofs/sgd-programme.md').write_text('Concurrent update')
+            git(self.root, 'commit', '-qm', 'Advance map', '--', 'research/proofs/sgd-programme.md')
+            git(self.root, 'push', '-q', 'origin', 'main')
+            return register(key, lab=lab)
+
+        with patch.object(checkpoint, 'register', side_effect=advance), \
+                patch.object(parallel, 'launch', side_effect=AssertionError('worker launched')) as start:
+            for attempt in ('initial', 'retry'):
+                with self.subTest(attempt=attempt):
+                    with self.assertRaisesRegex(ValueError, 'registration parent|changed reservation'):
+                        team.run(self.key, self.lab)
+                    start.assert_not_called()
+                    self.assertFalse(self.store.exists())
+                    self.assertEqual(team.read(ready)['base'], base)
+                    self.assertEqual(ready.read_bytes(), original)
+
+    def test_map_change_in_registration_is_blocked_even_on_retry(self) -> None:
+        self.programme()
+        self.choose('colt', 'adaptive-sgd', 'last-iterate-sgd')
+        self.prepare()
+        ready = team.reservation(self.lab, self.key)
+
+        def register(key: str, *, lab: Path) -> str:
+            # The parent is correct, but the registration itself changed the map.
+            (lab / 'proofs/sgd-programme.md').write_text('Unexpected update')
+            return checkpoint.publish(self.root, 'Register with changed map', [
+                'research/experiments/frozen.md', checkpoint.LEDGER, 'research/proofs/sgd-programme.md'])
+
+        with patch.object(checkpoint, 'register', side_effect=register), \
+                patch.object(parallel, 'dispatch') as dispatch_batch:
+            for attempt in ('initial', 'retry'):
+                with self.subTest(attempt=attempt):
+                    with self.assertRaisesRegex(ValueError, 'changed SGD programme'):
+                        team.run(self.key, self.lab)
+                    dispatch_batch.assert_not_called()
+                    self.assertEqual(team.read(ready)['base'], git(self.root, 'rev-parse', 'HEAD^'))
+
+    def test_programme_receipt_replay_uses_registration_not_present_day_map(self) -> None:
+        self.programme()
+        self.choose('colt', 'adaptive-sgd', 'last-iterate-sgd')
+        self.prepare()
+        with patch.dict(os.environ, {'FAULT_last-iterate-sgd': 'skip-map'}):
+            team.run(self.key, self.lab)
+        self.assertEqual(team.read(self.store / 'last-iterate-sgd/receipt.json')['state'], 'failed')
+        digest = team.review(self.key, self.lab)
+        (self.lab / 'proofs/sgd-programme.md').write_text('Next knowledge')
+        git(self.root, 'commit', '-qm', 'Reviewed knowledge', '--', 'research/proofs/sgd-programme.md')
+        git(self.root, 'push', '-q', 'origin', 'main')
+        self.assertEqual(team.review(self.key, self.lab), digest)
+        path = self.store / 'manifest.json'
+        spec = team.read(path)
+        del spec['sgd_programme']
+        path.write_text(json.dumps(spec))
+        with self.assertRaisesRegex(ValueError, 'SGD'):
+            team.review(self.key, self.lab)
+
     def test_fresh_review_scope_is_the_registered_team_not_the_live_roster(self) -> None:
         self.choose('colt', 'rl')
         self.prepare()
