@@ -2,7 +2,7 @@
 
 Add a forward link per registration; append outcome and links to receipts on close. [Frozen decisions](archive/README.md).
 
-- [paid-window-record-retention](paid-window-record-retention.md) — Paid-window endpoint and discrete pre-play lower bound.
+- [paid-window-record-retention](paid-window-record-retention.md) — Two [passes](paid-window-record-retention-result.json), written 2: [ICML D8 paid visits and record retention](paid-window-record-retention.md#review-adaptive-sgd); [venue-free binary pre-play obstruction](paid-window-record-retention.md#review-last-iterate-sgd). Combined proof pending.
 
 - [paid-motion-stopped-telescope](paid-motion-stopped-telescope.md) — ICML D8 pass, written 2: [weighted motion proof](../proofs/paid-motion-stopped-telescope.md) and [call-index check](paid-motion-stopped-telescope.md#independent-reconciliation). The crossing and failed slot are paid; post-reply masking fails. No new rate or edition.
 
