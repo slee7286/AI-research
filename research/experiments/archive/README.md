@@ -99,3 +99,4 @@
 - 2026-12-31 · [paid-square-structural-preflight](paid-square-structural-preflight/next.md) · [fail](../paid-square-structural-preflight-result.json) · [search](paid-square-structural-preflight/decision.json) → closed-structural-trace-correspondence
 - 2027-01-01 · [closed-structural-trace-correspondence](closed-structural-trace-correspondence/next.md) · [blocked](../closed-structural-trace-correspondence-result.json) · [search](closed-structural-trace-correspondence/decision.json) → paid-motion-stopped-telescope
 - 2027-01-01 · [paid-motion-stopped-telescope](paid-motion-stopped-telescope/next.md) · [pass](../paid-motion-stopped-telescope-result.json) · [search](paid-motion-stopped-telescope/decision.json) → paid-window-record-retention
+- 2027-01-01 · [paid-window-record-retention](paid-window-record-retention/next.md) · [pass](../paid-window-record-retention-result.json) · [search](paid-window-record-retention/decision.json) → paid-square-matched-quantifier-audit
