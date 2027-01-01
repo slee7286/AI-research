@@ -99,6 +99,11 @@ def packet(snapshot: str, ledger: str, before: bytes, prior: list[str],
             grade += ("\nFor the selected scope, treat the two directions as one SGD programme. "
                       "Separation is administrative. Consider mathematical transfers without duplicate "
                       "credit or work. Preserve independent tests, selected IDs and venue assignments.")
+            if '## SGD roadmap' in snapshot.splitlines():
+                grade += ("\nFor SGD only, apply L0–L8 within the supplied questions. Protect the ICML "
+                          "fallback and frozen claims. Secure L0 dependencies, then prioritize the L1 "
+                          "matched separation. Prefer the first unresolved productive objective; justify "
+                          "a higher independent test by a blocker or complementary work.")
         grade += "\nNext papers:"
         for paper, question in result["next_papers"].items():
             grade += f"\n{paper}: {question}"

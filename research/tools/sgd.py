@@ -15,9 +15,11 @@ REQUIRED = (MAP, *(p if p.endswith('.md') else p + '/README.md' for p in MATERIA
 
 INTEGRATION = (
     f'For adaptive-sgd and last-iterate-sgd read {MAP} before planning. '
-    'One SGD programme: choose complementary questions within frozen scope; keep decisions, '
-    'verification and grades independent. Check transfers both ways against original proofs, '
-    'credit once, update the map on material changes and reassess downstream claims in both directions.'
+    'One SGD programme, L0–L8: honor frozen decisions first; secure the baseline, then prioritize '
+    'the L1 matched separation and protect ICML. Choose complementary tests at the first productive '
+    'unresolved level or justify independent work. Keep verification and grades separate. Check '
+    'transfers both ways against original proofs, credit once and reassess dependents. At each SGD '
+    'closeout update the roadmap before grading and report all eight items in research/agent-lab.md.'
 )
 WORKER = f"""Before freezing your plan use read_file on {MAP} as well as your OWN required material.
 Adaptive and last-iterate SGD are one programme. In the plan identify relevant result IDs or why

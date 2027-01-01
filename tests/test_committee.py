@@ -68,7 +68,8 @@ class Committee(unittest.TestCase):
         self.fx.result['next_papers'] = {self.focus: 'Preferred question?'}
         self.fx.receipt.write_text(json.dumps(self.fx.result))
         self.raw = self.fx.receipt.read_bytes()
-        (self.fx.lab / 'README.md').write_text('## SGD programme\n[Map](proofs/sgd-programme.md)')
+        (self.fx.lab / 'README.md').write_text(
+            '## SGD programme\n[Map](proofs/sgd-programme.md)\n## SGD roadmap\n')
         (self.fx.lab / 'proofs').mkdir(exist_ok=True)
         (self.fx.lab / 'proofs/sgd-programme.md').write_text('Hidden proof')
         self.plan()
@@ -76,6 +77,17 @@ class Committee(unittest.TestCase):
             self.assertNotIn('Hidden proof', prompt)
             self.assertNotIn('sgd-programme.md', prompt)
             self.assertEqual('one SGD programme' in prompt, role == 'director')
+            self.assertEqual('L0–L8' in prompt, role == 'director')
+
+    def test_roadmap_requires_new_snapshot_and_selected_sgd_scope(self) -> None:
+        legacy = '## SGD programme\n'
+        updated = legacy + '## SGD roadmap\n'
+        for project in ('adaptive-sgd', 'last-iterate-sgd', 'icalp'):
+            result = dict(self.fx.result, next_papers={project: 'One decision?'})
+            old = render.packet(legacy, '', self.fx.original, [], result)
+            new = render.packet(updated, '', self.fx.original, [], result)
+            self.assertNotIn('L0–L8', old)
+            self.assertEqual('L0–L8' in new, project != 'icalp')
 
     def test_new_director_cannot_reintroduce_a_timer(self) -> None:
         self.change = lambda r, p: dict(p, budget=30) if r == 'director' else p

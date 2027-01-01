@@ -6,9 +6,11 @@ How fast can the actual last iterate converge almost surely? What changes when t
 
 One continuous investigation. `adaptive-sgd` (ICML 2027) and `last-iterate-sgd` (active, no venue) are complementary directions, **not** evidence boundaries. Before freezing a plan, read this map and your own [working manuscript](../paper/adaptive-sgd/README.md) or [current dossier](../unassigned/last-iterate-sgd.md). Frozen protocols, exclusions, stops and recovery order take precedence. Neither a second assignment nor a new slot follows from a transfer.
 
+Follow the [ascending roadmap](#ascending-roadmap) below for both directions, and refresh the [progress note](#progress-note) at each SGD closeout.
+
 - Reuse **all relevant internal work** in either direction, including earlier ICML research, [AS history](../unassigned/adaptive-sgd.md), derivations, constructions, literature checks, dead ends and unpublished results. Follow the original proof and review, not just this index. Record the ID, source version and applicable hypotheses, quantifier order, information, noise, indices, dependencies, maturity and credit. Reprove only to establish fit, settle uncertainty, simplify or make a paper self-contained.
 - Work independently on different questions. Use only the supplied prior snapshot, not other live outputs or private files. Neither concurrent report can be a premise of the other's test. The integrator must check imports and attempted falsifications independently, decide each grade on its own evidence, and give one advancement credit once. Report negative results, not just transfers that work. Respect [disclosure and search restrictions](../literature.md); keep blind challenges separate.
-- At integration of **every material advance, correction or refutation**, update this map, both affected claim maps, attribution, manuscripts and queues as applicable before closeout. Keep IDs stable; add superseding rows with dated proof/trial links. For a weakened premise, trace reverse dependencies transitively through the register, overlap table and both texts; mark affected statements conditional or withdrawn until individually rechecked. Note unaffected arguments and why. Preserve prior verdicts, editions and failed attempts; annotate outside locked records. Commit reviewed updates for the next snapshot. If no material change, explain why in the trial.
+- At integration of **every material advance, correction or refutation**, update this map, both affected claim maps, attribution, manuscripts and queues as applicable before closeout. Keep IDs stable; add superseding rows with dated proof/trial links. For a weakened premise, trace reverse dependencies transitively through the register, overlap table and both texts; mark affected statements conditional or withdrawn until individually rechecked. Note unaffected arguments and why. Preserve prior verdicts, editions and failed attempts; annotate outside locked records. Commit reviewed updates for the next snapshot. If no material change, explain why in the trial and link it in the progress note.
 
 ## Model and proposed headline
 
@@ -62,8 +64,200 @@ First presentation means proposed manuscript placement, **not** external publica
 
 Do not reserve an essential lemma for a hypothetical paper. Record first actual appearance, cross-reference, disclose overlap and check venue rules before release. If the remaining science cannot sustain two distinct papers, recommend **one stronger unified paper**. Neither this strategy nor mathematical reuse changes the four-slot calendar or author, disclosure, human review and anonymous-access gates.
 
-## Eligible work, not a queue
+## Ascending roadmap
 
-- **Adaptive:** P0 verify B/C, self-contained A versus B and closest-result originality. Honor the frozen [paid retention decision](../next.md) first while current. Next eligible comparison: reconstruct the direct appendix from its stated model without LAW as a premise; attack the pre-draw selection, mixed laws, clipping, cost and policy substitution. P1 arbitrary fixed finite dimensions (test the directional net and constants before transferring PAY), rigorous exposition. P2 less powerful oracles, simpler rule and proof.
-- **Last iterate:** P0 nonadaptive characterization and results enabling comparison. A complementary test is whether the obstruction can use a fixed **step-blind** public kernel for every exogenous law, or whether some law escapes; distinguish access to past public steps from the present one. Do not assume the existing shock proof applies. P1 resolve the A.4 dimension gap, geometry and fixed IID noise. P2 general profiles and independent publication value. Transfer occupation controls to test weaker-oracle variants, not as a substitute for the comparison on M.
-- Preserve consequential compliance and deadlines; avoid repeated format, representation or bookkeeping tests without a concrete correctness or readiness consequence. Use the [live backlog](../icml-backlog.md) and [dossier](../unassigned/last-iterate-sgd.md) for current scope. Never start a successor from this map.
+**Aim:** characterize when feedback improves almost-sure last-iterate rates, with the broadest correct hypotheses and a demonstrably original contribution. These are priorities, not a queue, registrations or cycle quotas. Level numbers are **not** proof grades or ICML D-numbers. The model, result IDs and attribution above are part of every record. Unless changed explicitly, use SGD-M, the paid index and the quantifiers of A/B/C.
+
+1. Complete the frozen investigation first. At each eligible handoff choose the first unresolved objective where a decisive test could materially change the science or submission. Secure genuine lower dependencies first; L1 is the highest substantive priority. A blocked dependency or an independent complementary opportunity can justify higher work. Explain why, name the obstacle, eliminated routes and return trigger, and keep pursuing the best independent question within the normal eligibility rules. No reset of [stalls or deadlocks](../agent-lab.md). Allow as many productive studies as needed, not activity for its own sake.
+2. Prefer constructive algorithms, guarantees, feedback and extensions in [adaptive](../icml-backlog.md); impossibility, nonadaptive controls, IID, geometry and limitations in [last iterate](../unassigned/last-iterate-sgd.md). These are preferences, not evidence restrictions. Before freezing either plan identify the level, applicable result IDs, remaining objection and distinct falsifier within the assigned scope. No duplicate work or credit. Use targeted [originality checks](../literature.md) throughout, particularly on any widening of scope. Do not repeat a check without a specific unresolved objection or required release gate.
+3. Keep the strongest established version with exact scope and evidence as fallback at every step. A stronger claim failing does not weaken it; a defect in a shared premise does require reassessment. Protect the [ICML milestones and scope freeze](../publication.md#icml-intermediate-checks) over speculative gains. Keep later work separate unless independently justified, compatible with registered claims and safe for readiness. No autonomous publication actions.
+
+**Reading and updating the records.** Status concerns the stated objective, not every input. Use UNSTARTED (no dedicated test here), ACTIVE, PARTIAL, ESTABLISHED-INTERNALLY, INDEPENDENTLY-CHECKED (within cited scope), BLOCKED, REFUTED, SUBSUMED-BY-PRIOR-WORK or HUMAN-VERIFIED with evidence. A failed technique leaves the question open; a legal counterexample refutes the exact conjecture; impossibility needs a proof over the full claimed class; subsumption needs an explicit prior implication. AI agreement, repetition and software checks do not certify mathematics. Closest prior means the nearest identified control, **internal** if so indicated, not an exhaustive search. “None recorded” is not negative evidence.
+
+At every SGD closeout the integrator updates affected records, including the parent level, and the progress note below before grading. Link the reviewed trial for detail, including failed routes, next test, fallback and the [eight-part report](../agent-lab.md#icml-backlog-at-closeout). Record no change explicitly; do not repeat entries or edit sealed records on recovery.
+
+### L0 · Secure the baseline
+
+- **Status:** PARTIAL · **Objective:** Independently secure SGD-PAY, B, C, T1 and LAW, including predictable execution, all paid probes, attribution and dependencies.
+- **Strongest result:** Written square pair with scoped checks; expected weighted energy finite, including failure. Deterministic profile criterion and private-law necessity in the register. · **Proof:** [Rule and proof](paid-standalone.md), [prefix](paid-prefix.md), [stopped charge](paid-motion-stopped-telescope.md), [T1](../paper/last-iterate-sgd/square-proof.md), [LAW](fixed-law-frontier.md).
+- **Gap:** Finish the frozen D8 test, reconcile material objections and independent scope/priority checks, pin the supported baseline. · **Closest prior:** OPW descent and shocks, Li–Orabona past-only scaling, DDCL exact geometry; see overlap matrix.
+- **Originality:** Candidate stochastic motion and progress argument; criterion is synthesis. · **Objection:** A failed slot or uncharged hold may break the paid-clock inference. A post-reply mask can bias centering.
+- **Failed approaches:** Energy alone permits zero steps; a prefix average need not control late excursions. · **Next test:** While current, complete `paid-window-record-retention`: visits and retention through holds without further comparison, D3 only as benchmark.
+- **Reopen:** After closure require a concrete unpaid edge, missing hypothesis, competing implication or required independent gate. · **Publication:** Protect D3 and the B/C pair even if the shortcut fails; freeze the exact dependencies, not an ambition.
+
+### L1 · Complete the adaptivity separation
+
+- **Status:** PARTIAL · **Objective:** Independently reconstruct A, B and C together in one anonymous, self-contained account on SGD-M.
+- **Strongest result:** SGD-SEP conditional as a manuscript; LAW implies A internally, B and C stand alone. · **Proof:** [Interface](paid-comparison.md), [access limits](paid-reconstruction.md), [direct A](../paper/adaptive-sgd/preplay-appendix.md), [B/C](paid-standalone.md).
+- **Gap:** One matched text with all essential inputs, common history, information, costs and proof of learner substitution. · **Closest prior:** Internal LAW and the AS series; OPW controls in the matrix.
+- **Originality:** Potential feedback separation at a fixed exponent; not three independent novelty claims. · **Objection:** A kernel legal only on pre-play paths need not work off support for B. Events belong to different laws.
+- **Failed approaches:** D9 citation route blocked for access, not refuted. Setting the multiplier to one in C is invalid. · **Next test:** D5 after the frozen work: reconstruct from reviewer-visible premises and compare every interface to B/C, including private randomness and zero calls.
+- **Reopen:** Direct test needs the self-contained text, not publication of LAW. Revisit the old citation route only under its D9 trigger. · **Publication:** First-choice ICML package only after independent and originality checks. Otherwise retain B/C.
+
+### L1A · Predetermined steps
+
+- **Status:** PARTIAL · **Objective:** For every deterministic or independent pre-play law $Q$, one fixed $I_Q$ before sampling forces $\limsup R_t=\infty$ jointly a.s.
+- **Strongest result:** LAW at $L_n=1$; short proof has a scoped AI check, not a graded anonymous reconstruction. · **Proof:** [Working appendix](../paper/adaptive-sgd/preplay-appendix.md), [weighted alternative](randomized-schedules.md) §2 and endpoint transfer above.
+- **Gap:** Validate the shorter argument as the entire lower dependency, including mixed laws. · **Closest prior:** Internal T1, MOVE and LAW; OPW App. E.
+- **Originality:** Specialization and presentation, not a second new lower mechanism. · **Objection:** An instance per realized seed or a finite expected energy assumption changes the result.
+- **Failed approaches:** Boundary minimum alone permits early projection; divergent energy alone misses slow schedules. · **Next test:** Check $\sum\sqrt i\,a_i^2<\infty\Rightarrow\sum_{i\le t}a_i=o(t^{1/4})$, deterministic times with summable exceptional probabilities before sampling, no-hit plateaus and divergent shocks on one instance.
+- **Reopen:** Challenge a specific exceptional set, projection, all-prefix condition or missing reviewer premise; compare to the prefix proof if needed. · **Publication:** Direct appendix for L1, with original-direction credit.
+
+### L1B · Constructive endpoint
+
+- **Status:** INDEPENDENTLY-CHECKED · **Objective:** One deterministic horizon-free policy, then every instance separately: $R_t\to0$ a.s.
+- **Strongest result:** W2/I on the square with every call paid, not a human check. · **Proof:** [Standalone §§1–5](paid-standalone.md), [progress](paid-destinations.md) and SGD-PAY/B reviews above.
+- **Gap:** No known endpoint gap here; validate preservation in the combined text. · **Closest prior:** OPW Thm 4.2, DDCL Thm 3.3, Li–Orabona (2).
+- **Originality:** Potential gain is financing motion and certifying progress, not merely using the past. · **Objection:** Predictable reach must include the last failed edge and the longest holds.
+- **Failed approaches:** Exact self-contraction of actual noisy iterates is unavailable. · **Next test:** Use L0 for the specific simplification; for L1 compare actual histories and charges only at changed interfaces.
+- **Reopen:** Concrete reach, tracking, progress or prior-implication objection. · **Publication:** Constructive core of the fallback.
+
+### L1C · Sharpness against predictable policies
+
+- **Status:** INDEPENDENTLY-CHECKED · **Objective:** For each deterministic $c_t>0$ tending to zero, one fixed $I_c$ before policy choice forces $\limsup R_t/c_t=\infty$ a.s. for each predictable policy separately.
+- **Strongest result:** W2/I on SGD-M, including private randomization, no monotonicity required. · **Proof:** [Multiplier proof](paid-multiplier.md), [standalone §§6–9](paid-standalone.md) and SGD-C review.
+- **Gap:** Preserve the order and paid factor through integration; no uniform event over policies. · **Closest prior:** Ou–Wang Thm 3.1 pulse spacing and OPW App. E shocks.
+- **Originality:** Credit antecedents; assess only the all-policy transfer as a distinct step. · **Objection:** Conditioning on all future feedback steps can destroy the conditional shock law.
+- **Failed approaches:** Shifting an arbitrary null factor by one index is unsafe. · **Next test:** Check changed statements against the stopped hazard and factor envelope, not against A.
+- **Reopen:** A legal exceptional policy, indexing discrepancy or matching prior theorem. · **Publication:** Sharpness clause of the fallback, not nonadaptive impossibility.
+
+### L2 · Every fixed finite cube
+
+- **Status:** PARTIAL · **Objective:** Prove B on $[0,1]^d$ for every fixed finite $d\ge1$ with the strongest matching A/C; permit dimension-dependent constants.
+- **Strongest result:** Planar charge and endpoint; quantitative width loss for exact finite-dimensional self-contracted tails. SGD-DIM concerns a different clock. · **Proof:** [Geometry](feedback-geometry.md) points 1 and 6, [stopped telescope](paid-motion-stopped-telescope.md) (D).
+- **Gap:** No full noisy restart transfer through PAY and progress for arbitrary $d$. · **Closest prior:** Daniilidis–David–Durand-Cartagena–Lemenant (DDCL) Thm 3.3 proof (3.6).
+- **Originality:** Width loss itself is prior; isolate the noisy transfer beyond substitution. · **Objection:** Separate comparison paths cannot telescope without common actual suffixes and summable absolute errors.
+- **Failed approaches:** Noisy reversals defeat exact contraction; finite length alone does not price restarts. · **Next test:** Test finite directional nets versus mean width of suffix convex hulls for $D_M^n\le C_d W_M+C_d^\prime E_M^*$ replacing $8W_M+9E_M^*$. Propagate through proximal tracking, compactness, $\sqrt d$ diameter, failed slots, restart sums and progress. Separate policy inputs from proof constants; test embedding for $d\ge2$ and scalar obstructions separately.
+- **Reopen:** A uniform-in-horizon transfer or counterexample to the proposed charge, not merely a larger net. · **Publication:** First extension if fully supported; do not risk the square package.
+
+### L3 · Minimal domain hypotheses
+
+- **Status:** PARTIAL · **Objective:** Extend B through 3A–3D in order, retaining each success. Identify where compactness, diameter, projection, coercivity or attainment is needed.
+- **Strongest result:** T1 finite-mass sufficiency extends to closed convex domains; paid B on the square. · **Proof:** [Closed-domain control](diameter-free-envelope.md) §§1–4. [Paid argument](paid-standalone.md).
+- **Gap:** Finite-mass control excludes the endpoint $L=1$. · **Closest prior:** Internal diameter-free bound; DDCL for bounded exact curves.
+- **Originality:** General lower examples are not a general upper theorem. · **Objection:** Stopping on a ball may change both the actual rule and its certificates.
+- **Failed approaches:** No general adaptive reduction recorded. · **Next test:** Trace every geometric use in L2, starting with compact domains; separate universal upper from existential worst-domain lower.
+- **Reopen:** A justified lossless transfer or a genuine geometric obstruction. · **Publication:** Keep each proved class as fallback; no global claim from the square.
+
+### L3A · Compact convex domains
+
+- **Status:** UNSTARTED · **Objective:** B on every nonempty compact convex $D\subset\mathbb R^d$, fixed feasible start.
+- **Strongest result:** Paid square and finite-mass general control. · **Proof:** [PAY](paid-motion-stopped-telescope.md); [Closed-domain control](diameter-free-envelope.md) §§1–4.
+- **Gap:** Boundary, lower-dimensional affine hull, arbitrary diameter and policy calibration. · **Closest prior:** DDCL exact width and internal square PAY.
+- **Originality:** Distinguish a change of constants from a new mechanism. · **Objection:** A singleton forbids a hard example on every domain.
+- **Failed approaches:** Per-domain necessity refuted by the singleton, not worst-case necessity. · **Next test:** Test L2 with metric projection alone: affine hull, diameter zero and non-box faces, no coordinate clipping lemma.
+- **Reopen:** Cube transfer available or an independent domain-neutral charge. · **Publication:** Keep compact upper even if unbounded extension fails.
+
+### L3B · Closed convex domains
+
+- **Status:** UNSTARTED · **Objective:** B for every nonempty closed convex finite-dimensional domain with attained minimum, without assuming bounded iterates.
+- **Strongest result:** Finite-mass deterministic upper needs no diameter bound. · **Proof:** [Closed-domain control](diameter-free-envelope.md) §§1–4.
+- **Gap:** Derive boundedness or localize noisy motion and progress without assuming a finite diameter. · **Closest prior:** Internal projected-distance integrability argument.
+- **Originality:** Need noncircular feedback stability, not just deterministic localization. · **Objection:** Using paid energy to bound radius while using radius to prove that energy is circular.
+- **Failed approaches:** No endpoint localization failure proved. · **Next test:** Stop at first exit; seek bounds on exit probability tending to zero with radius, tracking every radius cost and testing noncoercive flat directions.
+- **Reopen:** A noncircular radius estimate or an escaping admissible trajectory. · **Publication:** Preserve compact result regardless.
+
+### L3C · Unconstrained optimization
+
+- **Status:** UNSTARTED · **Objective:** B on $D=\mathbb R^d$ when admissible, initially with attained finite minimum. Identify any necessary stability hypotheses.
+- **Strongest result:** Identity projection is included in finite-mass sufficiency. · **Proof:** [Closed-domain control](diameter-free-envelope.md) §§1–4.
+- **Gap:** Determine whether proof or policy needs a projection barrier or growth at infinity. · **Closest prior:** Internal closed-domain control; 3B would include this case.
+- **Originality:** If 3B applies, record a corollary, not a new contribution. · **Objection:** Removing attainment can invalidate the comparator, even for finite infimum.
+- **Failed approaches:** None recorded for B here. · **Next test:** Specialize 3B first; if blocked, test direct distance drift without projection on noncoercive objectives before weakening attainment.
+- **Reopen:** Closed-domain resolution or a distinct unprojected stability argument. · **Publication:** State only the exact unconstrained corollary earned.
+
+### L3D · Scale and initialization
+
+- **Status:** PARTIAL · **Objective:** Remove avoidable fixed Lipschitz, raw moment, start and domain scales. Distinguish known parameters from a parameter-free rule.
+- **Strongest result:** Arbitrary finite $H,V$ and fixed feasible start for deterministic finite mass. · **Proof:** [Closed-domain control](diameter-free-envelope.md) §§1–4.
+- **Gap:** No paid adaptive calibration for unknown scales established here. · **Closest prior:** Internal diameter-free upper with instance constants.
+- **Originality:** Rescaling with supplied constants alone is not adaptivity. · **Objection:** Estimating scale may use unpaid observations or assume stronger tails.
+- **Failed approaches:** None recorded for unknown-scale B. · **Next test:** Normalize with known scales first, including degenerate zero cases; then test a paid scale update without hidden bounds, including every restart.
+- **Reopen:** Explicit scale dependence of a surviving theorem or a scale indistinguishability example. · **Publication:** Preserve explicit-constant versions and distinguish assumptions from algorithm inputs.
+
+### L4 · Is step visibility essential?
+
+- **Status:** PARTIAL · **Objective:** Determine A and C when the current step is hidden; compare visible public history, past-only history, fixed query kernels and fixed IID sample losses.
+- **Strongest result:** B restricts to admissible subclasses; visible-step lower proofs and special IID controls only. · **Proof:** [LAW](fixed-law-frontier.md), [C](paid-multiplier.md), [IID](iid-selection.md).
+- **Gap:** One step-blind law per required quantifier order or a positive escape; distinguish public inferability and private randomness. · **Closest prior:** OPW App. E calibrates shocks to steps.
+- **Originality:** Hiding an inferable deterministic action need not change information. · **Objection:** A shock scale chosen from a hidden innovation of the learner is not legal.
+- **Failed approaches:** Deleting the step argument does not justify an unchanged calibrated shock. · **Next test:** Write the oracle filtration including public policy knowledge and past steps. Test dispersed conditional step laws against multiscale shocks, deterministic inference as control; separate policy-specific simulation from C’s one instance.
+- **Reopen:** A legal blind hazard bound, information obstruction or escaping policy. · **Publication:** Weaker-oracle robustness only with a matched proof.
+
+### L5 · Fixed IID stochastic optimization
+
+- **Status:** PARTIAL · **Objective:** For $F(x)=\mathbb E f(x;Z)$ and $G_i\in\partial f(x_i;Z_i)$ with fresh IID draws from a single trajectory-independent law, settle 5A–5D or the strongest replacement rates.
+- **Strongest result:** SGD-IID and DIM show sharply different behavior for particular clocks; B for admissible subclasses. · **Proof:** [Selection](iid-selection.md), [UI](uniform-shocks.md), [smooth samples](smooth-shocks.md), [smooth mean](smooth-population.md), [envelope](enveloped-accumulation.md).
+- **Gap:** A criterion over schedules and policies under weak second moments, not just a hard clock. · **Closest prior:** Internal A.4 positive and negative controls, including [four dimensions](four-occupation.md) and [pulses](high-dimensional-pulses.md).
+- **Originality:** Transfer to a fixed distribution must do more than relabel a public kernel. · **Objection:** A queried coordinate can encode the schedule; sample smoothness need not yield a common envelope.
+- **Failed approaches:** Uniform integrability alone does not give envelope protection on A.4. · **Next test:** Separate pointwise second moments, UI and common square-integrable envelopes; compare fixed measurable selections to unique gradients, smooth losses to smooth population. Remove coordinate encodings as a control. If impossibility fails, prove a positive rate and seek a matching converse.
+- **Reopen:** An uncovered schedule regime, genuine IID construction or uniform positive bound. · **Publication:** Major conventional-model objective; not a claim of the visible-kernel paper.
+
+### L5A · Deterministic IID obstruction
+
+- **Status:** PARTIAL · **Objective:** For each fixed deterministic schedule seek one IID instance forcing infinite endpoint limsup, or characterize escaping schedules.
+- **Strongest result:** Divergent unweighted square sum permits fixed selected shocks; exact weak-square test for scalar single jumps. · **Proof:** [Selection §§A–B](iid-selection.md), [smooth example](smooth-shocks.md).
+- **Gap:** Cover square-summable schedules with divergent weighted energy and reconcile the slow-movement branch under fixed sampling. · **Closest prior:** Internal IID clock selection versus OPW step calibration.
+- **Originality:** Query encoding limits the interpretation of the control. · **Objection:** A fixed law must give valid sample slopes and pointwise moments at every feasible query.
+- **Failed approaches:** Finite weak-square count bound prevents scalar IID single-jump divergence, not accumulation. · **Next test:** Test accumulation on the critical power schedule against envelope protection; compare a clock-free law to state encoding.
+- **Reopen:** A new accumulation estimate or a single schedule with a universal positive proof. · **Publication:** Deterministic comparison first, never advertised as randomized.
+
+### L5B · Private pre-play IID obstruction
+
+- **Status:** PARTIAL · **Objective:** For each independent law of schedules seek one fixed IID loss law before the seed with joint a.s. divergence, or a randomized escape.
+- **Strongest result:** 5A covers some point masses; LAW handles arbitrary laws only under the richer oracle. · **Proof:** [Randomized controls](randomized-schedules.md), [selection](iid-selection.md).
+- **Gap:** Transfer the energy split without step observation or seed-specific sampling. · **Closest prior:** Internal law-before-instance selection of sparse times.
+- **Originality:** Needs a true uniformization over draws, not conditioning on the realized schedule to design losses. · **Objection:** Incompatible steps can visit the same query.
+- **Failed approaches:** No general IID construction recorded; mixing seed-specific instances is not a proof. · **Next test:** Start with laws sharing prefixes but assigning dispersed steps at indistinguishable queries; test a common fixed loss and selection against collision bounds.
+- **Reopen:** A seed-independent witness family or a separation of deterministic and randomized controls. · **Publication:** Required for the full pre-play statement in IID.
+
+### L5C · IID adaptivity separation
+
+- **Status:** PARTIAL · **Objective:** Match 5A/B with one horizon-free adaptive guarantee under the same IID law class, or locate a different boundary.
+- **Strongest result:** SGD-B applies when fixed selection and fresh samples meet SGD-M support and raw moment assumptions. · **Proof:** [B](paid-standalone.md), [envelope control](enveloped-accumulation.md).
+- **Gap:** No full matched IID lower bound. · **Closest prior:** Internal envelope result for one pair; conditional separation is stronger in oracle power.
+- **Originality:** Inherited upper alone adds no novelty. · **Objection:** Changing selection or integrability between sides invalidates a separation.
+- **Failed approaches:** Special hard schedules do not establish a universal obstruction. · **Next test:** Compare classes after 5A/B; if a common positive endpoint survives, optimize its rate rather than assert a separation.
+- **Reopen:** IID lower or credible uniform competitor in an identical model. · **Publication:** Potential independent contribution subject to overlap review.
+
+### L5D · IID sharpness
+
+- **Status:** UNSTARTED · **Objective:** For each prescribed positive null factor, test one fixed IID instance against every predictable policy separately, or sharpen the attainable IID rate.
+- **Strongest result:** Only B inherited generally here; C proved under the visible kernel. · **Proof:** [C](paid-multiplier.md), [single-jump limits](iid-selection.md).
+- **Gap:** Replace policy-sensitive hazard by a policy-independent sample distribution. · **Closest prior:** OPW shocks and internal C are richer-oracle controls.
+- **Originality:** Factor spacing alone is not a new theorem. · **Objection:** Repeated probes sample the same law, not a fresh step-calibrated family.
+- **Failed approaches:** No policy-uniform IID test recorded. · **Next test:** Test uniform tail and accumulation limits along private step choices; if the endpoint changes, challenge the improved rate instead.
+- **Reopen:** An IID candidate endpoint or a policy-uniform fixed-law hazard. · **Publication:** Claim sharpness only for the verified noise model.
+
+### L6 · Minimum information and algorithmic power
+
+- **Status:** PARTIAL · **Objective:** Characterize the least feedback and operations permitting B. Match sufficient constructions with impossibility for weaker capabilities.
+- **Strongest result:** Paid probes, block decisions and displacement tests suffice; necessity unknown. · **Proof:** [Rule §1](paid-standalone.md), [horizontal control](probe-motion.md), [log clock](feedback-clock.md).
+- **Gap:** Strictly positive steps, no adaptive restarts, norm-only, displacement-only, delayed and partial feedback, simple implementable and standard adaptive methods. · **Closest prior:** Li–Orabona past-only scaling; internal PAY.
+- **Originality:** Seek an information boundary, not a cosmetic rewrite. · **Objection:** Tiny positive moves can change the queried subgradient and what a step-visible kernel returns; norm of a mean is not a mean of norms.
+- **Failed approaches:** No necessity proof recorded; a failed simulation would exclude only that simulation. · **Next test:** First isolate zero probes: can a positive-step block certify progress and still pay for motion? Test indistinguishable histories on the restricted observation filtration, then remove one resource at a time.
+- **Reopen:** A stable paid replacement or a lower bound for the full restricted policy class. · **Publication:** Explanation or simplification, not required to protect B.
+
+### L7 · Separable Hilbert spaces
+
+- **Status:** UNSTARTED · **Objective:** Prove a dimension-free endpoint for closed convex feasible sets with attained minimum in separable Hilbert spaces, or a sharp finite/infinite separation.
+- **Strongest result:** Planar B; OPW has a broader Hilbert guarantee with logarithmic loss. · **Proof:** [OPW comparison](paid-standalone.md), [geometry limits](feedback-geometry.md).
+- **Gap:** Control motion and noisy proximal stability independently of dimension, or prove an algorithmic obstruction. · **Closest prior:** OPW Thm 4.2 versus finite-dimensional DDCL Thm 3.3.
+- **Originality:** The target is removing the loss or proving the boundary, not Hilbert feasibility alone. · **Objection:** Diverging constants or lack of compactness of the unit sphere do not disprove B.
+- **Failed approaches:** A fixed finite directional net cannot cover an infinite orthogonal family at small radius; that excludes a method only. · **Next test:** Challenge an energy or variational displacement potential on growing orthogonal blocks. Try monotone operator stability, martingale and stochastic approximation bounds before seeking one fixed infinite-dimensional hard instance.
+- **Reopen:** A dimension-free estimate or a coherent obstruction surviving all eligible policies. · **Publication:** Either theorem is valuable; keep all finite-dimensional guarantees.
+
+### L8 · Unified optimal-rate theory
+
+- **Status:** PARTIAL · **Objective:** Find necessary and sufficient conditions for attainable almost-sure last-iterate rates by policy, feedback, oracle information, noise and moments, dimension, geometry, smoothness, convexity, feasible domain and resources.
+- **Strongest result:** T1 and LAW classify regular predetermined targets; B/C locate an adaptive endpoint on the square. IID dimension contrasts are scoped. · **Proof:** [Criterion](../paper/last-iterate-sgd/square-proof.md), [LAW](fixed-law-frontier.md), [paid pair](paid-standalone.md), SGD-DIM.
+- **Gap:** No general equivalence spanning information classes and irregular profiles. · **Closest prior:** [Six-way comparison](attainable-envelope-priority.md), OPW and original T1/T2.
+- **Originality:** Look for a unifying necessary statistic and a matching construction or exact phase transition, not another collection of cases. · **Objection:** A schedule per profile is not one schedule for all; changing quantifiers can reverse feasibility.
+- **Failed approaches:** [Regular majorization](plateau-majorant.md) fails as a general reduction; [universal schedule](universal-schedule.md) fails for the specified profiles. · **Next test:** Compare movement versus energy across adjacent information classes at one common target; identify what replaces the mass criterion and test both implications against IID geometry.
+- **Reopen:** A mechanism predicting multiple regimes or a counterexample separating competing criteria. · **Publication:** Long-term synthesis. Consolidate unless another manuscript has independently significant content.
+
+## Progress note
+
+Maintain one current summary here, keyed to the latest reviewed SGD trial(s). Put the durable eight answers and eliminated approaches in the linked trial, not a parallel grade log. Preserve previous versions in Git. A prospective test in a record never replaces [the frozen decision](../next.md).
+
+**2027-01-01 · initial inventory, not a study.** No whole level cleared for publication. L0 partial: [motion charge](../experiments/paid-motion-stopped-telescope.md#independent-reconciliation) and [paid pair](paid-standalone.md) on the square, plus original T1 and LAW. Frozen D8 retention is proposed, not run. No new theorem or change of significance from this inventory. Strongest working ICML fallback: B/C on SGD-M, not yet submission-ready. Next substantive gap: independent self-contained integration of A in L1 without the unavailable citation. A complementary lower-bound test must not duplicate the reconstruction. Verify the [backlog](../icml-backlog.md) and [original dossier](../unassigned/last-iterate-sgd.md) at selection.

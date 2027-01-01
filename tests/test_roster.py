@@ -46,7 +46,10 @@ class Roster(unittest.TestCase):
         for prompt in (study.PORTFOLIO, team.prompt(lab)):
             self.assertIn('research/proofs/sgd-programme.md', prompt)
             self.assertIn('complementary', prompt)
+            self.assertIn('L0–L8', prompt)
+            self.assertIn('eight', prompt)
         self.assertIn('## SGD programme', (lab / 'README.md').read_text().splitlines())
+        self.assertIn('## SGD roadmap', (lab / 'README.md').read_text().splitlines())
         self.assertTrue((lab / 'proofs/sgd-programme.md').is_file())
 
     def test_default_open_projects_have_dossiers_not_venues(self) -> None:

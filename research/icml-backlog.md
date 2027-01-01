@@ -6,11 +6,13 @@ Next ICML: D8: Can actual-state projection inequalities, the paid energy bound a
 
 ## What to work on
 
-**Standing order, after the frozen decision.** P0: correctness of the adaptive endpoint and converse, self-contained pre-play versus feedback separation, and originality against the closest results. P1: arbitrary fixed finite dimensions and rigorous exposition. P2: conventional weaker oracles and simpler policies/proofs. Protect real compliance gates, not repeated carrier or bookkeeping work. Check [dependencies and shared credit](proofs/sgd-programme.md) at integration. Historical priorities below do not override this order.
+**Standing order after the frozen decision.** Use the [L0–L8 roadmap and evidence records](proofs/sgd-programme.md#ascending-roadmap), not D-number order or older priorities. L0: protect the checked B/C pair, paid dependencies, T1 and LAW. Resolve material objections only. L1: the highest substantive priority is an independently checked, self-contained A/B/C separation with matched paid conventions. Test D5's direct appendix, not a repeat of D9. Challenge originality throughout (D1); no priority claim from a passed proof check. Protect necessary exposition, compliance and [scope freeze](publication.md#icml-intermediate-checks) over speculation.
 
-**1 January 2027.** The motion lemma is in the working text. For Jan 5 test only whether the post-energy argument can use the actual iterate throughout. The comparison-based D3 proof remains valid; keep it unless the replacement covers every paid time. Do not repeat D2, D3, a carrier audit or a build. The independent observation requirement stands.
+Then L2 fixed finite cubes, L3 compact → closed attained → unconstrained → scales, L4 step visibility, L5 fixed IID laws, L6 minimum feedback, L7 Hilbert spaces and L8 attainable-rate synthesis. Prefer constructive algorithms and endpoint guarantees here. At each handoff name the first productive unresolved level or justify independent complementary work, preserve the strongest supported package and update the shared records. No quota by level. Avoid repeat carrier or bookkeeping tests without a concrete consequence.
 
-The [reader test](proofs/paid-reconstruction.md) is blocked on independent anonymous access to the cited fixed-law source, not on an identified false step. The two paid clauses [survive deletion](proofs/paid-standalone.md). Existing D8 production risks: the [first print](paper/adaptive-sgd/first-print.md) missed a required anonymous marker. A fresh control now prints the notice but the [distinct edition](paper/adaptive-sgd/notice-build.md) cannot be built. The [structural comparison](paper/adaptive-sgd/active-prime.md) lost an active character at the first coverage gate. Require a closed typed representation with an independent inverse before considering further assembly. No article repair, rendering or rescore in that investigation. Repeating D9 with the same packet cannot supply access. Reopen D9 only with the package specified below; reopen D1 on a matching stochastic implication. Protect [Jan 5 evidence, Jan 10 dependencies and Jan 12 readiness](publication.md#icml-intermediate-checks). Keep the candidate unlocked; there is no inherited clearance. All follow-ups unstarted.
+**1 January 2027.** The motion lemma is in the working text. In the currently frozen L0 investigation test only whether the post-energy argument can use the actual iterate throughout. The comparison-based D3 proof remains valid; keep it unless the replacement covers every paid time. Do not repeat D2, D3, a carrier audit or a build. The independent observation requirement stands.
+
+The [reader test](proofs/paid-reconstruction.md) is blocked on independent anonymous access to the cited fixed-law source, not on an identified false step. The two paid clauses [survive deletion](proofs/paid-standalone.md). Existing D8 production risks: the [first print](paper/adaptive-sgd/first-print.md) missed a required anonymous marker. A fresh control now prints the notice but the [distinct edition](paper/adaptive-sgd/notice-build.md) cannot be built. The [structural comparison](paper/adaptive-sgd/active-prime.md) lost an active character at the first coverage gate. Require a closed typed representation with an independent inverse before considering further assembly. No article repair, rendering or rescore in that investigation. Repeating D9 with the same packet cannot supply access. Reopen D9 only with the package specified below; reopen D1 on a matching stochastic implication. Protect [Jan 5 dependencies, Jan 10 scope freeze and Jan 12 draft](publication.md#icml-intermediate-checks). Keep the candidate unlocked; there is no inherited clearance. All follow-ups unstarted.
 
 ## Deciding what the evidence settles
 
@@ -46,11 +48,11 @@ Preserve the [earlier proof](proofs/adaptive-endpoint.md). No deduction of a con
 
 ## D6 Information needed for improvement
 
-Only if consequential, isolate which observable information or probing ability drives the separation. Require a matched lower bound or a construction under the identical cost convention. This is not a new AS allocation.
+L6: isolate which observable information or probing ability drives the separation. Require a matched lower bound or a construction under the identical cost convention. This is not a new AS allocation.
 
 ## D7 Scope and robustness
 
-Identify the dimension and geometry dependence of the motion charge. Expand only with a new principle or counterexample; do not claim general domains from the square.
+L2–L5 and L7: Identify the dimension and geometry dependence of the motion charge. Expand only with a new principle or counterexample; do not claim general domains from the square. Start with the finite-dimensional noisy width charge, then test domain and oracle changes separately. Keep results outside the frozen text unless independently supported and safe to include.
 
 ## D8 Manuscript and attribution
 

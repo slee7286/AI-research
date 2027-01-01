@@ -51,11 +51,15 @@ At each handoff check all four rows, not just the outgoing venue. Record the nex
 |---|---|---|
 |Dec 28|One consequential conjecture compared with the nearest theorems, including lower bounds|Narrow or change the question if subsumed|
 |Dec 31|Reconstruct the closest proof. Check profile activation, completeness, actual authors and contribution record for the feedback paper; apply the eligibility conditions above.|Resolve assumptions before claiming an improvement|
-|Jan 5|Prove the key lemma or construct a rigorous counterexample. Identify the regime in which it matters.|Separate failure of this proof strategy from a negative result|
-|Jan 10|Write the main theorem, complete dependency chain, limitations and draft abstract. Seek a competing derivation.|Flag risk if the core claim is not defensible|
-|Jan 12|Assess full draft readiness: complete title, authors with consent and substantive abstract|Do not file a placeholder or promise future results|
-|Jan 17|Independent line-by-line audit, dependency check and boundary cases against the frozen abstract. Re-run any supporting checks.|Narrow unsupported scope or escalate; never silently pivot|
-|Jan 20|Anonymous manuscript and supplement rebuilt from pinned inputs; independent critical read, ethics, disclosures and format checks|Reserve time for fixes and human submission|
+|Jan 5|Secure the key mathematical dependencies or a rigorous counterexample, identifying the regime. Prioritize the [matched A/B/C separation](proofs/sgd-programme.md#ascending-roadmap).|Separate failure of a technique from a negative theorem. Preserve the checked fallback.|
+|Jan 10|Choose the strongest independently defensible theorem package. Freeze the intended primary contribution, assumptions and dependency versions. Record limitations, draft abstract and competing derivation.|Narrow to supported claims; flag an indefensible core rather than promise results.|
+|Jan 12|Complete the full scientific draft and substantive abstract, title and author checks with consent.|No placeholder or unsupported extension.|
+|Jan 14, 23:59|Human title, abstract and author registration deadline. Confirm the actual lock and receipt.|Escalate any risk to the authors; never presume registration.|
+|Jan 17|Independent line-by-line mathematical and originality audit against the frozen abstract, including dependencies, closest results and boundary cases. Re-run supporting checks.|Narrow unsupported scope or escalate; never silently pivot.|
+|Jan 20|Complete anonymous package rebuilt from pinned inputs, with supplement, independent critical read, ethics, disclosures and format checks.|Reserve time for fixes and human submission.|
+|Jan 22, 23:59|Human full-paper and supplement deadline. Check receipt with authors.|Flag missing evidence; no claim of submission.|
+
+These 2027 checks protect the ICML paper over speculative extensions. Record the Jan 10 **internal** freeze in the adaptive claim map; it is not the human registration. Later research may continue separately. Integrate a later improvement only if independently supported, consistent with frozen and registered claims and safe for submission readiness. Escalate any defect in a frozen claim immediately. Never register, submit, pay or perform other human-only actions for the authors.
 
 ## Promotion criteria
 
