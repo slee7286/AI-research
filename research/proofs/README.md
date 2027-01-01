@@ -2,6 +2,8 @@
 
 Keep the informal argument readable without Lean. Do not interrupt exploration for library engineering. Use a separate named directory per frozen proposition, including key lemmas. Scope the proof to exactly the statement in the paper and cite the name in the trial and manuscript. The Square example is an installation control (nonnegativity of a square in a linearly ordered ring), not a scientific result.
 
+For either SGD direction start at the [programme register](sgd-programme.md). Refer to stable IDs, source versions and exact proof scopes. Update dependencies and overlap there when integrating changed mathematics; a link is neither a verification upgrade nor an anonymous substitute for a needed proof.
+
 ## Maturity of a claim
 
 Record the level explicitly, separately from the verdict. A review can pass with a level 0 conjecture. No numerical or model-generated evidence promotes a claim to a proof. A formal statement is not an informal proof; record both facts independently.

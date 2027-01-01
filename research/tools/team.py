@@ -10,7 +10,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from . import checkpoint, handoff, intensity, next_search, parallel, planning, publication, resources, roster, study
+from . import checkpoint, handoff, intensity, next_search, parallel, planning, publication, resources, roster, sgd, study
 from .common import need, sha
 from .evidence import (
     folder as folder,
@@ -36,6 +36,8 @@ def describe(lab: Path) -> str:
     for project, topic in projects.items():
         venue = tracks[project][0] if project in tracks else 'unassigned'
         rows.append(f'{project}: {venue} | {roster.material(project, owner)} | {topic}')
+    if set(sgd.DIRECTIONS).intersection(projects):
+        rows.append(sgd.INTEGRATION)
     return '\n'.join(rows)
 
 
@@ -45,9 +47,10 @@ and make team-cycle. Follow research/agent-lab.md, research/team.md, research/pl
 and research/literature.md. You are the independent integrator. Recover unfinished work
 first using its original key and roster, then stop. Otherwise preserve the frozen design,
 read research/team.json and the project agendas. For fresh cycles use make team-roster:
-{publication.ICML_ID} owns ICML and {publication.PREVIOUS_ICML_ID} is independent venue-free ideation.
+{publication.ICML_ID} owns ICML and {publication.PREVIOUS_ICML_ID} is venue-free when selected.
 When active, each gets one independent decision per cycle, not a numbered allocation.
-Keep claim maps and credit separate. No retrospective changes. Choose the highest-value eligible question
+{sgd.INTEGRATION}
+Keep distinct claim records with shared provenance. No retrospective changes. Choose the highest-value eligible question
 per remaining active project. Preregister the exact team and launch one simultaneous,
 independent Hermes researcher per project with make team-run using the literal intake KEY.
 Use make team-review and independently reconstruct each result. Prioritize correctness,
@@ -121,14 +124,20 @@ def run(key: str, lab: Path) -> None:
     # A rejected registration push must not lose the original dispatch right.
     # Only the originating checkout can consume it, once, before the first launch.
     intent = dict(key=key, registration=spec['registration'], sources=spec['sources'],
-                  base=checkpoint.git(root, 'rev-parse', 'HEAD^') if tracked else spec['revision'])
-    if ready.exists():
+                  base=checkpoint.git(root, 'rev-parse', spec['revision'] + '^') if tracked else spec['revision'])
+    if tracked or ready.exists():
         need(read(ready) == intent, 'changed reservation; reconcile first')
     else:
         ready.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         planning.write_once(ready, intent)
     if not tracked:
         spec['revision'] = checkpoint.register(key, lab=lab)
+    need(checkpoint.git(root, 'show', '-s', '--format=%P', spec['revision']) == intent['base'],
+         'registration parent differs from reserved base; reconcile first')
+    if tracked:
+        # A retry rebuilt the specification at registration, not at the reserved base.
+        sgd.check_binding(spec, sgd.binding(root, dict(spec, revision=intent['base'])))
+    sgd.check_binding(spec, sgd.binding(root, spec))
     parallel.dispatch(lab, spec, batch, ready=ready)
 
 
@@ -281,7 +290,10 @@ def main() -> None:
             digest = review(key, lab)
             batch = folder(lab, key)
             print('Review plans, reports and receipts under', batch)
-            for paper in read(batch / 'manifest.json')['inputs']:
+            manifest = read(batch / 'manifest.json')
+            if 'sgd_programme' in manifest:
+                print(sgd.INTEGRATION)
+            for paper in manifest['inputs']:
                 print(paper + ':', read(batch / paper / 'receipt.json')['state'])
             print('After independent reconstruction use this reviewed digest in grade.json:', digest)
         elif action == 'preview':

@@ -2,7 +2,7 @@
 
 import re
 
-from . import committee, publication, roster
+from . import committee, publication, roster, sgd
 from .common import need
 from .models import FIELDS, Record
 from .portfolio import update_turns
@@ -92,6 +92,13 @@ def packet(snapshot: str, ledger: str, before: bytes, prior: list[str],
             grade += f"\nDEADLOCK: {paper}. Reopen only on: {trigger}"
         for paper, evidence in result.get("reopened", {}).items():
             grade += f"\nReopened {paper}: {evidence}"
+        # The version signal lives in the bound snapshot, never in today's checkout.
+        # Only the Director sees the packet; no map contents or new tool access.
+        if ('## SGD programme' in snapshot.splitlines() and
+                set(sgd.DIRECTIONS).intersection(result["next_papers"])):
+            grade += ("\nFor the selected scope, treat the two directions as one SGD programme. "
+                      "Separation is administrative. Consider mathematical transfers without duplicate "
+                      "credit or work. Preserve independent tests, selected IDs and venue assignments.")
         grade += "\nNext papers:"
         for paper, question in result["next_papers"].items():
             grade += f"\n{paper}: {question}"

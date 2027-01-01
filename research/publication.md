@@ -1,8 +1,10 @@
 # Four manuscripts for 2027
 
-One original paper per [track](README.md#paper-portfolio), with [adaptive SGD](paper/adaptive-sgd/README.md) as the sole ICML target. The [last-iterate project](unassigned/last-iterate-sgd.md) continues independently without a venue. All dates use Anywhere on Earth (AoE, UTC−12). Calls checked 25 December 2026. These are reminders, not scheduled jobs or evidence of submission. Confirm the live call and portal before any human handoff.
+One original paper per [track](README.md#paper-portfolio), with [adaptive SGD](paper/adaptive-sgd/README.md) as the sole ICML target. The [last-iterate project](unassigned/last-iterate-sgd.md) is the complementary venue-free direction of the same [SGD programme](proofs/sgd-programme.md). All dates use Anywhere on Earth (AoE, UTC−12). Calls checked 25 December 2026. These are reminders, not scheduled jobs or evidence of submission. Confirm the live call and portal before any human handoff.
 
 This calendar controls submissions, not execution concurrency. The [team roster](team.json) can include any number of independent projects. [Venue-free work](unassigned/README.md) has no calendar slot or automatic promotion. Audit overlap with those projects as well as other manuscripts before release.
+
+For SGD, use the [contribution and overlap matrix](proofs/sgd-programme.md#contribution-and-overlap-matrix) at each scope and release review. Paper A targets the matched feedback separation and its limits. Paper B is a possibility, not a reserved venue: require distinct value beyond the shared endpoint (general rates, geometry or noise). Prefer one stronger paper if the remaining science does not justify two. Never withhold a needed result merely to split papers. Provide essential arguments in an anonymous reviewable form; prior hosting, publication or acceptance of our own results is not required for a self-contained proof. Preserve attribution, related-work and overlap disclosures, AI records, human verification and all venue gates.
 
 ## Official deadlines and author actions
 

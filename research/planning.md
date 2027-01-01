@@ -42,6 +42,15 @@ For every stalled paper not already parked, including nonfocus arms, require one
 these are advisory notes, not authorizations, evidence or stall resets. Park by
 six; no proposed route reopens a deadlock without the recorded new evidence.
 
+For an SGD selection the Director considers complementary mathematical work
+within the selected scope, not a second study or duplicate credit. Administrative
+separation does not forbid reuse. The `## SGD programme` heading in the bound
+portfolio snapshot versions this guidance. Keep it outside the six rows. The
+[map](proofs/sgd-programme.md) is for the integrator and scientific researchers,
+not an adviser input or an extra Director file. No new search terms, files or tools
+for any seat. At proposal review check transfers and prior negatives against the
+map, require a distinct falsifier and apply the same stagnation rules per ID.
+
 Non-search roles use safe mode; any observed tool event fails
 validation. Literature disables injected rules and memory, requests only the
 search toolset and rejects other tools. No planning seat receives a study worker

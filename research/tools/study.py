@@ -7,12 +7,13 @@ import json
 import subprocess
 from pathlib import Path
 
-from . import handoff, history, publication, roster
+from . import handoff, history, publication, roster, sgd
 from .common import need, sha, trial_matches
 from .metrics import Metric, measured
 from .models import Identity
 
-PORTFOLIO = (publication.TEAM_GOAL + " Check all four milestones in research/publication.md; prioritize the least slack. "
+PORTFOLIO = (publication.CONFERENCE_GOAL + "Venue-free projects have separate assignments, not deadlines. "
+             + sgd.INTEGRATION + " Check all four milestones in research/publication.md; prioritize the least slack. "
              "Read research/icml-backlog.md and update its cycle log before grading, even on deferral. "
              f"Keep the frozen plan first. When {publication.ICML_ID} is next, route its Next ICML question. "
              "After 3 stagnant turns on a paper stop the route, use one eligible fresh-context review, "

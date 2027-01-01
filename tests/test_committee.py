@@ -63,6 +63,20 @@ class Committee(unittest.TestCase):
         self.assertFalse((self.fx.archive / 'control').exists())
         return decode_object(self.pending.read_bytes())
 
+    def test_programme_in_director_packet_only_without_private_mathematics(self) -> None:
+        self.focus = 'last-iterate-sgd'
+        self.fx.result['next_papers'] = {self.focus: 'Preferred question?'}
+        self.fx.receipt.write_text(json.dumps(self.fx.result))
+        self.raw = self.fx.receipt.read_bytes()
+        (self.fx.lab / 'README.md').write_text('## SGD programme\n[Map](proofs/sgd-programme.md)')
+        (self.fx.lab / 'proofs').mkdir(exist_ok=True)
+        (self.fx.lab / 'proofs/sgd-programme.md').write_text('Hidden proof')
+        self.plan()
+        for role, prompt in self.calls:
+            self.assertNotIn('Hidden proof', prompt)
+            self.assertNotIn('sgd-programme.md', prompt)
+            self.assertEqual('one SGD programme' in prompt, role == 'director')
+
     def test_new_director_cannot_reintroduce_a_timer(self) -> None:
         self.change = lambda r, p: dict(p, budget=30) if r == 'director' else p
         with self.assertRaisesRegex(ValueError, 'unlimited'):
