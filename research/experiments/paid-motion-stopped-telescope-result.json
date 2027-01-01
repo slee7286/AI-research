@@ -1,0 +1,24 @@
+{
+  "plan_sha256": "290087801ad0b3dbe416f9a99c794dc2970d1cecf784844594ee4e73cc8bf4c2",
+  "verdict": "pass",
+  "evidence_level": "proof",
+  "maturity": 2,
+  "stalled_turns": {
+    "adaptive-sgd": 0
+  },
+  "next_papers": {
+    "adaptive-sgd": "D8: Can actual-state projection inequalities, the paid energy bound and probe tests alone recover the almost-sure last-gap endpoint without any further proximal comparison?"
+  },
+  "finding": "The ICML working proof now derives the finite expected square-root-time weighted step energy from the paid rule and exact geometry. Counting entry includes a crossing on the final failed slot; post-reply survival would bias the innovation. This removes an imported tracking lemma, not the progress argument or the structural block.",
+  "statement": "Fix the executed dyadic feedback rule first. For every admissible instance the sum over all paid calls i of sqrt(i) times the squared announced step has finite expectation, hence is finite almost surely. The finite comparison holds for every deterministic cut, including partial and failed slots.",
+  "assumptions": "Euclidean projected updates on the unit square from (1,0), globally convex Euclidean 1-Lipschitz objective on the plane, public Borel reply kernel with global supporting mean and raw conditional second moment at most two given the history and announced predictable scalar. All zero steps count.",
+  "prior_result": "Li and Orabona, AISTATS 2019, (2), Theorem 1 and (5): past-only timing, smooth SGD and unweighted update squares. Daniilidis et al., arXiv:1211.3227v1, Theorem 3.3 proof (3.6), (3.22): exact self-contracted tails. Neither supplies this noisy restart payment. The in-project paid-prefix (D), (F), (G) agrees.",
+  "argument": "research/proofs/paid-motion-stopped-telescope.md (A), (B), (D), (C). Compare about the next predictable proximal point. The entry mask preserves centering through exit; the dyadic ordinary square cap gives summable expected forward errors. Bound excursions by eight times observed suffix loss plus nine errors. Sum the actual variable prices by parts at one paid cut; the correction to the cap is nonpositive. Pass to the limit only on actual bills.",
+  "independent_check": "After proof freeze at 222b95daa62c71e0edf0d569b312846ddb24cc20, an isolated challenge reconstructed the global noise, square and capped coefficients conditional on geometry. The integrator checked the cone and transfer from the original triple, distributed exact call prices over suffix differences, and matched all boundary counts against paid-prefix. An exact two-sign example gives conditional mean minus 1/64 for the post-masked term, not for entry.",
+  "evidence": "research/experiments/paid-motion-stopped-telescope.md, After evidence and Independent reconciliation: legal witness, source versions, independent audit, and proof hash. research/paper/adaptive-sgd/README.md, Motion lemma.",
+  "limitation": "Written proof of this dependency only. No new rate, priority determination, formal proof, edition, anonymous access or submission clearance. The established calendar proof still uses a comparison path.",
+  "reversal": "Reopen for an admissible violation of the comparison, uncovered positive payment, or primary theorem with aligned hypotheses and conclusion. A false shortcut alone does not refute the energy bound or endpoint.",
+  "ai_use": "GPT-6.3-astra integrator derived, stress-tested and integrated the proof. One isolated GPT-6-astra adversarial coefficient review checked against a separate derivation, prior ledger, exact arithmetic and two original PDFs. Human verification pending.",
+  "paper_delta": "Replaced the motion sketch with the executed rule, stopped inequality, planar transfer and signed price accounting. Updated claim map, limitations and ICML agenda; left the two-clause statement and protected artifacts unchanged.",
+  "cost": "Local CPU for PDF, index, fraction and repository checks; no paid compute job. One challenge: 2707 input, 9177 output, zero cache reads and writes. Two local index and two external discovery queries. Parent usage, quota and billed prices unknown; planning tracked separately."
+}
